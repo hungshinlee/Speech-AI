@@ -8,7 +8,7 @@ toc-depth: 2
 
 <!-- 此檔由 bin/publish_report_template.py 從 private repo 的 speech_ai/report-template/README.md 產生，請勿在公開 repo 直接編輯；zip 也是同一支腳本的產物。 -->
 
-**Download: [speech-ai-report-template.zip](speech-ai-report-template.zip)** (44 files, 542 KB; version `da0ad7b`). Import the ZIP into Prism as a new project; the file layout and the instructions below are the template's own `README.md`.
+**Download: [speech-ai-report-template.zip](speech-ai-report-template.zip)** (44 files, 545 KB; version `88c16bd`). Import the ZIP into Prism as a new project; the file layout and the instructions below are the template's own `README.md`.
 
 This is the Prism project template for the midterm report and the final paper.
 Both use the format of an **Interspeech long paper**, built on the official Interspeech 2026
@@ -132,6 +132,13 @@ in a footnote of the Experimental Setup section or in the supplementary material
 - **Code repository (recommended):** an environment file, the configuration files, and the
   script that produces the numbers of the main table; for a resource, the collection,
   annotation and scoring scripts; for an analysis, the measurement and statistics scripts.
+- **Prompts (required if you used any):** every text prompt exactly as the models saw it,
+  for your system, for every baseline and for an LLM judge, in the supplementary material
+  (Prompts and Judge Details); if they are too long, give one in full there and the path of
+  the rest in the repository. Prompts that generated or labeled data count too. For an audio
+  prompt (a reference utterance for zero-shot TTS, audio given to an audio language model),
+  say which utterance it is. The prompts you gave an AI assistant while coding or writing do
+  not count: those go in the Generative AI Use Disclosure.
 - **Demo (even better):** if your output is audio (synthesis, voice conversion, enhancement,
   separation, audio-generating dialogue systems), audio samples for your system and the
   strongest baseline on the same inputs, including failures. GitHub Pages of the same
