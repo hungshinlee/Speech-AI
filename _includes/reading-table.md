@@ -17,4 +17,4 @@
 | [W11](weeks/w11.qmd) | Audio-native LM | Défossez et al., *Moshi*, arXiv:2410.00037 |
 | W12 | Turn-taking | Skantze, *Turn-Taking in Conversational Systems: A Review*, CSL 2021 |
 | W13 | Full-duplex architectures | Nguyen et al., *dGSLM*, TACL 2023 |
-| W14 | Evaluation and alignment | Lin et al., *Full-Duplex-Bench*, ASRU 2025 |
+| W14 | Evaluation and alignment | Ohashi et al., *Multi-Faceted Interactivity Alignment in Full-Duplex Speech Models*, EMNLP 2026 |
