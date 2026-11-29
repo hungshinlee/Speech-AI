@@ -452,6 +452,22 @@ def main():
         else:
             # 不斷行空格：避免窄欄位把 "Not yet available" 折成兩行
             rows.append("| W%d | %s | *Not\u00a0yet\u00a0available* |" % (wnum, topic))
+    # 專題（Special Topics）：slides/sNN.qmd 存在才列。這些檔由 private repo 的
+    # bin/publish_slides.py 依 sites.json 的 public_specials 名單發佈——檔案在這裡就是已公開。
+    sdir = os.path.join(ROOT, "slides")
+    for fn in sorted(os.listdir(sdir)) if os.path.isdir(sdir) else []:
+        m = re.match(r"^s(\d+)\.qmd$", fn)
+        if not m:
+            continue
+        with open(os.path.join(sdir, fn), encoding="utf-8") as fh:
+            head = fh.read().split("\n---", 1)[0]
+        t = re.search(r'^title:\s*"?(.*?)"?\s*$', head, re.M)
+        st = re.search(r'^subtitle:\s*"?(.*?)"?\s*$', head, re.M)
+        topic = t.group(1) if t else fn
+        if st:
+            topic += "<br>[%s]{.wk-zh}" % st.group(1)
+        rows.append("| **S%d** | Special topic: %s | [▶ Open](slides/%s) |"
+                    % (int(m.group(1)), topic, fn))
     written.append(write(os.path.join(ROOT, "slides.qmd"), "\n".join([
         "---",
         'title: "Slides"',
