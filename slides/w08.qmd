@@ -963,7 +963,7 @@ Demo 2 · `demos/w08_d2_nfe_cfg_first_packet` · F5's `cfg_strength` is $w - 1$ 
 ::: {.fragment fragment-index=1}
 | $N_{\text{FE}}$ | 1 | 2 | 4 | 8 | 16 | 32 |
 |:---|---:|---:|---:|---:|---:|---:|
-| time (s) | 0.09 | 0.16 | 0.30 | 0.59 | 1.14 | 2.27 |
+| time (s) | 0.10 | 0.17 | 0.30 | 0.59 | 1.15 | 2.27 |
 | what we heard | to be heard | ″ | ″ | ″ | ″ | ″ |
 
 | $w$ (at $N_{\text{FE}} = 16$) | 0 | 1 | 2 | 3 (F5's default) | 4 | sway $s = -1$ vs $0$ |
@@ -972,7 +972,7 @@ Demo 2 · `demos/w08_d2_nfe_cfg_first_packet` · F5's `cfg_strength` is $w - 1$ 
 :::
 
 ::: {.footer}
-Demo 2 · demos/w08_d2_nfe_cfg_first_packet · rehearsed 2026-11-09 (M5 Max, MPS, seed 1) · times from runs/rehearsal/ · "what we heard" filled after listening
+Demo 2 · demos/w08_d2_nfe_cfg_first_packet · rehearsed 2026-11-30 (M5 Max, MPS, seed 1) · times from runs/rehearsal/ · "what we heard" filled after listening
 :::
 
 # The waveform: the vocoder, with W2 and W6 recycled {.section-title}
@@ -1270,13 +1270,13 @@ each number with its own conditions; Demo 2 (p84) measures two more on this lapt
 ::: {.fragment fragment-index=1}
 | system | shape | 10 chars | 30 chars | 90 chars | later chunks (RTF) |
 |:---|:---|---:|---:|---:|:---|
-| F5-TTS, whole utterance (32 steps) | first = last packet | 2.03 s | 3.33 s | 8.58 s | — |
-| Qwen3-TTS 0.6B via `mlx-audio`, streaming, 4-token chunks | AR + decoder | 74 ms | 89 ms | 93 ms | gap ÷ audio 0.20 (worst chunk 0.30) |
-| Kokoro (W1 Demo 2's setting) | whole utterance, iSTFT | 66 ms | 236 ms | 653 ms | — |
+| F5-TTS, whole utterance (32 steps) | first = last packet | 2.12 s | 3.54 s | 9.17 s | — |
+| Qwen3-TTS 0.6B via `mlx-audio`, streaming, 4-token chunks | AR + decoder | 78 ms | 82 ms | 85 ms | gap ÷ audio 0.20 (worst chunk 0.31) |
+| Kokoro (W1 Demo 2's setting) | whole utterance, iSTFT | 67 ms | 222 ms | 412 ms | — |
 :::
 
 ::: {.footer}
-Demo 2 · demos/w08_d2_nfe_cfg_first_packet · rehearsed 2026-11-09 on this laptop: F5 on MPS, Qwen3-TTS 0.6B Base (cloning from the same prompt) and Kokoro on MLX · 10 / 30 / 90 Mandarin characters · wall clock after a warm-up call
+Demo 2 · demos/w08_d2_nfe_cfg_first_packet · rehearsed 2026-11-30 on this laptop: F5 on MPS, Qwen3-TTS 0.6B Base (cloning from the same prompt) and Kokoro on MLX · 10 / 30 / 90 Mandarin characters · wall clock after a warm-up call
 :::
 
 ## Latency: the TTS-first-packet cell in W1's budget, filled in
