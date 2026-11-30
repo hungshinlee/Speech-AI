@@ -769,7 +769,7 @@ $$\frac{\partial \tilde{\mathcal{L}}}{\partial y(t,u)} = (1 + \lambda)\,\frac{\p
 :::
 
 ::: {.footer}
-Yu et al., ICASSP 2021 (FastEmit), eq. 11–12 · W12: "when to speak" as a gradient weighting
+Yu et al., ICASSP 2021 (FastEmit), eq. 11–12 · "when to speak" as a training signal: W14
 :::
 
 ## MC 6 — "computed latency is measured latency"
@@ -1031,7 +1031,7 @@ The frame rate stopped being a constant and became a knob; the label unit stoppe
 | **Supervision** | same data as CTC — audio and a transcript — and the alignment is still summed out | **latency can be written into the objective** (FastEmit): the first time in this course that *when to speak* is a training signal |
 
 ::: {.claim}
-W1 wrote $D_{\text{alg}}$ on the 10 ms grid; today put it inside the encoder, found the missing $s$ and a term it cannot contain, and showed that term can be trained away. **W12 will do to turn-taking exactly what FastEmit did to emission.**
+W1 wrote $D_{\text{alg}}$ on the 10 ms grid; today put it inside the encoder, found the missing $s$ and a term it cannot contain, and showed that term can be trained away. **W12 prices that trade-off at decision time; W14 trains on it.**
 :::
 
 ## What this week put on the three axes

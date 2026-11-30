@@ -14,5 +14,5 @@
 | **W10** | [The Physical Layer of Full Duplex: The Microphone Hears More Than the User — VAD, AEC, Enhancement, Separation, Speakers](weeks/w10.qmd)<br>[全雙工的物理層：麥克風聽到的不只是使用者——VAD、AEC、增強、分離與說話人]{.wk-zh} | Modules | [▶ Open](slides/w10.qmd) |
 | **W11** | [Audio-Native Language Models: Where Does the Text Go? Building Half-Duplex Spoken Dialogue](weeks/w11.qmd)<br>[Audio-Native 語言模型：文字留在哪裡——半雙工語音對話的建成]{.wk-zh} | Dialogue Systems | [▶ Open](slides/w11.qmd) |
 | **W12** | Full-Duplex I: Has the User Finished? Turn-Taking from Detection to Prediction<br>[全雙工 I：他講完了沒——Turn-Taking 從偵測到預測]{.wk-zh} | Dialogue Systems | — |
-| **W13** | Full-Duplex II: Architectures, Multi-Stream Modeling, and Data<br>[全雙工 II：架構路線、多串流建模與資料問題]{.wk-zh} | Dialogue Systems | — |
-| **W14** | Evaluation, Alignment, Deployment, and Open Problems<br>[評估、對齊、落地與 Open Problems]{.wk-zh} | Dialogue Systems | — |
+| **W13** | Full-Duplex II: Listening and Speaking at Every Frame — Architectures, the Per-Frame Bill, and Data<br>[全雙工 II：每一格都在聽、每一格都在說——架構、每一格的帳與資料]{.wk-zh} | Dialogue Systems | — |
+| **W14** | Closing the Loop: How Do You Know It Is Good? — Evaluation, Post-Training, Deployment, and Open Problems<br>[收束：你怎麼知道它好——評估、後訓練、落地與還沒解的題]{.wk-zh} | Dialogue Systems | — |

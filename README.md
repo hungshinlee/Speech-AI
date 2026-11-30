@@ -20,39 +20,39 @@ Three threads run through all fourteen weeks and are asked of every layer: **Rep
 
 | Part I — Foundations | Part II — Modules | Part III — Dialogue Systems |
 |---|---|---|
-| W1 A systems view of spoken dialogue and the latency budget | W7 Speech recognition: three paradigms, streaming, and the LLM turn | W11 Audio-native language models: building half-duplex spoken dialogue |
-| W2 Speech signals, auditory front-ends, and the physics of representation | W8 Speech synthesis I: generative paradigms and streaming TTS | W12 Full-duplex I: linguistic foundations and modeling of turn-taking |
-| W3 The alignment problem: from HMM to CTC | W9 Speech synthesis II: controllability, post-training alignment, evaluation, and misuse | W13 Full-duplex II: architectures, multi-stream modeling, and data |
-| W4 Sequence models and streaming architectures: Transformer, Conformer, RNN-T | W10 The physical layer of full-duplex: VAD, AEC, enhancement, separation, speaker | W14 Evaluation, alignment, deployment, and open problems |
-| W5 Self-supervised representation learning: where speech foundation models come from | | |
-| W6 Neural audio codecs and discretization: turning speech into a language | | |
+| W1 A Systems View of Spoken Dialogue and the Latency Budget | W7 Speech Recognition: Where the Prior Lives — Three Paradigms, Decoding, Biasing, and the LLM Turn | W11 Audio-Native Language Models: Where Does the Text Go? Building Half-Duplex Spoken Dialogue |
+| W2 Speech Signals, Auditory Front-Ends, and the Physics of Representation | W8 Speech Synthesis I: From a Line of Text to a Stretch of Sound — Where Length, Variation, Waveform and Latency Are Decided | W12 Full-Duplex I: Has the User Finished? Turn-Taking from Detection to Prediction |
+| W3 The Alignment Problem: From HMM to CTC | W9 Speech Synthesis II: Who Is the Judge — Controllability, Post-Training, Evaluation, and Misuse | W13 Full-Duplex II: Listening and Speaking at Every Frame — Architectures, the Per-Frame Bill, and Data |
+| W4 Sequence Models and Streaming Architectures: Transformer, Conformer, RNN-T | W10 The Physical Layer of Full Duplex: The Microphone Hears More Than the User — VAD, AEC, Enhancement, Separation, Speakers | W14 Closing the Loop: How Do You Know It Is Good? — Evaluation, Post-Training, Deployment, and Open Problems |
+| W5 Self-Supervised Representation Learning: Where Speech Foundation Models Come From | | |
+| W6 Neural Audio Codecs and Discretization: Turning Speech into a Language | | |
 
 **W6 is the hinge of the course.** Everything in Part III rests on three things decided there — frame rate, token budget, and the separation of semantic from acoustic information — so that is the week not to miss. W3, W6 and W8 are the three mathematical peaks.
 
 ## What is published so far
 
-Weeks are opened on the site as they are taught. As of 2026-10-19, **W1–W6** are open: week pages, slides, and the demo code for every week — so all of Part I is published. The remaining weeks appear on the course map as greyed-out placeholders; their pages are generated but not rendered, so there are no dead links.
+Weeks are opened on the site as they are taught. As of 2026-11-30, **W1–W11** are open: week pages, slides, and the demo code for every week — Parts I and II, and the first week of Part III. The remaining weeks appear on the course map as greyed-out placeholders; their pages are generated but not rendered, so there are no dead links.
 
-| | W1 | W2 | W3 | W4 | W5 | W6 | W7–W14 |
-|---|---|---|---|---|---|---|---|
-| Week page (positioning, learning objectives, references, demos) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | generated, not yet published |
-| Slides (`slides/wNN.qmd`, reveal.js) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-| Demo code (`demos/wNN_dK_*/`) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
+| | W1–W11 | W12–W14 |
+|---|---|---|
+| Week page (positioning, learning objectives, references, demos) | ✓ | generated, not yet published |
+| Slides (`slides/wNN.qmd`, reveal.js) | ✓ | — |
+| Demo code (`demos/wNN_dK_*/`) | ✓ | — |
 
 Beyond the week pages:
 
 - **Syllabus** carries the course setup, the three-part structure, and the **latency budget** — the shared coordinate system every week is measured against.
 - **Slides** indexes the decks; each deck has a briefing slide before every live demo and the measured result as a fragment after it. Where a rehearsal contradicted the lecture's prediction (W6 demo 1: Mimi's first codebook alone keeps neither the words nor the voice), the slide says so rather than keeping the prediction.
 - **Resources** lists the core textbooks, one paper per week, the toolchain the demos run on, and what cannot be shown on the demo hardware.
-- **Supplements** backs the two assessed deliverables with five items: **26 problem cards** for an INTERSPEECH 2027 paper (Taiwan's languages, spoken dialogue, codecs and SSL, evaluation, robustness; resources checked against their official pages on 2026-10-16; the method is left to you), the **midterm report** guide (from a problem card to a proof of concept), the **final paper** guide (from MVP to a conference-ready paper), **writing and narrative logic** for speech papers, and the **LaTeX report template** used by both reports (INTERSPEECH 2026 long-paper kit with guidance boxes; download the ZIP and import it into Prism). The four guides are in Chinese; the template is in English.
+- **Supplements** has six items: a two-page **math prerequisites** refresher for the mathematics weeks 1–4 use, and five that back the two assessed deliverables — **26 problem cards** for an INTERSPEECH 2027 paper (Taiwan's languages, spoken dialogue, codecs and SSL, evaluation, robustness; resources checked against their official pages on 2026-10-16; the method is left to you), the **midterm report** guide (from a problem card to a proof of concept), the **final paper** guide (from MVP to a conference-ready paper), **writing and narrative logic** for speech papers, and the **LaTeX report template** used by both reports (INTERSPEECH 2026 long-paper kit with guidance boxes; download the ZIP and import it into Prism). The five guides are in Chinese; the template is in English.
 
 ## For students
 
 - **You do not need to run anything.** The course is lectures only. Every demo is run live by the lecturer, and every number on the slides comes from a rehearsal record checked into `demos/*/runs/rehearsal/`. The code is published so you can read it, re-run it, and change it.
 - **Each week page has a Demos section** — one row per demo with *Why*, *What you see* and *Result*, linking to the demo's folder and its student README. The slide footer names the demo (`Demo K`) so the three line up.
 - **The slides have no speaker notes.** Pressing `S` in a deck opens an empty notes panel. That is intentional, not a bug: the Chinese lecture script is part of the teaching materials and is not published.
-- **Demos were tested on one machine** — a MacBook Pro M5 Max (64 GB unified memory, no CUDA), Python 3.12. `demos/README.md` says which demos are portable (standard library, or CPU-only numpy/scipy/PyTorch) and which need Apple silicon (`mlx`), and pins every package and model revision in `demos/versions.lock` and the per-demo `model.lock`. The lecturer's own recordings (behind W2 demo 2, W3 demo 1 and W6 demo 1) are not published; those READMEs say how to record your own input.
-- **References are filtered before they reach the site.** Entries the course outline marks as unverified are dropped from the site rather than shown with a caveat, and the references added in the W2–W6 revisions were checked title and first author against the arXiv abstract page, the ACL Anthology, the ISCA archive, PMLR, or Crossref. Where a source is a blog post, model card, or specification rather than a peer-reviewed paper, the sentence says so.
+- **Demos were tested on one machine** — a MacBook Pro M5 Max (64 GB unified memory, no CUDA), Python 3.12. `demos/README.md` says which demos are portable (standard library, or CPU-only numpy/scipy/PyTorch) and which need Apple silicon (`mlx`), and pins every package and model revision in `demos/versions.lock` and the per-demo `model.lock`. The lecturer's own recordings behind several demos are not published; those demos' READMEs say how to record your own input.
+- **References are filtered before they reach the site.** Entries the course outline marks as unverified are dropped from the site rather than shown with a caveat, and the references added when each week from W2 on was revised were checked title and first author against the arXiv abstract page, the ACL Anthology, the ISCA archive, PMLR, or Crossref. Where a source is a blog post, model card, or specification rather than a peer-reviewed paper, the sentence says so.
 - The site has a **presentation mode** (press `z`, or use the navbar button) that collapses the side panels for projection.
 
 ## Repository layout
@@ -111,7 +111,7 @@ quarto render                    # produces _site/
 
 Pushing to `main` triggers GitHub Actions, which **does not** rebuild the week pages (CI has no access to the outline). It only runs a leak check and `quarto render`. The cost of that design is that the site drifts if the local build step is forgotten.
 
-Opening a new week requires two coordinated edits: add the week to `PUBLISHED_WEEKS` in `scripts/build_weeks.py` (controls the links on the home page, course map and resources) and add its page to the `render` list and sidebar in `_quarto.yml` (controls whether the page exists). The slide index links a deck — and its week page — as soon as `slides/wNN.qmd` exists, so a deck published before its week is open leaves a dead link on the Slides page until the week opens; publish the two together.
+Opening a new week requires two coordinated edits: add the week to `PUBLISHED_WEEKS` in `scripts/build_weeks.py` (controls the links on the home page, course map and resources) and add its page to the `render` list and sidebar in `_quarto.yml` (controls whether the page exists). The slide index links a deck — and its week page — only when the week is in `PUBLISHED_WEEKS` and `slides/wNN.qmd` exists, so a deck can be published here ahead of its week without a link appearing. `slides/*.qmd` is in the render list, though: do not commit a deck before its week opens.
 
 Supplementary guides are written in the private repository and listed in `sites.json`; each one carries three comment lines under its H1 (`en`, `order`, `summary`) that drive the Supplements index. The English title of each week is written in the outline on the line after the week heading (`<!-- en: ... -->`), and the build fails if one is missing.
 

@@ -20,39 +20,39 @@
 
 | Part I — 基礎 | Part II — 模組 | Part III — 對話系統 |
 |---|---|---|
-| W1 語音對話系統的系統觀與延遲預算 | W7 語音辨識：三種範式、streaming 與 LLM 化 | W11 Audio-native 語言模型：半雙工語音對話的建成 |
-| W2 語音訊號、聽覺前端與表徵的物理基礎 | W8 語音合成 I：生成範式與 streaming 合成 | W12 全雙工 I：turn-taking 的語言學基礎與建模 |
-| W3 對齊問題：從 HMM 到 CTC | W9 語音合成 II：可控性、後訓練對齊、評估與濫用防範 | W13 全雙工 II：架構路線、多串流建模與資料問題 |
-| W4 序列模型與 streaming 架構：Transformer、Conformer、RNN-T | W10 全雙工的「物理層」：VAD、AEC、增強、分離與說話人 | W14 評估、對齊、落地與 open problems |
+| W1 語音對話系統的系統觀與延遲預算 | W7 語音辨識：先驗放在哪裡——三種範式、解碼、biasing 與 LLM 化 | W11 Audio-Native 語言模型：文字留在哪裡——半雙工語音對話的建成 |
+| W2 語音訊號、聽覺前端與表徵的物理基礎 | W8 語音合成 I：從一行字到一段聲音——長度、變異、波形、延遲各放在哪裡 | W12 全雙工 I：他講完了沒——Turn-Taking 從偵測到預測 |
+| W3 對齊問題：從 HMM 到 CTC | W9 語音合成 II：裁判是誰——可控性、後訓練、評估與濫用防範 | W13 全雙工 II：每一格都在聽、每一格都在說——架構、每一格的帳與資料 |
+| W4 序列模型與 streaming 架構：Transformer、Conformer、RNN-T | W10 全雙工的物理層：麥克風聽到的不只是使用者——VAD、AEC、增強、分離與說話人 | W14 收束：你怎麼知道它好——評估、後訓練、落地與還沒解的題 |
 | W5 自監督表徵學習（SSL）：語音基礎模型的來源 | | |
-| W6 Neural audio codec 與離散化：語音成為「語言」的關鍵一步 | | |
+| W6 Neural Audio Codec 與離散化：語音成為「語言」的關鍵一步 | | |
 
 **W6 是全課樞紐。** Part III 的一切都建立在那一週定下的三件事上——frame rate、token budget、語意與聲學資訊的分離——所以這一週不能缺席。W3、W6、W8 是三個數學高峰。
 
 ## 目前已公開的內容
 
-週次隨授課進度逐週開放。截至 2026-10-19，**W1–W6** 已開放：每週頁面、投影片，以及每一週的 demo 程式——Part I 全部上站。其餘週次在課程地圖上以灰色占位顯示；頁面已產生但不 render，所以沒有死連結。
+週次隨授課進度逐週開放。截至 2026-11-30，**W1–W11** 已開放：每週頁面、投影片，以及每一週的 demo 程式——Part I、Part II 全部，加上 Part III 的第一週。其餘週次在課程地圖上以灰色占位顯示；頁面已產生但不 render，所以沒有死連結。
 
-| | W1 | W2 | W3 | W4 | W5 | W6 | W7–W14 |
-|---|---|---|---|---|---|---|---|
-| 每週頁面（定位、learning objectives、參考資料、demos） | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 已產生，尚未公開 |
-| 投影片（`slides/wNN.qmd`，reveal.js） | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-| Demo 程式（`demos/wNN_dK_*/`） | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
+| | W1–W11 | W12–W14 |
+|---|---|---|
+| 每週頁面（定位、learning objectives、參考資料、demos） | ✓ | 已產生，尚未公開 |
+| 投影片（`slides/wNN.qmd`，reveal.js） | ✓ | — |
+| Demo 程式（`demos/wNN_dK_*/`） | ✓ | — |
 
 每週頁面之外：
 
 - **Syllabus** 有課程設定、三段式結構，以及**延遲預算**——全課共用的座標系，每一週都拿它來量。
 - **Slides** 是投影片索引；每份 deck 在每個現場 demo 之前有一張說明頁，之後用 fragment 揭露實測結果。彩排結果與課堂預測相反時（W6 demo 1：Mimi 只留第一個 codebook，字與聲音都不在），投影片照實寫，不留預測。
 - **Resources** 列核心教科書、每週一篇論文、demo 跑在上面的工具鏈，以及示範硬體上做不到的事。
-- **Supplements** 支撐兩份評量，共五項：**26 張選題問題卡**（臺灣本土語言、語音對話、codec 與 SSL、評估、強健性；資源於 2026-10-16 逐一對官方頁面查過；方法留給你決定）、**期中報告**指南（從一張問題卡走到一個 proof of concept）、**期末論文**指南（從 MVP 到 conference-ready paper）、**語音論文的寫作與敘事邏輯**，以及兩份報告共用的 **LaTeX 報告範本**（INTERSPEECH 2026 long-paper kit 加上寫作與研究的提示框；下載 ZIP 匯入 Prism）。四份指南是中文，範本是英文。
+- **Supplements** 共六項：兩頁的**數學前置清單**（前四週用到的數學），以及支撐兩份評量的五項——**26 張選題問題卡**（臺灣本土語言、語音對話、codec 與 SSL、評估、強健性；資源於 2026-10-16 逐一對官方頁面查過；方法留給你決定）、**期中報告**指南（從一張問題卡走到一個 proof of concept）、**期末論文**指南（從 MVP 到 conference-ready paper）、**語音論文的寫作與敘事邏輯**，以及兩份報告共用的 **LaTeX 報告範本**（INTERSPEECH 2026 long-paper kit 加上寫作與研究的提示框；下載 ZIP 匯入 Prism）。五份指南是中文，範本是英文。
 
 ## 給修課同學
 
 - **你不需要跑任何東西。** 本課全為 lectures，所有 demo 由授課者現場執行；投影片上的每個數字都來自 `demos/*/runs/rehearsal/` 裡進版控的彩排紀錄。程式公開是讓你能讀、能重跑、能改。
 - **每週頁面有 Demos 區塊**——每個 demo 一列，寫 *Why*、*What you see*、*Result*，連到該 demo 的資料夾與學生版 README。投影片 footer 上的 `Demo K` 與這裡的編號一致。
 - **投影片沒有講稿。** 在 deck 裡按 `S` 打開的講稿欄是空的——那是刻意的，不是壞掉：中文講稿屬於教學材料，不公開。
-- **Demo 只在一台機器上測過**——MacBook Pro M5 Max（64 GB 統一記憶體、無 CUDA），Python 3.12。`demos/README.md` 說明哪些 demo 可攜（純標準函式庫，或純 CPU 的 numpy／scipy／PyTorch）、哪些需要 Apple silicon（`mlx`）；所有套件版本釘在 `demos/versions.lock`，模型版本釘在各 demo 的 `model.lock`。授課者自己的錄音（W2 demo 2、W3 demo 1、W6 demo 1 的素材）不公開，那幾份 README 寫明怎麼自己錄。
-- **引用上站前會先過濾。** 大綱裡標為未查證的條目直接不上站，而不是附一句但書放上去；W2–W6 改寫時新增的引用都已對 arXiv 摘要頁、ACL Anthology、ISCA archive、PMLR 或 Crossref 比對過 title 與第一作者。來源若是 blog、model card 或規格文件而非同儕審查論文，句子本身會寫明。
+- **Demo 只在一台機器上測過**——MacBook Pro M5 Max（64 GB 統一記憶體、無 CUDA），Python 3.12。`demos/README.md` 說明哪些 demo 可攜（純標準函式庫，或純 CPU 的 numpy／scipy／PyTorch）、哪些需要 Apple silicon（`mlx`）；所有套件版本釘在 `demos/versions.lock`，模型版本釘在各 demo 的 `model.lock`。幾個 demo 用到的授課者錄音不公開，那幾份 README 寫明怎麼自己錄。
+- **引用上站前會先過濾。** 大綱裡標為未查證的條目直接不上站，而不是附一句但書放上去；W2 起每一週改寫時新增的引用都已對 arXiv 摘要頁、ACL Anthology、ISCA archive、PMLR 或 Crossref 比對過 title 與第一作者。來源若是 blog、model card 或規格文件而非同儕審查論文，句子本身會寫明。
 - 網站有**展示模式**（按 `z` 或點 navbar 的按鈕），會收起兩側欄位方便投影。
 
 ## Repo 結構
@@ -111,7 +111,7 @@ quarto render                    # 產出 _site/
 
 Push 到 `main` 觸發 GitHub Actions，但 CI **不重建**每週頁面（它讀不到大綱），只做洩漏檢查與 `quarto render`。這個設計的代價是：忘記在本機重跑建置，網站就會漂移。
 
-開放新的一週要同時改兩處：`scripts/build_weeks.py` 的 `PUBLISHED_WEEKS` 加上該週（控制首頁、課程地圖與 resources 是否給連結），以及 `_quarto.yml` 的 `render` 清單與 sidebar 加上該頁（控制頁面是否存在）。投影片索引只要 `slides/wNN.qmd` 存在就會連到 deck **和該週頁面**，所以 deck 比該週先上站會在 Slides 頁留下死連結，直到該週開放——兩者一起發佈。
+開放新的一週要同時改兩處：`scripts/build_weeks.py` 的 `PUBLISHED_WEEKS` 加上該週（控制首頁、課程地圖與 resources 是否給連結），以及 `_quarto.yml` 的 `render` 清單與 sidebar 加上該頁（控制頁面是否存在）。投影片索引要該週在 `PUBLISHED_WEEKS` 裡、而且 `slides/wNN.qmd` 存在，才會連到 deck **和該週頁面**，所以 deck 可以比該週先發佈到這裡、不會出現連結。但 `slides/*.qmd` 在 render 清單裡：該週開放之前不要 commit 它。
 
 補充教材寫在 private repo、登錄在 `sites.json`；每份 H1 下方有 `en`／`order`／`summary` 三行註解，用來產生 Supplements 索引。每週的英文標題寫在大綱週次標題的下一行（`<!-- en: ... -->`），缺了建置會報錯。
 

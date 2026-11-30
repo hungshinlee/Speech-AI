@@ -318,8 +318,7 @@ Hybrid DNN–HMM (DNN: deep neural network) · YD Ch 3–6 · the bootstrap is w
 
 - **W4** — the RNN-T lattice is a two-dimensional version of today's grid, and its forward is the same recursion.
 - **W7** — prefix beam search for CTC is forward over *label prefixes* instead of paths.
-- **W13** — the finite-state route to full duplex is a decoding problem on a state machine: which state is the conversation in, given the audio so far?
-- **W10 / W12** — a semantic endpoint decision is a Viterbi-style question with a latency constraint.
+- **W13** — the finite-state route to full duplex: which state is the conversation in, given only the audio so far? Forward, not Viterbi — the backward pass needs the future.
 
 ::: {.claim}
 The HMM is not a system you will deploy. It is the **grammar of every alignment algorithm** you will read for the rest of this course.

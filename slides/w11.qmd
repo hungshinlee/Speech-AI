@@ -830,7 +830,7 @@ outline 〈training and use〉 (iii) · Moshi: Whisper timestamps · Zeng et al.
 | **The question** | One set of weights must both reason in text and render sound, and the two objectives pull against each other (p25). What if they are **two models**? |
 | **The idea** | A **Thinker** — a multimodal LLM — hears, and writes the reply as text. A **Talker** — a second autoregressive model — reads what the Thinker produces and emits speech tokens, starting before the Thinker has finished. |
 | **What it added** | The Thinker stays close to a text LLM; speech streams out behind it. By 2026 it is the shape of most "omni" models. |
-| **What it leaves open** | **What exactly the Talker reads** changed between generations (p60) · the Talker's output never returns to the Thinker (p61) · full-duplex versions: W13–W14. |
+| **What it leaves open** | **What exactly the Talker reads** changed between generations (p60) · the Talker's output never returns to the Thinker (p61). |
 :::
 
 ::: {.footer}

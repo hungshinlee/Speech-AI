@@ -324,9 +324,15 @@ def main():
                   "|:---|:-----------------------------|:------|:------|"]
 
     def slides_for(n):
-        """該週是否已有投影片。存在才給連結，避免死連結。"""
+        """該週是否已有投影片、而且該週已開放。兩者都成立才給連結。
+
+        未開放週次的 deck 會先被 publish_slides 放進 slides/（第 2 步做完就有），
+        只看檔案在不在的話，週次索引與 Slides 頁會提早出現 ▶ Open——指向還不該上站的
+        deck（2026-11-30 改；先前靠「commit 時不要 add slides.qmd／week-index.md」擋）。
+        """
         rel = os.path.join("slides", "w%02d.qmd" % n)
-        return rel if os.path.exists(os.path.join(ROOT, rel)) else None
+        ok = n in PUBLISHED_WEEKS and os.path.exists(os.path.join(ROOT, rel))
+        return rel if ok else None
 
     no_en = []
     for idx, (li, wnum, title, en_title) in enumerate(week_heads):
