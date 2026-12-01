@@ -1,0 +1,58 @@
+# 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
+# 文獻裡「人的」數字。不是這個 demo 量的；量法與這裡的尺不同處寫在 method。
+# 改這裡之前先對原文；selftest 會拿 dgslm 那一段對 slides/assets/w13/w13-data.json。
+
+[heldner_edlund_2010]
+cite = "Heldner & Edlund, Journal of Phonetics 38(4):555–568, 2010"
+read = "full text, Tables 4–6 and Sec. 3–4; read 2026-11-29"
+what = "between-speaker intervals (gaps and overlaps as one signed distribution), in ms"
+method = "VADER speech detection per channel, 10 ms frames, silences < 180 ms bridged, talkspurts < 90 ms removed; no transcript, backchannels counted like any other speech; intervals within ±2000 ms"
+mode_ms = 200            # "offset from zero by about 200 ms in the histograms for all three corpora" (Sec. 4.2)
+# Table 6 (median, standard deviation, N) and Table 5 (percent gap / overlap / no-gap-no-overlap)
+[heldner_edlund_2010.corpora.CGN]
+name = "Spoken Dutch Corpus"
+median_ms = 111
+sd_ms = 661
+n = 43374
+pct_gap = 59.6
+pct_overlap = 40.0
+pct_ngno = 0.4
+[heldner_edlund_2010.corpora.MTC]
+name = "HCRC Map Task Corpus (Scottish English)"
+median_ms = 110
+sd_ms = 985
+n = 15487
+pct_gap = 57.6
+pct_overlap = 41.7
+pct_ngno = 0.7
+[heldner_edlund_2010.corpora.SMTC]
+name = "Swedish Map Task Corpus"
+median_ms = 130
+sd_ms = 1182
+n = 2060
+pct_gap = 59.5
+pct_overlap = 40.0
+pct_ngno = 0.5
+
+[dgslm_table2]
+cite = "Nguyen et al., TACL 2023 (arXiv:2203.16502), Table 2"
+what = "turn-taking events in Fisher (English telephone conversations): occurrences per minute and cumulated seconds per minute"
+method = "the paper's own voice activity detection on each channel; IPUs separated by silences over 200 ms"
+[dgslm_table2.ground_truth]
+ipu = 21.6
+pause = 7.0
+gap = 7.5
+overlap = 6.5
+ipu_s = 53.5
+pause_s = 5.5
+gap_s = 4.4
+overlap_s = 3.6
+[dgslm_table2.cascaded]          # the paper's text-based cascade baseline (ASR -> text LM -> TTS): the published "scripted" case
+ipu = 17.5
+pause = 0.0
+gap = 14.9
+overlap = 0.0
+ipu_s = 54.8
+pause_s = 0.0
+gap_s = 5.3
+overlap_s = 0.0

@@ -1,0 +1,73 @@
+<!-- 由 scripts/make_figs_w14.py 產生，勿手改；投影片用 {{< include assets/w14/demo3-flow.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 470" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<rect x="20.0" y="14.0" width="143.3" height="72.0" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+<text x="91.7" y="37.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">a question</text>
+<text x="91.7" y="64.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">played aloud</text>
+<line x1="166.3" y1="50.0" x2="172.3" y2="50.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="180.3,50.0 172.3,55.0 172.3,45.0" fill="#94a3b8"/>
+<rect x="183.3" y="14.0" width="143.3" height="72.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="255.0" y="37.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">wait</text>
+<text x="255.0" y="64.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">1 s of silence</text>
+<line x1="329.7" y1="50.0" x2="335.7" y2="50.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="343.7,50.0 335.7,55.0 335.7,45.0" fill="#94a3b8"/>
+<rect x="346.7" y="14.0" width="143.3" height="72.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="418.3" y="37.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">ASR</text>
+<text x="418.3" y="64.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">W7</text>
+<line x1="493.0" y1="50.0" x2="499.0" y2="50.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="507.0,50.0 499.0,55.0 499.0,45.0" fill="#94a3b8"/>
+<rect x="510.0" y="14.0" width="143.3" height="72.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="581.7" y="37.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">LLM</text>
+<text x="581.7" y="64.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">4 bit or 8 bit</text>
+<line x1="656.3" y1="50.0" x2="662.3" y2="50.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="670.3,50.0 662.3,55.0 662.3,45.0" fill="#94a3b8"/>
+<rect x="673.3" y="14.0" width="143.3" height="72.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="745.0" y="37.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">TTS</text>
+<text x="745.0" y="64.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">W8</text>
+<line x1="819.7" y1="50.0" x2="825.7" y2="50.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="833.7,50.0 825.7,55.0 825.7,45.0" fill="#94a3b8"/>
+<rect x="836.7" y="14.0" width="143.3" height="72.0" rx="6" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.2"/>
+<text x="908.3" y="37.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">loudspeaker</text>
+<text x="908.3" y="64.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">+ microphone</text>
+<line x1="346.7" y1="106.0" x2="816.7" y2="106.0" stroke="#0b5cad" stroke-width="1.6"/>
+<line x1="346.7" y1="99.0" x2="346.7" y2="106.0" stroke="#0b5cad" stroke-width="1.6"/>
+<line x1="816.7" y1="99.0" x2="816.7" y2="106.0" stroke="#0b5cad" stroke-width="1.6"/>
+<text x="581.7" y="130.0" font-size="19" font-weight="400" fill="#0b5cad" text-anchor="middle" dominant-baseline="auto">the program's own timestamps</text>
+<line x1="20.0" y1="150.0" x2="980.0" y2="150.0" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="20.0" y1="143.0" x2="20.0" y2="150.0" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="980.0" y1="143.0" x2="980.0" y2="150.0" stroke="#dc2626" stroke-width="1.6"/>
+<text x="500.0" y="174.0" font-size="19" font-weight="400" fill="#dc2626" text-anchor="middle" dominant-baseline="auto">played and recorded in sync: the listener's side</text>
+<text x="20.0" y="206.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">W1 Demo 2's cascade, nine recorded questions, 60 rounds — then five ways to report one set of numbers</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="20.0" y="226.0" width="470.0" height="58.0" rx="8" fill="#ffffff" stroke="#1f2328" stroke-width="1.4"/>
+<text x="34.0" y="249.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">1 · on paper</text>
+<text x="34.0" y="273.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">the documented figures, added</text>
+<text x="466.0" y="273.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">?</text>
+<rect x="510.0" y="226.0" width="470.0" height="58.0" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="524.0" y="249.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">2 · self-reported mean</text>
+<text x="524.0" y="273.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">the timestamps, averaged</text>
+<text x="956.0" y="273.0" font-size="22" font-weight="700" fill="#0b5cad" text-anchor="middle" dominant-baseline="auto">?</text>
+<rect x="20.0" y="294.0" width="470.0" height="58.0" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="34.0" y="317.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">3 · self-reported p50, p95</text>
+<text x="34.0" y="341.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">how many times the mean?</text>
+<text x="466.0" y="341.0" font-size="22" font-weight="700" fill="#0b5cad" text-anchor="middle" dominant-baseline="auto">?</text>
+<rect x="510.0" y="294.0" width="470.0" height="58.0" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+<text x="524.0" y="317.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="start" dominant-baseline="auto">4 · the first call, cold</text>
+<text x="524.0" y="341.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">the model has just loaded</text>
+<text x="956.0" y="341.0" font-size="22" font-weight="700" fill="#b45309" text-anchor="middle" dominant-baseline="auto">?</text>
+</g>
+<g class="fragment" data-fragment-index="2">
+<rect x="20.0" y="362.0" width="470.0" height="58.0" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<text x="34.0" y="385.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">5 · at the listener</text>
+<text x="34.0" y="409.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">how much more than self-reported?</text>
+<text x="466.0" y="409.0" font-size="22" font-weight="700" fill="#dc2626" text-anchor="middle" dominant-baseline="auto">?</text>
+<rect x="510.0" y="362.0" width="470.0" height="58.0" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="524.0" y="385.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="auto">q · 4 bit against 8 bit · t · a 1-s tool call</text>
+<text x="524.0" y="409.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">which report shows it most?</text>
+<text x="956.0" y="409.0" font-size="22" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="auto">?</text>
+<text x="20.0" y="458.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">1–5, q and t are the keys on the demo slide</text>
+</g>
+</svg>
+```

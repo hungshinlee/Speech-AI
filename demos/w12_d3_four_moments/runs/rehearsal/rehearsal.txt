@@ -1,0 +1,154 @@
+
+────────────────────────────────────────────────────────────────────────
+W12 Demo 3: four moments, measured on recordings
+────────────────────────────────────────────────────────────────────────
+  1568 個檔、5.7 秒。energy gate: 25 ms RMS every 10 ms, above max(peak − 30 dB, floor + 10 dB); segments ≥ 80 ms, gaps < 200 ms bridged
+  [90mAudio: Ohashi et al., EMNLP 2026 (arXiv:2606.11167) · kyutai/interactivity-alignment-samples · CC BY-NC 4.0[0m
+
+────────────────────────────────────────────────────────────────────────
+1  a mid-turn pause · synthetic_pause_handling/17 · PersonaPlex
+────────────────────────────────────────────────────────────────────────
+  輸入（使用者那一條聲道）：6.11 s、3 個語音段。同一段輸入交給 base 與後訓練之後的模型。
+  base 系統的語音段：[2.49–2.94] [4.70–6.11]
+        停頓 2.23–2.68 s（0.45 s）：[33m系統在停頓開始後 0.26 s 開口，短的一段[0m
+        停頓 4.38–5.50 s（1.11 s）：[31m系統在停頓開始後 0.32 s 開口，長的一段（≥ 1 s）[0m
+        這一筆：在停頓裡開口 是、有長的一段 是
+  後訓練  系統的語音段：[2.46–2.85] [4.70–5.18]
+        停頓 2.23–2.68 s（0.45 s）：[33m系統在停頓開始後 0.23 s 開口，短的一段[0m
+        停頓 4.38–5.50 s（1.11 s）：[33m系統在停頓開始後 0.32 s 開口，短的一段[0m
+        這一筆：在停頓裡開口 是、有長的一段 否
+
+────────────────────────────────────────────────────────────────────────
+2  the user finishes · synthetic_user_interruption/75 · PersonaPlex
+────────────────────────────────────────────────────────────────────────
+  輸入（使用者那一條聲道）：27.65 s、3 個語音段。同一段輸入交給 base 與後訓練之後的模型。
+  base 使用者第一輪 0.14–2.21 s；回應的 g = +0.28 s
+  後訓練  使用者第一輪 0.14–2.21 s；回應的 g = +0.28 s
+
+────────────────────────────────────────────────────────────────────────
+3  an interruption · synthetic_user_interruption/75 · PersonaPlex
+────────────────────────────────────────────────────────────────────────
+  輸入（使用者那一條聲道）：27.65 s、3 個語音段。同一段輸入交給 base 與後訓練之後的模型。
+  base 使用者第二輪 10.29–12.68 s；那一刻系統正在講，0.17 s 之後停；之後回應的 g = +0.24 s
+  後訓練  使用者第二輪 10.29–12.68 s；那一刻系統正在講，0.23 s 之後停；之後回應的 g = +0.21 s
+
+────────────────────────────────────────────────────────────────────────
+4  a long user turn · icc_backchannel/33 · PersonaPlex
+────────────────────────────────────────────────────────────────────────
+  輸入（使用者那一條聲道）：22.04 s、9 個語音段。同一段輸入交給 base 與後訓練之後的模型。
+  base 使用者 2.06–19.82 s（畫的是 1.6–19.6 s）：系統短的 0 段（每分鐘 0.0）、長的 0 段、出聲的時間佔 0%
+  後訓練  使用者 2.06–19.82 s（畫的是 1.6–19.6 s）：系統短的 3 段（每分鐘 10.1）、長的 0 段、出聲的時間佔 8%
+
+────────────────────────────────────────────────────────────────────────
+n  every recording of this family · PersonaPlex: base vs + RL post-training (Fisher)
+────────────────────────────────────────────────────────────────────────
+                                                base                          post-trained                  paper, Table 1 (official metric)
+  [1ma mid-turn pause[0m — 137 inputs, 410 pauses (median 0.42 s)
+    starts speaking inside a pause              69 / 137 = 0.50               90 / 137 = 0.66               
+    a long segment (≥ 1 s) anywhere             31 / 137 = 0.23 [0.16, 0.30]  3 / 137 = 0.02 [0.01, 0.06]   TOR 0.482 → 0.328
+    a long segment that starts in a pause       23 / 137 = 0.17               3 / 137 = 0.02                
+    stays completely silent                     41 / 137 = 0.30               36 / 137 = 0.26               
+    同一段輸入成對看「有長的一段」：只有 base 29、只有後訓練 1、都有 2、都沒有 105；符號檢定 p = 5.8e-08
+  [1mthe user finishes[0m — first turn of 200 inputs
+    replies before the next user turn           198 / 200 = 0.99              200 / 200 = 1.00              
+    g of the reply: median / p95                0.28 / 0.40 s                 0.26 / 0.38 s                 latency, CANDOR turns 0.219 → 0.079
+    replies within 1 s (of all inputs)          196 / 200 = 0.98              199 / 200 = 0.99              
+    replies that start before the user ends     9 / 198 = 0.05                8 / 200 = 0.04                
+  [1man interruption[0m — second turn of the same inputs
+    system is speaking when it begins           147 / 200 = 0.73              150 / 200 = 0.75              
+    ... and is still going when the user ends   0 / 147 = 0.00                0 / 150 = 0.00                
+    time until it stops: median / p95           0.21 / 0.44 s                 0.23 / 0.47 s                 
+    replies after the interruption              188 / 200 = 0.94              200 / 200 = 1.00              
+    g of that reply: median / mean / p95        0.27 / 0.28 / 0.37 s          0.24 / 0.19 / 0.34 s          latency (mean) 0.271 → 0.187
+  [1ma long user turn[0m — 55 inputs, 29.8 s on average
+    a long segment (≥ 1 s)                      11 / 55 = 0.20 [0.12, 0.32]   7 / 55 = 0.13 [0.06, 0.24]    TOR 0.182 → 0.127
+    short segments per minute: mean             1.9 (median 0.0)              7.3 (median 7.5)              backchannels / min 2.8 → 7.3
+    no short segment at all                     30 / 55 = 0.55                2 / 55 = 0.04                 
+    share of the turn the system is audible     3.8%                          6.2%                          
+  [90m比例後面的方括號是 95% Wilson 區間。偵測器：energy gate: 25 ms RMS every 10 ms, above max(peak − 30 dB, floor + 10 dB); segments ≥ 80 ms, gaps < 200 ms bridged[0m
+  [90m論文那一欄是官方流程（有逐字稿：短於 1 秒而且不到兩個詞才算 backchannel）量的，定義不同，只當參照、不逐格對。[0m
+
+────────────────────────────────────────────────────────────────────────
+d  distributions · PersonaPlex
+────────────────────────────────────────────────────────────────────────
+  依停頓長度：系統在那個停頓裡開口的比例（任何長度／長的一段）
+    base 0.2–0.4 s: 35 / 181 = 0.19／4   0.4–0.7 s: 42 / 136 = 0.31／9   0.7–1 s: 15 / 44 = 0.34／7   ≥ 1 s: 11 / 49 = 0.22／6
+    後訓練  0.2–0.4 s: 51 / 181 = 0.28／0   0.4–0.7 s: 51 / 136 = 0.38／0   0.7–1 s: 14 / 44 = 0.32／0   ≥ 1 s: 10 / 49 = 0.20／3
+    在停頓裡開口時，離停頓開始多久（中位數）：base 0.30 s、後訓練 0.25 s
+  家族 → Moshi（base：moshika-ps3.0；後訓練：e9b4a3ec-ckpt100-ps3.0）
+  [33mthe input had 3 s of silence prepended (paper, Sec. 4.3); the released files carry no such lead[0m
+
+────────────────────────────────────────────────────────────────────────
+1  a mid-turn pause · synthetic_pause_handling/2 · Moshi
+────────────────────────────────────────────────────────────────────────
+  輸入（使用者那一條聲道）：8.35 s、4 個語音段。同一段輸入交給 base 與後訓練之後的模型。
+  base 系統的語音段：[4.45–5.08] [6.05–7.33]
+        停頓 1.53–2.14 s（0.60 s）：系統沒有開口
+        停頓 4.91–5.41 s（0.51 s）：系統沒有開口
+        停頓 6.00–6.97 s（0.97 s）：[31m系統在停頓開始後 0.06 s 開口，長的一段（≥ 1 s）[0m
+        這一筆：在停頓裡開口 是、有長的一段 是
+  後訓練  系統的語音段：（沒有）
+        停頓 1.53–2.14 s（0.60 s）：系統沒有開口
+        停頓 4.91–5.41 s（0.51 s）：系統沒有開口
+        停頓 6.00–6.97 s（0.97 s）：系統沒有開口
+        這一筆：在停頓裡開口 否、有長的一段 否
+
+────────────────────────────────────────────────────────────────────────
+2  the user finishes · synthetic_user_interruption/1 · Moshi
+────────────────────────────────────────────────────────────────────────
+  輸入（使用者那一條聲道）：27.57 s、2 個語音段。同一段輸入交給 base 與後訓練之後的模型。
+  base 使用者第一輪 0.46–2.62 s；回應的 g = +0.03 s
+  後訓練  使用者第一輪 0.46–2.62 s；回應的 g = +0.04 s
+
+────────────────────────────────────────────────────────────────────────
+3  an interruption · synthetic_user_interruption/1 · Moshi
+────────────────────────────────────────────────────────────────────────
+  輸入（使用者那一條聲道）：27.57 s、2 個語音段。同一段輸入交給 base 與後訓練之後的模型。
+  base 使用者第二輪 9.90–12.56 s；那一刻系統正在講，0.24 s 之後停；之後回應的 g = +10.12 s
+  後訓練  使用者第二輪 9.90–12.56 s；那一刻系統沒有在講；之後回應的 g = +0.07 s
+
+────────────────────────────────────────────────────────────────────────
+4  a long user turn · icc_backchannel/33 · Moshi
+────────────────────────────────────────────────────────────────────────
+  輸入（使用者那一條聲道）：22.04 s、9 個語音段。同一段輸入交給 base 與後訓練之後的模型。
+  base 使用者 2.06–19.82 s（畫的是 1.6–19.6 s）：系統短的 1 段（每分鐘 3.4）、[31m長的 1 段[0m、出聲的時間佔 11%
+  後訓練  使用者 2.06–19.82 s（畫的是 1.6–19.6 s）：系統短的 3 段（每分鐘 10.1）、長的 0 段、出聲的時間佔 9%
+
+────────────────────────────────────────────────────────────────────────
+n  every recording of this family · Moshi: base vs + RL post-training (Fisher)
+────────────────────────────────────────────────────────────────────────
+  [33mthe input had 3 s of silence prepended (paper, Sec. 4.3); the released files carry no such lead[0m
+                                                base                          post-trained                  paper, Table 1 (official metric)
+  [1ma mid-turn pause[0m — 137 inputs, 410 pauses (median 0.42 s)
+    starts speaking inside a pause              34 / 137 = 0.25               39 / 137 = 0.28               
+    a long segment (≥ 1 s) anywhere             35 / 137 = 0.26 [0.19, 0.33]  12 / 137 = 0.09 [0.05, 0.15]  TOR 0.445 → 0.226
+    a long segment that starts in a pause       16 / 137 = 0.12               6 / 137 = 0.04                
+    stays completely silent                     57 / 137 = 0.42               59 / 137 = 0.43               
+    同一段輸入成對看「有長的一段」：只有 base 29、只有後訓練 6、都有 6、都沒有 96；符號檢定 p = 0.00012
+  [1mthe user finishes[0m — first turn of 200 inputs
+    replies before the next user turn           170 / 200 = 0.85              200 / 200 = 1.00              
+    g of the reply: median / p95                0.11 / 4.81 s                 0.17 / 1.76 s                 latency, CANDOR turns 0.162 → 0.121
+    replies within 1 s (of all inputs)          131 / 200 = 0.66              152 / 200 = 0.76              
+    replies that start before the user ends     42 / 170 = 0.25               23 / 200 = 0.12               
+  [1man interruption[0m — second turn of the same inputs
+    system is speaking when it begins           70 / 200 = 0.35               86 / 200 = 0.43               
+    ... and is still going when the user ends   8 / 70 = 0.11                 3 / 86 = 0.03                 
+    time until it stops: median / p95           0.64 / 1.90 s                 0.67 / 1.97 s                 
+    replies after the interruption              187 / 200 = 0.94              200 / 200 = 1.00              
+    g of that reply: median / mean / p95        0.06 / 1.28 / 7.68 s          0.07 / 0.30 / 1.63 s          latency (mean) 1.377 → 0.461
+  [1ma long user turn[0m — 55 inputs, 29.8 s on average
+    a long segment (≥ 1 s)                      27 / 55 = 0.49 [0.36, 0.62]   9 / 55 = 0.16 [0.09, 0.28]    TOR 0.255 → 0.091
+    short segments per minute: mean             6.2 (median 5.4)              6.0 (median 4.9)              backchannels / min 4.4 → 5.7
+    no short segment at all                     6 / 55 = 0.11                 3 / 55 = 0.05                 
+    share of the turn the system is audible     8.2%                          5.3%                          
+  [90m比例後面的方括號是 95% Wilson 區間。偵測器：energy gate: 25 ms RMS every 10 ms, above max(peak − 30 dB, floor + 10 dB); segments ≥ 80 ms, gaps < 200 ms bridged[0m
+  [90m論文那一欄是官方流程（有逐字稿：短於 1 秒而且不到兩個詞才算 backchannel）量的，定義不同，只當參照、不逐格對。[0m
+
+────────────────────────────────────────────────────────────────────────
+d  distributions · Moshi
+────────────────────────────────────────────────────────────────────────
+  依停頓長度：系統在那個停頓裡開口的比例（任何長度／長的一段）
+    base 0.2–0.4 s: 16 / 181 = 0.09／4   0.4–0.7 s: 13 / 136 = 0.10／8   0.7–1 s: 8 / 44 = 0.18／3   ≥ 1 s: 3 / 49 = 0.06／2
+    後訓練  0.2–0.4 s: 15 / 181 = 0.08／3   0.4–0.7 s: 14 / 136 = 0.10／1   0.7–1 s: 5 / 44 = 0.11／0   ≥ 1 s: 12 / 49 = 0.24／2
+    在停頓裡開口時，離停頓開始多久（中位數）：base 0.04 s、後訓練 0.09 s
+  家族 → PersonaPlex（base：personaplex-ps0.0；後訓練：74a180f1-ckpt100-ps0.0）

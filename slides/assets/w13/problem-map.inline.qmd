@@ -1,0 +1,84 @@
+<!-- 由 scripts/make_figs_w13.py 產生，勿手改；投影片用 {{< include assets/w13/problem-map.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 340" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<text x="20.0" y="30.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">half duplex (W11)</text>
+<text x="178.0" y="70.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="end" dominant-baseline="auto">the user</text>
+<rect x="190.0" y="50.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="223.0" y="50.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="256.0" y="50.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="289.0" y="50.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="322.0" y="50.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="355.0" y="50.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="388.0" y="50.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="421.0" y="50.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="454.0" y="50.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="487.0" y="50.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<text x="178.0" y="110.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="end" dominant-baseline="auto">the system</text>
+<rect x="619.0" y="90.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="652.0" y="90.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="685.0" y="90.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="718.0" y="90.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="751.0" y="90.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="784.0" y="90.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="817.0" y="90.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="850.0" y="90.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="883.0" y="90.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="190.0" y="90.0" width="426.0" height="30.0" rx="3" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="404.5" y="111.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">nothing — waiting for a signal from outside</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<text x="20.0" y="190.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">full duplex (today)</text>
+<text x="178.0" y="230.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="end" dominant-baseline="auto">the user</text>
+<rect x="190.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="223.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="256.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="289.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="322.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="355.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="388.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="421.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="454.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="487.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="520.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="553.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="586.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="619.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="652.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="685.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="718.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="751.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="784.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="817.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="850.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="883.0" y="210.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<text x="178.0" y="270.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="end" dominant-baseline="auto">the system</text>
+<rect x="190.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="223.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="256.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="289.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="322.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="355.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="388.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="421.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="454.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="487.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="520.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="553.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="586.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="619.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="652.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="685.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="718.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="751.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="784.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="817.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="850.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="883.0" y="250.0" width="30.0" height="30.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<line x1="190.0" y1="296.0" x2="913.0" y2="296.0" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="190.0" y1="289.0" x2="190.0" y2="296.0" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="913.0" y1="289.0" x2="913.0" y2="296.0" stroke="#dc2626" stroke-width="1.6"/>
+<text x="551.5" y="320.0" font-size="19" font-weight="400" fill="#dc2626" text-anchor="middle" dominant-baseline="auto">every frame holds a token — a silent one included</text>
+</g>
+</svg>
+```

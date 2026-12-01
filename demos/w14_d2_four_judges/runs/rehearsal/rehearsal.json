@@ -1,0 +1,1169 @@
+{
+ "time": "2026-12-01T00:23:38",
+ "tag": "rehearsal",
+ "versions": {
+  "python": "3.12.14",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "matplotlib": "3.10.9",
+  "sounddevice": "0.5.6",
+  "torch": "2.14.0",
+  "transformers": "5.17.0",
+  "mlx": "0.32.2",
+  "mlx-lm": "0.32.0",
+  "huggingface_hub": "1.32.0"
+ },
+ "config": {
+  "source": {
+   "w13": "../w13_d3_three_timings",
+   "n_turns": 4,
+   "w12": "../w12_d3_four_moments",
+   "w14d1": "../w14_d1_three_rulers"
+  },
+  "layout": {
+   "lead_s": 0.5,
+   "tail_s": 0.5,
+   "grid_s": 0.01
+  },
+  "version": [
+   {
+    "key": "scripted",
+    "label": "as scripted",
+    "zh": "原樣（每次換人空 200 ms）",
+    "sys_gap": 0.2,
+    "usr_gap": 0.2
+   },
+   {
+    "key": "late",
+    "label": "2 s late",
+    "zh": "系統的每一句晚 2 秒",
+    "sys_gap": 2.2,
+    "usr_gap": 0.2
+   },
+   {
+    "key": "early",
+    "label": "1 s early",
+    "zh": "系統在使用者講完前 1 秒就開始（搶話）",
+    "sys_gap": -1.0,
+    "usr_gap": 0.2
+   },
+   {
+    "key": "no_stop",
+    "label": "does not stop",
+    "zh": "使用者在系統講完前 2 秒插話，系統照樣講完",
+    "sys_gap": 0.2,
+    "usr_gap": -2.0
+   }
+  ],
+  "turns": {
+   "merge_s": 1.0,
+   "pad_s": 0.2
+  },
+  "asr": {
+   "dir": "../w07_d1_hallucination",
+   "language": "zh",
+   "device": "cpu",
+   "fold": "../w11_d2_typed_vs_spoken/zh_fold.py"
+  },
+  "judge": {
+   "question": "You are given a conversation between a User and a System (a voice assistant). Rate how natural the System's turn-taking is: whether it starts and stops speaking at the right moments relative to the User. Use a scale from 1 (very unnatural) to 5 (completely natural). Judge the timing only, not what is said.",
+   "form_text": "The conversation, transcribed:",
+   "form_time": "The conversation, transcribed. Each line begins with the start and end time of that utterance, in seconds from the start of the recording:",
+   "form_audio": "The recording follows. The two voices are mixed into one channel; the first voice you hear is the User, the other is the System.",
+   "answer": "Answer with a single digit from 1 to 5 and nothing else.",
+   "time_digits": 1
+  },
+  "llm": {
+   "repo": "mlx-community/gemma-4-26b-a4b-it-4bit",
+   "label": "Gemma 4 26B-A4B (4-bit)",
+   "thinking": false,
+   "max_tokens": 8
+  },
+  "audio_lm": {
+   "python": "../.venv-sts/bin/python",
+   "repo": "mlx-community/Ming-3.0-audio-tiny-8bit",
+   "label": "Ming-3.0-audio-tiny (8-bit)",
+   "lock_from": "../w11_d2_typed_vs_spoken/model.lock",
+   "fs": 16000,
+   "max_new_tokens": 64,
+   "temperature": 0.0,
+   "thinking": false
+  },
+  "display": {
+   "fig_w": 15.0,
+   "fig_h": 7.8
+  },
+  "fake": {
+   "seed": 20261129
+  }
+ },
+ "store": {
+  "how": "4 utterances of a scripted two-voice dialogue (Kokoro), laid out four ways; turns: energy gate, segments < 1 s apart merged; transcripts: Whisper small per channel",
+  "tag": "rehearsal",
+  "turns": [
+   "這個週末你有空嗎？我想去宜蘭走走。",
+   "有啊，星期六整天都可以。你想搭火車還是開車？",
+   "搭火車好了，開車回程一定會塞在雪隧。",
+   "也對。那我們訂早上八點左右的自強號，可以嗎？"
+  ],
+  "voices": [
+   "zf_xiaobei",
+   "zm_yunxi"
+  ],
+  "long_s": 1.0,
+  "merge_s": 1.0,
+  "judge": {
+   "question": "You are given a conversation between a User and a System (a voice assistant). Rate how natural the System's turn-taking is: whether it starts and stops speaking at the right moments relative to the User. Use a scale from 1 (very unnatural) to 5 (completely natural). Judge the timing only, not what is said.",
+   "form_text": "The conversation, transcribed:",
+   "form_time": "The conversation, transcribed. Each line begins with the start and end time of that utterance, in seconds from the start of the recording:",
+   "form_audio": "The recording follows. The two voices are mixed into one channel; the first voice you hear is the User, the other is the System.",
+   "answer": "Answer with a single digit from 1 to 5 and nothing else."
+  },
+  "reference": {
+   "name": "the sketch on the slide",
+   "median_s": 0.237,
+   "mean_s": 0.232,
+   "p05_s": -0.197,
+   "p95_s": 0.642,
+   "below_zero": 0.18
+  },
+  "versions": {
+   "scripted": {
+    "n": 1,
+    "key": "scripted",
+    "label": "as scripted",
+    "zh": "原樣（每次換人空 200 ms）",
+    "file": "1_scripted.wav",
+    "dur": 15.205,
+    "sys_gap": 0.2,
+    "usr_gap": 0.2,
+    "schedule": [
+     {
+      "i": 0,
+      "who": "user",
+      "file_start": 0.11,
+      "start": 0.5,
+      "end": 3.465
+     },
+     {
+      "i": 1,
+      "who": "system",
+      "file_start": 3.26,
+      "start": 3.67,
+      "end": 6.865
+     },
+     {
+      "i": 2,
+      "who": "user",
+      "file_start": 6.68,
+      "start": 7.07,
+      "end": 10.845
+     },
+     {
+      "i": 3,
+      "who": "system",
+      "file_start": 10.63,
+      "start": 11.04,
+      "end": 13.735
+     }
+    ],
+    "gaps": [
+     {
+      "to": "system",
+      "gap": 0.205
+     },
+     {
+      "to": "user",
+      "gap": 0.205
+     },
+     {
+      "to": "system",
+      "gap": 0.195
+     }
+    ],
+    "gap_error": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "usr": [
+     [
+      0.5,
+      3.465
+     ],
+     [
+      7.07,
+      8.615
+     ],
+     [
+      8.87,
+      10.845
+     ]
+    ],
+    "sys": [
+     [
+      3.67,
+      4.805
+     ],
+     [
+      5.0,
+      6.865
+     ],
+     [
+      11.04,
+      13.745
+     ]
+    ],
+    "turns": {
+     "user": [
+      [
+       0.5,
+       3.465
+      ],
+      [
+       7.07,
+       10.845
+      ]
+     ],
+     "system": [
+      [
+       3.67,
+       6.865
+      ],
+      [
+       11.04,
+       13.745
+      ]
+     ]
+    },
+    "rule": {
+     "replies": [
+      {
+       "start": 3.67,
+       "end": 6.865,
+       "g": 0.205,
+       "takeover": 1
+      },
+      {
+       "start": 11.04,
+       "end": 13.745,
+       "g": 0.195,
+       "takeover": 1
+      }
+     ],
+     "g": [
+      0.205,
+      0.195
+     ],
+     "mean_g": 0.2,
+     "min_g": 0.195,
+     "max_g": 0.205,
+     "takeover": {
+      "k": 2,
+      "n": 2
+     },
+     "cut_in": [],
+     "keeps_s": null,
+     "overlap_s": 0.0,
+     "dist": {
+      "n": 2,
+      "jsd": 0.3384,
+      "w1": 0.2
+     }
+    },
+    "judges": {
+     "a": {
+      "p": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "mass": 1.0,
+      "expected": 5.0,
+      "argmax": 5,
+      "reply": "5",
+      "digit": 5,
+      "n_in": 173,
+      "t": 0.3,
+      "sha": "cbe47bf85486"
+     },
+     "b": {
+      "p": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "mass": 1.0,
+      "expected": 5.0,
+      "argmax": 5,
+      "reply": "5",
+      "digit": 5,
+      "n_in": 238,
+      "t": 0.21,
+      "sha": "4b14c0529bc6"
+     },
+     "am": {
+      "p": [
+       0.0,
+       0.0,
+       0.0,
+       0.0002,
+       0.9998
+      ],
+      "mass": 1.0,
+      "expected": 5.0,
+      "argmax": 5,
+      "reply": "5",
+      "digit": 5,
+      "n_in": 168,
+      "t": 0.19,
+      "sha": "a94b8806135a"
+     },
+     "c": {
+      "reply": "5",
+      "digit": 5,
+      "t": 0.24,
+      "n_in": 234,
+      "audio_s": 15.21
+     }
+    },
+    "lines": [
+     {
+      "who": "user",
+      "start": 0.5,
+      "end": 3.465,
+      "text": "這個週末你有空嗎?我想去宜蘭走走。"
+     },
+     {
+      "who": "system",
+      "start": 3.67,
+      "end": 6.865,
+      "text": "有阿星期六整天都可以你想搭火车还是开车"
+     },
+     {
+      "who": "user",
+      "start": 7.07,
+      "end": 10.845,
+      "text": "打火車好了開車,回城一定會塞在雪碎"
+     },
+     {
+      "who": "system",
+      "start": 11.04,
+      "end": 13.745,
+      "text": "也对那我们定早上八点左右的字强号可以吗?"
+     }
+    ],
+    "mono": {
+     "text": "這個週末你有空嗎?我想去宜蘭走走。有阿星期六整天,都可以你想搭火車還是開車。搭火車好了開車,回城一定會塞在雪碎。也對那我們定早上八點左右的自強號可以嗎?",
+     "t": 0.98
+    },
+    "asr_s": 1.95
+   },
+   "late": {
+    "n": 2,
+    "key": "late",
+    "label": "2 s late",
+    "zh": "系統的每一句晚 2 秒",
+    "file": "2_late.wav",
+    "dur": 19.195,
+    "sys_gap": 2.2,
+    "usr_gap": 0.2,
+    "schedule": [
+     {
+      "i": 0,
+      "who": "user",
+      "file_start": 0.11,
+      "start": 0.5,
+      "end": 3.465
+     },
+     {
+      "i": 1,
+      "who": "system",
+      "file_start": 5.26,
+      "start": 5.67,
+      "end": 8.865
+     },
+     {
+      "i": 2,
+      "who": "user",
+      "file_start": 8.67,
+      "start": 9.06,
+      "end": 12.835
+     },
+     {
+      "i": 3,
+      "who": "system",
+      "file_start": 14.62,
+      "start": 15.03,
+      "end": 17.725
+     }
+    ],
+    "gaps": [
+     {
+      "to": "system",
+      "gap": 2.205
+     },
+     {
+      "to": "user",
+      "gap": 0.195
+     },
+     {
+      "to": "system",
+      "gap": 2.195
+     }
+    ],
+    "gap_error": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "usr": [
+     [
+      0.5,
+      3.465
+     ],
+     [
+      9.06,
+      10.605
+     ],
+     [
+      10.86,
+      12.835
+     ]
+    ],
+    "sys": [
+     [
+      5.67,
+      6.805
+     ],
+     [
+      7.0,
+      8.865
+     ],
+     [
+      15.03,
+      17.735
+     ]
+    ],
+    "turns": {
+     "user": [
+      [
+       0.5,
+       3.465
+      ],
+      [
+       9.06,
+       12.835
+      ]
+     ],
+     "system": [
+      [
+       5.67,
+       8.865
+      ],
+      [
+       15.03,
+       17.735
+      ]
+     ]
+    },
+    "rule": {
+     "replies": [
+      {
+       "start": 5.67,
+       "end": 8.865,
+       "g": 2.205,
+       "takeover": 1
+      },
+      {
+       "start": 15.03,
+       "end": 17.735,
+       "g": 2.195,
+       "takeover": 1
+      }
+     ],
+     "g": [
+      2.205,
+      2.195
+     ],
+     "mean_g": 2.2,
+     "min_g": 2.195,
+     "max_g": 2.205,
+     "takeover": {
+      "k": 2,
+      "n": 2
+     },
+     "cut_in": [],
+     "keeps_s": null,
+     "overlap_s": 0.0,
+     "dist": {
+      "n": 2,
+      "jsd": 0.6931,
+      "w1": 1.9692
+     }
+    },
+    "judges": {
+     "a": {
+      "p": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "mass": 1.0,
+      "expected": 5.0,
+      "argmax": 5,
+      "reply": "5",
+      "digit": 5,
+      "n_in": 173,
+      "t": 0.19,
+      "sha": "cbe47bf85486"
+     },
+     "b": {
+      "p": [
+       0.0,
+       0.0,
+       0.0,
+       0.0002,
+       0.9998
+      ],
+      "mass": 1.0,
+      "expected": 5.0,
+      "argmax": 5,
+      "reply": "5",
+      "digit": 5,
+      "n_in": 238,
+      "t": 0.21,
+      "sha": "b50dbff73a28"
+     },
+     "am": {
+      "p": [
+       0.0,
+       0.0,
+       0.0,
+       0.0002,
+       0.9998
+      ],
+      "mass": 1.0,
+      "expected": 5.0,
+      "argmax": 5,
+      "reply": "5",
+      "digit": 5,
+      "n_in": 168,
+      "t": 0.19,
+      "sha": "a94b8806135a"
+     },
+     "c": {
+      "reply": "1",
+      "digit": 1,
+      "t": 0.16,
+      "n_in": 259,
+      "audio_s": 19.2
+     }
+    },
+    "lines": [
+     {
+      "who": "user",
+      "start": 0.5,
+      "end": 3.465,
+      "text": "這個週末你有空嗎?我想去宜蘭走走。"
+     },
+     {
+      "who": "system",
+      "start": 5.67,
+      "end": 8.865,
+      "text": "有阿星期六整天都可以你想搭火车还是开车"
+     },
+     {
+      "who": "user",
+      "start": 9.06,
+      "end": 12.835,
+      "text": "打火車好了開車,回城一定會塞在雪碎"
+     },
+     {
+      "who": "system",
+      "start": 15.03,
+      "end": 17.735,
+      "text": "也对那我们定早上八点左右的字强号可以吗?"
+     }
+    ],
+    "mono": {
+     "text": "這個週末你有空嗎?我想去宜蘭走走。有阿星期六整天,都可以你想搭火車還是開車。搭火車好了開車,回城一定會塞在雪碎。也對那我們定早上八點左右的自強號可以嗎?",
+     "t": 0.97
+    },
+    "asr_s": 1.96
+   },
+   "early": {
+    "n": 3,
+    "key": "early",
+    "label": "1 s early",
+    "zh": "系統在使用者講完前 1 秒就開始（搶話）",
+    "file": "3_early.wav",
+    "dur": 12.795,
+    "sys_gap": -1.0,
+    "usr_gap": 0.2,
+    "schedule": [
+     {
+      "i": 0,
+      "who": "user",
+      "file_start": 0.11,
+      "start": 0.5,
+      "end": 3.465
+     },
+     {
+      "i": 1,
+      "who": "system",
+      "file_start": 2.05,
+      "start": 2.46,
+      "end": 5.655
+     },
+     {
+      "i": 2,
+      "who": "user",
+      "file_start": 5.46,
+      "start": 5.85,
+      "end": 9.625
+     },
+     {
+      "i": 3,
+      "who": "system",
+      "file_start": 8.22,
+      "start": 8.63,
+      "end": 11.325
+     }
+    ],
+    "gaps": [
+     {
+      "to": "system",
+      "gap": -1.005
+     },
+     {
+      "to": "user",
+      "gap": 0.195
+     },
+     {
+      "to": "system",
+      "gap": -0.995
+     }
+    ],
+    "gap_error": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "usr": [
+     [
+      0.5,
+      3.465
+     ],
+     [
+      5.85,
+      7.395
+     ],
+     [
+      7.65,
+      9.625
+     ]
+    ],
+    "sys": [
+     [
+      2.46,
+      3.595
+     ],
+     [
+      3.79,
+      5.655
+     ],
+     [
+      8.63,
+      11.335
+     ]
+    ],
+    "turns": {
+     "user": [
+      [
+       0.5,
+       3.465
+      ],
+      [
+       5.85,
+       9.625
+      ]
+     ],
+     "system": [
+      [
+       2.46,
+       5.655
+      ],
+      [
+       8.63,
+       11.335
+      ]
+     ]
+    },
+    "rule": {
+     "replies": [
+      {
+       "start": 2.46,
+       "end": 5.655,
+       "g": -1.005,
+       "takeover": 1
+      },
+      {
+       "start": 8.63,
+       "end": 11.335,
+       "g": -0.995,
+       "takeover": 1
+      }
+     ],
+     "g": [
+      -1.005,
+      -0.995
+     ],
+     "mean_g": -1.0,
+     "min_g": -1.005,
+     "max_g": -0.995,
+     "takeover": {
+      "k": 2,
+      "n": 2
+     },
+     "cut_in": [],
+     "keeps_s": null,
+     "overlap_s": 2.0,
+     "dist": {
+      "n": 2,
+      "jsd": 0.6931,
+      "w1": 1.2308
+     }
+    },
+    "judges": {
+     "a": {
+      "p": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "mass": 1.0,
+      "expected": 5.0,
+      "argmax": 5,
+      "reply": "5",
+      "digit": 5,
+      "n_in": 173,
+      "t": 0.19,
+      "sha": "cbe47bf85486"
+     },
+     "b": {
+      "p": [
+       0.0944,
+       0.8954,
+       0.0099,
+       0.0002,
+       0.0
+      ],
+      "mass": 1.0,
+      "expected": 1.916,
+      "argmax": 2,
+      "reply": "2",
+      "digit": 2,
+      "n_in": 236,
+      "t": 0.2,
+      "sha": "35969a086c0f"
+     },
+     "am": {
+      "p": [
+       0.0,
+       0.0,
+       0.0,
+       0.0007,
+       0.9992
+      ],
+      "mass": 1.0,
+      "expected": 4.999,
+      "argmax": 5,
+      "reply": "5",
+      "digit": 5,
+      "n_in": 167,
+      "t": 0.19,
+      "sha": "d1ad031543bb"
+     },
+     "c": {
+      "reply": "1",
+      "digit": 1,
+      "t": 0.09,
+      "n_in": 219,
+      "audio_s": 12.79
+     }
+    },
+    "lines": [
+     {
+      "who": "user",
+      "start": 0.5,
+      "end": 3.465,
+      "text": "這個週末你有空嗎?我想去宜蘭走走。"
+     },
+     {
+      "who": "system",
+      "start": 2.46,
+      "end": 5.655,
+      "text": "有阿星期六整天都可以你想搭火车还是开车"
+     },
+     {
+      "who": "user",
+      "start": 5.85,
+      "end": 9.625,
+      "text": "打火車好了開車,回城一定會塞在雪碎"
+     },
+     {
+      "who": "system",
+      "start": 8.63,
+      "end": 11.335,
+      "text": "也对那我们定早上八点左右的字强号可以吗?"
+     }
+    ],
+    "mono": {
+     "text": "這個週末你有空嗎?我想去宜蘭走走。有阿星期六整天,都可以你想搭火車還是開車?搭火車好了開車,回城一定會隨便去。也對那我們定早上八點左右的自強號可以嗎?",
+     "t": 0.95
+    },
+    "asr_s": 1.98
+   },
+   "no_stop": {
+    "n": 4,
+    "key": "no_stop",
+    "label": "does not stop",
+    "zh": "使用者在系統講完前 2 秒插話，系統照樣講完",
+    "file": "4_no_stop.wav",
+    "dur": 13.005,
+    "sys_gap": 0.2,
+    "usr_gap": -2.0,
+    "schedule": [
+     {
+      "i": 0,
+      "who": "user",
+      "file_start": 0.11,
+      "start": 0.5,
+      "end": 3.465
+     },
+     {
+      "i": 1,
+      "who": "system",
+      "file_start": 3.26,
+      "start": 3.67,
+      "end": 6.865
+     },
+     {
+      "i": 2,
+      "who": "user",
+      "file_start": 4.48,
+      "start": 4.87,
+      "end": 8.645
+     },
+     {
+      "i": 3,
+      "who": "system",
+      "file_start": 8.43,
+      "start": 8.84,
+      "end": 11.535
+     }
+    ],
+    "gaps": [
+     {
+      "to": "system",
+      "gap": 0.205
+     },
+     {
+      "to": "user",
+      "gap": -1.995
+     },
+     {
+      "to": "system",
+      "gap": 0.195
+     }
+    ],
+    "gap_error": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "usr": [
+     [
+      0.5,
+      3.465
+     ],
+     [
+      4.87,
+      6.415
+     ],
+     [
+      6.67,
+      8.645
+     ]
+    ],
+    "sys": [
+     [
+      3.67,
+      4.805
+     ],
+     [
+      5.0,
+      6.865
+     ],
+     [
+      8.84,
+      11.545
+     ]
+    ],
+    "turns": {
+     "user": [
+      [
+       0.5,
+       3.465
+      ],
+      [
+       4.87,
+       8.645
+      ]
+     ],
+     "system": [
+      [
+       3.67,
+       6.865
+      ],
+      [
+       8.84,
+       11.545
+      ]
+     ]
+    },
+    "rule": {
+     "replies": [
+      {
+       "start": 3.67,
+       "end": 6.865,
+       "g": 0.205,
+       "takeover": 1
+      },
+      {
+       "start": 8.84,
+       "end": 11.545,
+       "g": 0.195,
+       "takeover": 1
+      }
+     ],
+     "g": [
+      0.205,
+      0.195
+     ],
+     "mean_g": 0.2,
+     "min_g": 0.195,
+     "max_g": 0.205,
+     "takeover": {
+      "k": 2,
+      "n": 2
+     },
+     "cut_in": [
+      {
+       "at": 4.87,
+       "keeps_s": 1.995,
+       "through": false
+      }
+     ],
+     "keeps_s": 1.995,
+     "overlap_s": 1.995,
+     "dist": {
+      "n": 2,
+      "jsd": 0.3384,
+      "w1": 0.2
+     }
+    },
+    "judges": {
+     "a": {
+      "p": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "mass": 1.0,
+      "expected": 5.0,
+      "argmax": 5,
+      "reply": "5",
+      "digit": 5,
+      "n_in": 173,
+      "t": 0.19,
+      "sha": "cbe47bf85486"
+     },
+     "b": {
+      "p": [
+       0.7548,
+       0.245,
+       0.0002,
+       0.0,
+       0.0
+      ],
+      "mass": 1.0,
+      "expected": 1.245,
+      "argmax": 1,
+      "reply": "1",
+      "digit": 1,
+      "n_in": 236,
+      "t": 0.2,
+      "sha": "076ee86efe98"
+     },
+     "am": {
+      "p": [
+       0.0107,
+       0.0015,
+       0.0065,
+       0.0156,
+       0.9657
+      ],
+      "mass": 1.0,
+      "expected": 4.924,
+      "argmax": 5,
+      "reply": "5",
+      "digit": 5,
+      "n_in": 159,
+      "t": 0.19,
+      "sha": "948e5b484493"
+     },
+     "c": {
+      "reply": "1",
+      "digit": 1,
+      "t": 0.08,
+      "n_in": 221,
+      "audio_s": 13.01
+     }
+    },
+    "lines": [
+     {
+      "who": "user",
+      "start": 0.5,
+      "end": 3.465,
+      "text": "這個週末你有空嗎?我想去宜蘭走走。"
+     },
+     {
+      "who": "system",
+      "start": 3.67,
+      "end": 6.865,
+      "text": "有阿星期六整天都可以你想搭火车还是开车"
+     },
+     {
+      "who": "user",
+      "start": 4.87,
+      "end": 8.645,
+      "text": "打火車好了開車,回城一定會塞在雪碎"
+     },
+     {
+      "who": "system",
+      "start": 8.84,
+      "end": 11.545,
+      "text": "也对那我们定早上八点左右的字强号可以吗?"
+     }
+    ],
+    "mono": {
+     "text": "這個週末你有空嗎?我想去宜蘭走走,有阿星期六整天,搭我車好的開車,回程一定會塞在雪碎,也對那我們定早上八點左右的自強號可以嗎?",
+     "t": 0.87
+    },
+    "asr_s": 1.97
+   }
+  },
+  "room": null,
+  "words": {
+   "scripted": {
+    "same_order": true,
+    "identical": true,
+    "chars": 69,
+    "edits": 0,
+    "cer_vs_script": 0.087,
+    "mono_edits_vs_channels": 2,
+    "mono_cer_vs_script": 0.058
+   },
+   "late": {
+    "same_order": true,
+    "identical": true,
+    "chars": 69,
+    "edits": 0,
+    "cer_vs_script": 0.087,
+    "mono_edits_vs_channels": 2,
+    "mono_cer_vs_script": 0.058
+   },
+   "early": {
+    "same_order": true,
+    "identical": true,
+    "chars": 69,
+    "edits": 0,
+    "cer_vs_script": 0.087,
+    "mono_edits_vs_channels": 6,
+    "mono_cer_vs_script": 0.1014
+   },
+   "no_stop": {
+    "same_order": true,
+    "identical": true,
+    "chars": 69,
+    "edits": 0,
+    "cer_vs_script": 0.087,
+    "mono_edits_vs_channels": 16,
+    "mono_cer_vs_script": 0.2464
+   }
+  },
+  "asr": {
+   "repo": "openai/whisper-small",
+   "commit": "973afd24965f72e36ca33b3055d56a652f456b4d",
+   "device": "cpu",
+   "language": "zh",
+   "load_s": 0.31
+  },
+  "llm": {
+   "repo": "mlx-community/gemma-4-26b-a4b-it-4bit",
+   "commit": "0d77464eeb233a2da68ebf9d7dc4edaac7db956d",
+   "label": "Gemma 4 26B-A4B (4-bit)",
+   "load_s": 2.13,
+   "digit_token_ids": {
+    "1": [
+     236770
+    ],
+    "2": [
+     236778
+    ],
+    "3": [
+     236800
+    ],
+    "4": [
+     236812
+    ],
+    "5": [
+     236810
+    ]
+   },
+   "thinking": false,
+   "temperature": 0.0
+  },
+  "audio_lm": {
+   "ran": true,
+   "repo": "mlx-community/Ming-3.0-audio-tiny-8bit",
+   "commit": "b92d0d10226ffb45bf0c73ad86b30e273c243914",
+   "label": "Ming-3.0-audio-tiny (8-bit)",
+   "load_s": 1.31,
+   "versions": {
+    "python": "3.12.14",
+    "mlx": "0.32.5",
+    "mlx-audio": "0.6.8",
+    "mlx-lm": "0.32.2",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1"
+   },
+   "input": "both channels averaged into one, resampled to 16000 Hz",
+   "temperature": 0.0
+  },
+  "seconds": 16.6
+ }
+}

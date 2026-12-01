@@ -1,0 +1,38 @@
+{
+ "created": "2026-12-01T00:51:35",
+ "frame_ms": 80.0,
+ "frame_rate": 12.5,
+ "input": {
+  "clips": [
+   "../w13_d1_seventeen_streams/audio/candor_2.wav",
+   "../w13_d1_seventeen_streams/audio/candor_3.wav",
+   "../w13_d1_seventeen_streams/audio/candor_1.wav"
+  ],
+  "gap_s": 2.0,
+  "loop_s": 42.04991666666667,
+  "seconds": 600.0,
+  "what": "the user channels of the three W13 Demo 1 recordings (kyutai/interactivity-alignment-samples, CC BY-NC 4.0; CANDOR input, not redistributed), looped"
+ },
+ "minutes": 10.0,
+ "order": [
+  "q4",
+  "q8"
+ ],
+ "variants": {
+  "q4": {
+   "label": "4-bit",
+   "failed": "the worker stopped at frame 4096 (q4); see this demo's README"
+  },
+  "q8": {
+   "label": "8-bit",
+   "failed": "the worker stopped at frame 4096 (q8); see this demo's README"
+  }
+ },
+ "config": {
+  "sampler": "local",
+  "temp": 0.8,
+  "skip_frames": 25,
+  "speak_db": -45.0
+ },
+ "_redacted": "keys ['input.what', 'variants.q4.failed', 'variants.q8.failed'] were replaced before publishing (bin/publish_demos.py); see this demo's README"
+}

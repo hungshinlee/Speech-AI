@@ -1,0 +1,68 @@
+# 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
+# W13 demo 1：一段雙軌對話攤成十七條。換內容只改這裡。
+# 不跑 Moshi：照 Défossez et al. 2024（arXiv:2410.00037）§3.4.3–3.4.4 的規則，從一段錄音重建它的訓練目標。
+
+[moshi]
+# 論文 Table 1 與式 4–6 的值；slides/assets/w13/w13-data.json → moshi 有同一組（selftest 會對）。
+frame_rate = 12.5
+n_q = 8
+# acoustic delay（frame 數）：預訓練 2、之後的階段 1。鍵 d 在 0 與這個值之間切換畫面。
+n_dly = 1
+
+[clips]
+# 素材：kyutai/interactivity-alignment-samples（CC BY-NC 4.0；Ohashi et al., EMNLP 2026, arXiv:2606.11167）。
+# stereo、24 kHz：channel 0 = 使用者（CANDOR 的真人錄音），channel 1 = 模型（Moshi 的 moshika）。
+# 檔名對原始的 candor_turn_taking/<n>/moshika-ps3.0.wav；出處寫在 audio/SOURCE.md。channel 0 是 CANDOR 的輸入，
+# 條款不允許再散布：這三個檔不進版控、不上站（.gitignore）。換成自己的立體聲檔就改下面的 file。
+default = "candor_2"
+order = ["candor_2", "candor_3", "candor_1"]
+
+[clips.candor_2]
+file = "audio/candor_2.wav"
+label = "CANDOR turn-taking 2 · Moshi (moshika)"
+[clips.candor_3]
+file = "audio/candor_3.wav"
+label = "CANDOR turn-taking 3 · Moshi (moshika)"
+[clips.candor_1]
+file = "audio/candor_1.wav"
+label = "CANDOR turn-taking 1 · Moshi (moshika)"
+
+[activity]
+# 「誰在出聲」：能量式的偵測（streams.py 的 energy_vad，與 slides/scripts/analyze_duplex_audio.py 同一套規則）。
+# 一格（80 ms）被語音段蓋到至少這個比例，就算在出聲。
+min_cover = 0.5
+
+[mimi]
+# W6 Demo 1 的類別與權重（importlib 載它的 demo.py；commit 讀它的 model.lock）。
+dir = "../w06_d1_layer_listen"
+# cpu：每一台機器算出來的 token 都一樣，10 秒的聲音不到 1 秒。check 會另外在 mps 上跑一次、數有幾格不同。
+device = "cpu"
+
+[words]
+# 詞的時間：W4 Demo 3 的類別（Whisper small、transformers 的 return_token_timestamps；commit 讀它的 model.lock）。
+# W7 Demo 1：這一版 transformers 的 Whisper generate 在 MPS 上會掛，所以放 CPU。
+dir = "../w04_d3_attention_heads"
+device = "cpu"
+# 辨識器給的開始時間落在這條聲道的語音段之外時：詞的範圍裡有一段語音開始就移到那一段的起點；整個範圍沒有語音就不排。
+# false = 原樣使用辨識器的時間。
+snap_to_speech = true
+
+[tokenizer]
+# Moshi 的文字 tokenizer（SentencePiece，32k）。只抓這一個檔，不抓模型的權重。
+repo = "kyutai/moshiko-mlx-q4"
+file = "tokenizer_spm_32k_3.model"
+# moshi_mlx 0.3.0 的 run_inference.py 印字時跳過的兩個 id：3（<pad>）當 PAD、0 當 EPAD。這裡只用來在畫面上標 id。
+pad_id = 3
+epad_id = 0
+
+[zeros]
+# 鍵 z：全零的訊號過同一個 Mimi，看它的 semantic token。前幾格受 encoder 起始狀態影響，另外數。
+seconds = 5.0
+skip_frames = 12
+
+[display]
+fig_w = 15.0
+fig_h = 8.4
+# 鍵 1：五組一組一組出現，每組之間停幾秒。
+reveal_pause_s = 0.9
+digits = 1

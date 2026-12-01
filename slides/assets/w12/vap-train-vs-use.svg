@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 336" width="100%" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<rect x="20.0" y="10.0" width="470.0" height="316.0" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="34.0" y="38.0" font-size="22" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">training</text>
+<text x="40.0" y="76.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">both channels: two people</text>
+<text x="40.0" y="104.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">recorded conversation, two tracks</text>
+<text x="40.0" y="146.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">label: the same recording, 2 s later</text>
+<text x="40.0" y="174.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">no annotation: self-supervised (W5)</text>
+<text x="40.0" y="216.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">loss: cross-entropy over 256 classes</text>
+<text x="40.0" y="244.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">no event called 'end of turn' is labelled</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="510.0" y="10.0" width="470.0" height="316.0" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<text x="524.0" y="38.0" font-size="22" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">use</text>
+<text x="530.0" y="76.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">one channel is the system itself</text>
+<text x="530.0" y="104.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">a synthetic voice: no human 'I am not done'</text>
+<text x="530.0" y="146.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">the system knows what it will say next</text>
+<text x="530.0" y="174.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">the model must guess it from the sound</text>
+<text x="530.0" y="216.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto" textLength="136.0" lengthAdjust="spacing">256 classes →</text>
+<svg x="671.17" y="198.676" width="40.128" height="22.0661" viewBox="0 0 40.128 22.066125"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="w12t46-figure_1">
+  <g id="w12t46-patch_1">
+   <path d="M 0 22.066125 
+L 40.128 22.066125 
+L 40.128 0 
+L 0 0 
+L 0 22.066125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="w12t46-text_1">
+   <!-- $p_{\mathsf{now}}$ -->
+   <g style="fill: #dc2626" transform="translate(0 17.324437) scale(0.228 -0.228)">
+    <defs>
+     <path id="w12t46-Cmmi10-70" d="M -159 -1241 
+Q -219 -1241 -219 -1159 
+Q -197 -1019 -134 -1019 
+Q 66 -1019 145 -983 
+Q 225 -947 269 -800 
+L 991 2081 
+Q 1038 2200 1038 2388 
+Q 1038 2663 850 2663 
+Q 650 2663 553 2423 
+Q 456 2184 366 1819 
+Q 366 1778 313 1778 
+L 238 1778 
+Q 222 1778 203 1801 
+Q 184 1825 184 1844 
+Q 253 2122 317 2315 
+Q 381 2509 517 2668 
+Q 653 2828 856 2828 
+Q 1075 2828 1240 2704 
+Q 1406 2581 1453 2369 
+Q 1628 2572 1840 2700 
+Q 2053 2828 2278 2828 
+Q 2547 2828 2745 2684 
+Q 2944 2541 3044 2308 
+Q 3144 2075 3144 1806 
+Q 3144 1394 2933 953 
+Q 2722 513 2361 220 
+Q 2000 -72 1588 -72 
+Q 1400 -72 1248 34 
+Q 1097 141 1013 313 
+L 722 -825 
+Q 706 -919 703 -934 
+Q 703 -1019 1125 -1019 
+Q 1191 -1019 1191 -1100 
+Q 1169 -1184 1155 -1212 
+Q 1141 -1241 1081 -1241 
+L -159 -1241 
+z
+M 1594 97 
+Q 1816 97 2006 280 
+Q 2197 463 2316 691 
+Q 2403 863 2479 1111 
+Q 2556 1359 2612 1640 
+Q 2669 1922 2669 2088 
+Q 2669 2234 2630 2362 
+Q 2591 2491 2502 2577 
+Q 2413 2663 2266 2663 
+Q 2031 2663 1823 2495 
+Q 1616 2328 1447 2081 
+L 1447 2059 
+L 1094 647 
+Q 1138 419 1263 258 
+Q 1388 97 1594 97 
+z
+" transform="scale(0.015625)"/>
+     <path id="w12t46-Cmss10-6e" d="M 506 0 
+L 506 2881 
+L 991 2881 
+L 991 2444 
+Q 1163 2666 1402 2789 
+Q 1641 2913 1913 2913 
+Q 2391 2913 2594 2645 
+Q 2797 2378 2797 1881 
+L 2797 0 
+L 2272 0 
+L 2272 1881 
+Q 2272 2200 2114 2348 
+Q 1956 2497 1638 2497 
+Q 1425 2497 1289 2355 
+Q 1153 2213 1092 2005 
+Q 1031 1797 1031 1588 
+L 1031 0 
+L 506 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="w12t46-Cmss10-6f" d="M 1600 -72 
+Q 1203 -72 878 133 
+Q 553 338 365 680 
+Q 178 1022 178 1403 
+Q 178 1697 284 1976 
+Q 391 2256 580 2476 
+Q 769 2697 1033 2823 
+Q 1297 2950 1600 2950 
+Q 1900 2950 2161 2825 
+Q 2422 2700 2615 2476 
+Q 2809 2253 2912 1975 
+Q 3016 1697 3016 1403 
+Q 3016 1022 2830 680 
+Q 2644 338 2317 133 
+Q 1991 -72 1600 -72 
+z
+M 1600 366 
+Q 1894 366 2095 525 
+Q 2297 684 2394 940 
+Q 2491 1197 2491 1478 
+Q 2491 1753 2389 1995 
+Q 2288 2238 2086 2386 
+Q 1884 2534 1600 2534 
+Q 1313 2534 1111 2387 
+Q 909 2241 806 1997 
+Q 703 1753 703 1478 
+Q 703 1278 756 1079 
+Q 809 881 926 714 
+Q 1044 547 1214 456 
+Q 1384 366 1600 366 
+z
+" transform="scale(0.015625)"/>
+     <path id="w12t46-Cmss10-77" d="M 959 0 
+L 91 2841 
+L 603 2841 
+Q 897 1869 1078 1219 
+Q 1259 569 1259 347 
+Q 1263 463 1323 731 
+Q 1384 1000 1470 1308 
+Q 1556 1616 1670 1995 
+Q 1784 2375 1925 2841 
+L 2400 2841 
+Q 2641 2059 2755 1681 
+Q 2869 1303 2980 889 
+Q 3091 475 3091 347 
+Q 3094 509 3284 1179 
+Q 3475 1850 3781 2841 
+L 4275 2841 
+L 3406 0 
+L 2822 0 
+Q 2163 2122 2156 2497 
+Q 2156 2272 1964 1589 
+Q 1772 906 1491 0 
+L 959 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#w12t46-Cmmi10-70" transform="translate(0 0.8125)"/>
+    <use xlink:href="#w12t46-Cmss10-6e" transform="translate(50.292969 -16.19375) scale(0.7)"/>
+    <use xlink:href="#w12t46-Cmss10-6f" transform="translate(86.420898 -16.19375) scale(0.7)"/>
+    <use xlink:href="#w12t46-Cmss10-77" transform="translate(121.420898 -16.19375) scale(0.7)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<text x="716.4" y="216.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto" textLength="149.9" lengthAdjust="spacing">→ compare with</text>
+<svg x="871.415" y="198.676" width="13.68" height="22.0661" viewBox="0 0 13.68 22.066125"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="w12t47-figure_1">
+  <g id="w12t47-patch_1">
+   <path d="M 0 22.066125 
+L 13.68 22.066125 
+L 13.68 0 
+L 0 0 
+L 0 22.066125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="w12t47-text_1">
+   <!-- $\vartheta$ -->
+   <g style="fill: #dc2626" transform="translate(0 17.324437) scale(0.228 -0.228)">
+    <defs>
+     <path id="w12t47-Cmmi10-23" d="M 672 659 
+Q 672 869 738 1106 
+L 978 2075 
+Q 1025 2253 1025 2388 
+Q 1025 2663 838 2663 
+Q 638 2663 541 2423 
+Q 444 2184 353 1819 
+Q 353 1800 334 1789 
+Q 316 1778 300 1778 
+L 225 1778 
+Q 203 1778 187 1801 
+Q 172 1825 172 1844 
+Q 241 2122 305 2315 
+Q 369 2509 505 2668 
+Q 641 2828 844 2828 
+Q 1106 2828 1279 2662 
+Q 1453 2497 1453 2241 
+Q 1453 2150 1434 2059 
+L 1191 1094 
+Q 1116 806 1106 588 
+Q 1106 97 1581 97 
+Q 1869 97 2114 492 
+Q 2359 888 2514 1355 
+Q 2669 1822 2778 2259 
+Q 1728 2606 1728 3334 
+Q 1728 3594 1854 3869 
+Q 1981 4144 2203 4328 
+Q 2425 4513 2688 4513 
+Q 2906 4513 3051 4384 
+Q 3197 4256 3275 4059 
+Q 3353 3863 3383 3653 
+Q 3413 3444 3413 3231 
+Q 3413 2834 3291 2291 
+Q 3350 2278 3419 2265 
+Q 3488 2253 3542 2231 
+Q 3597 2209 3597 2169 
+Q 3581 2069 3519 2069 
+Q 3475 2078 3406 2092 
+Q 3338 2106 3244 2125 
+Q 3134 1700 2893 1192 
+Q 2653 684 2308 306 
+Q 1963 -72 1575 -72 
+Q 1169 -72 920 98 
+Q 672 269 672 659 
+z
+M 2816 2419 
+Q 3003 3153 3003 3603 
+Q 3003 4347 2675 4347 
+Q 2463 4347 2289 4184 
+Q 2116 4022 2014 3786 
+Q 1913 3550 1913 3347 
+Q 1913 2750 2816 2419 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#w12t47-Cmmi10-23" transform="translate(0 0.484375)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<text x="890.2" y="216.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto" textLength="54.2" lengthAdjust="spacing">→ act</text>
+<text x="530.0" y="244.0" font-size="19" font-weight="400" fill="#dc2626" text-anchor="start" dominant-baseline="auto">this last step was never trained</text>
+</g>
+</svg>

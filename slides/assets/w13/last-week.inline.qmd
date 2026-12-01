@@ -1,0 +1,29 @@
+<!-- 由 scripts/make_figs_w13.py 產生，勿手改；投影片用 {{< include assets/w13/last-week.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 330" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<text x="20.0" y="26.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">W12: where the turn-taking decision lives</text>
+<text x="984.0" y="26.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">W12 p71 · Lu et al. 2026</text>
+<rect x="20.0" y="44.0" width="960.0" height="52.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="44.0" y="77.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">L0</text>
+<text x="110.0" y="77.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">an external module</text>
+<text x="960.0" y="77.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">on an event</text>
+<rect x="20.0" y="104.0" width="960.0" height="52.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="44.0" y="137.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">L1</text>
+<text x="110.0" y="137.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">a predictor on the LLM's hidden states</text>
+<text x="960.0" y="137.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">once per chunk</text>
+<rect x="20.0" y="164.0" width="960.0" height="52.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="44.0" y="197.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">L2</text>
+<text x="110.0" y="197.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">the token sequence itself</text>
+<text x="960.0" y="197.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">every frame</text>
+<rect x="20.0" y="224.0" width="960.0" height="52.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="44.0" y="257.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">L3</text>
+<text x="110.0" y="257.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">one latent shared by both streams</text>
+<text x="960.0" y="257.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">no published system yet</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="14.0" y="158.0" width="972.0" height="64.0" rx="8" fill="none" stroke="#dc2626" stroke-width="3.0"/>
+<text x="20.0" y="314.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">the decision is written into every frame — so what does that model look like?</text>
+</g>
+</svg>
+```

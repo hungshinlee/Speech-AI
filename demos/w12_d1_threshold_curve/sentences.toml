@@ -1,0 +1,115 @@
+# 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
+# W12 demo 1／2 共用的錄音清單：16 句有句中停頓的話（華語 12、英語 4），加上 W1 Demo 2 的那一句。
+#
+# text 裡的 ｜ 是要停的地方；pauses 是每一個 ｜ 的說明，照順序對應。秒數只是請你照著拉開長短的參考，
+# 量到多少就是多少（實際長度由 label 手標）。要改句子、改停頓都可以直接改這裡——
+# 改了 text 或停頓的位置就重錄那一句（./present.sh record <id>）。
+#
+# 每一句都念成「對語音助理說的一句話」：句中停頓是在想詞，不是念稿的頓號。講完之後保持安靜到錄音結束。
+#
+# 2026-11-29：原本另有四句台語（t01–t04），沒有錄、已拿掉。要加別的語言：照格式加 [[sentence]]，
+# lang 用 zh／en／nan 之一（程式的依語言統計認得這三個）。
+
+[[sentence]]
+id = "z01"
+lang = "zh"
+text = "幫我查一下｜明天早上台北的天氣。"
+pauses = ["短短停一下，約 0.3 秒"]
+
+[[sentence]]
+id = "z02"
+lang = "zh"
+text = "我想訂一張｜下週五去高雄的高鐵票。"
+pauses = ["「嗯……」想一下，連嗯約 1 秒"]
+
+[[sentence]]
+id = "z03"
+lang = "zh"
+text = "請幫我設一個鬧鐘｜明天早上六點半｜不對，改成七點。"
+pauses = ["約 0.5 秒", "約 0.8 秒"]
+
+[[sentence]]
+id = "z04"
+lang = "zh"
+text = "那個｜上次你推薦的那家餐廳｜叫什麼名字？"
+pauses = ["約 0.6 秒", "約 1.2 秒，像在回想"]
+
+[[sentence]]
+id = "z05"
+lang = "zh"
+text = "我要寄一封信給王經理｜跟他說會議改到星期四下午。"
+pauses = ["約 0.4 秒"]
+
+[[sentence]]
+id = "z06"
+lang = "zh"
+text = "幫我找一下｜附近還有開的藥局。"
+pauses = ["約 1.5 秒，不出聲地想"]
+
+[[sentence]]
+id = "z07"
+lang = "zh"
+text = "我的訂單編號是｜三五七｜九二一。"
+pauses = ["約 0.7 秒，像在找那張單子", "約 0.5 秒"]
+
+[[sentence]]
+id = "z08"
+lang = "zh"
+text = "如果明天下雨的話｜就把戶外的行程取消。"
+pauses = ["約 0.9 秒"]
+
+[[sentence]]
+id = "z09"
+lang = "zh"
+text = "嗯｜我想換一個｜比較便宜的方案。"
+pauses = ["約 0.4 秒", "約 1.8 秒，很長"]
+
+[[sentence]]
+id = "z10"
+lang = "zh"
+text = "請你把剛才那段話｜再說一次。"
+pauses = ["很短，約 0.2 秒"]
+
+[[sentence]]
+id = "z11"
+lang = "zh"
+text = "我想問｜退票要收多少手續費？"
+pauses = ["「那個……」，連那個約 1.1 秒"]
+
+[[sentence]]
+id = "z12"
+lang = "zh"
+text = "播放一首｜周杰倫的｜隨便一首都可以。"
+pauses = ["約 0.6 秒", "約 1.4 秒"]
+
+[[sentence]]
+id = "e01"
+lang = "en"
+text = "Could you check｜whether the pharmacy is still open?"
+pauses = ["about 0.4 s"]
+
+[[sentence]]
+id = "e02"
+lang = "en"
+text = "I'd like to book a ticket to｜Tainan next Wednesday."
+pauses = ["'um…', about 1 s in all"]
+
+[[sentence]]
+id = "e03"
+lang = "en"
+text = "Set an alarm for six thirty｜no, wait｜make it seven."
+pauses = ["about 0.6 s", "about 1.2 s"]
+
+[[sentence]]
+id = "e04"
+lang = "en"
+text = "My order number is｜three five seven｜nine two one."
+pauses = ["about 0.8 s", "about 0.3 s"]
+
+# W1 Demo 2 彩排時錄的那一句（2026-09-21）。不重錄：./present.sh record 會把它從 W1 的資料夾複製過來。
+[[sentence]]
+id = "w1"
+lang = "zh"
+text = "我想訂一張｜下週三去台南的票。"
+pauses = ["W1 Demo 2 的錄音"]
+copy_from = "../w01_d2_pipeline/audio/utterance.wav"

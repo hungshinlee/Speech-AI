@@ -31,13 +31,9 @@
 
 ## 目前已公開的內容
 
-週次隨授課進度逐週開放。截至 2026-11-30，**W1–W11** 已開放：每週頁面、投影片，以及每一週的 demo 程式——Part I、Part II 全部，加上 Part III 的第一週。其餘週次在課程地圖上以灰色占位顯示；頁面已產生但不 render，所以沒有死連結。
+截至 2026-12-01，**十四週全部開放**：每一週的頁面（定位、learning objectives、demos、參考資料）、投影片（`slides/wNN.qmd`，reveal.js）與 demo 程式（`demos/wNN_dK_*/`）——Part I、II、III 全部。
 
-| | W1–W11 | W12–W14 |
-|---|---|---|
-| 每週頁面（定位、learning objectives、參考資料、demos） | ✓ | 已產生，尚未公開 |
-| 投影片（`slides/wNN.qmd`，reveal.js） | ✓ | — |
-| Demo 程式（`demos/wNN_dK_*/`） | ✓ | — |
+有幾個 demo 還沒做完，每週頁面與各自的 README 都照實寫：W12 demo 2 還沒有彩排、W12 demo 1 的手標邊界還要修正、W13 demo 2 的逐格紀錄要等第二次長跑。有些錄音不公開——授課者自己的聲音，以及 CANDOR 語料的聲音（條款不允許再散布）；README 寫了怎麼用自己的錄音跑那幾個 demo。
 
 每週頁面之外：
 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 336" width="100%" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<rect x="20.0" y="10.0" width="470.0" height="316.0" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="34.0" y="38.0" font-size="22" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">training</text>
+<text x="40.0" y="76.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">all 17 streams are predicted</text>
+<text x="40.0" y="104.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">the user's 8 are targets too</text>
+<text x="40.0" y="146.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">the 'other side' is in the recording</text>
+<text x="40.0" y="174.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">a Fisher caller, or a synthetic user</text>
+<text x="40.0" y="216.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">its own side is a recorded speaker</text>
+<text x="40.0" y="244.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">clean, on a separate track</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="510.0" y="10.0" width="470.0" height="316.0" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<text x="524.0" y="38.0" font-size="22" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">use</text>
+<text x="530.0" y="76.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">only 9 streams are generated</text>
+<text x="530.0" y="104.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">text 1 + its own speech 8</text>
+<text x="530.0" y="146.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">the user's 8 come from the microphone</text>
+<text x="530.0" y="174.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">the model's guess for them is discarded</text>
+<text x="530.0" y="216.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">its own side is what it just said</text>
+<text x="530.0" y="244.0" font-size="19" font-weight="400" fill="#dc2626" text-anchor="start" dominant-baseline="auto">a cut-in it made stays in its history</text>
+</g>
+</svg>

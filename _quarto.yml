@@ -8,10 +8,10 @@ project:
     - slides.qmd
     - supplements.qmd
     - supplements/*.qmd
-    # 只上 W1–W10。build_weeks.py 仍會產生 weeks/w11–w14.qmd（內容照樣過濾、
-    # 跟著大綱更新），但不 render，站上就沒有那些頁面。
+    # 2026-12-01 起 W1–W14 全部開放。開放某一週的做法（留給下一個學期）：
+    # build_weeks.py 仍會產生每一週的 weeks/wNN.qmd，但只有列在這裡的才 render；
     # **要開放某一週：這裡加一行，並同步改 build_weeks.py 的 PUBLISHED_WEEKS
-    # 與下面 sidebar 的註解區塊。**
+    # 與下面 sidebar 的那一行。**
     - weeks/w01.qmd
     - weeks/w02.qmd
     - weeks/w03.qmd
@@ -23,6 +23,9 @@ project:
     - weeks/w09.qmd
     - weeks/w10.qmd
     - weeks/w11.qmd
+    - weeks/w12.qmd
+    - weeks/w13.qmd
+    - weeks/w14.qmd
     - slides/*.qmd
   resources:
     - slides/assets/**
@@ -90,7 +93,7 @@ website:
       - href: slides.qmd
         text: Slides
       # 尚未開放的週次不列在側欄（頁面也不 render，見上面的 render 清單）。
-      # 開放時把對應的行解除註解，並同步 build_weeks.py 的 PUBLISHED_WEEKS。
+      # 開放時加上對應的行，並同步 build_weeks.py 的 PUBLISHED_WEEKS。
       - section: "Part I — Foundations"
         contents:
           - href: weeks/w01.qmd
@@ -108,9 +111,9 @@ website:
       - section: "Part III — Dialogue Systems"
         contents:
           - href: weeks/w11.qmd
-      #     - href: weeks/w12.qmd
-      #     - href: weeks/w13.qmd
-      #     - href: weeks/w14.qmd
+          - href: weeks/w12.qmd
+          - href: weeks/w13.qmd
+          - href: weeks/w14.qmd
       - href: resources.qmd
         text: Resources
       - section: "Supplements"

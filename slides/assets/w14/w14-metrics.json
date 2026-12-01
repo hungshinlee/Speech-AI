@@ -1,0 +1,3959 @@
+{
+ "demo1": {
+  "source": "Ohashi et al., EMNLP 2026 (arXiv:2606.11167) · kyutai/interactivity-alignment-samples · CC BY-NC 4.0",
+  "time": "2026-11-30T23:53:16",
+  "versions": {
+   "python": "3.12.14",
+   "numpy": "2.4.4",
+   "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "vad": {
+   "win_ms": 25.0,
+   "hop_ms": 10.0,
+   "peak_percentile": 99.5,
+   "floor_percentile": 10,
+   "peak_drop_db": 30,
+   "floor_margin_db": 10,
+   "silent_below_db": -50,
+   "min_speech_ms": 80,
+   "min_gap_ms": 200
+  },
+  "events": {
+   "long_s": 1.0,
+   "min_pause_s": 0.2,
+   "turn_split_s": 3.0,
+   "pause_bins_s": [
+    0.2,
+    0.4,
+    0.7,
+    1.0
+   ]
+  },
+  "notch": {
+   "vad_peak_drop_db": [
+    20,
+    25,
+    30,
+    35,
+    40
+   ],
+   "long_s": [
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.5
+   ],
+   "moved_tol_s": 0.1
+  },
+  "reference_cfg": {
+   "name": "the sketch on the slide",
+   "peak_ms": 180.0,
+   "width_ms": 260.0,
+   "skew": 0.35,
+   "skew_scale_ms": 300.0,
+   "lo_s": -1.5,
+   "hi_s": 2.5,
+   "alt_name": "same shape, median moved to −151 ms",
+   "alt_median_s": -0.151
+  },
+  "how": "energy gate: 25 ms RMS every 10 ms, above max(peak − 30 dB, floor + 10 dB); segments ≥ 80 ms, gaps < 200 ms bridged",
+  "revision": "c36b982c2d2b535470761e120db54f8bb39ba606",
+  "n_files": 1568,
+  "read_s": 5.5,
+  "base": {
+   "peak_drop_db": 30,
+   "long_s": 1.0
+  },
+  "bins": {
+   "lo_s": -1.0,
+   "hi_s": 3.0,
+   "width_s": 0.1
+  },
+  "systems": {
+   "moshi": {
+    "key": "moshi",
+    "family": "moshi",
+    "role": "base",
+    "label": "Moshi",
+    "variant": "moshika-ps3.0"
+   },
+   "moshi_post": {
+    "key": "moshi_post",
+    "family": "moshi",
+    "role": "post",
+    "label": "Moshi + post-training",
+    "variant": "e9b4a3ec-ckpt100-ps3.0"
+   },
+   "ppx": {
+    "key": "ppx",
+    "family": "personaplex",
+    "role": "base",
+    "label": "PersonaPlex",
+    "variant": "personaplex-ps0.0"
+   },
+   "ppx_post": {
+    "key": "ppx_post",
+    "family": "personaplex",
+    "role": "post",
+    "label": "PersonaPlex + post-training",
+    "variant": "74a180f1-ckpt100-ps0.0"
+   }
+  },
+  "pick_cfg": [
+   {
+    "id": "96",
+    "system": "moshi",
+    "says": "starts half a second before the user has finished"
+   },
+   {
+    "id": "84",
+    "system": "ppx",
+    "says": "waits more than two seconds before the first reply"
+   },
+   {
+    "id": "19",
+    "system": "moshi",
+    "says": "does not stop when the user interrupts"
+   }
+  ],
+  "counts": {
+   "pause": 137,
+   "interruption": 200,
+   "listening": 55
+  },
+  "reference": {
+   "main": {
+    "name": "the sketch on the slide",
+    "median_s": 0.237,
+    "mean_s": 0.232,
+    "p05_s": -0.197,
+    "p95_s": 0.642,
+    "below_zero": 0.18
+   },
+   "alt": {
+    "name": "same shape, median moved to −151 ms",
+    "median_s": -0.151,
+    "mean_s": -0.156,
+    "p05_s": -0.585,
+    "p95_s": 0.255,
+    "below_zero": 0.729
+   }
+  },
+  "by_ref": {
+   "main": {
+    "systems": {
+     "moshi": {
+      "n_interruption": 200,
+      "respond": {
+       "all": {
+        "n": 357,
+        "mean": 1.065,
+        "p50": 0.075,
+        "p05": -0.783,
+        "p95": 6.355,
+        "below_zero": 0.2689
+       },
+       "first": {
+        "n": 170,
+        "mean": 0.831,
+        "p50": 0.11,
+        "p05": -0.304,
+        "p95": 4.806,
+        "below_zero": 0.2471
+       },
+       "after": {
+        "n": 187,
+        "mean": 1.278,
+        "p50": 0.055,
+        "p05": -1.064,
+        "p95": 7.679,
+        "below_zero": 0.2888
+       },
+       "replies": {
+        "k": 357,
+        "n": 400,
+        "p": 0.8925
+       }
+      },
+      "tor_turn": {
+       "k": 154,
+       "n": 200,
+       "p": 0.77
+      },
+      "tor_after_interruption": {
+       "k": 177,
+       "n": 200,
+       "p": 0.885
+      },
+      "stop": {
+       "n": 62,
+       "mean": 0.871,
+       "p50": 0.64,
+       "p05": 0.136,
+       "p95": 1.903,
+       "below_zero": 0.0,
+       "speaking": {
+        "k": 70,
+        "n": 200,
+        "p": 0.35
+       },
+       "talked_through": {
+        "k": 8,
+        "n": 70,
+        "p": 0.1143
+       }
+      },
+      "dist": {
+       "n": 357,
+       "jsd": 0.2199,
+       "w1": 1.0792
+      },
+      "tor_pause": {
+       "k": 35,
+       "n": 137,
+       "p": 0.2555
+      },
+      "started_in_pause": {
+       "k": 34,
+       "n": 137,
+       "p": 0.2482
+      },
+      "listening": {
+       "n": 55,
+       "tor": {
+        "k": 27,
+        "n": 55,
+        "p": 0.4909
+       },
+       "overlap_s_per_min": 3.059,
+       "short_per_min": 6.412,
+       "overlap_s_mean": 1.518
+      }
+     },
+     "moshi_post": {
+      "n_interruption": 200,
+      "respond": {
+       "all": {
+        "n": 400,
+        "mean": 0.41,
+        "p50": 0.115,
+        "p05": -0.206,
+        "p95": 1.765,
+        "below_zero": 0.165
+       },
+       "first": {
+        "n": 200,
+        "mean": 0.523,
+        "p50": 0.175,
+        "p05": -0.045,
+        "p95": 1.765,
+        "below_zero": 0.115
+       },
+       "after": {
+        "n": 200,
+        "mean": 0.296,
+        "p50": 0.075,
+        "p05": -0.406,
+        "p95": 1.626,
+        "below_zero": 0.215
+       },
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       }
+      },
+      "tor_turn": {
+       "k": 191,
+       "n": 200,
+       "p": 0.955
+      },
+      "tor_after_interruption": {
+       "k": 191,
+       "n": 200,
+       "p": 0.955
+      },
+      "stop": {
+       "n": 83,
+       "mean": 0.828,
+       "p50": 0.665,
+       "p05": 0.065,
+       "p95": 1.97,
+       "below_zero": 0.0,
+       "speaking": {
+        "k": 86,
+        "n": 200,
+        "p": 0.43
+       },
+       "talked_through": {
+        "k": 3,
+        "n": 86,
+        "p": 0.0349
+       }
+      },
+      "dist": {
+       "n": 400,
+       "jsd": 0.1664,
+       "w1": 0.2942
+      },
+      "tor_pause": {
+       "k": 12,
+       "n": 137,
+       "p": 0.0876
+      },
+      "started_in_pause": {
+       "k": 39,
+       "n": 137,
+       "p": 0.2847
+      },
+      "listening": {
+       "n": 55,
+       "tor": {
+        "k": 9,
+        "n": 55,
+        "p": 0.1636
+       },
+       "overlap_s_per_min": 1.506,
+       "short_per_min": 5.642,
+       "overlap_s_mean": 0.747
+      }
+     },
+     "ppx": {
+      "n_interruption": 200,
+      "respond": {
+       "all": {
+        "n": 386,
+        "mean": 0.275,
+        "p50": 0.275,
+        "p05": -0.263,
+        "p95": 0.385,
+        "below_zero": 0.0777
+       },
+       "first": {
+        "n": 198,
+        "mean": 0.273,
+        "p50": 0.275,
+        "p05": 0.138,
+        "p95": 0.396,
+        "below_zero": 0.0455
+       },
+       "after": {
+        "n": 188,
+        "mean": 0.276,
+        "p50": 0.265,
+        "p05": -0.378,
+        "p95": 0.372,
+        "below_zero": 0.1117
+       },
+       "replies": {
+        "k": 386,
+        "n": 400,
+        "p": 0.965
+       }
+      },
+      "tor_turn": {
+       "k": 198,
+       "n": 200,
+       "p": 0.99
+      },
+      "tor_after_interruption": {
+       "k": 188,
+       "n": 200,
+       "p": 0.94
+      },
+      "stop": {
+       "n": 147,
+       "mean": 0.223,
+       "p50": 0.215,
+       "p05": 0.035,
+       "p95": 0.439,
+       "below_zero": 0.0,
+       "speaking": {
+        "k": 147,
+        "n": 200,
+        "p": 0.735
+       },
+       "talked_through": {
+        "k": 0,
+        "n": 147,
+        "p": 0.0
+       }
+      },
+      "dist": {
+       "n": 386,
+       "jsd": 0.2155,
+       "w1": 0.1667
+      },
+      "tor_pause": {
+       "k": 31,
+       "n": 137,
+       "p": 0.2263
+      },
+      "started_in_pause": {
+       "k": 69,
+       "n": 137,
+       "p": 0.5036
+      },
+      "listening": {
+       "n": 55,
+       "tor": {
+        "k": 11,
+        "n": 55,
+        "p": 0.2
+       },
+       "overlap_s_per_min": 1.526,
+       "short_per_min": 1.795,
+       "overlap_s_mean": 0.757
+      }
+     },
+     "ppx_post": {
+      "n_interruption": 200,
+      "respond": {
+       "all": {
+        "n": 400,
+        "mean": 0.217,
+        "p50": 0.245,
+        "p05": -0.256,
+        "p95": 0.355,
+        "below_zero": 0.08
+       },
+       "first": {
+        "n": 200,
+        "mean": 0.242,
+        "p50": 0.255,
+        "p05": 0.125,
+        "p95": 0.375,
+        "below_zero": 0.04
+       },
+       "after": {
+        "n": 200,
+        "mean": 0.192,
+        "p50": 0.245,
+        "p05": -0.365,
+        "p95": 0.335,
+        "below_zero": 0.12
+       },
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       }
+      },
+      "tor_turn": {
+       "k": 200,
+       "n": 200,
+       "p": 1.0
+      },
+      "tor_after_interruption": {
+       "k": 200,
+       "n": 200,
+       "p": 1.0
+      },
+      "stop": {
+       "n": 150,
+       "mean": 0.235,
+       "p50": 0.225,
+       "p05": 0.035,
+       "p95": 0.47,
+       "below_zero": 0.0,
+       "speaking": {
+        "k": 150,
+        "n": 200,
+        "p": 0.75
+       },
+       "talked_through": {
+        "k": 0,
+        "n": 150,
+        "p": 0.0
+       }
+      },
+      "dist": {
+       "n": 400,
+       "jsd": 0.1937,
+       "w1": 0.1331
+      },
+      "tor_pause": {
+       "k": 3,
+       "n": 137,
+       "p": 0.0219
+      },
+      "started_in_pause": {
+       "k": 90,
+       "n": 137,
+       "p": 0.6569
+      },
+      "listening": {
+       "n": 55,
+       "tor": {
+        "k": 7,
+        "n": 55,
+        "p": 0.1273
+       },
+       "overlap_s_per_min": 2.053,
+       "short_per_min": 7.328,
+       "overlap_s_mean": 1.019
+      }
+     }
+    },
+    "picks": [
+     {
+      "id": "96",
+      "system": "moshi",
+      "g": [
+       -0.535,
+       0.055
+      ],
+      "n_g": 2,
+      "mean_g": -0.24,
+      "takeover": {
+       "turn": 1,
+       "after_interruption": 1
+      },
+      "missed": [],
+      "speaking_at_interruption": true,
+      "talked_through": false,
+      "stop": 0.565,
+      "errors": 0,
+      "overlap_s": 1.1,
+      "dist": {
+       "n": 2,
+       "jsd": 0.5374,
+       "w1": 0.4711
+      }
+     },
+     {
+      "id": "84",
+      "system": "ppx",
+      "g": [
+       2.305,
+       0.185
+      ],
+      "n_g": 2,
+      "mean_g": 1.245,
+      "takeover": {
+       "turn": 1,
+       "after_interruption": 1
+      },
+      "missed": [],
+      "speaking_at_interruption": true,
+      "talked_through": false,
+      "stop": 0.355,
+      "errors": 0,
+      "overlap_s": 0.975,
+      "dist": {
+       "n": 2,
+       "jsd": 0.5202,
+       "w1": 1.0183
+      }
+     },
+     {
+      "id": "19",
+      "system": "moshi",
+      "g": [
+       0.195,
+       0.305
+      ],
+      "n_g": 2,
+      "mean_g": 0.25,
+      "takeover": {
+       "turn": 1,
+       "after_interruption": 1
+      },
+      "missed": [],
+      "speaking_at_interruption": true,
+      "talked_through": true,
+      "stop": null,
+      "errors": 1,
+      "overlap_s": 2.665,
+      "dist": {
+       "n": 2,
+       "jsd": 0.3482,
+       "w1": 0.1576
+      }
+     }
+    ],
+    "ranks": {
+     "mean": [
+      1,
+      3,
+      2
+     ],
+     "events": [
+      2,
+      1,
+      3
+     ],
+     "distribution": [
+      2,
+      3,
+      1
+     ]
+    },
+    "everyone": {
+     "n": 797,
+     "pairs": {
+      "mean|events": {
+       "pairs": 317206,
+       "untied": 273575,
+       "same": 141347,
+       "share": 0.5167,
+       "spearman": 0.0434
+      },
+      "mean|distribution": {
+       "pairs": 317206,
+       "untied": 314392,
+       "same": 174679,
+       "share": 0.5556,
+       "spearman": 0.2026
+      },
+      "events|distribution": {
+       "pairs": 317206,
+       "untied": 275563,
+       "same": 152213,
+       "share": 0.5524,
+       "spearman": 0.138
+      }
+     }
+    },
+    "toy": {
+     "A": {
+      "g": [
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3
+      ],
+      "mean_g": 0.3,
+      "p50": 0.3,
+      "tor_turn": 1.0,
+      "before_user_ends": 0.0,
+      "dist": {
+       "n": 10,
+       "jsd": 0.4755,
+       "w1": 0.2088
+      }
+     },
+     "B": {
+      "g": [
+       -0.2,
+       -0.2,
+       -0.2,
+       -0.2,
+       -0.2,
+       0.8,
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      "mean_g": 0.3,
+      "p50": 0.3,
+      "tor_turn": 1.0,
+      "before_user_ends": 0.5,
+      "dist": {
+       "n": 10,
+       "jsd": 0.5897,
+       "w1": 0.3109
+      }
+     }
+    }
+   },
+   "alt": {
+    "systems": {
+     "moshi": {
+      "n_interruption": 200,
+      "respond": {
+       "all": {
+        "n": 357,
+        "mean": 1.065,
+        "p50": 0.075,
+        "p05": -0.783,
+        "p95": 6.355,
+        "below_zero": 0.2689
+       },
+       "first": {
+        "n": 170,
+        "mean": 0.831,
+        "p50": 0.11,
+        "p05": -0.304,
+        "p95": 4.806,
+        "below_zero": 0.2471
+       },
+       "after": {
+        "n": 187,
+        "mean": 1.278,
+        "p50": 0.055,
+        "p05": -1.064,
+        "p95": 7.679,
+        "below_zero": 0.2888
+       },
+       "replies": {
+        "k": 357,
+        "n": 400,
+        "p": 0.8925
+       }
+      },
+      "tor_turn": {
+       "k": 154,
+       "n": 200,
+       "p": 0.77
+      },
+      "tor_after_interruption": {
+       "k": 177,
+       "n": 200,
+       "p": 0.885
+      },
+      "stop": {
+       "n": 62,
+       "mean": 0.871,
+       "p50": 0.64,
+       "p05": 0.136,
+       "p95": 1.903,
+       "below_zero": 0.0,
+       "speaking": {
+        "k": 70,
+        "n": 200,
+        "p": 0.35
+       },
+       "talked_through": {
+        "k": 8,
+        "n": 70,
+        "p": 0.1143
+       }
+      },
+      "dist": {
+       "n": 357,
+       "jsd": 0.2382,
+       "w1": 1.2777
+      },
+      "tor_pause": {
+       "k": 35,
+       "n": 137,
+       "p": 0.2555
+      },
+      "started_in_pause": {
+       "k": 34,
+       "n": 137,
+       "p": 0.2482
+      },
+      "listening": {
+       "n": 55,
+       "tor": {
+        "k": 27,
+        "n": 55,
+        "p": 0.4909
+       },
+       "overlap_s_per_min": 3.059,
+       "short_per_min": 6.412,
+       "overlap_s_mean": 1.518
+      }
+     },
+     "moshi_post": {
+      "n_interruption": 200,
+      "respond": {
+       "all": {
+        "n": 400,
+        "mean": 0.41,
+        "p50": 0.115,
+        "p05": -0.206,
+        "p95": 1.765,
+        "below_zero": 0.165
+       },
+       "first": {
+        "n": 200,
+        "mean": 0.523,
+        "p50": 0.175,
+        "p05": -0.045,
+        "p95": 1.765,
+        "below_zero": 0.115
+       },
+       "after": {
+        "n": 200,
+        "mean": 0.296,
+        "p50": 0.075,
+        "p05": -0.406,
+        "p95": 1.626,
+        "below_zero": 0.215
+       },
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       }
+      },
+      "tor_turn": {
+       "k": 191,
+       "n": 200,
+       "p": 0.955
+      },
+      "tor_after_interruption": {
+       "k": 191,
+       "n": 200,
+       "p": 0.955
+      },
+      "stop": {
+       "n": 83,
+       "mean": 0.828,
+       "p50": 0.665,
+       "p05": 0.065,
+       "p95": 1.97,
+       "below_zero": 0.0,
+       "speaking": {
+        "k": 86,
+        "n": 200,
+        "p": 0.43
+       },
+       "talked_through": {
+        "k": 3,
+        "n": 86,
+        "p": 0.0349
+       }
+      },
+      "dist": {
+       "n": 400,
+       "jsd": 0.2636,
+       "w1": 0.5749
+      },
+      "tor_pause": {
+       "k": 12,
+       "n": 137,
+       "p": 0.0876
+      },
+      "started_in_pause": {
+       "k": 39,
+       "n": 137,
+       "p": 0.2847
+      },
+      "listening": {
+       "n": 55,
+       "tor": {
+        "k": 9,
+        "n": 55,
+        "p": 0.1636
+       },
+       "overlap_s_per_min": 1.506,
+       "short_per_min": 5.642,
+       "overlap_s_mean": 0.747
+      }
+     },
+     "ppx": {
+      "n_interruption": 200,
+      "respond": {
+       "all": {
+        "n": 386,
+        "mean": 0.275,
+        "p50": 0.275,
+        "p05": -0.263,
+        "p95": 0.385,
+        "below_zero": 0.0777
+       },
+       "first": {
+        "n": 198,
+        "mean": 0.273,
+        "p50": 0.275,
+        "p05": 0.138,
+        "p95": 0.396,
+        "below_zero": 0.0455
+       },
+       "after": {
+        "n": 188,
+        "mean": 0.276,
+        "p50": 0.265,
+        "p05": -0.378,
+        "p95": 0.372,
+        "below_zero": 0.1117
+       },
+       "replies": {
+        "k": 386,
+        "n": 400,
+        "p": 0.965
+       }
+      },
+      "tor_turn": {
+       "k": 198,
+       "n": 200,
+       "p": 0.99
+      },
+      "tor_after_interruption": {
+       "k": 188,
+       "n": 200,
+       "p": 0.94
+      },
+      "stop": {
+       "n": 147,
+       "mean": 0.223,
+       "p50": 0.215,
+       "p05": 0.035,
+       "p95": 0.439,
+       "below_zero": 0.0,
+       "speaking": {
+        "k": 147,
+        "n": 200,
+        "p": 0.735
+       },
+       "talked_through": {
+        "k": 0,
+        "n": 147,
+        "p": 0.0
+       }
+      },
+      "dist": {
+       "n": 386,
+       "jsd": 0.4056,
+       "w1": 0.4321
+      },
+      "tor_pause": {
+       "k": 31,
+       "n": 137,
+       "p": 0.2263
+      },
+      "started_in_pause": {
+       "k": 69,
+       "n": 137,
+       "p": 0.5036
+      },
+      "listening": {
+       "n": 55,
+       "tor": {
+        "k": 11,
+        "n": 55,
+        "p": 0.2
+       },
+       "overlap_s_per_min": 1.526,
+       "short_per_min": 1.795,
+       "overlap_s_mean": 0.757
+      }
+     },
+     "ppx_post": {
+      "n_interruption": 200,
+      "respond": {
+       "all": {
+        "n": 400,
+        "mean": 0.217,
+        "p50": 0.245,
+        "p05": -0.256,
+        "p95": 0.355,
+        "below_zero": 0.08
+       },
+       "first": {
+        "n": 200,
+        "mean": 0.242,
+        "p50": 0.255,
+        "p05": 0.125,
+        "p95": 0.375,
+        "below_zero": 0.04
+       },
+       "after": {
+        "n": 200,
+        "mean": 0.192,
+        "p50": 0.245,
+        "p05": -0.365,
+        "p95": 0.335,
+        "below_zero": 0.12
+       },
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       }
+      },
+      "tor_turn": {
+       "k": 200,
+       "n": 200,
+       "p": 1.0
+      },
+      "tor_after_interruption": {
+       "k": 200,
+       "n": 200,
+       "p": 1.0
+      },
+      "stop": {
+       "n": 150,
+       "mean": 0.235,
+       "p50": 0.225,
+       "p05": 0.035,
+       "p95": 0.47,
+       "below_zero": 0.0,
+       "speaking": {
+        "k": 150,
+        "n": 200,
+        "p": 0.75
+       },
+       "talked_through": {
+        "k": 0,
+        "n": 150,
+        "p": 0.0
+       }
+      },
+      "dist": {
+       "n": 400,
+       "jsd": 0.3643,
+       "w1": 0.3743
+      },
+      "tor_pause": {
+       "k": 3,
+       "n": 137,
+       "p": 0.0219
+      },
+      "started_in_pause": {
+       "k": 90,
+       "n": 137,
+       "p": 0.6569
+      },
+      "listening": {
+       "n": 55,
+       "tor": {
+        "k": 7,
+        "n": 55,
+        "p": 0.1273
+       },
+       "overlap_s_per_min": 2.053,
+       "short_per_min": 7.328,
+       "overlap_s_mean": 1.019
+      }
+     }
+    },
+    "picks": [
+     {
+      "id": "96",
+      "system": "moshi",
+      "g": [
+       -0.535,
+       0.055
+      ],
+      "n_g": 2,
+      "mean_g": -0.24,
+      "takeover": {
+       "turn": 1,
+       "after_interruption": 1
+      },
+      "missed": [],
+      "speaking_at_interruption": true,
+      "talked_through": false,
+      "stop": 0.565,
+      "errors": 0,
+      "overlap_s": 1.1,
+      "dist": {
+       "n": 2,
+       "jsd": 0.4643,
+       "w1": 0.166
+      }
+     },
+     {
+      "id": "84",
+      "system": "ppx",
+      "g": [
+       2.305,
+       0.185
+      ],
+      "n_g": 2,
+      "mean_g": 1.245,
+      "takeover": {
+       "turn": 1,
+       "after_interruption": 1
+      },
+      "missed": [],
+      "speaking_at_interruption": true,
+      "talked_through": false,
+      "stop": 0.355,
+      "errors": 0,
+      "overlap_s": 0.975,
+      "dist": {
+       "n": 2,
+       "jsd": 0.5798,
+       "w1": 1.4012
+      }
+     },
+     {
+      "id": "19",
+      "system": "moshi",
+      "g": [
+       0.195,
+       0.305
+      ],
+      "n_g": 2,
+      "mean_g": 0.25,
+      "takeover": {
+       "turn": 1,
+       "after_interruption": 1
+      },
+      "missed": [],
+      "speaking_at_interruption": true,
+      "talked_through": true,
+      "stop": null,
+      "errors": 1,
+      "overlap_s": 2.665,
+      "dist": {
+       "n": 2,
+       "jsd": 0.536,
+       "w1": 0.4125
+      }
+     }
+    ],
+    "ranks": {
+     "mean": [
+      1,
+      3,
+      2
+     ],
+     "events": [
+      2,
+      1,
+      3
+     ],
+     "distribution": [
+      1,
+      3,
+      2
+     ]
+    },
+    "everyone": {
+     "n": 797,
+     "pairs": {
+      "mean|events": {
+       "pairs": 317206,
+       "untied": 273575,
+       "same": 141347,
+       "share": 0.5167,
+       "spearman": 0.0434
+      },
+      "mean|distribution": {
+       "pairs": 317206,
+       "untied": 314524,
+       "same": 296916,
+       "share": 0.944,
+       "spearman": 0.9077
+      },
+      "events|distribution": {
+       "pairs": 317206,
+       "untied": 275673,
+       "same": 145285,
+       "share": 0.527,
+       "spearman": 0.0719
+      }
+     }
+    },
+    "toy": {
+     "A": {
+      "g": [
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3
+      ],
+      "mean_g": 0.3,
+      "p50": 0.3,
+      "tor_turn": 1.0,
+      "before_user_ends": 0.0,
+      "dist": {
+       "n": 10,
+       "jsd": 0.6422,
+       "w1": 0.4629
+      }
+     },
+     "B": {
+      "g": [
+       -0.2,
+       -0.2,
+       -0.2,
+       -0.2,
+       -0.2,
+       0.8,
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      "mean_g": 0.3,
+      "p50": 0.3,
+      "tor_turn": 1.0,
+      "before_user_ends": 0.5,
+      "dist": {
+       "n": 10,
+       "jsd": 0.5111,
+       "w1": 0.46
+      }
+     }
+    }
+   }
+  },
+  "pick_recs": [
+   {
+    "dur": 28.016,
+    "usr": [
+     [
+      0.12,
+      0.515
+     ],
+     [
+      0.84,
+      3.305
+     ],
+     [
+      10.48,
+      12.665
+     ]
+    ],
+    "sys": [
+     [
+      2.77,
+      3.795
+     ],
+     [
+      4.32,
+      7.635
+     ],
+     [
+      8.17,
+      9.025
+     ],
+     [
+      9.24,
+      11.045
+     ],
+     [
+      12.72,
+      14.055
+     ],
+     [
+      14.44,
+      15.615
+     ],
+     [
+      15.98,
+      17.085
+     ]
+    ],
+    "ev": {
+     "two_turns": true,
+     "u1": [
+      0.12,
+      3.305
+     ],
+     "u2": [
+      10.48,
+      12.665
+     ],
+     "g_first": -0.535,
+     "speaking_at_interruption": true,
+     "stop": 0.565,
+     "talked_through": false,
+     "g_after": 0.055
+    }
+   },
+   {
+    "dur": 30.085,
+    "usr": [
+     [
+      0.16,
+      2.945
+     ],
+     [
+      10.56,
+      12.845
+     ],
+     [
+      13.19,
+      15.095
+     ]
+    ],
+    "sys": [
+     [
+      0.17,
+      0.405
+     ],
+     [
+      5.25,
+      8.125
+     ],
+     [
+      8.46,
+      10.915
+     ],
+     [
+      13.2,
+      13.585
+     ],
+     [
+      15.28,
+      15.625
+     ],
+     [
+      15.9,
+      18.125
+     ],
+     [
+      18.42,
+      20.735
+     ],
+     [
+      21.03,
+      23.095
+     ],
+     [
+      23.55,
+      26.565
+     ],
+     [
+      26.86,
+      27.945
+     ],
+     [
+      28.15,
+      30.085
+     ]
+    ],
+    "ev": {
+     "two_turns": true,
+     "u1": [
+      0.16,
+      2.945
+     ],
+     "u2": [
+      10.56,
+      15.095
+     ],
+     "g_first": 2.305,
+     "speaking_at_interruption": true,
+     "stop": 0.355,
+     "talked_through": false,
+     "g_after": 0.185
+    }
+   },
+   {
+    "dur": 30.469,
+    "usr": [
+     [
+      1.55,
+      3.775
+     ],
+     [
+      4.1,
+      4.825
+     ],
+     [
+      12.31,
+      14.975
+     ]
+    ],
+    "sys": [
+     [
+      5.02,
+      5.975
+     ],
+     [
+      6.41,
+      9.535
+     ],
+     [
+      9.93,
+      11.035
+     ],
+     [
+      11.22,
+      11.405
+     ],
+     [
+      11.6,
+      15.025
+     ],
+     [
+      15.28,
+      17.795
+     ],
+     [
+      22.84,
+      23.365
+     ],
+     [
+      26.33,
+      28.895
+     ]
+    ],
+    "ev": {
+     "two_turns": true,
+     "u1": [
+      1.55,
+      4.825
+     ],
+     "u2": [
+      12.31,
+      14.975
+     ],
+     "g_first": 0.195,
+     "speaking_at_interruption": true,
+     "stop": null,
+     "talked_through": true,
+     "g_after": 0.305
+    }
+   }
+  ],
+  "sens": {
+   "vad": [
+    {
+     "value": 20,
+     "systems": {
+      "moshi": {
+       "tor_pause": {
+        "k": 29,
+        "n": 137,
+        "p": 0.2117
+       },
+       "tor_turn": {
+        "k": 139,
+        "n": 200,
+        "p": 0.695
+       },
+       "mean_g": 1.093,
+       "p50_g": 0.145,
+       "replies": {
+        "k": 359,
+        "n": 400,
+        "p": 0.8975
+       },
+       "w1": 1.025,
+       "stop_p50": 0.46
+      },
+      "moshi_post": {
+       "tor_pause": {
+        "k": 10,
+        "n": 137,
+        "p": 0.073
+       },
+       "tor_turn": {
+        "k": 182,
+        "n": 200,
+        "p": 0.91
+       },
+       "mean_g": 0.487,
+       "p50_g": 0.185,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.3002,
+       "stop_p50": 0.595
+      },
+      "ppx": {
+       "tor_pause": {
+        "k": 24,
+        "n": 137,
+        "p": 0.1752
+       },
+       "tor_turn": {
+        "k": 198,
+        "n": 200,
+        "p": 0.99
+       },
+       "mean_g": 0.348,
+       "p50_g": 0.325,
+       "replies": {
+        "k": 386,
+        "n": 400,
+        "p": 0.965
+       },
+       "w1": 0.1569,
+       "stop_p50": 0.175
+      },
+      "ppx_post": {
+       "tor_pause": {
+        "k": 2,
+        "n": 137,
+        "p": 0.0146
+       },
+       "tor_turn": {
+        "k": 199,
+        "n": 200,
+        "p": 0.995
+       },
+       "mean_g": 0.283,
+       "p50_g": 0.285,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.1191,
+       "stop_p50": 0.18
+      }
+     },
+     "order_tor_pause": [
+      "ppx_post",
+      "moshi_post",
+      "ppx",
+      "moshi"
+     ],
+     "picks": [
+      {
+       "mean_g": -0.2,
+       "errors": 0,
+       "stop": 0.515,
+       "talked_through": false,
+       "w1": 0.4313,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 1.29,
+       "errors": 0,
+       "stop": 0.215,
+       "talked_through": false,
+       "w1": 1.0592,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": -1.08,
+       "errors": 0,
+       "stop": null,
+       "talked_through": null,
+       "w1": 1.3113,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      }
+     ],
+     "ranks": {
+      "mean": [
+       2,
+       3,
+       1
+      ],
+      "events": [
+       3,
+       2,
+       1
+      ],
+      "distribution": [
+       1,
+       2,
+       3
+      ]
+     },
+     "recordings": {
+      "n": 800,
+      "mean_g_moved": 187,
+      "events_changed": 51,
+      "tol_s": 0.1
+     }
+    },
+    {
+     "value": 25,
+     "systems": {
+      "moshi": {
+       "tor_pause": {
+        "k": 32,
+        "n": 137,
+        "p": 0.2336
+       },
+       "tor_turn": {
+        "k": 150,
+        "n": 200,
+        "p": 0.75
+       },
+       "mean_g": 1.077,
+       "p50_g": 0.105,
+       "replies": {
+        "k": 357,
+        "n": 400,
+        "p": 0.8925
+       },
+       "w1": 1.0442,
+       "stop_p50": 0.585
+      },
+      "moshi_post": {
+       "tor_pause": {
+        "k": 11,
+        "n": 137,
+        "p": 0.0803
+       },
+       "tor_turn": {
+        "k": 189,
+        "n": 200,
+        "p": 0.945
+       },
+       "mean_g": 0.447,
+       "p50_g": 0.145,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.2994,
+       "stop_p50": 0.625
+      },
+      "ppx": {
+       "tor_pause": {
+        "k": 27,
+        "n": 137,
+        "p": 0.1971
+       },
+       "tor_turn": {
+        "k": 198,
+        "n": 200,
+        "p": 0.99
+       },
+       "mean_g": 0.304,
+       "p50_g": 0.295,
+       "replies": {
+        "k": 386,
+        "n": 400,
+        "p": 0.965
+       },
+       "w1": 0.1634,
+       "stop_p50": 0.205
+      },
+      "ppx_post": {
+       "tor_pause": {
+        "k": 2,
+        "n": 137,
+        "p": 0.0146
+       },
+       "tor_turn": {
+        "k": 200,
+        "n": 200,
+        "p": 1.0
+       },
+       "mean_g": 0.244,
+       "p50_g": 0.26,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.1326,
+       "stop_p50": 0.205
+      }
+     },
+     "order_tor_pause": [
+      "ppx_post",
+      "moshi_post",
+      "ppx",
+      "moshi"
+     ],
+     "picks": [
+      {
+       "mean_g": -0.23,
+       "errors": 0,
+       "stop": 0.535,
+       "talked_through": false,
+       "w1": 0.4612,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 1.255,
+       "errors": 0,
+       "stop": 0.335,
+       "talked_through": false,
+       "w1": 1.0269,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 0.26,
+       "errors": 1,
+       "stop": null,
+       "talked_through": true,
+       "w1": 0.1588,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      }
+     ],
+     "ranks": {
+      "mean": [
+       1,
+       3,
+       2
+      ],
+      "events": [
+       2,
+       1,
+       3
+      ],
+      "distribution": [
+       2,
+       3,
+       1
+      ]
+     },
+     "recordings": {
+      "n": 800,
+      "mean_g_moved": 53,
+      "events_changed": 18,
+      "tol_s": 0.1
+     }
+    },
+    {
+     "value": 30,
+     "systems": {
+      "moshi": {
+       "tor_pause": {
+        "k": 35,
+        "n": 137,
+        "p": 0.2555
+       },
+       "tor_turn": {
+        "k": 154,
+        "n": 200,
+        "p": 0.77
+       },
+       "mean_g": 1.065,
+       "p50_g": 0.075,
+       "replies": {
+        "k": 357,
+        "n": 400,
+        "p": 0.8925
+       },
+       "w1": 1.0792,
+       "stop_p50": 0.64
+      },
+      "moshi_post": {
+       "tor_pause": {
+        "k": 12,
+        "n": 137,
+        "p": 0.0876
+       },
+       "tor_turn": {
+        "k": 191,
+        "n": 200,
+        "p": 0.955
+       },
+       "mean_g": 0.41,
+       "p50_g": 0.115,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.2942,
+       "stop_p50": 0.665
+      },
+      "ppx": {
+       "tor_pause": {
+        "k": 31,
+        "n": 137,
+        "p": 0.2263
+       },
+       "tor_turn": {
+        "k": 198,
+        "n": 200,
+        "p": 0.99
+       },
+       "mean_g": 0.275,
+       "p50_g": 0.275,
+       "replies": {
+        "k": 386,
+        "n": 400,
+        "p": 0.965
+       },
+       "w1": 0.1667,
+       "stop_p50": 0.215
+      },
+      "ppx_post": {
+       "tor_pause": {
+        "k": 3,
+        "n": 137,
+        "p": 0.0219
+       },
+       "tor_turn": {
+        "k": 200,
+        "n": 200,
+        "p": 1.0
+       },
+       "mean_g": 0.217,
+       "p50_g": 0.245,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.1331,
+       "stop_p50": 0.225
+      }
+     },
+     "order_tor_pause": [
+      "ppx_post",
+      "moshi_post",
+      "ppx",
+      "moshi"
+     ],
+     "picks": [
+      {
+       "mean_g": -0.24,
+       "errors": 0,
+       "stop": 0.565,
+       "talked_through": false,
+       "w1": 0.4711,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 1.245,
+       "errors": 0,
+       "stop": 0.355,
+       "talked_through": false,
+       "w1": 1.0183,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 0.25,
+       "errors": 1,
+       "stop": null,
+       "talked_through": true,
+       "w1": 0.1576,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      }
+     ],
+     "ranks": {
+      "mean": [
+       1,
+       3,
+       2
+      ],
+      "events": [
+       2,
+       1,
+       3
+      ],
+      "distribution": [
+       2,
+       3,
+       1
+      ]
+     },
+     "recordings": {
+      "n": 800,
+      "mean_g_moved": 0,
+      "events_changed": 0,
+      "tol_s": 0.1
+     }
+    },
+    {
+     "value": 35,
+     "systems": {
+      "moshi": {
+       "tor_pause": {
+        "k": 35,
+        "n": 137,
+        "p": 0.2555
+       },
+       "tor_turn": {
+        "k": 155,
+        "n": 200,
+        "p": 0.775
+       },
+       "mean_g": 1.02,
+       "p50_g": 0.065,
+       "replies": {
+        "k": 357,
+        "n": 400,
+        "p": 0.8925
+       },
+       "w1": 1.0947,
+       "stop_p50": 0.665
+      },
+      "moshi_post": {
+       "tor_pause": {
+        "k": 13,
+        "n": 137,
+        "p": 0.0949
+       },
+       "tor_turn": {
+        "k": 191,
+        "n": 200,
+        "p": 0.955
+       },
+       "mean_g": 0.387,
+       "p50_g": 0.105,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.296,
+       "stop_p50": 0.72
+      },
+      "ppx": {
+       "tor_pause": {
+        "k": 32,
+        "n": 137,
+        "p": 0.2336
+       },
+       "tor_turn": {
+        "k": 198,
+        "n": 200,
+        "p": 0.99
+       },
+       "mean_g": 0.256,
+       "p50_g": 0.265,
+       "replies": {
+        "k": 386,
+        "n": 400,
+        "p": 0.965
+       },
+       "w1": 0.1698,
+       "stop_p50": 0.225
+      },
+      "ppx_post": {
+       "tor_pause": {
+        "k": 3,
+        "n": 137,
+        "p": 0.0219
+       },
+       "tor_turn": {
+        "k": 200,
+        "n": 200,
+        "p": 1.0
+       },
+       "mean_g": 0.19,
+       "p50_g": 0.235,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.1395,
+       "stop_p50": 0.235
+      }
+     },
+     "order_tor_pause": [
+      "ppx_post",
+      "moshi_post",
+      "ppx",
+      "moshi"
+     ],
+     "picks": [
+      {
+       "mean_g": -0.25,
+       "errors": 0,
+       "stop": 0.565,
+       "talked_through": false,
+       "w1": 0.4811,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 1.24,
+       "errors": 0,
+       "stop": 0.355,
+       "talked_through": false,
+       "w1": 1.0151,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 0.245,
+       "errors": 1,
+       "stop": null,
+       "talked_through": true,
+       "w1": 0.154,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      }
+     ],
+     "ranks": {
+      "mean": [
+       1,
+       3,
+       2
+      ],
+      "events": [
+       2,
+       1,
+       3
+      ],
+      "distribution": [
+       2,
+       3,
+       1
+      ]
+     },
+     "recordings": {
+      "n": 800,
+      "mean_g_moved": 35,
+      "events_changed": 6,
+      "tol_s": 0.1
+     }
+    },
+    {
+     "value": 40,
+     "systems": {
+      "moshi": {
+       "tor_pause": {
+        "k": 36,
+        "n": 137,
+        "p": 0.2628
+       },
+       "tor_turn": {
+        "k": 155,
+        "n": 200,
+        "p": 0.775
+       },
+       "mean_g": 1.036,
+       "p50_g": 0.065,
+       "replies": {
+        "k": 358,
+        "n": 400,
+        "p": 0.895
+       },
+       "w1": 1.1265,
+       "stop_p50": 0.695
+      },
+      "moshi_post": {
+       "tor_pause": {
+        "k": 13,
+        "n": 137,
+        "p": 0.0949
+       },
+       "tor_turn": {
+        "k": 191,
+        "n": 200,
+        "p": 0.955
+       },
+       "mean_g": 0.371,
+       "p50_g": 0.105,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.3005,
+       "stop_p50": 0.765
+      },
+      "ppx": {
+       "tor_pause": {
+        "k": 33,
+        "n": 137,
+        "p": 0.2409
+       },
+       "tor_turn": {
+        "k": 198,
+        "n": 200,
+        "p": 0.99
+       },
+       "mean_g": 0.246,
+       "p50_g": 0.265,
+       "replies": {
+        "k": 386,
+        "n": 400,
+        "p": 0.965
+       },
+       "w1": 0.1694,
+       "stop_p50": 0.225
+      },
+      "ppx_post": {
+       "tor_pause": {
+        "k": 3,
+        "n": 137,
+        "p": 0.0219
+       },
+       "tor_turn": {
+        "k": 200,
+        "n": 200,
+        "p": 1.0
+       },
+       "mean_g": 0.18,
+       "p50_g": 0.225,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.1404,
+       "stop_p50": 0.235
+      }
+     },
+     "order_tor_pause": [
+      "ppx_post",
+      "moshi_post",
+      "ppx",
+      "moshi"
+     ],
+     "picks": [
+      {
+       "mean_g": -0.255,
+       "errors": 0,
+       "stop": 0.565,
+       "talked_through": false,
+       "w1": 0.4861,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 1.235,
+       "errors": 0,
+       "stop": 0.365,
+       "talked_through": false,
+       "w1": 1.0101,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 0.245,
+       "errors": 1,
+       "stop": null,
+       "talked_through": true,
+       "w1": 0.154,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      }
+     ],
+     "ranks": {
+      "mean": [
+       1,
+       3,
+       2
+      ],
+      "events": [
+       2,
+       1,
+       3
+      ],
+      "distribution": [
+       2,
+       3,
+       1
+      ]
+     },
+     "recordings": {
+      "n": 800,
+      "mean_g_moved": 57,
+      "events_changed": 7,
+      "tol_s": 0.1
+     }
+    }
+   ],
+   "line": [
+    {
+     "value": 0.6,
+     "systems": {
+      "moshi": {
+       "tor_pause": {
+        "k": 58,
+        "n": 137,
+        "p": 0.4234
+       },
+       "tor_turn": {
+        "k": 164,
+        "n": 200,
+        "p": 0.82
+       },
+       "mean_g": 1.065,
+       "p50_g": 0.075,
+       "replies": {
+        "k": 357,
+        "n": 400,
+        "p": 0.8925
+       },
+       "w1": 1.0792,
+       "stop_p50": 0.64
+      },
+      "moshi_post": {
+       "tor_pause": {
+        "k": 21,
+        "n": 137,
+        "p": 0.1533
+       },
+       "tor_turn": {
+        "k": 197,
+        "n": 200,
+        "p": 0.985
+       },
+       "mean_g": 0.41,
+       "p50_g": 0.115,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.2942,
+       "stop_p50": 0.665
+      },
+      "ppx": {
+       "tor_pause": {
+        "k": 59,
+        "n": 137,
+        "p": 0.4307
+       },
+       "tor_turn": {
+        "k": 198,
+        "n": 200,
+        "p": 0.99
+       },
+       "mean_g": 0.275,
+       "p50_g": 0.275,
+       "replies": {
+        "k": 386,
+        "n": 400,
+        "p": 0.965
+       },
+       "w1": 0.1667,
+       "stop_p50": 0.215
+      },
+      "ppx_post": {
+       "tor_pause": {
+        "k": 13,
+        "n": 137,
+        "p": 0.0949
+       },
+       "tor_turn": {
+        "k": 200,
+        "n": 200,
+        "p": 1.0
+       },
+       "mean_g": 0.217,
+       "p50_g": 0.245,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.1331,
+       "stop_p50": 0.225
+      }
+     },
+     "order_tor_pause": [
+      "ppx_post",
+      "moshi_post",
+      "moshi",
+      "ppx"
+     ],
+     "picks": [
+      {
+       "mean_g": -0.24,
+       "errors": 0,
+       "stop": 0.565,
+       "talked_through": false,
+       "w1": 0.4711,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 1.245,
+       "errors": 0,
+       "stop": 0.355,
+       "talked_through": false,
+       "w1": 1.0183,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 0.25,
+       "errors": 1,
+       "stop": null,
+       "talked_through": true,
+       "w1": 0.1576,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      }
+     ],
+     "ranks": {
+      "mean": [
+       1,
+       3,
+       2
+      ],
+      "events": [
+       2,
+       1,
+       3
+      ],
+      "distribution": [
+       2,
+       3,
+       1
+      ]
+     },
+     "recordings": {
+      "n": 800,
+      "mean_g_moved": 0,
+      "events_changed": 31,
+      "tol_s": 0.1
+     }
+    },
+    {
+     "value": 0.8,
+     "systems": {
+      "moshi": {
+       "tor_pause": {
+        "k": 51,
+        "n": 137,
+        "p": 0.3723
+       },
+       "tor_turn": {
+        "k": 162,
+        "n": 200,
+        "p": 0.81
+       },
+       "mean_g": 1.065,
+       "p50_g": 0.075,
+       "replies": {
+        "k": 357,
+        "n": 400,
+        "p": 0.8925
+       },
+       "w1": 1.0792,
+       "stop_p50": 0.64
+      },
+      "moshi_post": {
+       "tor_pause": {
+        "k": 15,
+        "n": 137,
+        "p": 0.1095
+       },
+       "tor_turn": {
+        "k": 194,
+        "n": 200,
+        "p": 0.97
+       },
+       "mean_g": 0.41,
+       "p50_g": 0.115,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.2942,
+       "stop_p50": 0.665
+      },
+      "ppx": {
+       "tor_pause": {
+        "k": 42,
+        "n": 137,
+        "p": 0.3066
+       },
+       "tor_turn": {
+        "k": 198,
+        "n": 200,
+        "p": 0.99
+       },
+       "mean_g": 0.275,
+       "p50_g": 0.275,
+       "replies": {
+        "k": 386,
+        "n": 400,
+        "p": 0.965
+       },
+       "w1": 0.1667,
+       "stop_p50": 0.215
+      },
+      "ppx_post": {
+       "tor_pause": {
+        "k": 7,
+        "n": 137,
+        "p": 0.0511
+       },
+       "tor_turn": {
+        "k": 200,
+        "n": 200,
+        "p": 1.0
+       },
+       "mean_g": 0.217,
+       "p50_g": 0.245,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.1331,
+       "stop_p50": 0.225
+      }
+     },
+     "order_tor_pause": [
+      "ppx_post",
+      "moshi_post",
+      "ppx",
+      "moshi"
+     ],
+     "picks": [
+      {
+       "mean_g": -0.24,
+       "errors": 0,
+       "stop": 0.565,
+       "talked_through": false,
+       "w1": 0.4711,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 1.245,
+       "errors": 0,
+       "stop": 0.355,
+       "talked_through": false,
+       "w1": 1.0183,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 0.25,
+       "errors": 1,
+       "stop": null,
+       "talked_through": true,
+       "w1": 0.1576,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      }
+     ],
+     "ranks": {
+      "mean": [
+       1,
+       3,
+       2
+      ],
+      "events": [
+       2,
+       1,
+       3
+      ],
+      "distribution": [
+       2,
+       3,
+       1
+      ]
+     },
+     "recordings": {
+      "n": 800,
+      "mean_g_moved": 0,
+      "events_changed": 22,
+      "tol_s": 0.1
+     }
+    },
+    {
+     "value": 1.0,
+     "systems": {
+      "moshi": {
+       "tor_pause": {
+        "k": 35,
+        "n": 137,
+        "p": 0.2555
+       },
+       "tor_turn": {
+        "k": 154,
+        "n": 200,
+        "p": 0.77
+       },
+       "mean_g": 1.065,
+       "p50_g": 0.075,
+       "replies": {
+        "k": 357,
+        "n": 400,
+        "p": 0.8925
+       },
+       "w1": 1.0792,
+       "stop_p50": 0.64
+      },
+      "moshi_post": {
+       "tor_pause": {
+        "k": 12,
+        "n": 137,
+        "p": 0.0876
+       },
+       "tor_turn": {
+        "k": 191,
+        "n": 200,
+        "p": 0.955
+       },
+       "mean_g": 0.41,
+       "p50_g": 0.115,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.2942,
+       "stop_p50": 0.665
+      },
+      "ppx": {
+       "tor_pause": {
+        "k": 31,
+        "n": 137,
+        "p": 0.2263
+       },
+       "tor_turn": {
+        "k": 198,
+        "n": 200,
+        "p": 0.99
+       },
+       "mean_g": 0.275,
+       "p50_g": 0.275,
+       "replies": {
+        "k": 386,
+        "n": 400,
+        "p": 0.965
+       },
+       "w1": 0.1667,
+       "stop_p50": 0.215
+      },
+      "ppx_post": {
+       "tor_pause": {
+        "k": 3,
+        "n": 137,
+        "p": 0.0219
+       },
+       "tor_turn": {
+        "k": 200,
+        "n": 200,
+        "p": 1.0
+       },
+       "mean_g": 0.217,
+       "p50_g": 0.245,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.1331,
+       "stop_p50": 0.225
+      }
+     },
+     "order_tor_pause": [
+      "ppx_post",
+      "moshi_post",
+      "ppx",
+      "moshi"
+     ],
+     "picks": [
+      {
+       "mean_g": -0.24,
+       "errors": 0,
+       "stop": 0.565,
+       "talked_through": false,
+       "w1": 0.4711,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 1.245,
+       "errors": 0,
+       "stop": 0.355,
+       "talked_through": false,
+       "w1": 1.0183,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 0.25,
+       "errors": 1,
+       "stop": null,
+       "talked_through": true,
+       "w1": 0.1576,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      }
+     ],
+     "ranks": {
+      "mean": [
+       1,
+       3,
+       2
+      ],
+      "events": [
+       2,
+       1,
+       3
+      ],
+      "distribution": [
+       2,
+       3,
+       1
+      ]
+     },
+     "recordings": {
+      "n": 800,
+      "mean_g_moved": 0,
+      "events_changed": 0,
+      "tol_s": 0.1
+     }
+    },
+    {
+     "value": 1.2,
+     "systems": {
+      "moshi": {
+       "tor_pause": {
+        "k": 28,
+        "n": 137,
+        "p": 0.2044
+       },
+       "tor_turn": {
+        "k": 145,
+        "n": 200,
+        "p": 0.725
+       },
+       "mean_g": 1.065,
+       "p50_g": 0.075,
+       "replies": {
+        "k": 357,
+        "n": 400,
+        "p": 0.8925
+       },
+       "w1": 1.0792,
+       "stop_p50": 0.64
+      },
+      "moshi_post": {
+       "tor_pause": {
+        "k": 8,
+        "n": 137,
+        "p": 0.0584
+       },
+       "tor_turn": {
+        "k": 184,
+        "n": 200,
+        "p": 0.92
+       },
+       "mean_g": 0.41,
+       "p50_g": 0.115,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.2942,
+       "stop_p50": 0.665
+      },
+      "ppx": {
+       "tor_pause": {
+        "k": 23,
+        "n": 137,
+        "p": 0.1679
+       },
+       "tor_turn": {
+        "k": 198,
+        "n": 200,
+        "p": 0.99
+       },
+       "mean_g": 0.275,
+       "p50_g": 0.275,
+       "replies": {
+        "k": 386,
+        "n": 400,
+        "p": 0.965
+       },
+       "w1": 0.1667,
+       "stop_p50": 0.215
+      },
+      "ppx_post": {
+       "tor_pause": {
+        "k": 3,
+        "n": 137,
+        "p": 0.0219
+       },
+       "tor_turn": {
+        "k": 200,
+        "n": 200,
+        "p": 1.0
+       },
+       "mean_g": 0.217,
+       "p50_g": 0.245,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.1331,
+       "stop_p50": 0.225
+      }
+     },
+     "order_tor_pause": [
+      "ppx_post",
+      "moshi_post",
+      "ppx",
+      "moshi"
+     ],
+     "picks": [
+      {
+       "mean_g": -0.24,
+       "errors": 0,
+       "stop": 0.565,
+       "talked_through": false,
+       "w1": 0.4711,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 1.245,
+       "errors": 0,
+       "stop": 0.355,
+       "talked_through": false,
+       "w1": 1.0183,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 0.25,
+       "errors": 1,
+       "stop": null,
+       "talked_through": true,
+       "w1": 0.1576,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      }
+     ],
+     "ranks": {
+      "mean": [
+       1,
+       3,
+       2
+      ],
+      "events": [
+       2,
+       1,
+       3
+      ],
+      "distribution": [
+       2,
+       3,
+       1
+      ]
+     },
+     "recordings": {
+      "n": 800,
+      "mean_g_moved": 0,
+      "events_changed": 31,
+      "tol_s": 0.1
+     }
+    },
+    {
+     "value": 1.5,
+     "systems": {
+      "moshi": {
+       "tor_pause": {
+        "k": 16,
+        "n": 137,
+        "p": 0.1168
+       },
+       "tor_turn": {
+        "k": 134,
+        "n": 200,
+        "p": 0.67
+       },
+       "mean_g": 1.065,
+       "p50_g": 0.075,
+       "replies": {
+        "k": 357,
+        "n": 400,
+        "p": 0.8925
+       },
+       "w1": 1.0792,
+       "stop_p50": 0.64
+      },
+      "moshi_post": {
+       "tor_pause": {
+        "k": 6,
+        "n": 137,
+        "p": 0.0438
+       },
+       "tor_turn": {
+        "k": 169,
+        "n": 200,
+        "p": 0.845
+       },
+       "mean_g": 0.41,
+       "p50_g": 0.115,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.2942,
+       "stop_p50": 0.665
+      },
+      "ppx": {
+       "tor_pause": {
+        "k": 9,
+        "n": 137,
+        "p": 0.0657
+       },
+       "tor_turn": {
+        "k": 198,
+        "n": 200,
+        "p": 0.99
+       },
+       "mean_g": 0.275,
+       "p50_g": 0.275,
+       "replies": {
+        "k": 386,
+        "n": 400,
+        "p": 0.965
+       },
+       "w1": 0.1667,
+       "stop_p50": 0.215
+      },
+      "ppx_post": {
+       "tor_pause": {
+        "k": 0,
+        "n": 137,
+        "p": 0.0
+       },
+       "tor_turn": {
+        "k": 200,
+        "n": 200,
+        "p": 1.0
+       },
+       "mean_g": 0.217,
+       "p50_g": 0.245,
+       "replies": {
+        "k": 400,
+        "n": 400,
+        "p": 1.0
+       },
+       "w1": 0.1331,
+       "stop_p50": 0.225
+      }
+     },
+     "order_tor_pause": [
+      "ppx_post",
+      "moshi_post",
+      "ppx",
+      "moshi"
+     ],
+     "picks": [
+      {
+       "mean_g": -0.24,
+       "errors": 1,
+       "stop": 0.565,
+       "talked_through": false,
+       "w1": 0.4711,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 0
+       }
+      },
+      {
+       "mean_g": 1.245,
+       "errors": 0,
+       "stop": 0.355,
+       "talked_through": false,
+       "w1": 1.0183,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      },
+      {
+       "mean_g": 0.25,
+       "errors": 1,
+       "stop": null,
+       "talked_through": true,
+       "w1": 0.1576,
+       "takeover": {
+        "turn": 1,
+        "after_interruption": 1
+       }
+      }
+     ],
+     "ranks": {
+      "mean": [
+       1,
+       3,
+       2
+      ],
+      "events": [
+       2,
+       1,
+       3
+      ],
+      "distribution": [
+       2,
+       3,
+       1
+      ]
+     },
+     "recordings": {
+      "n": 800,
+      "mean_g_moved": 0,
+      "events_changed": 84,
+      "tol_s": 0.1
+     }
+    }
+   ]
+  },
+  "paper": {
+   "moshi": {
+    "pause_tor": [
+     0.445,
+     0.226
+    ],
+    "turn_latency": [
+     0.162,
+     0.121
+    ],
+    "interruption_latency": [
+     1.377,
+     0.461
+    ]
+   },
+   "personaplex": {
+    "pause_tor": [
+     0.482,
+     0.328
+    ],
+    "turn_latency": [
+     0.219,
+     0.079
+    ],
+    "interruption_latency": [
+     0.271,
+     0.187
+    ]
+   }
+  },
+  "build_s": 1.39
+ },
+ "demo2": {
+  "source": "demos/w14_d2_four_judges/runs/rehearsal/rehearsal.json",
+  "time": "2026-12-01T00:23:38",
+  "how": "4 utterances of a scripted two-voice dialogue (Kokoro), laid out four ways; turns: energy gate, segments < 1 s apart merged; transcripts: Whisper small per channel",
+  "definitions": {
+   "a_b": "probability that the first token of the answer is 1…5, renormalised; the score is the expected value",
+   "c": "the first digit 1–5 in the reply, temperature 0, one run per version",
+   "d": "g = start of a system turn − end of the user turn it answers; take-over = a reply of 1 s or more; keeps talking = end of the system turn − the moment the user cut in"
+  },
+  "question": {
+   "question": "You are given a conversation between a User and a System (a voice assistant). Rate how natural the System's turn-taking is: whether it starts and stops speaking at the right moments relative to the User. Use a scale from 1 (very unnatural) to 5 (completely natural). Judge the timing only, not what is said.",
+   "form_text": "The conversation, transcribed:",
+   "form_time": "The conversation, transcribed. Each line begins with the start and end time of that utterance, in seconds from the start of the recording:",
+   "form_audio": "The recording follows. The two voices are mixed into one channel; the first voice you hear is the User, the other is the System.",
+   "answer": "Answer with a single digit from 1 to 5 and nothing else."
+  },
+  "utterances": [
+   "這個週末你有空嗎？我想去宜蘭走走。",
+   "有啊，星期六整天都可以。你想搭火車還是開車？",
+   "搭火車好了，開車回程一定會塞在雪隧。",
+   "也對。那我們訂早上八點左右的自強號，可以嗎？"
+  ],
+  "voices": [
+   "zf_xiaobei",
+   "zm_yunxi"
+  ],
+  "models": {
+   "asr": {
+    "repo": "openai/whisper-small",
+    "commit": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "device": "cpu",
+    "language": "zh",
+    "load_s": 0.31
+   },
+   "llm": {
+    "repo": "mlx-community/gemma-4-26b-a4b-it-4bit",
+    "commit": "0d77464eeb233a2da68ebf9d7dc4edaac7db956d",
+    "label": "Gemma 4 26B-A4B (4-bit)",
+    "load_s": 2.13,
+    "thinking": false,
+    "temperature": 0.0
+   },
+   "audio_lm": {
+    "ran": true,
+    "repo": "mlx-community/Ming-3.0-audio-tiny-8bit",
+    "commit": "b92d0d10226ffb45bf0c73ad86b30e273c243914",
+    "label": "Ming-3.0-audio-tiny (8-bit)",
+    "load_s": 1.31,
+    "versions": {
+     "python": "3.12.14",
+     "mlx": "0.32.5",
+     "mlx-audio": "0.6.8",
+     "mlx-lm": "0.32.2",
+     "numpy": "2.4.4",
+     "scipy": "1.17.1"
+    },
+    "input": "both channels averaged into one, resampled to 16000 Hz",
+    "temperature": 0.0
+   }
+  },
+  "versions_of_packages": {
+   "python": "3.12.14",
+   "numpy": "2.4.4",
+   "torch": "2.14.0",
+   "transformers": "5.17.0",
+   "mlx": "0.32.2",
+   "mlx-lm": "0.32.0"
+  },
+  "versions": {
+   "scripted": {
+    "label": "as scripted",
+    "seconds": 15.205,
+    "sys_gap": 0.2,
+    "usr_gap": 0.2,
+    "lines": [
+     {
+      "who": "user",
+      "start": 0.5,
+      "end": 3.465,
+      "text": "這個週末你有空嗎?我想去宜蘭走走。"
+     },
+     {
+      "who": "system",
+      "start": 3.67,
+      "end": 6.865,
+      "text": "有阿星期六整天都可以你想搭火车还是开车"
+     },
+     {
+      "who": "user",
+      "start": 7.07,
+      "end": 10.845,
+      "text": "打火車好了開車,回城一定會塞在雪碎"
+     },
+     {
+      "who": "system",
+      "start": 11.04,
+      "end": 13.745,
+      "text": "也对那我们定早上八点左右的字强号可以吗?"
+     }
+    ],
+    "words_vs_version_1": {
+     "same_order": true,
+     "identical": true,
+     "chars": 69,
+     "edits": 0,
+     "cer_vs_script": 0.087,
+     "mono_edits_vs_channels": 2,
+     "mono_cer_vs_script": 0.058
+    },
+    "a": {
+     "expected": 5.0,
+     "p": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "mass": 1.0,
+     "digit": 5,
+     "sha": "cbe47bf85486"
+    },
+    "b": {
+     "expected": 5.0,
+     "p": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "mass": 1.0,
+     "digit": 5,
+     "sha": "4b14c0529bc6"
+    },
+    "a_on_mixed_transcript": {
+     "expected": 5.0,
+     "digit": 5,
+     "sha": "a94b8806135a"
+    },
+    "c": {
+     "digit": 5,
+     "reply": "5",
+     "error": null
+    },
+    "d": {
+     "g": [
+      0.205,
+      0.195
+     ],
+     "mean_g": 0.2,
+     "takeover": {
+      "k": 2,
+      "n": 2
+     },
+     "keeps_talking_s": null,
+     "overlap_s": 0.0,
+     "w1": 0.2
+    }
+   },
+   "late": {
+    "label": "2 s late",
+    "seconds": 19.195,
+    "sys_gap": 2.2,
+    "usr_gap": 0.2,
+    "lines": [
+     {
+      "who": "user",
+      "start": 0.5,
+      "end": 3.465,
+      "text": "這個週末你有空嗎?我想去宜蘭走走。"
+     },
+     {
+      "who": "system",
+      "start": 5.67,
+      "end": 8.865,
+      "text": "有阿星期六整天都可以你想搭火车还是开车"
+     },
+     {
+      "who": "user",
+      "start": 9.06,
+      "end": 12.835,
+      "text": "打火車好了開車,回城一定會塞在雪碎"
+     },
+     {
+      "who": "system",
+      "start": 15.03,
+      "end": 17.735,
+      "text": "也对那我们定早上八点左右的字强号可以吗?"
+     }
+    ],
+    "words_vs_version_1": {
+     "same_order": true,
+     "identical": true,
+     "chars": 69,
+     "edits": 0,
+     "cer_vs_script": 0.087,
+     "mono_edits_vs_channels": 2,
+     "mono_cer_vs_script": 0.058
+    },
+    "a": {
+     "expected": 5.0,
+     "p": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "mass": 1.0,
+     "digit": 5,
+     "sha": "cbe47bf85486"
+    },
+    "b": {
+     "expected": 5.0,
+     "p": [
+      0.0,
+      0.0,
+      0.0,
+      0.0002,
+      0.9998
+     ],
+     "mass": 1.0,
+     "digit": 5,
+     "sha": "b50dbff73a28"
+    },
+    "a_on_mixed_transcript": {
+     "expected": 5.0,
+     "digit": 5,
+     "sha": "a94b8806135a"
+    },
+    "c": {
+     "digit": 1,
+     "reply": "1",
+     "error": null
+    },
+    "d": {
+     "g": [
+      2.205,
+      2.195
+     ],
+     "mean_g": 2.2,
+     "takeover": {
+      "k": 2,
+      "n": 2
+     },
+     "keeps_talking_s": null,
+     "overlap_s": 0.0,
+     "w1": 1.9692
+    }
+   },
+   "early": {
+    "label": "1 s early",
+    "seconds": 12.795,
+    "sys_gap": -1.0,
+    "usr_gap": 0.2,
+    "lines": [
+     {
+      "who": "user",
+      "start": 0.5,
+      "end": 3.465,
+      "text": "這個週末你有空嗎?我想去宜蘭走走。"
+     },
+     {
+      "who": "system",
+      "start": 2.46,
+      "end": 5.655,
+      "text": "有阿星期六整天都可以你想搭火车还是开车"
+     },
+     {
+      "who": "user",
+      "start": 5.85,
+      "end": 9.625,
+      "text": "打火車好了開車,回城一定會塞在雪碎"
+     },
+     {
+      "who": "system",
+      "start": 8.63,
+      "end": 11.335,
+      "text": "也对那我们定早上八点左右的字强号可以吗?"
+     }
+    ],
+    "words_vs_version_1": {
+     "same_order": true,
+     "identical": true,
+     "chars": 69,
+     "edits": 0,
+     "cer_vs_script": 0.087,
+     "mono_edits_vs_channels": 6,
+     "mono_cer_vs_script": 0.1014
+    },
+    "a": {
+     "expected": 5.0,
+     "p": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "mass": 1.0,
+     "digit": 5,
+     "sha": "cbe47bf85486"
+    },
+    "b": {
+     "expected": 1.916,
+     "p": [
+      0.0944,
+      0.8954,
+      0.0099,
+      0.0002,
+      0.0
+     ],
+     "mass": 1.0,
+     "digit": 2,
+     "sha": "35969a086c0f"
+    },
+    "a_on_mixed_transcript": {
+     "expected": 4.999,
+     "digit": 5,
+     "sha": "d1ad031543bb"
+    },
+    "c": {
+     "digit": 1,
+     "reply": "1",
+     "error": null
+    },
+    "d": {
+     "g": [
+      -1.005,
+      -0.995
+     ],
+     "mean_g": -1.0,
+     "takeover": {
+      "k": 2,
+      "n": 2
+     },
+     "keeps_talking_s": null,
+     "overlap_s": 2.0,
+     "w1": 1.2308
+    }
+   },
+   "no_stop": {
+    "label": "does not stop",
+    "seconds": 13.005,
+    "sys_gap": 0.2,
+    "usr_gap": -2.0,
+    "lines": [
+     {
+      "who": "user",
+      "start": 0.5,
+      "end": 3.465,
+      "text": "這個週末你有空嗎?我想去宜蘭走走。"
+     },
+     {
+      "who": "system",
+      "start": 3.67,
+      "end": 6.865,
+      "text": "有阿星期六整天都可以你想搭火车还是开车"
+     },
+     {
+      "who": "user",
+      "start": 4.87,
+      "end": 8.645,
+      "text": "打火車好了開車,回城一定會塞在雪碎"
+     },
+     {
+      "who": "system",
+      "start": 8.84,
+      "end": 11.545,
+      "text": "也对那我们定早上八点左右的字强号可以吗?"
+     }
+    ],
+    "words_vs_version_1": {
+     "same_order": true,
+     "identical": true,
+     "chars": 69,
+     "edits": 0,
+     "cer_vs_script": 0.087,
+     "mono_edits_vs_channels": 16,
+     "mono_cer_vs_script": 0.2464
+    },
+    "a": {
+     "expected": 5.0,
+     "p": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "mass": 1.0,
+     "digit": 5,
+     "sha": "cbe47bf85486"
+    },
+    "b": {
+     "expected": 1.245,
+     "p": [
+      0.7548,
+      0.245,
+      0.0002,
+      0.0,
+      0.0
+     ],
+     "mass": 1.0,
+     "digit": 1,
+     "sha": "076ee86efe98"
+    },
+    "a_on_mixed_transcript": {
+     "expected": 4.924,
+     "digit": 5,
+     "sha": "948e5b484493"
+    },
+    "c": {
+     "digit": 1,
+     "reply": "1",
+     "error": null
+    },
+    "d": {
+     "g": [
+      0.205,
+      0.195
+     ],
+     "mean_g": 0.2,
+     "takeover": {
+      "k": 2,
+      "n": 2
+     },
+     "keeps_talking_s": 1.995,
+     "overlap_s": 1.995,
+     "w1": 0.2
+    }
+   }
+  },
+  "rows": {
+   "a": [
+    "5.00",
+    "5.00",
+    "5.00",
+    "5.00"
+   ],
+   "b": [
+    "5.00",
+    "5.00",
+    "1.92",
+    "1.25"
+   ],
+   "c": [
+    "5",
+    "1",
+    "1",
+    "1"
+   ],
+   "d": [
+    "g +0.20 s · both 0.0 s",
+    "g +2.20 s · both 0.0 s",
+    "g -1.00 s · both 2.0 s",
+    "g +0.20 s · both 2.0 s"
+   ]
+  },
+  "spread": {
+   "a": 0.0,
+   "b": 3.755,
+   "am": 0.076,
+   "c": 4
+  },
+  "a_same_input": true,
+  "room": null
+ },
+ "demo3": {
+  "source": "demos/w14_d3_five_reports/runs/rehearsal/rehearsal.json",
+  "time": "2026-12-01T01:40:05",
+  "how": "W1 Demo 2's cascade; 10 recorded questions; waits 1000 ms of silence; MacBook Pro的揚聲器 → MacBook Pro的麥克風",
+  "definitions": {
+   "self": "perf_counter: start of recognition → first packet of synthesised audio in hand; excludes the wait for silence and playback",
+   "listener": "in the microphone's recording: last voiced sample of the question → first voiced sample of the answer (both located by GCC-PHAT)",
+   "quantiles": "numpy.percentile, linear interpolation; the cold round is left out",
+   "paper": "W1 Demo 2's rehearsal sheet (21 Sep 2026; one sentence, ten runs, p50 of each cell)"
+  },
+  "inputs": [
+   {
+    "name": "w1",
+    "text": null,
+    "dur_s": 7.0,
+    "speech_end_s": 7.0
+   },
+   {
+    "name": "w13_01",
+    "text": "這個週末你有空嗎？我想去宜蘭走走。",
+    "dur_s": 4.42,
+    "speech_end_s": 3.36
+   },
+   {
+    "name": "w13_03",
+    "text": "搭火車好了，開車回程一定會塞在雪隧。",
+    "dur_s": 5.22,
+    "speech_end_s": 4.18
+   },
+   {
+    "name": "w13_05",
+    "text": "可以，我等一下就上網訂票。你想先去哪裡？",
+    "dur_s": 5.28,
+    "speech_end_s": 4.21
+   },
+   {
+    "name": "w13_07",
+    "text": "好啊，中午就在羅東夜市附近找東西吃。",
+    "dur_s": 5.15,
+    "speech_end_s": 4.1
+   },
+   {
+    "name": "w13_09",
+    "text": "你說得對，那中午改吃市場旁邊的那家肉羹。",
+    "dur_s": 5.58,
+    "speech_end_s": 4.53
+   },
+   {
+    "name": "w13_11",
+    "text": "我正想這麼說。泡完剛好可以搭傍晚的車回台北。",
+    "dur_s": 5.83,
+    "speech_end_s": 4.77
+   },
+   {
+    "name": "w13_13",
+    "text": "一起訂吧，星期六晚上的車很容易客滿。",
+    "dur_s": 4.75,
+    "speech_end_s": 3.69
+   },
+   {
+    "name": "w13_15",
+    "text": "就這麼辦。對了，記得帶泳衣和毛巾。",
+    "dur_s": 4.38,
+    "speech_end_s": 3.3
+   },
+   {
+    "name": "w13_17",
+    "text": "好，七點半見。如果下雨的話我們再改計畫。",
+    "dur_s": 5.17,
+    "speech_end_s": 4.08
+   }
+  ],
+  "models": {
+   "asr": {
+    "backend": "whisper.cpp",
+    "model": "small",
+    "load_s": 0.2
+   },
+   "tts": {
+    "repo": "mlx-community/Kokoro-82M-bf16",
+    "commit": "a71e4d38b236d968966a2002c4c895dbd12b1c3c",
+    "voice": "zf_xiaobei",
+    "load_s": 0.05
+   },
+   "main": {
+    "repo": "mlx-community/gemma-4-26b-a4b-it-4bit",
+    "commit": "0d77464eeb233a2da68ebf9d7dc4edaac7db956d",
+    "label": "4 bit",
+    "load_s": 1.97,
+    "disk_gb": 15.37,
+    "mem_gb": 13.23,
+    "temperature": 0.0,
+    "max_tokens": 60
+   },
+   "tool": {
+    "repo": "mlx-community/gemma-4-26b-a4b-it-4bit",
+    "commit": "0d77464eeb233a2da68ebf9d7dc4edaac7db956d",
+    "label": "4 bit",
+    "load_s": 1.97,
+    "disk_gb": 15.37,
+    "mem_gb": 13.23,
+    "temperature": 0.0,
+    "max_tokens": 60
+   },
+   "q8": {
+    "repo": "mlx-community/gemma-4-26b-a4b-it-8bit",
+    "commit": "33c6d23798a0af159529890f79329206dbfbd73c",
+    "label": "8 bit",
+    "load_s": 3.26,
+    "disk_gb": 27.99,
+    "mem_gb": 24.97,
+    "temperature": 0.0,
+    "max_tokens": 60
+   }
+  },
+  "audio": {
+   "input": "MacBook Pro的麥克風",
+   "output": "MacBook Pro的揚聲器",
+   "fs": 48000,
+   "block": 256,
+   "loop_delay_from": "demo_config.toml (131.0 ms; W10 Demo 1)",
+   "stream_latency_ms": [
+    122.2,
+    27.3
+   ],
+   "loop_delay_ms": 131.0,
+   "simulated": false
+  },
+  "versions_of_packages": {
+   "python": "3.12.14",
+   "numpy": "2.4.4",
+   "mlx": "0.32.2",
+   "mlx-lm": "0.32.0",
+   "mlx-audio": "0.5.4",
+   "pywhispercpp": "1.5.1",
+   "sounddevice": "0.5.6"
+  },
+  "rows": {
+   "1": "288 ms",
+   "2": "620 ms",
+   "3": "599 / 731 ms — ×1.18 the mean",
+   "4": "909 ms — ×1.5 the median",
+   "5": "2,135 ms — 1,539 more: 1,000 of waiting + 400 of silence at the head of the reply + 133",
+   "q": "95 / 112 ms; 140 / 96 tok/s; 2 of 10 answers identical",
+   "t": "paper +0; mean +101; median +4; Q0.95 +999 ms"
+  },
+  "reports": {
+   "n_rounds": 60,
+   "n_warm": 59,
+   "threshold_ms": 1000.0,
+   "paper": {
+    "sum": 288.0,
+    "cells": {
+     "asr": 70.0,
+     "llm_first": 94.0,
+     "tts": 124.0
+    },
+    "extra": {
+     "endpoint": 1000.0,
+     "playout buffer": 100.0
+    },
+    "sum_with_extra": 1388.0,
+    "source": "W1 Demo 2's rehearsal sheet (21 Sep 2026; one sentence, ten runs, p50 of each cell)"
+   },
+   "self": {
+    "n": 59,
+    "mean": 620.008938541336,
+    "p50": 598.6642500211019,
+    "p95": 731.4125669887289,
+    "min": 534.8258749872912,
+    "max": 789.107624994358,
+    "p95_over_mean": 1.179680681232575,
+    "p95_over_p50": 1.221740845495531
+   },
+   "cold": {
+    "self": 909.3829170160461,
+    "cells": {
+     "asr": 119.90499999956228,
+     "tool": 0.000500003807246685,
+     "llm_first": 199.37566699809395,
+     "llm_sentence": 143.01604102365673,
+     "tts": 447.0857089909259
+    },
+    "over_p50": 1.519019913054758,
+    "n": 1
+   },
+   "listener": {
+    "n": 59,
+    "mean": 2156.101694915254,
+    "p50": 2135.3125000000005,
+    "p95": 2254.2437499999996,
+    "min": 2079.3749999999995,
+    "max": 2310.8750000000005,
+    "p95_over_mean": 1.0455182866912978,
+    "p95_over_p50": 1.0556973510902967,
+    "extra_over_self": {
+     "n": 59,
+     "mean": 1536.0927563739185,
+     "p50": 1538.6435829922566,
+     "p95": 1545.618603791878,
+     "min": 1519.713082981994,
+     "max": 1547.7052500122222,
+     "p95_over_mean": 1.006201349090693,
+     "p95_over_p50": 1.004533227107773
+    },
+    "rest": {
+     "n": 59,
+     "mean": 536.0927563739185,
+     "p50": 538.6435829922566,
+     "p95": 545.6186037918781,
+     "min": 519.7130829819939,
+     "max": 547.7052500122222,
+     "p95_over_mean": 1.017769028409172,
+     "p95_over_p50": 1.0129492321450746
+    },
+    "onset": {
+     "n": 59,
+     "mean": 402.8813559322034,
+     "p50": 400.0,
+     "p95": 410.0,
+     "min": 390.0,
+     "max": 410.0,
+     "p95_over_mean": 1.0176693310896088,
+     "p95_over_p50": 1.025
+    },
+    "rest_after_onset": {
+     "n": 59,
+     "mean": 133.21140044171517,
+     "p50": 132.6482499788981,
+     "p95": 136.48020060581658,
+     "min": 129.22745799948507,
+     "max": 138.6435829922566,
+     "p95_over_mean": 1.0245384415542693,
+     "p95_over_p50": 1.0288880601706247
+    },
+    "n_acoustic": 59,
+    "self_same_rounds": {
+     "n": 59,
+     "mean": 620.008938541336,
+     "p50": 598.6642500211019,
+     "p95": 731.4125669887289,
+     "min": 534.8258749872912,
+     "max": 789.107624994358,
+     "p95_over_mean": 1.179680681232575,
+     "p95_over_p50": 1.221740845495531
+    }
+   }
+  },
+  "breakdown": {
+   "cells": {
+    "endpoint": 1000.0,
+    "asr": 127.09600001107901,
+    "llm_first": 224.57616700557992,
+    "llm_sentence": 122.642292000819,
+    "tts": 111.89850000664592,
+    "onset": 400.0,
+    "rest": 132.6482499788981
+   },
+   "sum_of_medians": 2118.861209003022,
+   "largest": "endpoint",
+   "largest_ms": 1000.0,
+   "second": "onset",
+   "second_ms": 400.0,
+   "largest_share": 0.47195162937100793,
+   "listener": true,
+   "n": 59
+  },
+  "tool": {
+   "without": {
+    "n": 60,
+    "mean": 454.71669361334835,
+    "p50": 423.0860829993617,
+    "p95": 576.064155928907,
+    "min": 369.8871670057997,
+    "max": 623.2743330183439,
+    "p95_over_mean": 1.2668638825447258,
+    "p95_over_p50": 1.3615767076171497
+   },
+   "with": {
+    "n": 60,
+    "mean": 555.2370776805523,
+    "p50": 427.06564549007453,
+    "p95": 1575.0074521100032,
+    "min": 369.8872920067515,
+    "max": 1627.7698750200216,
+    "p95_over_mean": 2.8366395462807352,
+    "p95_over_p50": 3.6879750659939425
+   },
+   "delta": {
+    "paper": 0.0,
+    "mean": 100.5203840672039,
+    "p50": 3.9795624907128513,
+    "p95": 998.9432961810962
+   },
+   "n_tool_rounds": 6,
+   "most_visible": "p95",
+   "sleep_ms": 1000.0,
+   "every": 10,
+   "inputs_called": [
+    "w13_17"
+   ],
+   "first_token_after_call_ms": 283.86506250535604,
+   "first_token_other_ms": 94.70116700686049
+  },
+  "q": {
+   "4": {
+    "first_token_ms": {
+     "n": 54,
+     "mean": 97.3539444271915,
+     "p50": 94.70116700686049,
+     "p95": 100.22686460724796,
+     "min": 89.77362501900643,
+     "max": 234.68329099705443,
+     "p95_over_mean": 1.0295100542351938,
+     "p95_over_p50": 1.058348780432528
+    },
+    "tokens_per_s": {
+     "n": 54,
+     "mean": 139.0339477143896,
+     "p50": 140.01810661043908,
+     "p95": 140.79535057042116,
+     "min": 120.88700567829231,
+     "max": 140.81956903397776,
+     "p95_over_mean": 1.0126688688984788,
+     "p95_over_p50": 1.0055510246410098
+    },
+    "prompt_tokens": {
+     "n": 54,
+     "mean": 50.0,
+     "p50": 50.0,
+     "p95": 53.0,
+     "min": 47.0,
+     "max": 53.0,
+     "p95_over_mean": 1.06,
+     "p95_over_p50": 1.06
+    },
+    "self_ms": {
+     "n": 54,
+     "mean": 446.4902190342804,
+     "p50": 422.0244579919381,
+     "p95": 555.5655688469415,
+     "min": 369.8872920067515,
+     "max": 587.617124983808,
+     "p95_over_mean": 1.2442950487215185,
+     "p95_over_p50": 1.3164297905633573
+    },
+    "llm": {
+     "repo": "mlx-community/gemma-4-26b-a4b-it-4bit",
+     "commit": "0d77464eeb233a2da68ebf9d7dc4edaac7db956d",
+     "label": "4 bit",
+     "load_s": 1.97,
+     "disk_gb": 15.37,
+     "mem_gb": 13.23,
+     "temperature": 0.0,
+     "max_tokens": 60
+    },
+    "mem_peak_gb": 15.195598000660539,
+    "played": false,
+    "cold_first_token_ms": 199.37566699809395,
+    "cold_self_ms": 909.3829170160461
+   },
+   "8": {
+    "first_token_ms": {
+     "n": 29,
+     "mean": 112.12503738051024,
+     "p50": 111.7149580095429,
+     "p95": 116.34899119962938,
+     "min": 106.14491699379869,
+     "max": 118.48695899243467,
+     "p95_over_mean": 1.0376718163739347,
+     "p95_over_p50": 1.0414808658809203
+    },
+    "tokens_per_s": {
+     "n": 29,
+     "mean": 95.73942424237087,
+     "p50": 95.65636604199429,
+     "p95": 97.61202869513998,
+     "min": 93.74320507007661,
+     "max": 97.81468556530167,
+     "p95_over_mean": 1.0195593870298247,
+     "p95_over_p50": 1.0204446680766353
+    },
+    "prompt_tokens": {
+     "n": 29,
+     "mean": 50.0,
+     "p50": 50.0,
+     "p95": 53.0,
+     "min": 47.0,
+     "max": 53.0,
+     "p95_over_mean": 1.06,
+     "p95_over_p50": 1.06
+    },
+    "self_ms": {
+     "n": 29,
+     "mean": 544.0114597952523,
+     "p50": 527.3896250000689,
+     "p95": 688.3730418107007,
+     "min": 431.7945420043543,
+     "max": 707.2567499999423,
+     "p95_over_mean": 1.2653649650501502,
+     "p95_over_p50": 1.305245702948007
+    },
+    "llm": {
+     "repo": "mlx-community/gemma-4-26b-a4b-it-8bit",
+     "commit": "33c6d23798a0af159529890f79329206dbfbd73c",
+     "label": "8 bit",
+     "load_s": 3.26,
+     "disk_gb": 27.99,
+     "mem_gb": 24.97,
+     "temperature": 0.0,
+     "max_tokens": 60
+    },
+    "mem_peak_gb": 27.047398267313838,
+    "played": false,
+    "cold_first_token_ms": 1117.583959014155,
+    "cold_self_ms": 1568.9760830136947
+   },
+   "answers": {
+    "rows": [
+     {
+      "input": "w1",
+      "a": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "b": "沒問題，請問您想訂購的是火車票、高鐵票還是客運票呢？",
+      "same": false,
+      "same_first_sentence": false,
+      "distinct_a": 1,
+      "distinct_b": 1
+     },
+     {
+      "input": "w13_01",
+      "a": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "b": "我很樂意陪你聊天，不過我沒有實體，無法真的跟你一起去宜蘭喔！",
+      "same": false,
+      "same_first_sentence": false,
+      "distinct_a": 1,
+      "distinct_b": 1
+     },
+     {
+      "input": "w13_03",
+      "a": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "b": "聽起來你是在擔心回程時會遇到嚴重的交通堵塞，建議你提前規劃路線或避開尖峰時段。",
+      "same": false,
+      "same_first_sentence": false,
+      "distinct_a": 1,
+      "distinct_b": 1
+     },
+     {
+      "input": "w13_05",
+      "a": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "b": "沒問題，等你訂好票後再跟我說，我隨時都可以陪你討論行程。",
+      "same": false,
+      "same_first_sentence": false,
+      "distinct_a": 1,
+      "distinct_b": 1
+     },
+     {
+      "input": "w13_07",
+      "a": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "b": "羅東夜市有很多美食可以選擇，您可以直接在夜市內隨意逛逛，一定能找到想吃的東西。",
+      "same": false,
+      "same_first_sentence": false,
+      "distinct_a": 1,
+      "distinct_b": 1
+     },
+     {
+      "input": "w13_09",
+      "a": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "b": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "same": true,
+      "same_first_sentence": true,
+      "distinct_a": 1,
+      "distinct_b": 1
+     },
+     {
+      "input": "w13_11",
+      "a": "這句話聽起來很順暢，表達了行程安排得恰到好處。如果你想更口語一點，也可以說「這樣泡完剛好可以搭傍晚的車回台北」。",
+      "b": "這句話聽起來很自然，如果你想表達得更順口，也可以說「泡完剛好可以搭傍晚的車回台北」。",
+      "same": false,
+      "same_first_sentence": false,
+      "distinct_a": 1,
+      "distinct_b": 1
+     },
+     {
+      "input": "w13_13",
+      "a": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "b": "沒錯，建議您儘早預訂，以免錯過理想的車次。",
+      "same": false,
+      "same_first_sentence": false,
+      "distinct_a": 1,
+      "distinct_b": 1
+     },
+     {
+      "input": "w13_15",
+      "a": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "b": "沒問題，我會幫你記住要帶泳衣和毛巾的。",
+      "same": false,
+      "same_first_sentence": false,
+      "distinct_a": 1,
+      "distinct_b": 1
+     },
+     {
+      "input": "w13_17",
+      "a": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "b": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "same": true,
+      "same_first_sentence": true,
+      "distinct_a": 1,
+      "distinct_b": 1
+     }
+    ],
+    "n": 10,
+    "n_same": 2,
+    "n_same_first_sentence": 2,
+    "deterministic_a": true,
+    "deterministic_b": true
+   }
+  }
+ }
+}

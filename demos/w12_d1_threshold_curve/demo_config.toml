@@ -1,0 +1,48 @@
+# 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
+# W12 demo 1：一個門檻、一條曲線。換參數只改這裡；句子在 sentences.toml。
+
+[audio]
+fs = 16000
+
+[record]
+seconds = 12.0         # 每一句錄幾秒。句子加停頓約 4–7 秒，剩下的是句尾之後的安靜
+min_tail_s = 2.3       # 句尾之後至少要有這麼久的安靜（最長的門檻是 2 秒；不夠時程式會提醒重錄）
+countdown_s = 1        # 按 Enter 之後幾秒開始錄
+
+[vad]
+# Silero VAD（W10 p35 的那一個；權重在 pip 套件裡）。逐格的機率 ≥ threshold 就是 a_t = 1。
+# 只用它逐格的機率：它自己的「靜音多久算一段結束」不開——那就是這個 demo 要掃的門檻。
+threshold = 0.5
+hop = 512              # 一格 512 個樣本 = 32 ms（這個模型在 16 kHz 下固定的格長）
+
+[hand]
+hop = 160              # 手標的邊界換成逐格的 0／1 時，一格 10 ms
+
+[sweep]
+thresholds_ms = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000]
+min_pause_ms = 100     # 短於這個的空隙不算停頓（併進前後的 IPU）。不能比最短的門檻長
+lead_s = 0.25          # 偵測器的第一段可以比手標的起點早這麼多，仍算這一輪的
+dense_step_ms = 10     # 畫存活函數那條階梯線時，橫軸每幾毫秒算一點
+
+[propose]
+# label 的起始提案（不是 VAD）：25／10 ms 的能量，門檻取「峰值以下 threshold_db」與「底噪以上 floor_margin_db」的較高者。
+win_ms = 25.0
+hop_ms = 10.0
+threshold_db = 35
+floor_margin_db = 12
+min_speech_ms = 60
+min_gap_ms = 100
+
+[display]
+sentence = "z03"                   # 鍵 1 先放哪一句
+marks_ms = [300, 700, 1500]        # 鍵 1 第二次按：這三個門檻各在哪裡開口
+table_ms = [300, 700, 1000, 1500]  # 鍵 t 的表列哪幾個門檻
+fig_w = 15.0
+fig_h = 7.8
+digits = 2
+
+[fake]
+# ./present.sh fake：沒有錄音也能走一遍流程。合成的「句子」（幾段嗡嗡聲加底噪），停頓長度由 seed 抽；
+# 偵測器換成能量門檻的替身（畫面上會標明）。只用來演練按鍵與檢查程式，數字沒有意義。
+seed = 20261128
+n = 20

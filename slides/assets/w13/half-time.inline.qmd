@@ -1,0 +1,59 @@
+<!-- 由 scripts/make_figs_w13.py 產生，勿手改；投影片用 {{< include assets/w13/half-time.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 364" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<text x="20.0" y="28.0" font-size="22" font-weight="700" fill="#15803d" text-anchor="start" dominant-baseline="auto">First half — done</text>
+<text x="218.9" y="28.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">What must the model look like?</text>
+<rect x="20.0" y="40.0" width="308.0" height="132.0" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+<circle cx="46.0" cy="70.0" r="16.0" fill="#15803d" stroke="#15803d" stroke-width="1.4"/>
+<text x="46.0" y="71.0" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">✓</text>
+<text x="70.0" y="78.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">Silence is a token</text>
+<text x="34.0" y="110.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">A token for silence. 'When to</text>
+<text x="34.0" y="135.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">speak' becomes next-token</text>
+<text x="34.0" y="160.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">prediction.</text>
+<line x1="330.0" y1="106.0" x2="337.0" y2="106.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="344.0,106.0 337.0,111.0 337.0,101.0" fill="#94a3b8"/>
+<rect x="346.0" y="40.0" width="308.0" height="132.0" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+<circle cx="372.0" cy="70.0" r="16.0" fill="#15803d" stroke="#15803d" stroke-width="1.4"/>
+<text x="372.0" y="71.0" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">✓</text>
+<text x="396.0" y="78.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">Moshi: 17 streams</text>
+<text x="360.0" y="110.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">Seventeen streams: one large</text>
+<text x="360.0" y="135.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">step across time, eight small</text>
+<text x="360.0" y="160.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">ones inside the frame.</text>
+<line x1="656.0" y1="106.0" x2="663.0" y2="106.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="670.0,106.0 663.0,111.0 663.0,101.0" fill="#94a3b8"/>
+<rect x="672.0" y="40.0" width="308.0" height="132.0" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+<circle cx="698.0" cy="70.0" r="16.0" fill="#15803d" stroke="#15803d" stroke-width="1.4"/>
+<text x="698.0" y="71.0" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">✓</text>
+<text x="722.0" y="78.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">Other wirings</text>
+<text x="686.0" y="110.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">No. Sum, interleave,</text>
+<text x="686.0" y="135.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">cross-attend, or keep a state</text>
+<text x="686.0" y="160.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">machine outside: trade-offs.</text>
+<text x="20.0" y="210.0" font-size="22" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">Second half — next</text>
+<text x="245.6" y="210.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">What does it cost — and who teaches the timing?</text>
+<rect x="20.0" y="222.0" width="308.0" height="132.0" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<circle cx="46.0" cy="252.0" r="16.0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="46.0" y="253.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">4</text>
+<text x="70.0" y="260.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">The bill</text>
+<text x="34.0" y="292.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">Awake at every frame: what is</text>
+<text x="34.0" y="317.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">paid in compute, in context and</text>
+<text x="34.0" y="342.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">in latency?</text>
+<line x1="330.0" y1="288.0" x2="337.0" y2="288.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="344.0,288.0 337.0,293.0 337.0,283.0" fill="#94a3b8"/>
+<rect x="346.0" y="222.0" width="308.0" height="132.0" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<circle cx="372.0" cy="252.0" r="16.0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="372.0" y="253.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">5</text>
+<text x="396.0" y="260.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">Who teaches timing</text>
+<text x="360.0" y="292.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">'When to speak' is learned from</text>
+<text x="360.0" y="317.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">data. Where does such data</text>
+<text x="360.0" y="342.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">come from?</text>
+<line x1="656.0" y1="288.0" x2="663.0" y2="288.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="670.0,288.0 663.0,293.0 663.0,283.0" fill="#94a3b8"/>
+<rect x="672.0" y="222.0" width="308.0" height="132.0" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<circle cx="698.0" cy="252.0" r="16.0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="698.0" y="253.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">6</text>
+<text x="722.0" y="260.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">The real world</text>
+<text x="686.0" y="292.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">The training data are two clean</text>
+<text x="686.0" y="317.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">tracks. What changes at a real</text>
+<text x="686.0" y="342.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">microphone?</text>
+</svg>
+```

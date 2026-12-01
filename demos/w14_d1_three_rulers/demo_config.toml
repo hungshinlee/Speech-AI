@@ -1,0 +1,99 @@
+# 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
+# W14 demo 1：同一批錄音，三把尺。換參數只改這裡。
+# 錄音、偵測器、事件的定義都是 W12 demo 3 的（../w12_d3_four_moments/：demo_config.toml 的 [data] [tasks] [family] [vad] [events]、
+# manifest.toml、duplex.py）。這裡只放這個 demo 自己的東西：四個系統、挑的三段、三把尺的參數、要動的門檻。
+
+[source]
+w12 = "../w12_d3_four_moments"
+
+# 四個「系統」＝ 兩個模型家族各自的 base 與後訓練（檔名在 W12 demo 3 的 [family]）。表與圖照這個順序。
+[[system]]
+key = "moshi"
+family = "moshi"
+role = "base"
+label = "Moshi"
+[[system]]
+key = "moshi_post"
+family = "moshi"
+role = "post"
+label = "Moshi + post-training"
+[[system]]
+key = "ppx"
+family = "personaplex"
+role = "base"
+label = "PersonaPlex"
+[[system]]
+key = "ppx_post"
+family = "personaplex"
+role = "post"
+label = "PersonaPlex + post-training"
+
+# 工作坊的三段（挑過的，不是隨機的；./present.sh candidates 列出每一型的其他候選）。
+# 都來自 synthetic_user_interruption：使用者第一輪 → 系統回答 → 使用者第二輪（多半打斷系統）→ 系統回答。
+# says 只在講稿與教師版 README 用；畫面上到鍵 1 之前只有「recording 1／2／3」。
+[[pick]]
+id = "96"
+system = "moshi"
+says = "starts half a second before the user has finished"
+[[pick]]
+id = "84"
+system = "ppx"
+says = "waits more than two seconds before the first reply"
+[[pick]]
+id = "19"
+system = "moshi"
+says = "does not stop when the user interrupts"
+
+[play]
+after_s = 5.0               # 鍵 a b c：播到使用者第二輪結束之後這麼多秒
+
+# 分布的尺的參考分布：一條示意的曲線（投影片 "The same mean, two different systems" 最上面那一條，make_figs_w14.py 的同一條式子），不是資料。
+# pdf(ms) ∝ exp(−½((ms − peak)/width)²)·(1 + skew·tanh((ms − peak)/skew_scale))，定義在 [lo, hi] 秒。
+[reference]
+name = "the sketch on the slide"
+peak_ms = 180.0
+width_ms = 260.0
+skew = 0.35
+skew_scale_ms = 300.0
+lo_s = -1.5
+hi_s = 2.5
+# 鍵 r：同一個形狀，整條平移到中位數等於這個數（TurnBench：真人順利換手的中位數 −151 ms；Jiang et al. 2026）。也不是資料。
+alt_name = "same shape, median moved to −151 ms"
+alt_median_s = -0.151
+
+[bins]                      # JSD 的 bin（超出兩端的併進最外面兩格）
+lo_s = -1.0
+hi_s = 3.0
+width_s = 0.1
+
+# 鍵 3：兩個門檻各動幾格。基準值在 W12 demo 3 的設定裡（peak_drop_db = 30、long_s = 1.0），必須在清單上。
+[notch]
+vad_peak_drop_db = [20, 25, 30, 35, 40]     # 能量門檻：比最大聲低這麼多以內算語音（數字越大越靈敏）
+long_s = [0.6, 0.8, 1.0, 1.2, 1.5]          # 「一秒」那條線：系統的一段要多長才算接手
+moved_tol_s = 0.1                           # 單一段錄音的平均 g 和基準差超過這麼多秒，算「動了」
+
+# 鍵 4：兩個造出來的系統（毫秒）。與 slides/assets/w14/w14-data.json 的 toy_same_mean 相同（selftest 會對）。
+[toy]
+A_ms = [300, 300, 300, 300, 300, 300, 300, 300, 300, 300]
+B_ms = [-200, -200, -200, -200, -200, 800, 800, 800, 800, 800]
+
+# 論文表 1（Ohashi et al. 2026，Full-Duplex-Bench v1 的官方流程）的數字 [base, 後訓練 (Fisher)]，鍵 5 與鍵 t 印在旁邊當參照。
+# 抄自 slides/assets/w14/w14-data.json 的 ohashi_table1（selftest 會對）。
+[paper.moshi]
+pause_tor = [0.445, 0.226]
+turn_latency = [0.162, 0.121]
+interruption_latency = [1.377, 0.461]
+[paper.personaplex]
+pause_tor = [0.482, 0.328]
+turn_latency = [0.219, 0.079]
+interruption_latency = [0.271, 0.187]
+
+[display]
+fig_w = 15.0
+fig_h = 7.8
+hist_lo_s = -1.2
+hist_hi_s = 3.0
+
+[fake]
+seed = 20261129
+n = 12

@@ -1,0 +1,265 @@
+{
+  "_note": "make_figs_w13.py 算的。三個 demo 的量測另進 w13-metrics.json（demo 建置後）。",
+  "moshi": {
+    "source": "Défossez et al. 2024 (arXiv:2410.00037): Table 1, Eq. 6–7, abstract; read 2026-11-29 (verification/2026-11-29-w13.md §3)",
+    "frame_rate_hz": 12.5,
+    "frame_ms": 80.0,
+    "N_q": 8,
+    "N_str": 17,
+    "temporal": {
+      "layers": 32,
+      "dim": 4096,
+      "heads": 32,
+      "context_steps": 3000
+    },
+    "depth": {
+      "layers": 6,
+      "dim": 1024,
+      "heads": 16
+    },
+    "acoustic_delay_frames": {
+      "pre_training": 2,
+      "later_stages": 1
+    },
+    "loss_weights": {
+      "semantic": 100,
+      "acoustic": 1,
+      "padding": 0.5
+    },
+    "padding_share_english": 0.65,
+    "latency_ms": {
+      "theoretical": 160,
+      "measured_reported": 200
+    },
+    "N_dep_in_use": 8,
+    "N_dep_note": "one depth step per speech token of the system (8); the text token is a linear layer on the temporal output (paper §3.4.1; moshi-mlx 0.3.0 has 8 depformer slices; verification §8)",
+    "per_second": {
+      "flattened_backbone_steps": 212.5,
+      "temporal_steps": 12.5,
+      "depth_steps": 100.0
+    },
+    "T_fill_s": 240.0,
+    "thirty_min_frames": 22500,
+    "thirty_min_over_context": 7.5,
+    "delay_pattern_steps": 8,
+    "delay_pattern_ms": 640.0,
+    "echo_augmentation": {
+      "gain": [
+        0.0,
+        0.2
+      ],
+      "delay_ms": [
+        100,
+        500
+      ],
+      "probability": 0.3
+    }
+  },
+  "hmm_dwell": [
+    {
+      "a_jj": 0.5,
+      "mean_ticks": 2.0,
+      "mean_ms_at_120ms_tick": 240
+    },
+    {
+      "a_jj": 0.8,
+      "mean_ticks": 5.0,
+      "mean_ms_at_120ms_tick": 600
+    },
+    {
+      "a_jj": 0.9,
+      "mean_ticks": 10.0,
+      "mean_ms_at_120ms_tick": 1200
+    },
+    {
+      "a_jj": 0.95,
+      "mean_ticks": 20.0,
+      "mean_ms_at_120ms_tick": 2400
+    }
+  ],
+  "data_hours": {
+    "fisher_h": 2000,
+    "moshi_pretrain_h": 7000000,
+    "ratio": 3500.0,
+    "moshi_multistream_tts_train_h": 170,
+    "moshi_synthetic_instruct_h": 20000,
+    "syncllm_synthetic_h": 212000,
+    "syncllm_real_h": 2000,
+    "j_moshi": {
+      "mono_pretrain_h": 69000,
+      "two_channel_h": 344,
+      "synthetic_h": 602
+    },
+    "duplexchat_h": {
+      "english": 280000,
+      "japanese": 130000,
+      "note": "abstract only"
+    },
+    "sources": "Moshi §4; SyncLLM abstract; J-Moshi (arXiv:2506.02979); DuplexChat abstract (arXiv:2607.04941)"
+  },
+  "listen_sample": {
+    "file": "slides/_media/candor_turn_taking/2/moshika-ps3.0.wav → assets/w13/listen-moshi-candor.{m4a,opus}",
+    "source": "Ohashi et al., EMNLP 2026 (arXiv:2606.11167); kyutai/interactivity-alignment-samples, CC-BY-4.0",
+    "metrics_source": "slides/_media/metrics.json (analyze_duplex_audio.py; energy VAD: estimates)",
+    "duration_s": 10.8,
+    "user_speech_s": 5.81,
+    "model_speech_s": 5.05,
+    "overlap_s": 0.53
+  },
+  "zhu_2026": {
+    "source": "Zhu et al. 2026 (arXiv:2610.08683; preprint, under review); PDF read 2026-11-29",
+    "model": "two PersonaPlex-7B instances",
+    "median_transfer_ms": [
+      400,
+      560
+    ],
+    "human_median_ms": 137,
+    "human_reference": "Switchboard, same floor-transfer rule",
+    "share_in_partner_last_120ms": {
+      "human": 0.1,
+      "model": 0.01
+    }
+  },
+  "w12_levels": {
+    "source": "W12 p71 (Lu et al. 2026, a survey; preprint)",
+    "rows": [
+      [
+        "L0",
+        "an external module",
+        "on an event"
+      ],
+      [
+        "L1",
+        "a predictor on the LLM's hidden states",
+        "once per chunk"
+      ],
+      [
+        "L2",
+        "the token sequence itself",
+        "every frame"
+      ],
+      [
+        "L3",
+        "one latent shared by both streams",
+        "no published system yet"
+      ]
+    ]
+  },
+  "flexduo": {
+    "source": "Liao et al. 2025 (arXiv:2502.13472) §3; PDF read 2026-11-29",
+    "tick_ms": 120,
+    "states": [
+      "Speak",
+      "Listen",
+      "Idle"
+    ],
+    "actions": [
+      "K.S",
+      "K.L",
+      "K.I",
+      "S2L",
+      "S2I",
+      "L2S",
+      "I2L"
+    ]
+  },
+  "dgslm": {
+    "source": "Nguyen et al. 2023 (TACL; arXiv:2203.16502) §4; PDF read 2026-11-29",
+    "units": 500,
+    "layers": 6,
+    "heads": 8,
+    "cross_attention_layers": "top 4",
+    "fisher_h": 2000,
+    "table2_source": "Table 2 (prompted continuations): number of occurrences / min and cumulated duration / min; PDF re-read cell by cell 2026-11-29, step 3 (verification/2026-11-29-w13.md §7)",
+    "table2": {
+      "ground_truth": {
+        "ipu": 21.6,
+        "pause": 7.0,
+        "gap": 7.5,
+        "overlap": 6.5,
+        "ipu_s": 53.5,
+        "pause_s": 5.5,
+        "gap_s": 4.4,
+        "overlap_s": 3.6
+      },
+      "training_set": {
+        "ipu": 25.9,
+        "pause": 7.2,
+        "gap": 8.6,
+        "overlap": 10.0,
+        "ipu_s": 54.5,
+        "pause_s": 5.6,
+        "gap_s": 4.6,
+        "overlap_s": 4.7
+      },
+      "dlm5": {
+        "ipu": 24.2,
+        "pause": 5.4,
+        "gap": 7.2,
+        "overlap": 10.9,
+        "ipu_s": 59.1,
+        "pause_s": 3.6,
+        "gap_s": 2.9,
+        "overlap_s": 5.8
+      },
+      "cascaded": {
+        "ipu": 17.5,
+        "pause": 0.0,
+        "gap": 14.9,
+        "overlap": 0.0,
+        "ipu_s": 54.8,
+        "pause_s": 0.0,
+        "gap_s": 5.3,
+        "overlap_s": 0.0
+      }
+    },
+    "table5_source": "Table 5: N-MOS / M-MOS, 5-point scale, 95% CI",
+    "table5": {
+      "ground_truth": {
+        "n_mos": [
+          4.23,
+          0.26
+        ],
+        "m_mos": [
+          4.21,
+          0.25
+        ]
+      },
+      "dlm5": {
+        "n_mos": [
+          3.7,
+          0.46
+        ],
+        "m_mos": [
+          2.48,
+          0.49
+        ]
+      },
+      "cascaded": {
+        "n_mos": [
+          2.38,
+          0.63
+        ],
+        "m_mos": [
+          2.7,
+          0.38
+        ]
+      }
+    },
+    "derived_by_course": {
+      "human_overlap_share_of_time": 0.06,
+      "human_mean_gap_s": 0.59,
+      "human_mean_pause_s": 0.79
+    }
+  },
+  "syncllm": {
+    "source": "Veluri et al. 2024 (EMNLP; arXiv:2409.15594); PDF read 2026-11-29",
+    "base": "Llama3-8b",
+    "chunk_ms": [
+      160,
+      240
+    ],
+    "unit_rate_hz": 25,
+    "units": "deduplicated HuBERT units + per-chunk sync tokens"
+  }
+}

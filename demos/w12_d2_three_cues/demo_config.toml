@@ -1,0 +1,80 @@
+# 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
+# W12 demo 2：同一批錄音，三種線索。換參數只改這裡；句子、錄音、手標都是 Demo 1 的。
+
+[demo1]
+dir = "../w12_d1_threshold_curve"   # 句子清單（sentences.toml）、audio/、data/labels.json、Silero VAD 與規則都從這裡來
+
+[worker]
+python = "../.venv-turn/bin/python"  # 只聽聲音的兩個讀者與壓平音高住的環境（./setup.sh 建）
+
+[policy]
+# 把一個讀者放回 Demo 1 的平面：沉默滿 short_ms 時問它一次，機率 ≥ θ 就開口，否則等到 long_ms。
+# 兩個時間都取整到 VAD 的格（32 ms）：200 → 224、1500 → 1504。
+short_ms = 200
+long_ms = 1500
+
+[policy.theta]
+# 每個讀者一個事先定的門檻（平面上的大圓點；線是掃過所有 θ 的結果）。
+# smart：它自己的程式用的 0.5。vap：0.5（兩邊機率相等）。
+# text／asr：現成的 chat LLM 沒有為這件事校準過，機率的絕對值很小；0.05 是寫程式時用幾句打字的話試出來的量級，不是在錄音上調的。
+smart = 0.5
+vap = 0.5
+text = 0.05
+asr = 0.05
+
+[smart_turn]
+# model card 與 repo：Whisper Tiny 的 encoder 加線性分類器，直接吃 16 kHz 的波形，只看最後 8 秒。BSD 2-Clause。
+repo = "pipecat-ai/smart-turn-v3"
+file = "smart-turn-v3.2-cpu.onnx"
+seconds = 8
+dense_ms = 100         # 畫軌跡用：從第一個字之後每 100 ms 也問一次（實際系統只在沉默起點問；圖上淡色的線）
+dense_from_s = 0.3
+
+[vap]
+# MaAI（pip 套件 maai，MIT）的離線入口 MaaiBatch，vap 模式預設的那一組權重：Mimi encoder、12.5 Hz（一格 80 ms）、context 20 秒。
+# 權重的授權是 CC BY-NC-ND 4.0（model card）。只支援 cpu 與 cuda，這台機器上跑 CPU。
+repo = "maai-kyoto/vap_{lang}"
+mimi_repo = "kyutai/mimi"
+
+[vap.lang]
+# 每一種語言的句子用哪一份權重。沒有台語的；台語的句子用華語那一份。
+zh = "ch"
+nan = "ch"
+en = "en"
+
+[text]
+# 讀字的讀者：一個小的 chat LLM。字放進 chat template 的 user 那一格、不加結尾，看下一個 token。
+# 只算結束符號的機率在沒有標點的字上幾乎是零（check 會印），所以把句末標點的 token 一起算。Apache-2.0。
+repo = "Qwen/Qwen2.5-0.5B-Instruct"
+end_token = "<|im_end|>"
+final_punct = "。？！.?!…"
+probe = ["我想訂一張", "我想訂一張下週三去台南的票", "could you check", "could you check whether the pharmacy is still open"]
+
+[asr]
+# 辨識器的 partial：Whisper small（W7 Demo 1 的同一份權重，CPU）每 step_ms 把「到目前為止」的聲音整段重解一次。
+# 一個 partial 可用的時刻 = 聲音的時刻 + 這一次重解花的時間（count_compute）。Whisper 沒有台語，台語的句子指定成華語。
+repo = "openai/whisper-small"
+step_ms = 400
+tail_s = 1.6            # 手標的句尾之後再解多久
+max_new_tokens = 64
+count_compute = true
+said_tol_s = 0.3        # 數「還沒有人說的字」時，逐字稿的時間（段內是內插的）放寬這麼多
+
+[asr.lang]
+zh = "zh"
+nan = "zh"
+en = "en"
+
+[flatten]
+# Praat（praat-parselmouth）的 Manipulation → PitchTier 換成一個點（這一句 F0 的中位數）→ overlap-add 重合成。
+# 另外做一個「只重合成、PitchTier 不動」的對照組。兩個版本是授課者的聲音，放 _media/，不進版控。
+dir = "../_media/w12_d2"
+time_step = 0.01
+f0_min = 60
+f0_max = 400
+
+[display]
+sentence = "w1"        # 鍵 1 先放哪一句：W1 Demo 2 的那一句（「嗯……」的停頓）
+ins_examples = 6       # 鍵 t：辨識器多出字的例子最多列幾個
+fig_w = 15.0
+fig_h = 8.6

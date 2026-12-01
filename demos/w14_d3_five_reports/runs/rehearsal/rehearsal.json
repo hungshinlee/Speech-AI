@@ -1,0 +1,4624 @@
+{
+ "time": "2026-12-01T01:40:05",
+ "tag": "rehearsal",
+ "versions": {
+  "python": "3.12.14",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "matplotlib": "3.10.9",
+  "sounddevice": "0.5.6",
+  "mlx": "0.32.2",
+  "mlx-lm": "0.32.0",
+  "mlx-audio": "0.5.4",
+  "pywhispercpp": "1.5.1",
+  "huggingface_hub": "1.32.0"
+ },
+ "config": {
+  "system": {
+   "w1": "../w01_d2_pipeline",
+   "system_prompt": "你是一個語音助理。用一兩句話簡短回答，不要條列。",
+   "max_tokens": 60
+  },
+  "inputs": {
+   "w13": "../w13_d3_three_timings",
+   "every_other": 2,
+   "w1_utterance": true
+  },
+  "endpoint": {
+   "threshold_ms": 1000
+  },
+  "rounds": {
+   "main": 60,
+   "tool": 60,
+   "q": 30,
+   "live": 5
+  },
+  "tool": {
+   "sleep_s": 1.0,
+   "every": 10
+  },
+  "audio": {
+   "device_fs": 48000,
+   "block": 256,
+   "lead_s": 0.3,
+   "tail_s": 0.4,
+   "max_reply_s": 6.0,
+   "loop_ms_default": 131.0,
+   "min_psr": 8.0,
+   "locate_window_s": 0.3
+  },
+  "llm": {
+   "q8_candidates": [
+    "mlx-community/gemma-4-26b-a4b-it-8bit",
+    "lmstudio-community/gemma-4-26B-A4B-it-MLX-8bit"
+   ],
+   "label_4": "4 bit",
+   "label_8": "8 bit"
+  },
+  "tts": {
+   "lock_from": "../w08_d2_nfe_cfg_first_packet/model.lock"
+  },
+  "paper": {
+   "from": "../w01_d2_pipeline/runs/rehearsal/utterance/result.json",
+   "source": "W1 Demo 2's rehearsal sheet (21 Sep 2026; one sentence, ten runs, p50 of each cell)",
+   "cells": {},
+   "extra": {}
+  },
+  "display": {
+   "fig_w": 12.8,
+   "fig_h": 7.2
+  },
+  "fake": {
+   "seed": 20261129,
+   "loop_ms": 131.0,
+   "asr_ms": 70.0,
+   "llm_first_ms": 95.0,
+   "tts_ms_per_char": 9.0,
+   "tokens_per_s": 130.0
+  }
+ },
+ "store": {
+  "tag": "rehearsal",
+  "threshold_ms": 1000.0,
+  "inputs": [
+   {
+    "name": "w1",
+    "text": null,
+    "dur_s": 7.0,
+    "speech_end_s": 7.0
+   },
+   {
+    "name": "w13_01",
+    "text": "這個週末你有空嗎？我想去宜蘭走走。",
+    "dur_s": 4.42,
+    "speech_end_s": 3.36
+   },
+   {
+    "name": "w13_03",
+    "text": "搭火車好了，開車回程一定會塞在雪隧。",
+    "dur_s": 5.22,
+    "speech_end_s": 4.18
+   },
+   {
+    "name": "w13_05",
+    "text": "可以，我等一下就上網訂票。你想先去哪裡？",
+    "dur_s": 5.28,
+    "speech_end_s": 4.21
+   },
+   {
+    "name": "w13_07",
+    "text": "好啊，中午就在羅東夜市附近找東西吃。",
+    "dur_s": 5.15,
+    "speech_end_s": 4.1
+   },
+   {
+    "name": "w13_09",
+    "text": "你說得對，那中午改吃市場旁邊的那家肉羹。",
+    "dur_s": 5.58,
+    "speech_end_s": 4.53
+   },
+   {
+    "name": "w13_11",
+    "text": "我正想這麼說。泡完剛好可以搭傍晚的車回台北。",
+    "dur_s": 5.83,
+    "speech_end_s": 4.77
+   },
+   {
+    "name": "w13_13",
+    "text": "一起訂吧，星期六晚上的車很容易客滿。",
+    "dur_s": 4.75,
+    "speech_end_s": 3.69
+   },
+   {
+    "name": "w13_15",
+    "text": "就這麼辦。對了，記得帶泳衣和毛巾。",
+    "dur_s": 4.38,
+    "speech_end_s": 3.3
+   },
+   {
+    "name": "w13_17",
+    "text": "好，七點半見。如果下雨的話我們再改計畫。",
+    "dur_s": 5.17,
+    "speech_end_s": 4.08
+   }
+  ],
+  "paper": {
+   "cells": {
+    "asr": 70.0,
+    "llm_first": 94.0,
+    "tts": 124.0
+   },
+   "extra": {
+    "endpoint": 1000.0,
+    "playout buffer": 100.0
+   },
+   "source": "W1 Demo 2's rehearsal sheet (21 Sep 2026; one sentence, ten runs, p50 of each cell)"
+  },
+  "passes": {
+   "main": {
+    "llm": {
+     "repo": "mlx-community/gemma-4-26b-a4b-it-4bit",
+     "commit": "0d77464eeb233a2da68ebf9d7dc4edaac7db956d",
+     "label": "4 bit",
+     "load_s": 1.97,
+     "disk_gb": 15.37,
+     "mem_gb": 13.23,
+     "temperature": 0.0,
+     "max_tokens": 60
+    },
+    "audio": {
+     "input": "MacBook Pro的麥克風",
+     "output": "MacBook Pro的揚聲器",
+     "fs": 48000,
+     "block": 256,
+     "loop_delay_from": "demo_config.toml (131.0 ms; W10 Demo 1)",
+     "stream_latency_ms": [
+      122.2,
+      27.3
+     ],
+     "loop_delay_ms": 131.0,
+     "simulated": false
+    },
+    "mem_gb_after": 13.53266710974276,
+    "mem_peak_gb": 15.195569599047303,
+    "rounds": [
+     {
+      "i": 0,
+      "input": "w1",
+      "cold": true,
+      "tool": false,
+      "cells": {
+       "asr": 119.90499999956228,
+       "tool": 0.000500003807246685,
+       "llm_first": 199.37566699809395,
+       "llm_sentence": 143.01604102365673,
+       "tts": 447.0857089909259
+      },
+      "self": 909.3829170160461,
+      "transcript": "我想訂一張下週三去台南的票",
+      "first_sentence": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "reply": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "llm": {
+       "gen_tokens": 22,
+       "gen_tps": 140.34169362334725,
+       "prompt_tokens": 47
+      },
+      "mem_peak_gb": 14.695218650624156,
+      "lis": 2280.3749999999995,
+      "lis_how": "recording",
+      "lis_counted": 2247.333333333333,
+      "lis_recording": 2280.3749999999995,
+      "psr": [
+       175.2,
+       305.6
+      ],
+      "loop_seen_ms": [
+       114.7,
+       147.8
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 14
+     },
+     {
+      "i": 1,
+      "input": "w13_01",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 128.710291988682,
+       "tool": 0.0005410111043602228,
+       "llm_first": 211.52358397375792,
+       "llm_sentence": 179.12620800780132,
+       "tts": 159.6348750172183
+      },
+      "self": 678.9954999985639,
+      "transcript": "這個週末你有空嗎?我想去宜蘭走走。",
+      "first_sentence": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "reply": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "llm": {
+       "gen_tokens": 27,
+       "gen_tps": 139.66596130347853,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2213.312500000001,
+      "lis_how": "recording",
+      "lis_counted": 2213.3333333333335,
+      "lis_recording": 2213.312500000001,
+      "psr": [
+       107.2,
+       325.8
+      ],
+      "loop_seen_ms": [
+       90.2,
+       90.2
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 2,
+      "input": "w13_03",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 118.00466699060053,
+       "tool": 0.0007080088835209608,
+       "llm_first": 235.23316698265262,
+       "llm_sentence": 201.17700000992045,
+       "tts": 176.99224999523722
+      },
+      "self": 731.4077919872943,
+      "transcript": "打火車好了開車,回城一定會塞在雪碎",
+      "first_sentence": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "reply": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "llm": {
+       "gen_tokens": 30,
+       "gen_tps": 139.23812320213958,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2252.6874999999995,
+      "lis_how": "recording",
+      "lis_counted": 2252.666666666667,
+      "lis_recording": 2252.6874999999995,
+      "psr": [
+       173.4,
+       370.6
+      ],
+      "loop_seen_ms": [
+       89.3,
+       89.3
+      ],
+      "reply_onset_ms": 390.0,
+      "underruns": 0
+     },
+     {
+      "i": 3,
+      "input": "w13_05",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 122.5036249961704,
+       "tool": 0.000292027834802866,
+       "llm_first": 224.64970799046569,
+       "llm_sentence": 107.68474999349564,
+       "tts": 100.64791698823683
+      },
+      "self": 555.4862919962034,
+      "transcript": "可以我等一下,就上网定票你想先去哪里。",
+      "first_sentence": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "reply": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 139.44919742701578,
+       "prompt_tokens": 50
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2088.000000000001,
+      "lis_how": "recording",
+      "lis_counted": 2078.0,
+      "lis_recording": 2088.000000000001,
+      "psr": [
+       202.1,
+       225.1
+      ],
+      "loop_seen_ms": [
+       90.1,
+       100.1
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 4,
+      "input": "w13_07",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 131.00587500957772,
+       "tool": 0.0005839974619448185,
+       "llm_first": 208.02154100965708,
+       "llm_sentence": 128.39566697948612,
+       "tts": 108.03500001202337
+      },
+      "self": 575.4586670082062,
+      "transcript": "好阿榮五就在羅東夜,是附近找東西吃。",
+      "first_sentence": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "reply": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "llm": {
+       "gen_tokens": 20,
+       "gen_tps": 140.31654307067063,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2118.0000000000005,
+      "lis_how": "recording",
+      "lis_counted": 2118.0,
+      "lis_recording": 2118.0000000000005,
+      "psr": [
+       153.7,
+       198.4
+      ],
+      "loop_seen_ms": [
+       88.6,
+       88.6
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 5,
+      "input": "w13_09",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 129.9011660157703,
+       "tool": 0.0005420006345957518,
+       "llm_first": 214.24416700028814,
+       "llm_sentence": 107.79108299175277,
+       "tts": 109.26249998738058
+      },
+      "self": 561.1994579958264,
+      "transcript": "你說得對那中午, 改吃市場旁邊的那家肉耕。",
+      "first_sentence": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "reply": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 139.4296010050599,
+       "prompt_tokens": 52
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2105.0625,
+      "lis_how": "recording",
+      "lis_counted": 2098.666666666667,
+      "lis_recording": 2105.0625,
+      "psr": [
+       159.1,
+       162.0
+      ],
+      "loop_seen_ms": [
+       90.3,
+       96.7
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 6,
+      "input": "w13_11",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 144.00666701840237,
+       "tool": 0.0007499766070395708,
+       "llm_first": 221.33279099944048,
+       "llm_sentence": 122.09816701943055,
+       "tts": 115.69166698609479
+      },
+      "self": 603.1300419999752,
+      "transcript": "我正想这么说泡完刚好,可以搭傍晚的车回台北。",
+      "first_sentence": "這句話聽起來很順暢，表達了行程安排得恰到好處。",
+      "reply": "這句話聽起來很順暢，表達了行程安排得恰到好處。如果你想更口語一點，也可以說「這樣泡完剛好可以搭傍晚的車回台北」。",
+      "llm": {
+       "gen_tokens": 43,
+       "gen_tps": 139.2261924537176,
+       "prompt_tokens": 53
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2128.0,
+      "lis_how": "recording",
+      "lis_counted": 2121.3333333333335,
+      "lis_recording": 2128.0,
+      "psr": [
+       251.7,
+       260.5
+      ],
+      "loop_seen_ms": [
+       89.6,
+       96.3
+      ],
+      "reply_onset_ms": 390.0,
+      "underruns": 0
+     },
+     {
+      "i": 7,
+      "input": "w13_13",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 113.38587501086295,
+       "tool": 0.0007080088835209608,
+       "llm_first": 222.73774998029694,
+       "llm_sentence": 186.80158301140182,
+       "tts": 149.52425000956282
+      },
+      "self": 672.450166021008,
+      "transcript": "一起訂八星七六晚上對車很容易客滿",
+      "first_sentence": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "reply": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "llm": {
+       "gen_tokens": 28,
+       "gen_tps": 139.32026351517501,
+       "prompt_tokens": 48
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2203.3125,
+      "lis_how": "recording",
+      "lis_counted": 2203.333333333333,
+      "lis_recording": 2203.3125,
+      "psr": [
+       191.3,
+       255.6
+      ],
+      "loop_seen_ms": [
+       89.7,
+       89.7
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 8,
+      "input": "w13_15",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 126.46716699237004,
+       "tool": 0.0005410111043602228,
+       "llm_first": 224.47395900962874,
+       "llm_sentence": 115.02045800443739,
+       "tts": 88.09624999412335
+      },
+      "self": 554.0583750116639,
+      "transcript": "就這麼半對來記得戴泳衣和毛巾。",
+      "first_sentence": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "reply": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "llm": {
+       "gen_tokens": 18,
+       "gen_tps": 139.43502534109925,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2094.8125000000005,
+      "lis_how": "recording",
+      "lis_counted": 2086.0,
+      "lis_recording": 2094.8125000000005,
+      "psr": [
+       213.8,
+       244.5
+      ],
+      "loop_seen_ms": [
+       89.6,
+       98.4
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 9,
+      "input": "w13_17",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 122.33304197434336,
+       "tool": 0.0007500057108700275,
+       "llm_first": 201.62645800155587,
+       "llm_sentence": 100.40175000904128,
+       "tts": 110.46387499663979
+      },
+      "self": 534.8258749872912,
+      "transcript": "好奇點半見如果下雨的話我們再改計畫。",
+      "first_sentence": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "reply": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "llm": {
+       "gen_tokens": 16,
+       "gen_tps": 139.7269830428905,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2079.3749999999995,
+      "lis_how": "recording",
+      "lis_counted": 2079.3333333333335,
+      "lis_recording": 2079.3749999999995,
+      "psr": [
+       235.8,
+       180.0
+      ],
+      "loop_seen_ms": [
+       89.4,
+       89.5
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 10,
+      "input": "w1",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 109.62579099577852,
+       "tool": 0.0005420006345957518,
+       "llm_first": 215.27691700612195,
+       "llm_sentence": 143.78912499523722,
+       "tts": 121.31883300025947
+      },
+      "self": 590.0112079980318,
+      "transcript": "我想訂一張下週三去台南的票",
+      "first_sentence": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "reply": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "llm": {
+       "gen_tokens": 22,
+       "gen_tps": 139.26329709339154,
+       "prompt_tokens": 47
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2135.3125000000005,
+      "lis_how": "recording",
+      "lis_counted": 2135.3333333333335,
+      "lis_recording": 2135.3125000000005,
+      "psr": [
+       192.3,
+       232.9
+      ],
+      "loop_seen_ms": [
+       89.4,
+       89.4
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 11,
+      "input": "w13_01",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 122.62216699309647,
+       "tool": 0.0006660120561718941,
+       "llm_first": 212.76054199552163,
+       "llm_sentence": 179.93812501663342,
+       "tts": 161.87949999584816
+      },
+      "self": 677.2010000131559,
+      "transcript": "這個週末你有空嗎?我想去宜蘭走走。",
+      "first_sentence": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "reply": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "llm": {
+       "gen_tokens": 27,
+       "gen_tps": 139.15630981508923,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2213.312500000001,
+      "lis_how": "recording",
+      "lis_counted": 2213.3333333333335,
+      "lis_recording": 2213.312500000001,
+      "psr": [
+       167.9,
+       325.4
+      ],
+      "loop_seen_ms": [
+       90.4,
+       90.4
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 12,
+      "input": "w13_03",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 128.8577919767704,
+       "tool": 0.000667001586407423,
+       "llm_first": 225.22445800132118,
+       "llm_sentence": 201.1373330024071,
+       "tts": 176.23529201955535
+      },
+      "self": 731.4555420016404,
+      "transcript": "打火車好了開車,回城一定會塞在雪碎",
+      "first_sentence": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "reply": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "llm": {
+       "gen_tokens": 30,
+       "gen_tps": 139.0979014859536,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2252.625,
+      "lis_how": "recording",
+      "lis_counted": 2252.666666666667,
+      "lis_recording": 2252.625,
+      "psr": [
+       160.8,
+       321.9
+      ],
+      "loop_seen_ms": [
+       90.3,
+       90.3
+      ],
+      "reply_onset_ms": 390.0,
+      "underruns": 0
+     },
+     {
+      "i": 13,
+      "input": "w13_05",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 122.54716700408608,
+       "tool": 0.000667001586407423,
+       "llm_first": 233.02304098615423,
+       "llm_sentence": 108.50850000861101,
+       "tts": 102.01074997894466
+      },
+      "self": 566.0901249793824,
+      "transcript": "可以我等一下,就上网定票你想先去哪里。",
+      "first_sentence": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "reply": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 138.50935044262351,
+       "prompt_tokens": 50
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2101.1875,
+      "lis_how": "recording",
+      "lis_counted": 2094.0,
+      "lis_recording": 2101.1875,
+      "psr": [
+       175.5,
+       207.6
+      ],
+      "loop_seen_ms": [
+       89.6,
+       96.8
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 14,
+      "input": "w13_07",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 126.26049999380484,
+       "tool": 0.0007089984137564898,
+       "llm_first": 207.83525001024827,
+       "llm_sentence": 129.06887498684227,
+       "tts": 108.3764580253046
+      },
+      "self": 571.5417920146137,
+      "transcript": "好阿榮五就在羅東夜,是附近找東西吃。",
+      "first_sentence": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "reply": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "llm": {
+       "gen_tokens": 20,
+       "gen_tps": 139.6435079127072,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2112.687500000001,
+      "lis_how": "recording",
+      "lis_counted": 2112.6666666666665,
+      "lis_recording": 2112.687500000001,
+      "psr": [
+       115.9,
+       241.9
+      ],
+      "loop_seen_ms": [
+       90.0,
+       90.0
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 15,
+      "input": "w13_09",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 140.78579199849628,
+       "tool": 0.0006250047590583563,
+       "llm_first": 213.17020800779574,
+       "llm_sentence": 107.49383398797363,
+       "tts": 109.60729100042954
+      },
+      "self": 571.0577499994542,
+      "transcript": "你說得對那中午, 改吃市場旁邊的那家肉耕。",
+      "first_sentence": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "reply": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 139.78306117202717,
+       "prompt_tokens": 52
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2116.5000000000005,
+      "lis_how": "recording",
+      "lis_counted": 2109.3333333333335,
+      "lis_recording": 2116.5000000000005,
+      "psr": [
+       233.4,
+       261.9
+      ],
+      "loop_seen_ms": [
+       89.6,
+       96.7
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 16,
+      "input": "w13_11",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 139.4757920061238,
+       "tool": 0.0007080088835209608,
+       "llm_first": 222.36537499702536,
+       "llm_sentence": 122.642292000819,
+       "tts": 117.09466599859297
+      },
+      "self": 601.5788330114447,
+      "transcript": "我正想这么说泡完刚好,可以搭傍晚的车回台北。",
+      "first_sentence": "這句話聽起來很順暢，表達了行程安排得恰到好處。",
+      "reply": "這句話聽起來很順暢，表達了行程安排得恰到好處。如果你想更口語一點，也可以說「這樣泡完剛好可以搭傍晚的車回台北」。",
+      "llm": {
+       "gen_tokens": 43,
+       "gen_tps": 139.25902689732186,
+       "prompt_tokens": 53
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2126.6875,
+      "lis_how": "recording",
+      "lis_counted": 2126.6666666666665,
+      "lis_recording": 2126.6875,
+      "psr": [
+       199.1,
+       287.5
+      ],
+      "loop_seen_ms": [
+       89.5,
+       89.5
+      ],
+      "reply_onset_ms": 390.0,
+      "underruns": 0
+     },
+     {
+      "i": 17,
+      "input": "w13_13",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 119.19904200476594,
+       "tool": 0.000667001586407423,
+       "llm_first": 223.8320409960579,
+       "llm_sentence": 186.37295899679884,
+       "tts": 150.26429100544192
+      },
+      "self": 679.669000004651,
+      "transcript": "一起訂八星七六晚上對車很容易客滿",
+      "first_sentence": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "reply": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "llm": {
+       "gen_tokens": 28,
+       "gen_tps": 139.61049265584535,
+       "prompt_tokens": 48
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2209.625000000001,
+      "lis_how": "recording",
+      "lis_counted": 2203.333333333333,
+      "lis_recording": 2209.625000000001,
+      "psr": [
+       212.7,
+       234.0
+      ],
+      "loop_seen_ms": [
+       89.9,
+       96.2
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 18,
+      "input": "w13_15",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 123.57262501609512,
+       "tool": 0.0006249756552278996,
+       "llm_first": 213.67854200070724,
+       "llm_sentence": 115.14170802547596,
+       "tts": 88.24908299720846
+      },
+      "self": 540.642583015142,
+      "transcript": "就這麼半對來記得戴泳衣和毛巾。",
+      "first_sentence": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "reply": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "llm": {
+       "gen_tokens": 18,
+       "gen_tps": 139.27562212998788,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2080.6875000000005,
+      "lis_how": "recording",
+      "lis_counted": 2080.6666666666665,
+      "lis_recording": 2080.6875000000005,
+      "psr": [
+       199.8,
+       234.6
+      ],
+      "loop_seen_ms": [
+       88.5,
+       88.5
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 19,
+      "input": "w13_17",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 123.64987499313429,
+       "tool": 0.0009160139597952366,
+       "llm_first": 205.57029198971577,
+       "llm_sentence": 100.52241699304432,
+       "tts": 110.88420799933374
+      },
+      "self": 540.6277079891879,
+      "transcript": "好奇點半見如果下雨的話我們再改計畫。",
+      "first_sentence": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "reply": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "llm": {
+       "gen_tokens": 16,
+       "gen_tps": 139.20650659601833,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2084.625,
+      "lis_how": "recording",
+      "lis_counted": 2084.6666666666665,
+      "lis_recording": 2084.625,
+      "psr": [
+       219.7,
+       228.7
+      ],
+      "loop_seen_ms": [
+       88.9,
+       88.8
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 20,
+      "input": "w1",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 111.88124999171123,
+       "tool": 0.0007500057108700275,
+       "llm_first": 214.34545901138335,
+       "llm_sentence": 143.87624998926185,
+       "tts": 123.52120800642297
+      },
+      "self": 593.6249170044903,
+      "transcript": "我想訂一張下週三去台南的票",
+      "first_sentence": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "reply": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "llm": {
+       "gen_tokens": 22,
+       "gen_tps": 139.2243661602223,
+       "prompt_tokens": 47
+      },
+      "mem_peak_gb": 15.195568466559052,
+      "lis": 2135.3124999999995,
+      "lis_how": "recording",
+      "lis_counted": 2135.3333333333335,
+      "lis_recording": 2135.3124999999995,
+      "psr": [
+       180.1,
+       302.6
+      ],
+      "loop_seen_ms": [
+       90.3,
+       90.3
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 21,
+      "input": "w13_01",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 127.9151669878047,
+       "tool": 0.0005830079317092896,
+       "llm_first": 210.57649998692796,
+       "llm_sentence": 180.0158330006525,
+       "tts": 161.02229201351292
+      },
+      "self": 679.5303749968298,
+      "transcript": "這個週末你有空嗎?我想去宜蘭走走。",
+      "first_sentence": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "reply": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "llm": {
+       "gen_tokens": 27,
+       "gen_tps": 138.90308043169716,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2215.4375,
+      "lis_how": "recording",
+      "lis_counted": 2208.0,
+      "lis_recording": 2215.4375,
+      "psr": [
+       185.9,
+       323.8
+      ],
+      "loop_seen_ms": [
+       89.5,
+       97.0
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 22,
+      "input": "w13_03",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 130.63454098301008,
+       "tool": 0.0007089984137564898,
+       "llm_first": 217.96275000087917,
+       "llm_sentence": 200.8917500206735,
+       "tts": 176.47416598629206
+      },
+      "self": 725.9639159892686,
+      "transcript": "打火車好了開車,回城一定會塞在雪碎",
+      "first_sentence": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "reply": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "llm": {
+       "gen_tokens": 30,
+       "gen_tps": 139.45827601178502,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2248.3125,
+      "lis_how": "recording",
+      "lis_counted": 2242.0,
+      "lis_recording": 2248.3125,
+      "psr": [
+       197.2,
+       296.5
+      ],
+      "loop_seen_ms": [
+       90.8,
+       97.1
+      ],
+      "reply_onset_ms": 390.0,
+      "underruns": 0
+     },
+     {
+      "i": 23,
+      "input": "w13_05",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 125.43437498970889,
+       "tool": 0.0005830079317092896,
+       "llm_first": 227.59020800003782,
+       "llm_sentence": 108.3336669835262,
+       "tts": 100.81450000870973
+      },
+      "self": 562.1733329899143,
+      "transcript": "可以我等一下,就上网定票你想先去哪里。",
+      "first_sentence": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "reply": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 138.70717886922947,
+       "prompt_tokens": 50
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2094.0000000000005,
+      "lis_how": "recording",
+      "lis_counted": 2094.0,
+      "lis_recording": 2094.0000000000005,
+      "psr": [
+       198.8,
+       206.2
+      ],
+      "loop_seen_ms": [
+       88.6,
+       88.6
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 24,
+      "input": "w13_07",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 122.08108298364095,
+       "tool": 0.0006250047590583563,
+       "llm_first": 208.86083401273936,
+       "llm_sentence": 129.56524998298846,
+       "tts": 107.9838750010822
+      },
+      "self": 568.49166698521,
+      "transcript": "好阿榮五就在羅東夜,是附近找東西吃。",
+      "first_sentence": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "reply": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "llm": {
+       "gen_tokens": 20,
+       "gen_tps": 139.58464382695064,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2112.312500000001,
+      "lis_how": "recording",
+      "lis_counted": 2112.6666666666665,
+      "lis_recording": 2112.312500000001,
+      "psr": [
+       156.8,
+       272.6
+      ],
+      "loop_seen_ms": [
+       90.4,
+       90.1
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 25,
+      "input": "w13_09",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 140.76920901425183,
+       "tool": 0.0006659829523414373,
+       "llm_first": 219.87662502215244,
+       "llm_sentence": 107.98195897950791,
+       "tts": 108.74845800572075
+      },
+      "self": 577.3769170045853,
+      "transcript": "你說得對那中午, 改吃市場旁邊的那家肉耕。",
+      "first_sentence": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "reply": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 139.06548757733296,
+       "prompt_tokens": 52
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2122.6874999999995,
+      "lis_how": "recording",
+      "lis_counted": 2114.666666666667,
+      "lis_recording": 2122.6874999999995,
+      "psr": [
+       209.7,
+       265.5
+      ],
+      "loop_seen_ms": [
+       88.2,
+       96.3
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 26,
+      "input": "w13_11",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 139.8803750053048,
+       "tool": 0.0005830079317092896,
+       "llm_first": 217.90670798509382,
+       "llm_sentence": 122.13904201053083,
+       "tts": 115.44570801197551
+      },
+      "self": 595.3724160208367,
+      "transcript": "我正想这么说泡完刚好,可以搭傍晚的车回台北。",
+      "first_sentence": "這句話聽起來很順暢，表達了行程安排得恰到好處。",
+      "reply": "這句話聽起來很順暢，表達了行程安排得恰到好處。如果你想更口語一點，也可以說「這樣泡完剛好可以搭傍晚的車回台北」。",
+      "llm": {
+       "gen_tokens": 43,
+       "gen_tps": 138.8154424949678,
+       "prompt_tokens": 53
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2117.0625000000005,
+      "lis_how": "recording",
+      "lis_counted": 2110.6666666666665,
+      "lis_recording": 2117.0625000000005,
+      "psr": [
+       250.8,
+       293.8
+      ],
+      "loop_seen_ms": [
+       90.4,
+       96.8
+      ],
+      "reply_onset_ms": 390.0,
+      "underruns": 0
+     },
+     {
+      "i": 27,
+      "input": "w13_13",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 115.40533302468248,
+       "tool": 0.0007499766070395708,
+       "llm_first": 224.57616700557992,
+       "llm_sentence": 186.79508302011527,
+       "tts": 152.62020897353068
+      },
+      "self": 679.3975420005154,
+      "transcript": "一起訂八星七六晚上對車很容易客滿",
+      "first_sentence": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "reply": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "llm": {
+       "gen_tokens": 28,
+       "gen_tps": 139.33164598659778,
+       "prompt_tokens": 48
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2208.6250000000005,
+      "lis_how": "recording",
+      "lis_counted": 2208.666666666667,
+      "lis_recording": 2208.6250000000005,
+      "psr": [
+       161.1,
+       232.1
+      ],
+      "loop_seen_ms": [
+       90.0,
+       89.9
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 28,
+      "input": "w13_15",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 112.54216701490805,
+       "tool": 0.0006669724825769663,
+       "llm_first": 233.73237502528355,
+       "llm_sentence": 115.14237499795854,
+       "tts": 87.9469999927096
+      },
+      "self": 549.3645840033423,
+      "transcript": "就這麼半對來記得戴泳衣和毛巾。",
+      "first_sentence": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "reply": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "llm": {
+       "gen_tokens": 18,
+       "gen_tps": 139.30529564597347,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2089.6875000000005,
+      "lis_how": "recording",
+      "lis_counted": 2080.6666666666665,
+      "lis_recording": 2089.6875000000005,
+      "psr": [
+       141.6,
+       187.2
+      ],
+      "loop_seen_ms": [
+       88.7,
+       97.7
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 29,
+      "input": "w13_17",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 125.40525000076741,
+       "tool": 0.0007500057108700275,
+       "llm_first": 207.19683400238864,
+       "llm_sentence": 100.75858299387619,
+       "tts": 111.89850000664592
+      },
+      "self": 545.259917009389,
+      "transcript": "好奇點半見如果下雨的話我們再改計畫。",
+      "first_sentence": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "reply": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "llm": {
+       "gen_tokens": 16,
+       "gen_tps": 139.0954933343661,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2090.8749999999995,
+      "lis_how": "recording",
+      "lis_counted": 2084.6666666666665,
+      "lis_recording": 2090.8749999999995,
+      "psr": [
+       226.4,
+       222.4
+      ],
+      "loop_seen_ms": [
+       89.5,
+       95.7
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 30,
+      "input": "w1",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 116.42049998044968,
+       "tool": 0.0005830079317092896,
+       "llm_first": 208.24912501848303,
+       "llm_sentence": 144.05458298278973,
+       "tts": 122.13691699435003
+      },
+      "self": 590.8617079840042,
+      "transcript": "我想訂一張下週三去台南的票",
+      "first_sentence": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "reply": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "llm": {
+       "gen_tokens": 22,
+       "gen_tps": 138.9961365086666,
+       "prompt_tokens": 47
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2135.375,
+      "lis_how": "recording",
+      "lis_counted": 2135.3333333333335,
+      "lis_recording": 2135.375,
+      "psr": [
+       188.8,
+       297.2
+      ],
+      "loop_seen_ms": [
+       90.6,
+       90.7
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 31,
+      "input": "w13_01",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 124.50104198069312,
+       "tool": 0.0007920025382190943,
+       "llm_first": 230.76595799648203,
+       "llm_sentence": 179.08712499774992,
+       "tts": 164.2717500217259
+      },
+      "self": 698.6266669991892,
+      "transcript": "這個週末你有空嗎?我想去宜蘭走走。",
+      "first_sentence": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "reply": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "llm": {
+       "gen_tokens": 27,
+       "gen_tps": 139.70836355584848,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2237.0,
+      "lis_how": "recording",
+      "lis_counted": 2229.3333333333335,
+      "lis_recording": 2237.0,
+      "psr": [
+       140.8,
+       286.0
+      ],
+      "loop_seen_ms": [
+       88.4,
+       96.1
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 32,
+      "input": "w13_03",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 119.51091699302197,
+       "tool": 0.0006660120561718941,
+       "llm_first": 214.75329200620763,
+       "llm_sentence": 201.54591699247248,
+       "tts": 177.66362501424737
+      },
+      "self": 713.4744170180056,
+      "transcript": "打火車好了開車,回城一定會塞在雪碎",
+      "first_sentence": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "reply": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "llm": {
+       "gen_tokens": 30,
+       "gen_tps": 139.25884991520502,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2233.1874999999995,
+      "lis_how": "recording",
+      "lis_counted": 2226.0,
+      "lis_recording": 2233.1874999999995,
+      "psr": [
+       192.3,
+       282.0
+      ],
+      "loop_seen_ms": [
+       88.8,
+       96.0
+      ],
+      "reply_onset_ms": 390.0,
+      "underruns": 0
+     },
+     {
+      "i": 33,
+      "input": "w13_05",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 114.18733300524764,
+       "tool": 0.000667001586407423,
+       "llm_first": 236.91945799509995,
+       "llm_sentence": 107.84887499175966,
+       "tts": 101.88708300120197
+      },
+      "self": 560.8434159948956,
+      "transcript": "可以我等一下,就上网定票你想先去哪里。",
+      "first_sentence": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "reply": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 139.3221032228399,
+       "prompt_tokens": 50
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2097.1875000000005,
+      "lis_how": "recording",
+      "lis_counted": 2088.6666666666665,
+      "lis_recording": 2097.1875000000005,
+      "psr": [
+       185.5,
+       296.1
+      ],
+      "loop_seen_ms": [
+       88.4,
+       96.9
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 34,
+      "input": "w13_07",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 125.4212079802528,
+       "tool": 0.0005840265657752752,
+       "llm_first": 209.92595798452385,
+       "llm_sentence": 129.59141700412147,
+       "tts": 109.21891601174138
+      },
+      "self": 574.1580830072053,
+      "transcript": "好阿榮五就在羅東夜,是附近找東西吃。",
+      "first_sentence": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "reply": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "llm": {
+       "gen_tokens": 20,
+       "gen_tps": 139.1172781986282,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2118.0000000000005,
+      "lis_how": "recording",
+      "lis_counted": 2118.0,
+      "lis_recording": 2118.0000000000005,
+      "psr": [
+       224.5,
+       272.1
+      ],
+      "loop_seen_ms": [
+       89.9,
+       89.9
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 35,
+      "input": "w13_09",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 139.68966700485907,
+       "tool": 0.0006250047590583563,
+       "llm_first": 233.65883299265988,
+       "llm_sentence": 107.52033299650066,
+       "tts": 108.87141700368375
+      },
+      "self": 589.7408750024624,
+      "transcript": "你說得對那中午, 改吃市場旁邊的那家肉耕。",
+      "first_sentence": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "reply": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 139.7066737368703,
+       "prompt_tokens": 52
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2136.0,
+      "lis_how": "recording",
+      "lis_counted": 2136.0,
+      "lis_recording": 2136.0,
+      "psr": [
+       146.7,
+       198.7
+      ],
+      "loop_seen_ms": [
+       89.2,
+       89.2
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 36,
+      "input": "w13_11",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 145.47287501045503,
+       "tool": 0.0004169996827840805,
+       "llm_first": 215.89420799864456,
+       "llm_sentence": 121.9831669877749,
+       "tts": 115.31358302454464
+      },
+      "self": 598.6642500211019,
+      "transcript": "我正想这么说泡完刚好,可以搭傍晚的车回台北。",
+      "first_sentence": "這句話聽起來很順暢，表達了行程安排得恰到好處。",
+      "reply": "這句話聽起來很順暢，表達了行程安排得恰到好處。如果你想更口語一點，也可以說「這樣泡完剛好可以搭傍晚的車回台北」。",
+      "llm": {
+       "gen_tokens": 43,
+       "gen_tps": 139.32822570176597,
+       "prompt_tokens": 53
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2121.3125,
+      "lis_how": "recording",
+      "lis_counted": 2121.3333333333335,
+      "lis_recording": 2121.3125,
+      "psr": [
+       254.9,
+       311.2
+      ],
+      "loop_seen_ms": [
+       89.5,
+       89.5
+      ],
+      "reply_onset_ms": 390.0,
+      "underruns": 0
+     },
+     {
+      "i": 37,
+      "input": "w13_13",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 118.71370798326097,
+       "tool": 0.000833999365568161,
+       "llm_first": 233.28916600439698,
+       "llm_sentence": 186.21933402027935,
+       "tts": 151.20083297370002
+      },
+      "self": 689.4238749810029,
+      "transcript": "一起訂八星七六晚上對車很容易客滿",
+      "first_sentence": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "reply": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "llm": {
+       "gen_tokens": 28,
+       "gen_tps": 139.7782322261948,
+       "prompt_tokens": 48
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2219.3750000000014,
+      "lis_how": "recording",
+      "lis_counted": 2219.333333333333,
+      "lis_recording": 2219.3750000000014,
+      "psr": [
+       209.2,
+       249.5
+      ],
+      "loop_seen_ms": [
+       89.5,
+       89.5
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 38,
+      "input": "w13_15",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 128.96449997788295,
+       "tool": 0.0005830079317092896,
+       "llm_first": 217.83908401266672,
+       "llm_sentence": 115.58995800442062,
+       "tts": 87.9732079920359
+      },
+      "self": 550.3673329949379,
+      "transcript": "就這麼半對來記得戴泳衣和毛巾。",
+      "first_sentence": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "reply": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "llm": {
+       "gen_tokens": 18,
+       "gen_tps": 138.75361092851222,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2089.8750000000005,
+      "lis_how": "recording",
+      "lis_counted": 2080.6666666666665,
+      "lis_recording": 2089.8750000000005,
+      "psr": [
+       195.9,
+       216.0
+      ],
+      "loop_seen_ms": [
+       89.2,
+       98.4
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 39,
+      "input": "w13_17",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 124.84770800801925,
+       "tool": 0.0007499766070395708,
+       "llm_first": 211.780917015858,
+       "llm_sentence": 100.64133300329559,
+       "tts": 110.33654198399745
+      },
+      "self": 547.6072499877773,
+      "transcript": "好奇點半見如果下雨的話我們再改計畫。",
+      "first_sentence": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "reply": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "llm": {
+       "gen_tokens": 16,
+       "gen_tps": 139.28137090044913,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2095.3124999999995,
+      "lis_how": "recording",
+      "lis_counted": 2095.3333333333335,
+      "lis_recording": 2095.3124999999995,
+      "psr": [
+       217.1,
+       295.9
+      ],
+      "loop_seen_ms": [
+       89.9,
+       89.9
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 40,
+      "input": "w1",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 118.50958300055936,
+       "tool": 0.000667001586407423,
+       "llm_first": 241.78675000439398,
+       "llm_sentence": 142.6099159871228,
+       "tts": 120.21816699416377
+      },
+      "self": 623.1250829878263,
+      "transcript": "我想訂一張下週三去台南的票",
+      "first_sentence": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "reply": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "llm": {
+       "gen_tokens": 22,
+       "gen_tps": 140.34688879886994,
+       "prompt_tokens": 47
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2163.687500000001,
+      "lis_how": "recording",
+      "lis_counted": 2156.6666666666665,
+      "lis_recording": 2163.687500000001,
+      "psr": [
+       258.4,
+       288.9
+      ],
+      "loop_seen_ms": [
+       90.4,
+       97.4
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 41,
+      "input": "w13_01",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 133.4010419959668,
+       "tool": 0.000500003807246685,
+       "llm_first": 232.77074997895397,
+       "llm_sentence": 178.11900001834147,
+       "tts": 162.03808298450895
+      },
+      "self": 706.3293749815784,
+      "transcript": "這個週末你有空嗎?我想去宜蘭走走。",
+      "first_sentence": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "reply": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "llm": {
+       "gen_tokens": 27,
+       "gen_tps": 140.42042491607003,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2242.3125000000005,
+      "lis_how": "recording",
+      "lis_counted": 2234.6666666666665,
+      "lis_recording": 2242.3125000000005,
+      "psr": [
+       177.5,
+       286.6
+      ],
+      "loop_seen_ms": [
+       89.7,
+       97.4
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 42,
+      "input": "w13_03",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 129.67454199679196,
+       "tool": 0.0007910130079835653,
+       "llm_first": 241.7577090091072,
+       "llm_sentence": 199.3192079826258,
+       "tts": 176.55887501314282
+      },
+      "self": 747.3111250146758,
+      "transcript": "打火車好了開車,回城一定會塞在雪碎",
+      "first_sentence": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "reply": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "llm": {
+       "gen_tokens": 30,
+       "gen_tps": 140.41999675223227,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2269.5,
+      "lis_how": "recording",
+      "lis_counted": 2263.333333333333,
+      "lis_recording": 2269.5,
+      "psr": [
+       165.6,
+       289.9
+      ],
+      "loop_seen_ms": [
+       90.5,
+       96.7
+      ],
+      "reply_onset_ms": 390.0,
+      "underruns": 0
+     },
+     {
+      "i": 43,
+      "input": "w13_05",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 127.09600001107901,
+       "tool": 0.0007089984137564898,
+       "llm_first": 266.2387499876786,
+       "llm_sentence": 106.98379098903388,
+       "tts": 101.37108401977457
+      },
+      "self": 601.6903340059798,
+      "transcript": "可以我等一下,就上网定票你想先去哪里。",
+      "first_sentence": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "reply": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 140.3795034256649,
+       "prompt_tokens": 50
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2133.75,
+      "lis_how": "recording",
+      "lis_counted": 2126.0,
+      "lis_recording": 2133.75,
+      "psr": [
+       202.0,
+       237.4
+      ],
+      "loop_seen_ms": [
+       92.1,
+       99.9
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 44,
+      "input": "w13_07",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 135.5020000191871,
+       "tool": 0.0008749775588512421,
+       "llm_first": 237.81695801881142,
+       "llm_sentence": 128.27641700278036,
+       "tts": 106.67766697588377
+      },
+      "self": 608.2739169942215,
+      "transcript": "好阿榮五就在羅東夜,是附近找東西吃。",
+      "first_sentence": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "reply": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "llm": {
+       "gen_tokens": 20,
+       "gen_tps": 140.51353241166146,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2150.0000000000005,
+      "lis_how": "recording",
+      "lis_counted": 2150.0,
+      "lis_recording": 2150.0000000000005,
+      "psr": [
+       190.2,
+       272.4
+      ],
+      "loop_seen_ms": [
+       89.9,
+       89.9
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 45,
+      "input": "w13_09",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 148.03658300661482,
+       "tool": 0.0006250047590583563,
+       "llm_first": 240.72083400096744,
+       "llm_sentence": 106.91133298678324,
+       "tts": 108.14366699196398
+      },
+      "self": 603.8130419910885,
+      "transcript": "你說得對那中午, 改吃市場旁邊的那家肉耕。",
+      "first_sentence": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "reply": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 140.55050456960754,
+       "prompt_tokens": 52
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2146.6875000000005,
+      "lis_how": "recording",
+      "lis_counted": 2146.6666666666665,
+      "lis_recording": 2146.6875000000005,
+      "psr": [
+       250.2,
+       220.7
+      ],
+      "loop_seen_ms": [
+       90.2,
+       90.2
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 46,
+      "input": "w13_11",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 149.78270800202154,
+       "tool": 0.0005420006345957518,
+       "llm_first": 231.13070797990076,
+       "llm_sentence": 121.06066700653173,
+       "tts": 114.49620799976401
+      },
+      "self": 616.4708329888526,
+      "transcript": "我正想这么说泡完刚好,可以搭傍晚的车回台北。",
+      "first_sentence": "這句話聽起來很順暢，表達了行程安排得恰到好處。",
+      "reply": "這句話聽起來很順暢，表達了行程安排得恰到好處。如果你想更口語一點，也可以說「這樣泡完剛好可以搭傍晚的車回台北」。",
+      "llm": {
+       "gen_tokens": 43,
+       "gen_tps": 140.55131297887954,
+       "prompt_tokens": 53
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2138.3124999999995,
+      "lis_how": "recording",
+      "lis_counted": 2132.0,
+      "lis_recording": 2138.3124999999995,
+      "psr": [
+       212.8,
+       241.9
+      ],
+      "loop_seen_ms": [
+       90.6,
+       96.9
+      ],
+      "reply_onset_ms": 390.0,
+      "underruns": 0
+     },
+     {
+      "i": 47,
+      "input": "w13_13",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 124.0428329911083,
+       "tool": 0.0007500057108700275,
+       "llm_first": 254.29141698987223,
+       "llm_sentence": 185.2941249962896,
+       "tts": 150.10779202566482
+      },
+      "self": 713.7369170086458,
+      "transcript": "一起訂八星七六晚上對車很容易客滿",
+      "first_sentence": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "reply": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "llm": {
+       "gen_tokens": 28,
+       "gen_tps": 140.4396992520433,
+       "prompt_tokens": 48
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2246.0000000000005,
+      "lis_how": "recording",
+      "lis_counted": 2246.0,
+      "lis_recording": 2246.0000000000005,
+      "psr": [
+       198.3,
+       258.6
+      ],
+      "loop_seen_ms": [
+       90.1,
+       90.1
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 48,
+      "input": "w13_15",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 137.58920898544602,
+       "tool": 0.0008330098353326321,
+       "llm_first": 245.50120800267905,
+       "llm_sentence": 114.26899998332374,
+       "tts": 87.34429199830629
+      },
+      "self": 584.7045419795904,
+      "transcript": "就這麼半對來記得戴泳衣和毛巾。",
+      "first_sentence": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "reply": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "llm": {
+       "gen_tokens": 18,
+       "gen_tps": 140.0365986025446,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2125.8750000000005,
+      "lis_how": "recording",
+      "lis_counted": 2118.0,
+      "lis_recording": 2125.8750000000005,
+      "psr": [
+       177.5,
+       220.0
+      ],
+      "loop_seen_ms": [
+       90.2,
+       98.1
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 49,
+      "input": "w13_17",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 131.4922079909593,
+       "tool": 0.0004169996827840805,
+       "llm_first": 217.31579100014642,
+       "llm_sentence": 99.70874999999069,
+       "tts": 108.54124999605119
+      },
+      "self": 557.0584159868304,
+      "transcript": "好奇點半見如果下雨的話我們再改計畫。",
+      "first_sentence": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "reply": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "llm": {
+       "gen_tokens": 16,
+       "gen_tps": 140.53672486062536,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2100.6875000000005,
+      "lis_how": "recording",
+      "lis_counted": 2100.6666666666665,
+      "lis_recording": 2100.6875000000005,
+      "psr": [
+       179.0,
+       285.2
+      ],
+      "loop_seen_ms": [
+       90.7,
+       90.7
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 50,
+      "input": "w1",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 120.00674998853356,
+       "tool": 0.000667001586407423,
+       "llm_first": 234.8029580025468,
+       "llm_sentence": 142.38704199669883,
+       "tts": 121.33979200734757
+      },
+      "self": 618.5372089967132,
+      "transcript": "我想訂一張下週三去台南的票",
+      "first_sentence": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "reply": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "llm": {
+       "gen_tokens": 22,
+       "gen_tps": 140.59412737837056,
+       "prompt_tokens": 47
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2164.1874999999995,
+      "lis_how": "recording",
+      "lis_counted": 2156.6666666666665,
+      "lis_recording": 2164.1874999999995,
+      "psr": [
+       265.2,
+       278.5
+      ],
+      "loop_seen_ms": [
+       89.6,
+       97.1
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 51,
+      "input": "w13_01",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 132.65383400721475,
+       "tool": 0.0007910130079835653,
+       "llm_first": 258.5810419986956,
+       "llm_sentence": 178.5709579999093,
+       "tts": 159.7997919889167
+      },
+      "self": 729.6064170077443,
+      "transcript": "這個週末你有空嗎?我想去宜蘭走走。",
+      "first_sentence": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "reply": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "llm": {
+       "gen_tokens": 27,
+       "gen_tps": 140.09469790399152,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2268.250000000001,
+      "lis_how": "recording",
+      "lis_counted": 2261.3333333333335,
+      "lis_recording": 2268.250000000001,
+      "psr": [
+       182.6,
+       282.5
+      ],
+      "loop_seen_ms": [
+       90.5,
+       97.4
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 52,
+      "input": "w13_03",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 136.6029999917373,
+       "tool": 0.0006250047590583563,
+       "llm_first": 274.54979199683294,
+       "llm_sentence": 200.1274159993045,
+       "tts": 177.82679200172424
+      },
+      "self": 789.107624994358,
+      "transcript": "打火車好了開車,回城一定會塞在雪碎",
+      "first_sentence": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "reply": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "llm": {
+       "gen_tokens": 30,
+       "gen_tps": 139.97782730230318,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2310.8750000000005,
+      "lis_how": "recording",
+      "lis_counted": 2300.666666666667,
+      "lis_recording": 2310.8750000000005,
+      "psr": [
+       137.1,
+       313.9
+      ],
+      "loop_seen_ms": [
+       90.2,
+       100.4
+      ],
+      "reply_onset_ms": 390.0,
+      "underruns": 0
+     },
+     {
+      "i": 53,
+      "input": "w13_05",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 135.7444589957595,
+       "tool": 0.0007910130079835653,
+       "llm_first": 278.06112499092706,
+       "llm_sentence": 107.07104200264439,
+       "tts": 99.08545800135471
+      },
+      "self": 619.9628750036936,
+      "transcript": "可以我等一下,就上网定票你想先去哪里。",
+      "first_sentence": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "reply": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 140.31867032492804,
+       "prompt_tokens": 50
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2155.0625000000005,
+      "lis_how": "recording",
+      "lis_counted": 2147.3333333333335,
+      "lis_recording": 2155.0625000000005,
+      "psr": [
+       218.4,
+       229.2
+      ],
+      "loop_seen_ms": [
+       89.7,
+       97.4
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 54,
+      "input": "w13_07",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 141.49483302026056,
+       "tool": 0.0009999785106629133,
+       "llm_first": 238.19375000311993,
+       "llm_sentence": 128.32679200801067,
+       "tts": 106.94929098826833
+      },
+      "self": 614.9656659981702,
+      "transcript": "好阿榮五就在羅東夜,是附近找東西吃。",
+      "first_sentence": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "reply": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "llm": {
+       "gen_tokens": 20,
+       "gen_tps": 140.51106545786322,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2155.312500000001,
+      "lis_how": "recording",
+      "lis_counted": 2155.3333333333335,
+      "lis_recording": 2155.312500000001,
+      "psr": [
+       208.3,
+       243.5
+      ],
+      "loop_seen_ms": [
+       90.4,
+       90.4
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 55,
+      "input": "w13_09",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 146.14429100765847,
+       "tool": 0.0007499766070395708,
+       "llm_first": 230.08329200092703,
+       "llm_sentence": 107.21262500737794,
+       "tts": 108.2818330032751
+      },
+      "self": 591.7227909958456,
+      "transcript": "你說得對那中午, 改吃市場旁邊的那家肉耕。",
+      "first_sentence": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "reply": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 140.22817882008835,
+       "prompt_tokens": 52
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2136.0,
+      "lis_how": "recording",
+      "lis_counted": 2136.0,
+      "lis_recording": 2136.0,
+      "psr": [
+       169.4,
+       181.1
+      ],
+      "loop_seen_ms": [
+       89.9,
+       89.9
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 56,
+      "input": "w13_11",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 162.41887499927543,
+       "tool": 0.0007499766070395708,
+       "llm_first": 241.6805000102613,
+       "llm_sentence": 121.1159160011448,
+       "tts": 113.59054199419916
+      },
+      "self": 638.8065829814877,
+      "transcript": "我正想这么说泡完刚好,可以搭傍晚的车回台北。",
+      "first_sentence": "這句話聽起來很順暢，表達了行程安排得恰到好處。",
+      "reply": "這句話聽起來很順暢，表達了行程安排得恰到好處。如果你想更口語一點，也可以說「這樣泡完剛好可以搭傍晚的車回台北」。",
+      "llm": {
+       "gen_tokens": 43,
+       "gen_tps": 140.30984859798104,
+       "prompt_tokens": 53
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2163.9999999999995,
+      "lis_how": "recording",
+      "lis_counted": 2164.0,
+      "lis_recording": 2163.9999999999995,
+      "psr": [
+       209.4,
+       218.6
+      ],
+      "loop_seen_ms": [
+       89.9,
+       89.9
+      ],
+      "reply_onset_ms": 390.0,
+      "underruns": 0
+     },
+     {
+      "i": 57,
+      "input": "w13_13",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 122.65312499948777,
+       "tool": 0.0007910130079835653,
+       "llm_first": 263.1582499889191,
+       "llm_sentence": 185.37658400600776,
+       "tts": 149.08454098622315
+      },
+      "self": 720.2732909936458,
+      "transcript": "一起訂八星七六晚上對車很容易客滿",
+      "first_sentence": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "reply": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "llm": {
+       "gen_tokens": 28,
+       "gen_tps": 140.23384913330128,
+       "prompt_tokens": 48
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2252.625,
+      "lis_how": "recording",
+      "lis_counted": 2246.0,
+      "lis_recording": 2252.625,
+      "psr": [
+       151.9,
+       291.5
+      ],
+      "loop_seen_ms": [
+       92.0,
+       98.6
+      ],
+      "reply_onset_ms": 400.0,
+      "underruns": 0
+     },
+     {
+      "i": 58,
+      "input": "w13_15",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 139.29058398935013,
+       "tool": 0.000500003807246685,
+       "llm_first": 249.13358298363164,
+       "llm_sentence": 114.05754199950024,
+       "tts": 88.30425000633113
+      },
+      "self": 590.7864589826204,
+      "transcript": "就這麼半對來記得戴泳衣和毛巾。",
+      "first_sentence": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "reply": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "llm": {
+       "gen_tokens": 18,
+       "gen_tps": 140.48440038404098,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2132.125000000001,
+      "lis_how": "recording",
+      "lis_counted": 2123.3333333333335,
+      "lis_recording": 2132.125000000001,
+      "psr": [
+       167.1,
+       243.3
+      ],
+      "loop_seen_ms": [
+       89.9,
+       98.7
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     },
+     {
+      "i": 59,
+      "input": "w13_17",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 127.62304200441577,
+       "tool": 0.0008330098353326321,
+       "llm_first": 239.3357919936534,
+       "llm_sentence": 100.08466598810628,
+       "tts": 109.98937502154149
+      },
+      "self": 577.0337080175523,
+      "transcript": "好奇點半見如果下雨的話我們再改計畫。",
+      "first_sentence": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "reply": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "llm": {
+       "gen_tokens": 16,
+       "gen_tps": 140.05645519236722,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": 2122.000000000001,
+      "lis_how": "recording",
+      "lis_counted": 2122.0,
+      "lis_recording": 2122.000000000001,
+      "psr": [
+       233.5,
+       280.6
+      ],
+      "loop_seen_ms": [
+       88.5,
+       88.5
+      ],
+      "reply_onset_ms": 410.0,
+      "underruns": 0
+     }
+    ]
+   },
+   "tool": {
+    "llm": {
+     "repo": "mlx-community/gemma-4-26b-a4b-it-4bit",
+     "commit": "0d77464eeb233a2da68ebf9d7dc4edaac7db956d",
+     "label": "4 bit",
+     "load_s": 1.97,
+     "disk_gb": 15.37,
+     "mem_gb": 13.23,
+     "temperature": 0.0,
+     "max_tokens": 60
+    },
+    "audio": null,
+    "mem_gb_after": 13.53266710974276,
+    "mem_peak_gb": 15.195598000660539,
+    "rounds": [
+     {
+      "i": 0,
+      "input": "w1",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 91.02445899043232,
+       "tool": 0.000500003807246685,
+       "llm_first": 234.68329099705443,
+       "llm_sentence": 142.8758339898195,
+       "tts": 119.03304100269452
+      },
+      "self": 587.617124983808,
+      "transcript": "我想訂一張下週三去台南的票",
+      "first_sentence": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "reply": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "llm": {
+       "gen_tokens": 22,
+       "gen_tps": 140.62441366336688,
+       "prompt_tokens": 47
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 1,
+      "input": "w13_01",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 76.92491597845219,
+       "tool": 0.00012500095181167126,
+       "llm_first": 92.0005000079982,
+       "llm_sentence": 178.63570898771286,
+       "tts": 159.6157080202829
+      },
+      "self": 507.17695799539797,
+      "transcript": "這個週末你有空嗎?我想去宜蘭走走。",
+      "first_sentence": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "reply": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "llm": {
+       "gen_tokens": 27,
+       "gen_tps": 140.4232354162822,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 2,
+      "input": "w13_03",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 78.11966599547304,
+       "tool": 0.00012500095181167126,
+       "llm_first": 96.22870897874236,
+       "llm_sentence": 200.1170000003185,
+       "tts": 175.64712502644397
+      },
+      "self": 550.1126250019297,
+      "transcript": "打火車好了開車,回城一定會塞在雪碎",
+      "first_sentence": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "reply": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "llm": {
+       "gen_tokens": 30,
+       "gen_tps": 140.34119646478692,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 3,
+      "input": "w13_05",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 75.8344590140041,
+       "tool": 0.00020800507627427578,
+       "llm_first": 95.83095798734576,
+       "llm_sentence": 107.44024999439716,
+       "tts": 99.13258400047198
+      },
+      "self": 378.23845900129527,
+      "transcript": "可以我等一下,就上网定票你想先去哪里。",
+      "first_sentence": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "reply": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 140.5278214572908,
+       "prompt_tokens": 50
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 4,
+      "input": "w13_07",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 80.18045898643322,
+       "tool": 0.00012500095181167126,
+       "llm_first": 93.27320801094174,
+       "llm_sentence": 128.4644169791136,
+       "tts": 108.6073330079671
+      },
+      "self": 410.5255419854075,
+      "transcript": "好阿榮五就在羅東夜,是附近找東西吃。",
+      "first_sentence": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "reply": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "llm": {
+       "gen_tokens": 20,
+       "gen_tps": 140.79532135473846,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 5,
+      "input": "w13_09",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 86.55199999338947,
+       "tool": 0.00020800507627427578,
+       "llm_first": 94.23170899390243,
+       "llm_sentence": 107.17616599868052,
+       "tts": 107.18158399686217
+      },
+      "self": 395.14166698791087,
+      "transcript": "你說得對那中午, 改吃市場旁邊的那家肉耕。",
+      "first_sentence": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "reply": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 140.8110873953568,
+       "prompt_tokens": 52
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 6,
+      "input": "w13_11",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 90.74758298811503,
+       "tool": 8.300412446260452e-05,
+       "llm_first": 95.27654200792313,
+       "llm_sentence": 121.68245800421573,
+       "tts": 112.09166698972695
+      },
+      "self": 419.7983329941053,
+      "transcript": "我正想这么说泡完刚好,可以搭傍晚的车回台北。",
+      "first_sentence": "這句話聽起來很順暢，表達了行程安排得恰到好處。",
+      "reply": "這句話聽起來很順暢，表達了行程安排得恰到好處。如果你想更口語一點，也可以說「這樣泡完剛好可以搭傍晚的車回台北」。",
+      "llm": {
+       "gen_tokens": 43,
+       "gen_tps": 140.13211285827037,
+       "prompt_tokens": 53
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 7,
+      "input": "w13_13",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 69.0959999919869,
+       "tool": 0.00012500095181167126,
+       "llm_first": 90.73150000767782,
+       "llm_sentence": 185.84733401075937,
+       "tts": 147.30837498791516
+      },
+      "self": 492.98333399929106,
+      "transcript": "一起訂八星七六晚上對車很容易客滿",
+      "first_sentence": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "reply": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "llm": {
+       "gen_tokens": 28,
+       "gen_tps": 140.40354928818482,
+       "prompt_tokens": 48
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 8,
+      "input": "w13_15",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 78.95312499022111,
+       "tool": 0.00012500095181167126,
+       "llm_first": 93.25133301899768,
+       "llm_sentence": 114.47154197958298,
+       "tts": 87.11254101945087
+      },
+      "self": 373.78866600920446,
+      "transcript": "就這麼半對來記得戴泳衣和毛巾。",
+      "first_sentence": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "reply": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "llm": {
+       "gen_tokens": 18,
+       "gen_tps": 140.64120827876806,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 9,
+      "input": "w13_17",
+      "cold": false,
+      "tool": true,
+      "cells": {
+       "asr": 73.12349998392165,
+       "tool": 1007.6690840069205,
+       "llm_first": 293.09145800652914,
+       "llm_sentence": 100.1282499928493,
+       "tts": 109.27112499484792
+      },
+      "self": 1583.2834169850685,
+      "transcript": "好奇點半見如果下雨的話我們再改計畫。",
+      "first_sentence": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "reply": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "llm": {
+       "gen_tokens": 16,
+       "gen_tps": 140.73720220079238,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 10,
+      "input": "w1",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 71.17654199828394,
+       "tool": 0.000500003807246685,
+       "llm_first": 90.34850000170991,
+       "llm_sentence": 142.6918749930337,
+       "tts": 119.79758300003596
+      },
+      "self": 424.01499999687076,
+      "transcript": "我想訂一張下週三去台南的票",
+      "first_sentence": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "reply": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "llm": {
+       "gen_tokens": 22,
+       "gen_tps": 140.81956903397776,
+       "prompt_tokens": 47
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 11,
+      "input": "w13_01",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 76.78979201591574,
+       "tool": 0.00012500095181167126,
+       "llm_first": 91.98716699029319,
+       "llm_sentence": 178.44941600924358,
+       "tts": 158.85874998639338
+      },
+      "self": 506.0852500027977,
+      "transcript": "這個週末你有空嗎?我想去宜蘭走走。",
+      "first_sentence": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "reply": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "llm": {
+       "gen_tokens": 27,
+       "gen_tps": 140.5698885944451,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 12,
+      "input": "w13_03",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 78.44599999953061,
+       "tool": 0.00020899460650980473,
+       "llm_first": 96.05675001512282,
+       "llm_sentence": 200.17629099311307,
+       "tts": 173.90274998615496
+      },
+      "self": 548.581999988528,
+      "transcript": "打火車好了開車,回城一定會塞在雪碎",
+      "first_sentence": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "reply": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "llm": {
+       "gen_tokens": 30,
+       "gen_tps": 140.21832111442464,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 13,
+      "input": "w13_05",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 76.68241701321676,
+       "tool": 0.0002500019036233425,
+       "llm_first": 96.04137498536147,
+       "llm_sentence": 107.2492079983931,
+       "tts": 98.7749170162715
+      },
+      "self": 378.74816701514646,
+      "transcript": "可以我等一下,就上网定票你想先去哪里。",
+      "first_sentence": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "reply": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 140.7615812607252,
+       "prompt_tokens": 50
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 14,
+      "input": "w13_07",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 81.19183301459998,
+       "tool": 0.00012500095181167126,
+       "llm_first": 93.46045900019817,
+       "llm_sentence": 128.59012497938238,
+       "tts": 107.4860000226181
+      },
+      "self": 410.72854201775044,
+      "transcript": "好阿榮五就在羅東夜,是附近找東西吃。",
+      "first_sentence": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "reply": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "llm": {
+       "gen_tokens": 20,
+       "gen_tps": 140.42690328485494,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 15,
+      "input": "w13_09",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 87.00379199581221,
+       "tool": 0.00012500095181167126,
+       "llm_first": 94.94012501090765,
+       "llm_sentence": 107.21920800278895,
+       "tts": 108.32608299097046
+      },
+      "self": 397.4893330014311,
+      "transcript": "你說得對那中午, 改吃市場旁邊的那家肉耕。",
+      "first_sentence": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "reply": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 140.76834672291128,
+       "prompt_tokens": 52
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 16,
+      "input": "w13_11",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 90.55895797791891,
+       "tool": 8.300412446260452e-05,
+       "llm_first": 95.23870900738984,
+       "llm_sentence": 121.55487498966977,
+       "tts": 113.16970799816772
+      },
+      "self": 420.5223329772707,
+      "transcript": "我正想这么说泡完刚好,可以搭傍晚的车回台北。",
+      "first_sentence": "這句話聽起來很順暢，表達了行程安排得恰到好處。",
+      "reply": "這句話聽起來很順暢，表達了行程安排得恰到好處。如果你想更口語一點，也可以說「這樣泡完剛好可以搭傍晚的車回台北」。",
+      "llm": {
+       "gen_tokens": 43,
+       "gen_tps": 140.18350393488154,
+       "prompt_tokens": 53
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 17,
+      "input": "w13_13",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 68.92808401607908,
+       "tool": 0.00020800507627427578,
+       "llm_first": 91.10083300038241,
+       "llm_sentence": 186.86037498991936,
+       "tts": 146.14662498934194
+      },
+      "self": 493.0361250007991,
+      "transcript": "一起訂八星七六晚上對車很容易客滿",
+      "first_sentence": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "reply": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "llm": {
+       "gen_tokens": 28,
+       "gen_tps": 139.66254535443292,
+       "prompt_tokens": 48
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 18,
+      "input": "w13_15",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 76.44929198431782,
+       "tool": 0.00012500095181167126,
+       "llm_first": 93.0385829997249,
+       "llm_sentence": 114.33695899904706,
+       "tts": 86.06233302270994
+      },
+      "self": 369.8872920067515,
+      "transcript": "就這麼半對來記得戴泳衣和毛巾。",
+      "first_sentence": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "reply": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "llm": {
+       "gen_tokens": 18,
+       "gen_tps": 140.77756711098564,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 19,
+      "input": "w13_17",
+      "cold": false,
+      "tool": true,
+      "cells": {
+       "asr": 72.78408299316652,
+       "tool": 1008.5689999978058,
+       "llm_first": 118.45116701442748,
+       "llm_sentence": 100.27004199218936,
+       "tts": 109.432665980421
+      },
+      "self": 1409.5069579780102,
+      "transcript": "好奇點半見如果下雨的話我們再改計畫。",
+      "first_sentence": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "reply": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "llm": {
+       "gen_tokens": 16,
+       "gen_tps": 140.55417480056403,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 20,
+      "input": "w1",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 70.92045797617175,
+       "tool": 0.0005420006345957518,
+       "llm_first": 89.77362501900643,
+       "llm_sentence": 142.73645798675716,
+       "tts": 118.45987499691546
+      },
+      "self": 421.8909579794854,
+      "transcript": "我想訂一張下週三去台南的票",
+      "first_sentence": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "reply": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "llm": {
+       "gen_tokens": 22,
+       "gen_tps": 140.77461324198276,
+       "prompt_tokens": 47
+      },
+      "mem_peak_gb": 15.195569599047303,
+      "lis": null
+     },
+     {
+      "i": 21,
+      "input": "w13_01",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 76.99825000599958,
+       "tool": 0.00012497184798121452,
+       "llm_first": 91.8009580054786,
+       "llm_sentence": 179.1439590160735,
+       "tts": 156.47904100478627
+      },
+      "self": 504.42233300418593,
+      "transcript": "這個週末你有空嗎?我想去宜蘭走走。",
+      "first_sentence": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "reply": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "llm": {
+       "gen_tokens": 27,
+       "gen_tps": 140.0454919096992,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 22,
+      "input": "w13_03",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 77.89587500155903,
+       "tool": 0.0002500019036233425,
+       "llm_first": 96.02920798351988,
+       "llm_sentence": 200.2023340028245,
+       "tts": 172.37595800543204
+      },
+      "self": 546.5036249952391,
+      "transcript": "打火車好了開車,回城一定會塞在雪碎",
+      "first_sentence": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "reply": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "llm": {
+       "gen_tokens": 30,
+       "gen_tps": 140.34054985708093,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 23,
+      "input": "w13_05",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 76.2586249911692,
+       "tool": 0.000166997779160738,
+       "llm_first": 95.75137498904951,
+       "llm_sentence": 107.38091601524502,
+       "tts": 97.73979199235328
+      },
+      "self": 377.13087498559617,
+      "transcript": "可以我等一下,就上网定票你想先去哪里。",
+      "first_sentence": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "reply": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 140.57041484395015,
+       "prompt_tokens": 50
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 24,
+      "input": "w13_07",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 80.48312499886379,
+       "tool": 0.00012500095181167126,
+       "llm_first": 93.05537500767969,
+       "llm_sentence": 128.50083300145343,
+       "tts": 104.79049998684786
+      },
+      "self": 406.8299579957966,
+      "transcript": "好阿榮五就在羅東夜,是附近找東西吃。",
+      "first_sentence": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "reply": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "llm": {
+       "gen_tokens": 20,
+       "gen_tps": 140.79540482811763,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 25,
+      "input": "w13_09",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 86.33837499655783,
+       "tool": 0.000166997779160738,
+       "llm_first": 94.17058300459757,
+       "llm_sentence": 107.24129198933952,
+       "tts": 108.80908300168812
+      },
+      "self": 396.5594999899622,
+      "transcript": "你說得對那中午, 改吃市場旁邊的那家肉耕。",
+      "first_sentence": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "reply": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 140.48052219329983,
+       "prompt_tokens": 52
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 26,
+      "input": "w13_11",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 90.370082994923,
+       "tool": 0.00020902371034026146,
+       "llm_first": 95.85062498808838,
+       "llm_sentence": 121.34120799601078,
+       "tts": 113.03070798749104
+      },
+      "self": 420.59283299022354,
+      "transcript": "我正想这么说泡完刚好,可以搭傍晚的车回台北。",
+      "first_sentence": "這句話聽起來很順暢，表達了行程安排得恰到好處。",
+      "reply": "這句話聽起來很順暢，表達了行程安排得恰到好處。如果你想更口語一點，也可以說「這樣泡完剛好可以搭傍晚的車回台北」。",
+      "llm": {
+       "gen_tokens": 43,
+       "gen_tps": 140.246755697118,
+       "prompt_tokens": 53
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 27,
+      "input": "w13_13",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 69.0969999996014,
+       "tool": 0.00012500095181167126,
+       "llm_first": 104.09720899770036,
+       "llm_sentence": 193.85908299591392,
+       "tts": 149.3489170097746
+      },
+      "self": 516.4023340039421,
+      "transcript": "一起訂八星七六晚上對車很容易客滿",
+      "first_sentence": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "reply": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "llm": {
+       "gen_tokens": 28,
+       "gen_tps": 134.6337389880819,
+       "prompt_tokens": 48
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 28,
+      "input": "w13_15",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 81.49591600522399,
+       "tool": 0.0005420006345957518,
+       "llm_first": 94.65054201427847,
+       "llm_sentence": 117.75800000759773,
+       "tts": 89.47091599111445
+      },
+      "self": 383.37591601884924,
+      "transcript": "就這麼半對來記得戴泳衣和毛巾。",
+      "first_sentence": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "reply": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "llm": {
+       "gen_tokens": 18,
+       "gen_tps": 135.90016128583738,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 29,
+      "input": "w13_17",
+      "cold": false,
+      "tool": true,
+      "cells": {
+       "asr": 91.68199999839999,
+       "tool": 1005.0388329837006,
+       "llm_first": 279.70949999871664,
+       "llm_sentence": 102.48033300740644,
+       "tts": 110.73895898880437
+      },
+      "self": 1589.649624977028,
+      "transcript": "好奇點半見如果下雨的話我們再改計畫。",
+      "first_sentence": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "reply": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "llm": {
+       "gen_tokens": 16,
+       "gen_tps": 137.64545976190612,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 30,
+      "input": "w1",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 72.05499999690801,
+       "tool": 0.00012500095181167126,
+       "llm_first": 90.94445800292306,
+       "llm_sentence": 145.0839999888558,
+       "tts": 120.46270800055936
+      },
+      "self": 428.54629099019803,
+      "transcript": "我想訂一張下週三去台南的票",
+      "first_sentence": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "reply": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "llm": {
+       "gen_tokens": 22,
+       "gen_tps": 138.57251009956977,
+       "prompt_tokens": 47
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 31,
+      "input": "w13_01",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 76.87808401533403,
+       "tool": 0.000500003807246685,
+       "llm_first": 93.1621250056196,
+       "llm_sentence": 182.0279579842463,
+       "tts": 160.1450830057729
+      },
+      "self": 512.2137500147801,
+      "transcript": "這個週末你有空嗎?我想去宜蘭走走。",
+      "first_sentence": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "reply": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "llm": {
+       "gen_tokens": 27,
+       "gen_tps": 137.91381247630326,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 32,
+      "input": "w13_03",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 80.65333298873156,
+       "tool": 0.0004169996827840805,
+       "llm_first": 98.05229099583812,
+       "llm_sentence": 204.4790420040954,
+       "tts": 175.48958299448714
+      },
+      "self": 558.674665982835,
+      "transcript": "打火車好了開車,回城一定會塞在雪碎",
+      "first_sentence": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "reply": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "llm": {
+       "gen_tokens": 30,
+       "gen_tps": 137.42900719451117,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 33,
+      "input": "w13_05",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 79.03716701548547,
+       "tool": 0.0006249756552278996,
+       "llm_first": 107.88620801758952,
+       "llm_sentence": 125.59483299264684,
+       "tts": 102.30583400698379
+      },
+      "self": 414.82466700836085,
+      "transcript": "可以我等一下,就上网定票你想先去哪里。",
+      "first_sentence": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "reply": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 120.88700567829231,
+       "prompt_tokens": 50
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 34,
+      "input": "w13_07",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 85.4687919782009,
+       "tool": 0.0005410111043602228,
+       "llm_first": 95.6235000048764,
+       "llm_sentence": 132.62624997878447,
+       "tts": 111.8659170169849
+      },
+      "self": 425.58499998995103,
+      "transcript": "好阿榮五就在羅東夜,是附近找東西吃。",
+      "first_sentence": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "reply": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "llm": {
+       "gen_tokens": 20,
+       "gen_tps": 136.41005698237322,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 35,
+      "input": "w13_09",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 89.41187500022352,
+       "tool": 0.00033300602808594704,
+       "llm_first": 97.23091698833741,
+       "llm_sentence": 110.93387499568053,
+       "tts": 110.70058299810626
+      },
+      "self": 408.2775829883758,
+      "transcript": "你說得對那中午, 改吃市場旁邊的那家肉耕。",
+      "first_sentence": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "reply": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 136.14564054639666,
+       "prompt_tokens": 52
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 36,
+      "input": "w13_11",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 95.01600000658073,
+       "tool": 0.00020797597244381905,
+       "llm_first": 97.79475000686944,
+       "llm_sentence": 125.86600001668558,
+       "tts": 114.823041978525
+      },
+      "self": 433.4999999846332,
+      "transcript": "我正想这么说泡完刚好,可以搭傍晚的车回台北。",
+      "first_sentence": "這句話聽起來很順暢，表達了行程安排得恰到好處。",
+      "reply": "這句話聽起來很順暢，表達了行程安排得恰到好處。如果你想更口語一點，也可以說「這樣泡完剛好可以搭傍晚的車回台北」。",
+      "llm": {
+       "gen_tokens": 43,
+       "gen_tps": 135.98667505960265,
+       "prompt_tokens": 53
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 37,
+      "input": "w13_13",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 71.82862499030307,
+       "tool": 0.0007920025382190943,
+       "llm_first": 93.35170799749903,
+       "llm_sentence": 193.3589169930201,
+       "tts": 155.77737501007505
+      },
+      "self": 514.3174169934355,
+      "transcript": "一起訂八星七六晚上對車很容易客滿",
+      "first_sentence": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "reply": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "llm": {
+       "gen_tokens": 28,
+       "gen_tps": 135.00838130240214,
+       "prompt_tokens": 48
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 38,
+      "input": "w13_15",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 82.44154098792933,
+       "tool": 0.00029199873097240925,
+       "llm_first": 95.93879201565869,
+       "llm_sentence": 116.59687498467974,
+       "tts": 87.63475000159815
+      },
+      "self": 382.6122499885969,
+      "transcript": "就這麼半對來記得戴泳衣和毛巾。",
+      "first_sentence": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "reply": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "llm": {
+       "gen_tokens": 18,
+       "gen_tps": 138.08737402571214,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 39,
+      "input": "w13_17",
+      "cold": false,
+      "tool": true,
+      "cells": {
+       "asr": 74.31070800521411,
+       "tool": 1002.2677500091959,
+       "llm_first": 133.30212500295602,
+       "llm_sentence": 101.00266698282212,
+       "tts": 108.08783301035874
+      },
+      "self": 1418.9710830105469,
+      "transcript": "好奇點半見如果下雨的話我們再改計畫。",
+      "first_sentence": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "reply": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "llm": {
+       "gen_tokens": 16,
+       "gen_tps": 139.44089668341311,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 40,
+      "input": "w1",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 73.23391700629145,
+       "tool": 0.00045797787606716156,
+       "llm_first": 90.84095800062642,
+       "llm_sentence": 143.63454200793058,
+       "tts": 121.44070799695328
+      },
+      "self": 429.1505829896778,
+      "transcript": "我想訂一張下週三去台南的票",
+      "first_sentence": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "reply": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "llm": {
+       "gen_tokens": 22,
+       "gen_tps": 139.8185852575789,
+       "prompt_tokens": 47
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 41,
+      "input": "w13_01",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 77.9001250048168,
+       "tool": 0.00037500285543501377,
+       "llm_first": 94.17895899969153,
+       "llm_sentence": 183.80583298858255,
+       "tts": 160.41695800959133
+      },
+      "self": 516.3022500055376,
+      "transcript": "這個週末你有空嗎?我想去宜蘭走走。",
+      "first_sentence": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "reply": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "llm": {
+       "gen_tokens": 27,
+       "gen_tps": 136.5236997232522,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 42,
+      "input": "w13_03",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 81.36349997948855,
+       "tool": 0.000500003807246685,
+       "llm_first": 97.91541699087247,
+       "llm_sentence": 200.5295830022078,
+       "tts": 178.70808302541263
+      },
+      "self": 558.5170830017887,
+      "transcript": "打火車好了開車,回城一定會塞在雪碎",
+      "first_sentence": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "reply": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "llm": {
+       "gen_tokens": 30,
+       "gen_tps": 139.921660145736,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 43,
+      "input": "w13_05",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 77.67854101257399,
+       "tool": 0.00045899651013314724,
+       "llm_first": 97.76787500595674,
+       "llm_sentence": 108.93579098046757,
+       "tts": 100.78000000794418
+      },
+      "self": 385.1626660034526,
+      "transcript": "可以我等一下,就上网定票你想先去哪里。",
+      "first_sentence": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "reply": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 138.59098315443293,
+       "prompt_tokens": 50
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 44,
+      "input": "w13_07",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 83.59466699766926,
+       "tool": 0.00041601015254855156,
+       "llm_first": 94.23733400763012,
+       "llm_sentence": 129.00195800466463,
+       "tts": 106.11558298114687
+      },
+      "self": 412.94995800126344,
+      "transcript": "好阿榮五就在羅東夜,是附近找東西吃。",
+      "first_sentence": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "reply": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "llm": {
+       "gen_tokens": 20,
+       "gen_tps": 140.21876956048098,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 45,
+      "input": "w13_09",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 87.9685829859227,
+       "tool": 0.0002500019036233425,
+       "llm_first": 94.7517919994425,
+       "llm_sentence": 108.02637500455603,
+       "tts": 109.88741699839011
+      },
+      "self": 400.63441699021496,
+      "transcript": "你說得對那中午, 改吃市場旁邊的那家肉耕。",
+      "first_sentence": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "reply": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 139.253493613974,
+       "prompt_tokens": 52
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 46,
+      "input": "w13_11",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 94.64195798500441,
+       "tool": 0.000500003807246685,
+       "llm_first": 96.51741699781269,
+       "llm_sentence": 122.27100000018254,
+       "tts": 118.95337500027381
+      },
+      "self": 432.3842499870807,
+      "transcript": "我正想这么说泡完刚好,可以搭傍晚的车回台北。",
+      "first_sentence": "這句話聽起來很順暢，表達了行程安排得恰到好處。",
+      "reply": "這句話聽起來很順暢，表達了行程安排得恰到好處。如果你想更口語一點，也可以說「這樣泡完剛好可以搭傍晚的車回台北」。",
+      "llm": {
+       "gen_tokens": 43,
+       "gen_tps": 138.31782658878595,
+       "prompt_tokens": 53
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 47,
+      "input": "w13_13",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 70.94954201602377,
+       "tool": 0.0002500019036233425,
+       "llm_first": 91.45466599147767,
+       "llm_sentence": 189.33966700569727,
+       "tts": 149.12412498961203
+      },
+      "self": 500.86825000471435,
+      "transcript": "一起訂八星七六晚上對車很容易客滿",
+      "first_sentence": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "reply": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "llm": {
+       "gen_tokens": 28,
+       "gen_tps": 137.80484614193472,
+       "prompt_tokens": 48
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 48,
+      "input": "w13_15",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 79.97745799366385,
+       "tool": 0.00029199873097240925,
+       "llm_first": 95.01525000086986,
+       "llm_sentence": 114.72541600232944,
+       "tts": 86.5229589981027
+      },
+      "self": 376.2413749936968,
+      "transcript": "就這麼半對來記得戴泳衣和毛巾。",
+      "first_sentence": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "reply": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "llm": {
+       "gen_tokens": 18,
+       "gen_tps": 140.15445605016012,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 49,
+      "input": "w13_17",
+      "cold": false,
+      "tool": true,
+      "cells": {
+       "asr": 74.37791602569632,
+       "tool": 1003.1667919829488,
+       "llm_first": 288.02062501199543,
+       "llm_sentence": 100.27079199790023,
+       "tts": 108.7357499927748
+      },
+      "self": 1574.5718750113156,
+      "transcript": "好奇點半見如果下雨的話我們再改計畫。",
+      "first_sentence": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "reply": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "llm": {
+       "gen_tokens": 16,
+       "gen_tps": 139.6582468068305,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 50,
+      "input": "w1",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 73.89579099253751,
+       "tool": 0.00041702878661453724,
+       "llm_first": 91.64245799183846,
+       "llm_sentence": 143.47508398350328,
+       "tts": 119.72929100738838
+      },
+      "self": 428.74304100405425,
+      "transcript": "我想訂一張下週三去台南的票",
+      "first_sentence": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "reply": "沒問題，請問您想訂購的是高鐵、台鐵還是客運票券呢？",
+      "llm": {
+       "gen_tokens": 22,
+       "gen_tps": 140.00093430283314,
+       "prompt_tokens": 47
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 51,
+      "input": "w13_01",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 79.88545901025645,
+       "tool": 0.00012500095181167126,
+       "llm_first": 92.93337498093024,
+       "llm_sentence": 179.1427910211496,
+       "tts": 159.62837499682792
+      },
+      "self": 511.590125010116,
+      "transcript": "這個週末你有空嗎?我想去宜蘭走走。",
+      "first_sentence": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "reply": "我是一個人工智慧，沒有實體所以無法跟你一起出門，不過我可以幫你規劃宜蘭的行程喔！",
+      "llm": {
+       "gen_tokens": 27,
+       "gen_tps": 140.03527891804504,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 52,
+      "input": "w13_03",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 80.70854199468158,
+       "tool": 0.0004169996827840805,
+       "llm_first": 98.14283301238902,
+       "llm_sentence": 200.7589580025524,
+       "tts": 174.36554198502563
+      },
+      "self": 553.9762919943314,
+      "transcript": "打火車好了開車,回城一定會塞在雪碎",
+      "first_sentence": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "reply": "聽起來你是在擔心回程時會遇到嚴重的交通壅塞，建議你提前規劃路線或避開尖峰時段。",
+      "llm": {
+       "gen_tokens": 30,
+       "gen_tps": 139.90883358321707,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 53,
+      "input": "w13_05",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 78.02912499755621,
+       "tool": 0.00033300602808594704,
+       "llm_first": 97.4880830035545,
+       "llm_sentence": 107.77224999037571,
+       "tts": 99.32750000734814
+      },
+      "self": 382.61729100486264,
+      "transcript": "可以我等一下,就上网定票你想先去哪里。",
+      "first_sentence": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "reply": "沒問題，等你忙完再說，我隨時都在這裡等你。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 139.8825578535196,
+       "prompt_tokens": 50
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 54,
+      "input": "w13_07",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 82.04383298289031,
+       "tool": 0.0004169996827840805,
+       "llm_first": 93.9896660274826,
+       "llm_sentence": 129.74941698485054,
+       "tts": 106.07858299044892
+      },
+      "self": 411.86191598535515,
+      "transcript": "好阿榮五就在羅東夜,是附近找東西吃。",
+      "first_sentence": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "reply": "好喔，羅東夜市有很多美食可以選擇，祝你找食順利！",
+      "llm": {
+       "gen_tokens": 20,
+       "gen_tps": 139.44267406695823,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 55,
+      "input": "w13_09",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 87.84087499952875,
+       "tool": 0.0004580069798976183,
+       "llm_first": 95.1122080150526,
+       "llm_sentence": 107.7681669848971,
+       "tts": 107.65320801874623
+      },
+      "self": 398.3749160252046,
+      "transcript": "你說得對那中午, 改吃市場旁邊的那家肉耕。",
+      "first_sentence": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "reply": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 139.9845939609067,
+       "prompt_tokens": 52
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 56,
+      "input": "w13_11",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 91.83637500973418,
+       "tool": 0.00029199873097240925,
+       "llm_first": 96.26074999687262,
+       "llm_sentence": 122.31087501277216,
+       "tts": 111.74966598628089
+      },
+      "self": 422.1579580043908,
+      "transcript": "我正想这么说泡完刚好,可以搭傍晚的车回台北。",
+      "first_sentence": "這句話聽起來很順暢，表達了行程安排得恰到好處。",
+      "reply": "這句話聽起來很順暢，表達了行程安排得恰到好處。如果你想更口語一點，也可以說「這樣泡完剛好可以搭傍晚的車回台北」。",
+      "llm": {
+       "gen_tokens": 43,
+       "gen_tps": 139.3876060504204,
+       "prompt_tokens": 53
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 57,
+      "input": "w13_13",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 70.36700000753626,
+       "tool": 0.0002500019036233425,
+       "llm_first": 91.46083297673613,
+       "llm_sentence": 186.6340420092456,
+       "tts": 147.97012499184348
+      },
+      "self": 496.4322499872651,
+      "transcript": "一起訂八星七六晚上對車很容易客滿",
+      "first_sentence": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "reply": "沒錯，晚上尖峰時段確實很容易客滿，建議提早預約或提早出發比較保險。",
+      "llm": {
+       "gen_tokens": 28,
+       "gen_tps": 139.79351985423082,
+       "prompt_tokens": 48
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 58,
+      "input": "w13_15",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 79.91970799048431,
+       "tool": 0.00037500285543501377,
+       "llm_first": 94.51862500282004,
+       "llm_sentence": 115.21158399409615,
+       "tts": 86.12020799773745
+      },
+      "self": 375.7704999879934,
+      "transcript": "就這麼半對來記得戴泳衣和毛巾。",
+      "first_sentence": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "reply": "沒問題，我會幫你記住要帶泳衣和毛巾。",
+      "llm": {
+       "gen_tokens": 18,
+       "gen_tps": 139.67656895155673,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     },
+     {
+      "i": 59,
+      "input": "w13_17",
+      "cold": false,
+      "tool": true,
+      "cells": {
+       "asr": 74.57420800346881,
+       "tool": 1004.4955420016777,
+       "llm_first": 340.44070800882764,
+       "llm_sentence": 100.64879199489951,
+       "tts": 107.61062501114793
+      },
+      "self": 1627.7698750200216,
+      "transcript": "好奇點半見如果下雨的話我們再改計畫。",
+      "first_sentence": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "reply": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "llm": {
+       "gen_tokens": 16,
+       "gen_tps": 139.98462376433903,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 15.195598000660539,
+      "lis": null
+     }
+    ]
+   },
+   "q8": {
+    "llm": {
+     "repo": "mlx-community/gemma-4-26b-a4b-it-8bit",
+     "commit": "33c6d23798a0af159529890f79329206dbfbd73c",
+     "label": "8 bit",
+     "load_s": 3.26,
+     "disk_gb": 27.99,
+     "mem_gb": 24.97,
+     "temperature": 0.0,
+     "max_tokens": 60
+    },
+    "audio": null,
+    "mem_gb_after": 25.27671785093844,
+    "mem_peak_gb": 27.047398267313838,
+    "rounds": [
+     {
+      "i": 0,
+      "input": "w1",
+      "cold": true,
+      "tool": false,
+      "cells": {
+       "asr": 83.09233299223706,
+       "tool": 8.300412446260452e-05,
+       "llm_first": 1117.583959014155,
+       "llm_sentence": 215.9842909895815,
+       "tts": 152.31541701359674
+      },
+      "self": 1568.9760830136947,
+      "transcript": "我想訂一張下週三去台南的票",
+      "first_sentence": "沒問題，請問您想訂購的是火車票、高鐵票還是客運票呢？",
+      "reply": "沒問題，請問您想訂購的是火車票、高鐵票還是客運票呢？",
+      "llm": {
+       "gen_tokens": 23,
+       "gen_tps": 97.28474218332747,
+       "prompt_tokens": 47
+      },
+      "mem_peak_gb": 26.39950179774314,
+      "lis": null
+     },
+     {
+      "i": 1,
+      "input": "w13_01",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 122.02779200742953,
+       "tool": 0.0010829826351255178,
+       "llm_first": 109.02108301525004,
+       "llm_sentence": 216.23966700281017,
+       "tts": 124.9259169853758
+      },
+      "self": 572.2155419935007,
+      "transcript": "這個週末你有空嗎?我想去宜蘭走走。",
+      "first_sentence": "我很樂意陪你聊天，不過我沒有實體，無法真的跟你一起去宜蘭喔！",
+      "reply": "我很樂意陪你聊天，不過我沒有實體，無法真的跟你一起去宜蘭喔！",
+      "llm": {
+       "gen_tokens": 23,
+       "gen_tps": 97.52181766184877,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 26.619177866727114,
+      "lis": null
+     },
+     {
+      "i": 2,
+      "input": "w13_03",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 79.48054201551713,
+       "tool": 0.0002910092007368803,
+       "llm_first": 111.26133397920057,
+       "llm_sentence": 288.2125830219593,
+       "tts": 173.2288749772124
+      },
+      "self": 652.1836250030901,
+      "transcript": "打火車好了開車,回城一定會塞在雪碎",
+      "first_sentence": "聽起來你是在擔心回程時會遇到嚴重的交通堵塞，建議你提前規劃路線或避開尖峰時段。",
+      "reply": "聽起來你是在擔心回程時會遇到嚴重的交通堵塞，建議你提前規劃路線或避開尖峰時段。",
+      "llm": {
+       "gen_tokens": 30,
+       "gen_tps": 97.39477244128415,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 27.00009193830192,
+      "lis": null
+     },
+     {
+      "i": 3,
+      "input": "w13_05",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 76.13812500494532,
+       "tool": 0.00037500285543501377,
+       "llm_first": 112.16408299515024,
+       "llm_sentence": 206.6490419965703,
+       "tts": 130.69916600943543
+      },
+      "self": 525.6507910089567,
+      "transcript": "可以我等一下,就上网定票你想先去哪里。",
+      "first_sentence": "沒問題，等你訂好票後再跟我說，我隨時都可以陪你討論行程。",
+      "reply": "沒問題，等你訂好票後再跟我說，我隨時都可以陪你討論行程。",
+      "llm": {
+       "gen_tokens": 22,
+       "gen_tps": 97.22732304168937,
+       "prompt_tokens": 50
+      },
+      "mem_peak_gb": 27.00009193830192,
+      "lis": null
+     },
+     {
+      "i": 4,
+      "input": "w13_07",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 81.74554200377315,
+       "tool": 0.0002500019036233425,
+       "llm_first": 111.7149580095429,
+       "llm_sentence": 267.93612499022856,
+       "tts": 173.13275000196882
+      },
+      "self": 634.529625007417,
+      "transcript": "好阿榮五就在羅東夜,是附近找東西吃。",
+      "first_sentence": "羅東夜市有很多美食可以選擇，您可以直接在夜市內隨意逛逛，一定能找到想吃的東西。",
+      "reply": "羅東夜市有很多美食可以選擇，您可以直接在夜市內隨意逛逛，一定能找到想吃的東西。",
+      "llm": {
+       "gen_tokens": 28,
+       "gen_tps": 97.04553214283952,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 27.00009193830192,
+      "lis": null
+     },
+     {
+      "i": 5,
+      "input": "w13_09",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 89.56441699410789,
+       "tool": 0.00037500285543501377,
+       "llm_first": 114.57512498600408,
+       "llm_sentence": 154.80229101376608,
+       "tts": 107.03787498641759
+      },
+      "self": 465.9800829831511,
+      "transcript": "你說得對那中午, 改吃市場旁邊的那家肉耕。",
+      "first_sentence": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "reply": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 97.4239980608734,
+       "prompt_tokens": 52
+      },
+      "mem_peak_gb": 27.00009193830192,
+      "lis": null
+     },
+     {
+      "i": 6,
+      "input": "w13_11",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 91.80062499945052,
+       "tool": 0.0002910092007368803,
+       "llm_first": 111.64620899944566,
+       "llm_sentence": 310.4285410081502,
+       "tts": 170.6091249943711
+      },
+      "self": 684.4847910106182,
+      "transcript": "我正想这么说泡完刚好,可以搭傍晚的车回台北。",
+      "first_sentence": "這句話聽起來很自然，如果你想表達得更順口，也可以說「泡完剛好可以搭傍晚的車回台北」。",
+      "reply": "這句話聽起來很自然，如果你想表達得更順口，也可以說「泡完剛好可以搭傍晚的車回台北」。",
+      "llm": {
+       "gen_tokens": 32,
+       "gen_tps": 96.94714261644268,
+       "prompt_tokens": 53
+      },
+      "mem_peak_gb": 27.00009193830192,
+      "lis": null
+     },
+     {
+      "i": 7,
+      "input": "w13_13",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 69.4390409917105,
+       "tool": 0.0004169996827840805,
+       "llm_first": 110.05083299824037,
+       "llm_sentence": 174.90387498401105,
+       "tts": 100.28220902313478
+      },
+      "self": 454.6763749967795,
+      "transcript": "一起訂八星七六晚上對車很容易客滿",
+      "first_sentence": "沒錯，建議您儘早預訂，以免錯過理想的車次。",
+      "reply": "沒錯，建議您儘早預訂，以免錯過理想的車次。",
+      "llm": {
+       "gen_tokens": 19,
+       "gen_tps": 97.6721693840008,
+       "prompt_tokens": 48
+      },
+      "mem_peak_gb": 27.00009193830192,
+      "lis": null
+     },
+     {
+      "i": 8,
+      "input": "w13_15",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 78.96120799705386,
+       "tool": 0.0002500019036233425,
+       "llm_first": 107.12883301312104,
+       "llm_sentence": 175.2402090060059,
+       "tts": 90.04962499602698
+      },
+      "self": 451.3801250141114,
+      "transcript": "就這麼半對來記得戴泳衣和毛巾。",
+      "first_sentence": "沒問題，我會幫你記住要帶泳衣和毛巾的。",
+      "reply": "沒問題，我會幫你記住要帶泳衣和毛巾的。",
+      "llm": {
+       "gen_tokens": 19,
+       "gen_tps": 97.4370673185564,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 27.00009193830192,
+      "lis": null
+     },
+     {
+      "i": 9,
+      "input": "w13_17",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 73.95604200428352,
+       "tool": 0.0002910092007368803,
+       "llm_first": 106.52129200752825,
+       "llm_sentence": 143.9677919843234,
+       "tts": 107.34912499901839
+      },
+      "self": 431.7945420043543,
+      "transcript": "好奇點半見如果下雨的話我們再改計畫。",
+      "first_sentence": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "reply": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "llm": {
+       "gen_tokens": 16,
+       "gen_tps": 97.81468556530167,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 27.00009193830192,
+      "lis": null
+     },
+     {
+      "i": 10,
+      "input": "w1",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 68.37695799185894,
+       "tool": 0.00033300602808594704,
+       "llm_first": 106.14491699379869,
+       "llm_sentence": 221.32579199387692,
+       "tts": 123.17025000811554
+      },
+      "self": 519.0182499936782,
+      "transcript": "我想訂一張下週三去台南的票",
+      "first_sentence": "沒問題，請問您想訂購的是火車票、高鐵票還是客運票呢？",
+      "reply": "沒問題，請問您想訂購的是火車票、高鐵票還是客運票呢？",
+      "llm": {
+       "gen_tokens": 23,
+       "gen_tps": 95.36321632411486,
+       "prompt_tokens": 47
+      },
+      "mem_peak_gb": 27.00009193830192,
+      "lis": null
+     },
+     {
+      "i": 11,
+      "input": "w13_01",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 77.97208297415636,
+       "tool": 0.00029199873097240925,
+       "llm_first": 108.48900000564754,
+       "llm_sentence": 217.0632079942152,
+       "tts": 124.7300420072861
+      },
+      "self": 528.2546249800362,
+      "transcript": "這個週末你有空嗎?我想去宜蘭走走。",
+      "first_sentence": "我很樂意陪你聊天，不過我沒有實體，無法真的跟你一起去宜蘭喔！",
+      "reply": "我很樂意陪你聊天，不過我沒有實體，無法真的跟你一起去宜蘭喔！",
+      "llm": {
+       "gen_tokens": 23,
+       "gen_tps": 97.15508536878527,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 27.00009193830192,
+      "lis": null
+     },
+     {
+      "i": 12,
+      "input": "w13_03",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 78.82891700137407,
+       "tool": 0.000500003807246685,
+       "llm_first": 111.38829099945724,
+       "llm_sentence": 292.6198339846451,
+       "tts": 177.72587499348447
+      },
+      "self": 660.5634169827681,
+      "transcript": "打火車好了開車,回城一定會塞在雪碎",
+      "first_sentence": "聽起來你是在擔心回程時會遇到嚴重的交通堵塞，建議你提前規劃路線或避開尖峰時段。",
+      "reply": "聽起來你是在擔心回程時會遇到嚴重的交通堵塞，建議你提前規劃路線或避開尖峰時段。",
+      "llm": {
+       "gen_tokens": 30,
+       "gen_tps": 95.98868008832926,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     },
+     {
+      "i": 13,
+      "input": "w13_05",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 78.0997920082882,
+       "tool": 0.00029199873097240925,
+       "llm_first": 115.08108300040476,
+       "llm_sentence": 210.0841249921359,
+       "tts": 129.54533300944604
+      },
+      "self": 532.8106250090059,
+      "transcript": "可以我等一下,就上网定票你想先去哪里。",
+      "first_sentence": "沒問題，等你訂好票後再跟我說，我隨時都可以陪你討論行程。",
+      "reply": "沒問題，等你訂好票後再跟我說，我隨時都可以陪你討論行程。",
+      "llm": {
+       "gen_tokens": 22,
+       "gen_tps": 95.65636604199429,
+       "prompt_tokens": 50
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     },
+     {
+      "i": 14,
+      "input": "w13_07",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 82.55612500943244,
+       "tool": 0.0004169996827840805,
+       "llm_first": 112.47537500457838,
+       "llm_sentence": 269.8579999851063,
+       "tts": 164.6909160190262
+      },
+      "self": 629.5808330178261,
+      "transcript": "好阿榮五就在羅東夜,是附近找東西吃。",
+      "first_sentence": "羅東夜市有很多美食可以選擇，您可以直接在夜市內隨意逛逛，一定能找到想吃的東西。",
+      "reply": "羅東夜市有很多美食可以選擇，您可以直接在夜市內隨意逛逛，一定能找到想吃的東西。",
+      "llm": {
+       "gen_tokens": 28,
+       "gen_tps": 96.68520541182956,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     },
+     {
+      "i": 15,
+      "input": "w13_09",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 87.87166702677496,
+       "tool": 0.0004999747034162283,
+       "llm_first": 115.9425410151016,
+       "llm_sentence": 157.11191701120697,
+       "tts": 106.87441698973998
+      },
+      "self": 467.8010420175269,
+      "transcript": "你說得對那中午, 改吃市場旁邊的那家肉耕。",
+      "first_sentence": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "reply": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 96.06251221644278,
+       "prompt_tokens": 52
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     },
+     {
+      "i": 16,
+      "input": "w13_11",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 94.8101670073811,
+       "tool": 0.0002500019036233425,
+       "llm_first": 114.09358298988082,
+       "llm_sentence": 315.0138749915641,
+       "tts": 167.04733402002603
+      },
+      "self": 690.9652090107556,
+      "transcript": "我正想这么说泡完刚好,可以搭傍晚的车回台北。",
+      "first_sentence": "這句話聽起來很自然，如果你想表達得更順口，也可以說「泡完剛好可以搭傍晚的車回台北」。",
+      "reply": "這句話聽起來很自然，如果你想表達得更順口，也可以說「泡完剛好可以搭傍晚的車回台北」。",
+      "llm": {
+       "gen_tokens": 32,
+       "gen_tps": 95.5723777633554,
+       "prompt_tokens": 53
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     },
+     {
+      "i": 17,
+      "input": "w13_13",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 70.97354100551456,
+       "tool": 0.0002500019036233425,
+       "llm_first": 111.19520899956115,
+       "llm_sentence": 178.6314159980975,
+       "tts": 99.14891701191664
+      },
+      "self": 459.9493330169935,
+      "transcript": "一起訂八星七六晚上對車很容易客滿",
+      "first_sentence": "沒錯，建議您儘早預訂，以免錯過理想的車次。",
+      "reply": "沒錯，建議您儘早預訂，以免錯過理想的車次。",
+      "llm": {
+       "gen_tokens": 19,
+       "gen_tps": 95.69795685590202,
+       "prompt_tokens": 48
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     },
+     {
+      "i": 18,
+      "input": "w13_15",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 81.34329100721516,
+       "tool": 0.000500003807246685,
+       "llm_first": 110.99933399236761,
+       "llm_sentence": 179.3063330114819,
+       "tts": 99.94191699661314
+      },
+      "self": 471.59137501148507,
+      "transcript": "就這麼半對來記得戴泳衣和毛巾。",
+      "first_sentence": "沒問題，我會幫你記住要帶泳衣和毛巾的。",
+      "reply": "沒問題，我會幫你記住要帶泳衣和毛巾的。",
+      "llm": {
+       "gen_tokens": 19,
+       "gen_tps": 95.32152323362209,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     },
+     {
+      "i": 19,
+      "input": "w13_17",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 76.9962499907706,
+       "tool": 0.00041601015254855156,
+       "llm_first": 109.9513339868281,
+       "llm_sentence": 148.9784159930423,
+       "tts": 107.43670901865698
+      },
+      "self": 443.3631249994505,
+      "transcript": "好奇點半見如果下雨的話我們再改計畫。",
+      "first_sentence": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "reply": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "llm": {
+       "gen_tokens": 16,
+       "gen_tps": 94.53900424352062,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     },
+     {
+      "i": 20,
+      "input": "w1",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 72.0923749904614,
+       "tool": 0.000500003807246685,
+       "llm_first": 109.68720799428411,
+       "llm_sentence": 224.2597920121625,
+       "tts": 121.34974999935366
+      },
+      "self": 527.3896250000689,
+      "transcript": "我想訂一張下週三去台南的票",
+      "first_sentence": "沒問題，請問您想訂購的是火車票、高鐵票還是客運票呢？",
+      "reply": "沒問題，請問您想訂購的是火車票、高鐵票還是客運票呢？",
+      "llm": {
+       "gen_tokens": 23,
+       "gen_tps": 94.08853209693973,
+       "prompt_tokens": 47
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     },
+     {
+      "i": 21,
+      "input": "w13_01",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 82.02945900848135,
+       "tool": 0.0004159810487180948,
+       "llm_first": 111.20512502384372,
+       "llm_sentence": 223.15020899986848,
+       "tts": 125.6593749858439
+      },
+      "self": 542.0445839990862,
+      "transcript": "這個週末你有空嗎?我想去宜蘭走走。",
+      "first_sentence": "我很樂意陪你聊天，不過我沒有實體，無法真的跟你一起去宜蘭喔！",
+      "reply": "我很樂意陪你聊天，不過我沒有實體，無法真的跟你一起去宜蘭喔！",
+      "llm": {
+       "gen_tokens": 23,
+       "gen_tps": 94.53821657720968,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     },
+     {
+      "i": 22,
+      "input": "w13_03",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 82.67458400223404,
+       "tool": 8.300412446260452e-05,
+       "llm_first": 114.79537500417791,
+       "llm_sentence": 296.6344580054283,
+       "tts": 173.53854200337082
+      },
+      "self": 667.6430420193356,
+      "transcript": "打火車好了開車,回城一定會塞在雪碎",
+      "first_sentence": "聽起來你是在擔心回程時會遇到嚴重的交通堵塞，建議你提前規劃路線或避開尖峰時段。",
+      "reply": "聽起來你是在擔心回程時會遇到嚴重的交通堵塞，建議你提前規劃路線或避開尖峰時段。",
+      "llm": {
+       "gen_tokens": 30,
+       "gen_tps": 94.74733454512894,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     },
+     {
+      "i": 23,
+      "input": "w13_05",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 78.93445799709298,
+       "tool": 0.00029199873097240925,
+       "llm_first": 115.3877500037197,
+       "llm_sentence": 213.01158299320377,
+       "tts": 132.91804198524915
+      },
+      "self": 540.2521249779966,
+      "transcript": "可以我等一下,就上网定票你想先去哪里。",
+      "first_sentence": "沒問題，等你訂好票後再跟我說，我隨時都可以陪你討論行程。",
+      "reply": "沒問題，等你訂好票後再跟我說，我隨時都可以陪你討論行程。",
+      "llm": {
+       "gen_tokens": 22,
+       "gen_tps": 94.36120532974564,
+       "prompt_tokens": 50
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     },
+     {
+      "i": 24,
+      "input": "w13_07",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 88.58816701103933,
+       "tool": 0.0002910092007368803,
+       "llm_first": 115.90020899893716,
+       "llm_sentence": 276.9221659982577,
+       "tts": 167.48095900402404
+      },
+      "self": 648.891792021459,
+      "transcript": "好阿榮五就在羅東夜,是附近找東西吃。",
+      "first_sentence": "羅東夜市有很多美食可以選擇，您可以直接在夜市內隨意逛逛，一定能找到想吃的東西。",
+      "reply": "羅東夜市有很多美食可以選擇，您可以直接在夜市內隨意逛逛，一定能找到想吃的東西。",
+      "llm": {
+       "gen_tokens": 28,
+       "gen_tps": 94.24732052142768,
+       "prompt_tokens": 51
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     },
+     {
+      "i": 25,
+      "input": "w13_09",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 91.29983399179764,
+       "tool": 0.0002910092007368803,
+       "llm_first": 118.48695899243467,
+       "llm_sentence": 159.82166602043435,
+       "tts": 106.4699999988079
+      },
+      "self": 476.0787500126753,
+      "transcript": "你說得對那中午, 改吃市場旁邊的那家肉耕。",
+      "first_sentence": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "reply": "沒問題，那就決定中午去吃市場旁邊那家肉耕了。",
+      "llm": {
+       "gen_tokens": 17,
+       "gen_tps": 94.39500344184066,
+       "prompt_tokens": 52
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     },
+     {
+      "i": 26,
+      "input": "w13_11",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 98.84741701534949,
+       "tool": 0.0004169996827840805,
+       "llm_first": 116.61995798931457,
+       "llm_sentence": 320.9077499923296,
+       "tts": 170.88120800326578
+      },
+      "self": 707.2567499999423,
+      "transcript": "我正想这么说泡完刚好,可以搭傍晚的车回台北。",
+      "first_sentence": "這句話聽起來很自然，如果你想表達得更順口，也可以說「泡完剛好可以搭傍晚的車回台北」。",
+      "reply": "這句話聽起來很自然，如果你想表達得更順口，也可以說「泡完剛好可以搭傍晚的車回台北」。",
+      "llm": {
+       "gen_tokens": 32,
+       "gen_tps": 93.79337414691445,
+       "prompt_tokens": 53
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     },
+     {
+      "i": 27,
+      "input": "w13_13",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 74.44779100478627,
+       "tool": 0.00020899460650980473,
+       "llm_first": 114.19208301231265,
+       "llm_sentence": 181.80574997677468,
+       "tts": 99.51116700540297
+      },
+      "self": 469.9569999938831,
+      "transcript": "一起訂八星七六晚上對車很容易客滿",
+      "first_sentence": "沒錯，建議您儘早預訂，以免錯過理想的車次。",
+      "reply": "沒錯，建議您儘早預訂，以免錯過理想的車次。",
+      "llm": {
+       "gen_tokens": 19,
+       "gen_tps": 93.96942499943282,
+       "prompt_tokens": 48
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     },
+     {
+      "i": 28,
+      "input": "w13_15",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 84.42199998535216,
+       "tool": 0.000500003807246685,
+       "llm_first": 113.01433300832286,
+       "llm_sentence": 182.33650000183843,
+       "tts": 89.80029198573902
+      },
+      "self": 469.5736249850597,
+      "transcript": "就這麼半對來記得戴泳衣和毛巾。",
+      "first_sentence": "沒問題，我會幫你記住要帶泳衣和毛巾的。",
+      "reply": "沒問題，我會幫你記住要帶泳衣和毛巾的。",
+      "llm": {
+       "gen_tokens": 19,
+       "gen_tps": 93.74320507007661,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     },
+     {
+      "i": 29,
+      "input": "w13_17",
+      "cold": false,
+      "tool": false,
+      "cells": {
+       "asr": 79.9987499776762,
+       "tool": 8.300412446260452e-05,
+       "llm_first": 112.49266701634042,
+       "llm_sentence": 150.00220798538066,
+       "tts": 107.958000007784
+      },
+      "self": 450.45170799130574,
+      "transcript": "好奇點半見如果下雨的話我們再改計畫。",
+      "first_sentence": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "reply": "沒問題，如果下雨的話我們就再重新討論新的計畫。",
+      "llm": {
+       "gen_tokens": 16,
+       "gen_tps": 94.03325051930605,
+       "prompt_tokens": 49
+      },
+      "mem_peak_gb": 27.047398267313838,
+      "lis": null
+     }
+    ]
+   }
+  },
+  "tool": {
+   "sleep_s": 1.0,
+   "every": 10
+  },
+  "system_prompt": "你是一個語音助理。用一兩句話簡短回答，不要條列。",
+  "models": {
+   "asr": {
+    "backend": "whisper.cpp",
+    "model": "small",
+    "load_s": 0.2
+   },
+   "tts": {
+    "repo": "mlx-community/Kokoro-82M-bf16",
+    "commit": "a71e4d38b236d968966a2002c4c895dbd12b1c3c",
+    "voice": "zf_xiaobei",
+    "load_s": 0.05
+   }
+  },
+  "how": "W1 Demo 2's cascade; 10 recorded questions; waits 1000 ms of silence; MacBook Pro的揚聲器 → MacBook Pro的麥克風"
+ },
+ "live_rounds": []
+}

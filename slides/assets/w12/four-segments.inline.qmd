@@ -1,0 +1,355 @@
+<!-- 由 scripts/make_figs_w12.py 產生，勿手改；投影片用 {{< include assets/w12/four-segments.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 350" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<rect x="150.0" y="70.0" width="820.0" height="34.0" rx="3" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.0"/>
+<rect x="177.3" y="70.0" width="157.2" height="34.0" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+<rect x="402.8" y="70.0" width="129.8" height="34.0" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+<rect x="717.2" y="70.0" width="157.2" height="34.0" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+<text x="138.0" y="88.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="end" dominant-baseline="middle">speaker A</text>
+<rect x="150.0" y="116.0" width="820.0" height="34.0" rx="3" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.0"/>
+<rect x="566.8" y="116.0" width="184.5" height="34.0" rx="3" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.4"/>
+<rect x="915.3" y="116.0" width="47.8" height="34.0" rx="3" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="138.0" y="134.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="end" dominant-baseline="middle">speaker B</text>
+<line x1="177.3" y1="58.0" x2="334.5" y2="58.0" stroke="#15803d" stroke-width="1.6"/>
+<line x1="177.3" y1="65.0" x2="177.3" y2="58.0" stroke="#15803d" stroke-width="1.6"/>
+<line x1="334.5" y1="65.0" x2="334.5" y2="58.0" stroke="#15803d" stroke-width="1.6"/>
+<text x="255.9" y="44.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="auto">IPU</text>
+<line x1="402.8" y1="58.0" x2="532.7" y2="58.0" stroke="#15803d" stroke-width="1.6"/>
+<line x1="402.8" y1="65.0" x2="402.8" y2="58.0" stroke="#15803d" stroke-width="1.6"/>
+<line x1="532.7" y1="65.0" x2="532.7" y2="58.0" stroke="#15803d" stroke-width="1.6"/>
+<text x="467.8" y="44.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="auto">IPU</text>
+<text x="566.8" y="44.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">IPU: one speaker, sound without a break</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="334.5" y="62.0" width="68.3" height="96.0" rx="0" fill="#fff7ed" stroke="none" stroke-width="0" opacity="0.8"/>
+<rect x="532.7" y="62.0" width="34.2" height="96.0" rx="0" fill="#fff7ed" stroke="none" stroke-width="0" opacity="0.8"/>
+<rect x="717.2" y="62.0" width="34.2" height="96.0" rx="0" fill="#fee2e2" stroke="none" stroke-width="0" opacity="0.8"/>
+<rect x="874.3" y="62.0" width="41.0" height="96.0" rx="0" fill="#fff7ed" stroke="none" stroke-width="0" opacity="0.8"/>
+<text x="368.7" y="184.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="middle" dominant-baseline="auto">pause</text>
+<text x="368.7" y="208.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">A, then A</text>
+<text x="549.8" y="184.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="middle" dominant-baseline="auto">gap</text>
+<text x="549.8" y="208.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">A, then B</text>
+<text x="734.3" y="184.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="middle" dominant-baseline="auto">overlap</text>
+<text x="734.3" y="208.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">both</text>
+<text x="894.8" y="184.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="middle" dominant-baseline="auto">gap</text>
+<text x="894.8" y="208.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">A, then B</text>
+</g>
+<g class="fragment" data-fragment-index="2">
+<line x1="150.0" y1="250.0" x2="970.0" y2="250.0" stroke="#e5e7eb" stroke-width="1.2"/>
+<text x="150.0" y="286.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto" textLength="125.4" lengthAdjust="spacing">transition time</text>
+<svg x="280.481" y="268.722" width="10.944" height="22.0661" viewBox="0 0 10.944 22.066125"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="w12t2-figure_1">
+  <g id="w12t2-patch_1">
+   <path d="M 0 22.066125 
+L 10.944 22.066125 
+L 10.944 0 
+L 0 0 
+L 0 22.066125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="w12t2-text_1">
+   <!-- $g$ -->
+   <g style="fill: #1f2328" transform="translate(0 17.278125) scale(0.228 -0.228)">
+    <defs>
+     <path id="w12t2-Cmmi10-67" d="M 91 -916 
+Q 91 -759 198 -642 
+Q 306 -525 459 -525 
+Q 563 -525 633 -589 
+Q 703 -653 703 -756 
+Q 703 -872 637 -964 
+Q 572 -1056 469 -1094 
+Q 641 -1147 1006 -1147 
+Q 1300 -1147 1544 -920 
+Q 1788 -694 1863 -397 
+L 2047 353 
+Q 1700 0 1325 0 
+Q 1050 0 854 140 
+Q 659 281 556 515 
+Q 453 750 453 1013 
+Q 453 1306 573 1628 
+Q 694 1950 911 2225 
+Q 1128 2500 1409 2664 
+Q 1691 2828 2003 2828 
+Q 2191 2828 2341 2725 
+Q 2491 2622 2578 2450 
+Q 2641 2700 2853 2700 
+Q 2934 2700 2990 2651 
+Q 3047 2603 3047 2522 
+Q 3047 2503 3045 2493 
+Q 3044 2484 3041 2472 
+L 2309 -434 
+Q 2259 -634 2125 -800 
+Q 1991 -966 1809 -1077 
+Q 1628 -1188 1412 -1250 
+Q 1197 -1313 997 -1313 
+Q 631 -1313 361 -1242 
+Q 91 -1172 91 -916 
+z
+M 1338 166 
+Q 1747 166 2144 728 
+L 2497 2125 
+Q 2453 2347 2322 2505 
+Q 2191 2663 1991 2663 
+Q 1778 2663 1589 2489 
+Q 1400 2316 1275 2075 
+Q 1156 1844 1045 1411 
+Q 934 978 934 728 
+Q 934 509 1034 337 
+Q 1134 166 1338 166 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#w12t2-Cmmi10-67" transform="translate(0 0.8125)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<text x="296.6" y="286.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto" textLength="570.9" lengthAdjust="spacing">=  when the next speaker starts  −  when the previous one stops</text>
+<text x="150.0" y="322.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="start" dominant-baseline="auto" textLength="40.4" lengthAdjust="spacing">gap:</text>
+<svg x="195.498" y="304.722" width="48.108" height="22.0661" viewBox="0 0 48.108 22.066125"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="w12t3-figure_1">
+  <g id="w12t3-patch_1">
+   <path d="M 0 22.066125 
+L 48.108 22.066125 
+L 48.108 0 
+L 0 0 
+L 0 22.066125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="w12t3-text_1">
+   <!-- $g &gt; 0$ -->
+   <g style="fill: #b45309" transform="translate(0 17.278125) scale(0.228 -0.228)">
+    <defs>
+     <path id="w12t3-Cmmi10-67" d="M 91 -916 
+Q 91 -759 198 -642 
+Q 306 -525 459 -525 
+Q 563 -525 633 -589 
+Q 703 -653 703 -756 
+Q 703 -872 637 -964 
+Q 572 -1056 469 -1094 
+Q 641 -1147 1006 -1147 
+Q 1300 -1147 1544 -920 
+Q 1788 -694 1863 -397 
+L 2047 353 
+Q 1700 0 1325 0 
+Q 1050 0 854 140 
+Q 659 281 556 515 
+Q 453 750 453 1013 
+Q 453 1306 573 1628 
+Q 694 1950 911 2225 
+Q 1128 2500 1409 2664 
+Q 1691 2828 2003 2828 
+Q 2191 2828 2341 2725 
+Q 2491 2622 2578 2450 
+Q 2641 2700 2853 2700 
+Q 2934 2700 2990 2651 
+Q 3047 2603 3047 2522 
+Q 3047 2503 3045 2493 
+Q 3044 2484 3041 2472 
+L 2309 -434 
+Q 2259 -634 2125 -800 
+Q 1991 -966 1809 -1077 
+Q 1628 -1188 1412 -1250 
+Q 1197 -1313 997 -1313 
+Q 631 -1313 361 -1242 
+Q 91 -1172 91 -916 
+z
+M 1338 166 
+Q 1747 166 2144 728 
+L 2497 2125 
+Q 2453 2347 2322 2505 
+Q 2191 2663 1991 2663 
+Q 1778 2663 1589 2489 
+Q 1400 2316 1275 2075 
+Q 1156 1844 1045 1411 
+Q 934 978 934 728 
+Q 934 509 1034 337 
+Q 1134 166 1338 166 
+z
+" transform="scale(0.015625)"/>
+     <path id="w12t3-Cmmi10-3e" d="M 531 -128 
+Q 531 -47 616 -6 
+L 4013 1600 
+L 594 3219 
+Q 531 3238 531 3328 
+Q 531 3372 567 3414 
+Q 603 3456 659 3456 
+Q 672 3456 709 3444 
+L 4384 1709 
+Q 4441 1681 4441 1600 
+Q 4441 1516 4366 1484 
+L 709 -244 
+Q 672 -256 659 -256 
+Q 603 -256 567 -214 
+Q 531 -172 531 -128 
+z
+" transform="scale(0.015625)"/>
+     <path id="w12t3-Cmr10-30" d="M 1600 -141 
+Q 816 -141 533 504 
+Q 250 1150 250 2041 
+Q 250 2597 351 3087 
+Q 453 3578 754 3920 
+Q 1056 4263 1600 4263 
+Q 2022 4263 2290 4056 
+Q 2559 3850 2700 3523 
+Q 2841 3197 2892 2823 
+Q 2944 2450 2944 2041 
+Q 2944 1491 2842 1011 
+Q 2741 531 2444 195 
+Q 2147 -141 1600 -141 
+z
+M 1600 25 
+Q 1956 25 2131 390 
+Q 2306 756 2347 1200 
+Q 2388 1644 2388 2144 
+Q 2388 2625 2347 3031 
+Q 2306 3438 2132 3767 
+Q 1959 4097 1600 4097 
+Q 1238 4097 1063 3765 
+Q 888 3434 847 3029 
+Q 806 2625 806 2144 
+Q 806 1788 823 1472 
+Q 841 1156 916 820 
+Q 991 484 1158 254 
+Q 1325 25 1600 25 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#w12t3-Cmmi10-67" transform="translate(0 0.390625)"/>
+    <use xlink:href="#w12t3-Cmmi10-3e" transform="translate(65.263672 0.390625)"/>
+    <use xlink:href="#w12t3-Cmr10-30" transform="translate(160.507812 0.390625)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<text x="430.0" y="322.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto" textLength="73.8" lengthAdjust="spacing">overlap:</text>
+<svg x="508.917" y="304.722" width="48.108" height="22.0661" viewBox="0 0 48.108 22.066125"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="w12t4-figure_1">
+  <g id="w12t4-patch_1">
+   <path d="M 0 22.066125 
+L 48.108 22.066125 
+L 48.108 0 
+L 0 0 
+L 0 22.066125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="w12t4-text_1">
+   <!-- $g &lt; 0$ -->
+   <g style="fill: #dc2626" transform="translate(0 17.278125) scale(0.228 -0.228)">
+    <defs>
+     <path id="w12t4-Cmmi10-67" d="M 91 -916 
+Q 91 -759 198 -642 
+Q 306 -525 459 -525 
+Q 563 -525 633 -589 
+Q 703 -653 703 -756 
+Q 703 -872 637 -964 
+Q 572 -1056 469 -1094 
+Q 641 -1147 1006 -1147 
+Q 1300 -1147 1544 -920 
+Q 1788 -694 1863 -397 
+L 2047 353 
+Q 1700 0 1325 0 
+Q 1050 0 854 140 
+Q 659 281 556 515 
+Q 453 750 453 1013 
+Q 453 1306 573 1628 
+Q 694 1950 911 2225 
+Q 1128 2500 1409 2664 
+Q 1691 2828 2003 2828 
+Q 2191 2828 2341 2725 
+Q 2491 2622 2578 2450 
+Q 2641 2700 2853 2700 
+Q 2934 2700 2990 2651 
+Q 3047 2603 3047 2522 
+Q 3047 2503 3045 2493 
+Q 3044 2484 3041 2472 
+L 2309 -434 
+Q 2259 -634 2125 -800 
+Q 1991 -966 1809 -1077 
+Q 1628 -1188 1412 -1250 
+Q 1197 -1313 997 -1313 
+Q 631 -1313 361 -1242 
+Q 91 -1172 91 -916 
+z
+M 1338 166 
+Q 1747 166 2144 728 
+L 2497 2125 
+Q 2453 2347 2322 2505 
+Q 2191 2663 1991 2663 
+Q 1778 2663 1589 2489 
+Q 1400 2316 1275 2075 
+Q 1156 1844 1045 1411 
+Q 934 978 934 728 
+Q 934 509 1034 337 
+Q 1134 166 1338 166 
+z
+" transform="scale(0.015625)"/>
+     <path id="w12t4-Cmmi10-3c" d="M 594 1491 
+Q 531 1519 531 1600 
+Q 531 1681 616 1722 
+L 4269 3444 
+Q 4294 3456 4313 3456 
+Q 4369 3456 4405 3417 
+Q 4441 3378 4441 3328 
+Q 4441 3250 4366 3206 
+L 959 1600 
+L 4384 -19 
+Q 4441 -38 4441 -128 
+Q 4441 -178 4405 -217 
+Q 4369 -256 4313 -256 
+Q 4294 -256 4269 -244 
+L 594 1491 
+z
+" transform="scale(0.015625)"/>
+     <path id="w12t4-Cmr10-30" d="M 1600 -141 
+Q 816 -141 533 504 
+Q 250 1150 250 2041 
+Q 250 2597 351 3087 
+Q 453 3578 754 3920 
+Q 1056 4263 1600 4263 
+Q 2022 4263 2290 4056 
+Q 2559 3850 2700 3523 
+Q 2841 3197 2892 2823 
+Q 2944 2450 2944 2041 
+Q 2944 1491 2842 1011 
+Q 2741 531 2444 195 
+Q 2147 -141 1600 -141 
+z
+M 1600 25 
+Q 1956 25 2131 390 
+Q 2306 756 2347 1200 
+Q 2388 1644 2388 2144 
+Q 2388 2625 2347 3031 
+Q 2306 3438 2132 3767 
+Q 1959 4097 1600 4097 
+Q 1238 4097 1063 3765 
+Q 888 3434 847 3029 
+Q 806 2625 806 2144 
+Q 806 1788 823 1472 
+Q 841 1156 916 820 
+Q 991 484 1158 254 
+Q 1325 25 1600 25 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#w12t4-Cmmi10-67" transform="translate(0 0.390625)"/>
+    <use xlink:href="#w12t4-Cmmi10-3c" transform="translate(65.263672 0.390625)"/>
+    <use xlink:href="#w12t4-Cmr10-30" transform="translate(160.507812 0.390625)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<text x="720.0" y="322.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">one signed number</text>
+</g>
+</svg>
+```

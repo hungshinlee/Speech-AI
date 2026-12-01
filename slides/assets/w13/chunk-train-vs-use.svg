@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 336" width="100%" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<rect x="20.0" y="10.0" width="470.0" height="316.0" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="34.0" y="38.0" font-size="22" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">training</text>
+<text x="40.0" y="76.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">the whole recording is there</text>
+<text x="40.0" y="104.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">cut into chunks after the fact</text>
+<text x="40.0" y="146.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">the user's chunk N is in the context</text>
+<text x="40.0" y="174.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">before the system's chunk N+1</text>
+<text x="40.0" y="216.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">loss: next-token prediction</text>
+<text x="40.0" y="244.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">over both sides, as in Moshi</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="510.0" y="10.0" width="470.0" height="316.0" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<text x="524.0" y="38.0" font-size="22" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">use</text>
+<text x="530.0" y="76.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">the user's chunk N is still being spoken</text>
+<text x="530.0" y="104.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">when chunk N+1 must be written</text>
+<text x="530.0" y="146.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">so: guess it, write, replace on arrival</text>
+<text x="530.0" y="174.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">the reply rests on a guess for one chunk</text>
+<text x="530.0" y="216.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">an interruption is seen a chunk late</text>
+<text x="530.0" y="244.0" font-size="19" font-weight="400" fill="#dc2626" text-anchor="start" dominant-baseline="auto">the stop budget grows by one chunk</text>
+</g>
+</svg>

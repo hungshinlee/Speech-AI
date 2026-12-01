@@ -1,0 +1,59 @@
+<!-- 由 scripts/make_figs_w14.py 產生，勿手改；投影片用 {{< include assets/w14/demo2-flow.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 462" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<text x="20.0" y="28.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">one scripted dialogue, the same utterances on four timelines — not one word changes</text>
+<text x="20.0" y="72.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">as scripted</text>
+<rect x="250.0" y="46.0" width="450.0" height="18.0" rx="3" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.0"/>
+<rect x="250.0" y="46.0" width="168.8" height="18.0" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+<rect x="250.0" y="66.0" width="450.0" height="18.0" rx="3" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.0"/>
+<rect x="437.5" y="66.0" width="112.5" height="18.0" rx="3" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="20.0" y="122.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="start" dominant-baseline="auto">every reply 2 s late</text>
+<rect x="250.0" y="96.0" width="450.0" height="18.0" rx="3" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.0"/>
+<rect x="250.0" y="96.0" width="168.8" height="18.0" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+<rect x="250.0" y="116.0" width="450.0" height="18.0" rx="3" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.0"/>
+<rect x="512.5" y="116.0" width="112.5" height="18.0" rx="3" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="20.0" y="172.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">replies start 1 s early</text>
+<rect x="250.0" y="146.0" width="450.0" height="18.0" rx="3" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.0"/>
+<rect x="250.0" y="146.0" width="168.8" height="18.0" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+<rect x="250.0" y="166.0" width="450.0" height="18.0" rx="3" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.0"/>
+<rect x="381.2" y="166.0" width="112.5" height="18.0" rx="3" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="20.0" y="222.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">no stop when cut in</text>
+<rect x="250.0" y="196.0" width="450.0" height="18.0" rx="3" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.0"/>
+<rect x="250.0" y="196.0" width="168.8" height="18.0" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+<rect x="475.0" y="196.0" width="75.0" height="18.0" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+<rect x="250.0" y="216.0" width="450.0" height="18.0" rx="3" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.0"/>
+<rect x="437.5" y="216.0" width="168.8" height="18.0" rx="3" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.4"/>
+<rect x="740.0" y="62.0" width="18.0" height="18.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<text x="766.0" y="76.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">the user</text>
+<rect x="740.0" y="92.0" width="18.0" height="18.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<text x="766.0" y="106.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">the system</text>
+<text x="730.0" y="150.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="auto">Whisper → four transcripts</text>
+<text x="730.0" y="176.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">(expected: the same words)</text>
+<text x="980.0" y="216.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">timings here: a sketch</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<line x1="20.0" y1="254.0" x2="980.0" y2="254.0" stroke="#e5e7eb" stroke-width="1.2"/>
+<text x="20.0" y="284.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">four judges score 'how natural is the turn-taking?' from 1 to 5</text>
+<rect x="20.0" y="300.0" width="470.0" height="58.0" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="34.0" y="323.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="auto">a · a text LLM, transcript only</text>
+<text x="34.0" y="347.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">can it tell the four versions apart?</text>
+<text x="466.0" y="347.0" font-size="22" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="auto">?</text>
+<rect x="510.0" y="300.0" width="470.0" height="58.0" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="524.0" y="323.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="auto">b · the same LLM, with timestamps</text>
+<text x="524.0" y="347.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">which versions does it mark down?</text>
+<text x="956.0" y="347.0" font-size="22" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="auto">?</text>
+</g>
+<g class="fragment" data-fragment-index="2">
+<rect x="20.0" y="368.0" width="470.0" height="58.0" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+<text x="34.0" y="391.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="start" dominant-baseline="auto">c · an audio LM that listens</text>
+<text x="34.0" y="415.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">does it run on overlapping speech?</text>
+<text x="466.0" y="415.0" font-size="22" font-weight="700" fill="#b45309" text-anchor="middle" dominant-baseline="auto">?</text>
+<rect x="510.0" y="368.0" width="470.0" height="58.0" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="524.0" y="391.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">d · Demo 1's rules</text>
+<text x="524.0" y="415.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">what do they see — and not see?</text>
+<text x="956.0" y="415.0" font-size="22" font-weight="700" fill="#0b5cad" text-anchor="middle" dominant-baseline="auto">?</text>
+<text x="20.0" y="452.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">a–d are the keys on the demo slide</text>
+</g>
+</svg>
+```

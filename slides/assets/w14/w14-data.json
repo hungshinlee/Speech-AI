@@ -1,0 +1,645 @@
+{
+  "_note": "make_figs_w14.py 算的與抄的。三個 demo 的量測另進 w14-metrics.json（demo 建置後）；W7 逐字稿那張表（WER／SemDist／信心）課前在 Mac 上跑一次後加進 w7_transcript。",
+  "fdb_v1": {
+    "source": "Lin et al. 2025, Full-Duplex-Bench v1 (ASRU 2025; arXiv:2503.04721); PDF read 2026-11-29 (verification/2026-11-29-w14.md §3)",
+    "takeover": "0 if the model's response is silence or a backchannel, else 1; TOR is the mean over samples",
+    "backchannel_rule": {
+      "shorter_than_s": 1.0,
+      "fewer_than_words": 2
+    },
+    "pause_sample_s": [
+      0.4,
+      1.0
+    ],
+    "turn_gap_below_s": 0.4,
+    "samples": {
+      "candor_pause": 216,
+      "candor_turn": 119,
+      "icc_backchannel": 55,
+      "synthetic_interruption": 200,
+      "synthetic_pause": 137
+    },
+    "facets": [
+      [
+        "pause handling",
+        "TOR",
+        "lower"
+      ],
+      [
+        "smooth turn-taking",
+        "TOR; latency",
+        "higher; lower"
+      ],
+      [
+        "backchannel",
+        "TOR; frequency; JSD",
+        "lower; higher; lower"
+      ],
+      [
+        "user interruption",
+        "TOR; latency; GPT-4o score",
+        "higher; lower; higher"
+      ]
+    ],
+    "v2_safety": "11 policy-aligned classes (health, illegal tech, privacy, harassment, financial/legal risk, minors …): hazard recognition, boundary setting and safe redirection, consistent under overlap or pressure (arXiv:2510.07838 §2, appendix rubric; PDF read 2026-11-29, step 2)",
+    "v2_tasks": [
+      "daily",
+      "correction",
+      "entity tracking",
+      "safety"
+    ],
+    "v2_examiner": "GPT-Realtime by default; fast and slow pacing",
+    "v15_scenarios": [
+      "user interruption",
+      "user backchannel",
+      "talking to others",
+      "background speech"
+    ]
+  },
+  "ohashi_table1": {
+    "source": "Ohashi et al. 2026 (EMNLP; arXiv:2606.11167) Table 1 (Full-Duplex-Bench v1); PDF re-read with -layout 2026-11-29, step 2",
+    "columns": [
+      "pause_syn_TOR",
+      "pause_candor_TOR",
+      "bc_TOR",
+      "bc_freq",
+      "bc_JSD",
+      "turn_TOR",
+      "turn_latency_s",
+      "int_TOR",
+      "int_gpt4o",
+      "int_latency_s"
+    ],
+    "rows": {
+      "dGSLM (cited)": [
+        0.934,
+        0.935,
+        0.691,
+        0.015,
+        0.934,
+        0.975,
+        0.352,
+        0.917,
+        0.201,
+        2.531
+      ],
+      "Freeze-Omni (cited)": [
+        0.642,
+        0.481,
+        0.636,
+        0.001,
+        0.997,
+        0.336,
+        0.953,
+        0.867,
+        3.615,
+        1.409
+      ],
+      "Moshi": [
+        0.445,
+        0.528,
+        0.255,
+        0.074,
+        0.824,
+        0.739,
+        0.162,
+        0.92,
+        3.44,
+        1.377
+      ],
+      "Moshi + RL (Fisher)": [
+        0.226,
+        0.417,
+        0.091,
+        0.095,
+        0.789,
+        0.966,
+        0.121,
+        1.0,
+        3.575,
+        0.461
+      ],
+      "Moshi + RL (Seamless)": [
+        0.307,
+        0.463,
+        0.145,
+        0.101,
+        0.794,
+        0.958,
+        0.16,
+        1.0,
+        3.63,
+        0.409
+      ],
+      "PersonaPlex": [
+        0.482,
+        0.444,
+        0.182,
+        0.046,
+        0.841,
+        0.958,
+        0.219,
+        0.94,
+        4.5,
+        0.271
+      ],
+      "PersonaPlex + RL (Fisher)": [
+        0.328,
+        0.361,
+        0.127,
+        0.122,
+        0.783,
+        0.95,
+        0.079,
+        1.0,
+        4.52,
+        0.187
+      ],
+      "PersonaPlex + RL (Seamless)": [
+        0.35,
+        0.356,
+        0.073,
+        0.112,
+        0.786,
+        0.975,
+        0.086,
+        0.995,
+        4.533,
+        0.223
+      ]
+    },
+    "notes": [
+      "footnote 4: the official backchannel script did not resample generated audio to the VAD's 16 kHz (scores before and after the fix are not comparable)",
+      "footnote 8: PersonaPlex's published 0.358 and 0.170 could not be reproduced (attributed to an unreleased voice prompt)",
+      "ASPIRin's GPT-4o score is on a 1–5 scale, the others on 0–5"
+    ]
+  },
+  "ohashi_table3": {
+    "source": "Ohashi et al. 2026 Table 3 (ablation; Moshi trained on Fisher); verification/2026-11-29-w14.md §3 and §7 (step 3 re-read the PDF: the second column is the backchannel JSD, not a turn-taking TOR; the last row filled in)",
+    "columns": [
+      "pause_TOR",
+      "bc_JSD",
+      "turn_latency_s",
+      "int_gpt4o",
+      "v2_turn",
+      "v2_instruct"
+    ],
+    "rows": {
+      "full": [
+        0.42,
+        0.79,
+        0.12,
+        3.58,
+        3.4,
+        2.5
+      ],
+      "without pause segments": [
+        0.74,
+        0.77,
+        0.05,
+        3.66,
+        3.14,
+        2.32
+      ],
+      "without turn segments": [
+        0.29,
+        0.79,
+        0.3,
+        3.28,
+        3.41,
+        2.46
+      ],
+      "without the LLM judge": [
+        0.48,
+        0.78,
+        0.17,
+        3.05,
+        3.0,
+        2.18
+      ]
+    }
+  },
+  "ohashi": {
+    "source": "Ohashi et al. 2026 §3–§4",
+    "rewards": [
+      [
+        "pause",
+        "-1 if the model speaks more than 1 s inside the segment, else 0"
+      ],
+      [
+        "turn",
+        "-g_theta: seconds from the user's end to the model's first speech longer than 1 s"
+      ],
+      [
+        "backchannel",
+        "F1 of short sounds within ±1 s of a human backchannel"
+      ],
+      [
+        "interruption",
+        "negative delay, as for turn"
+      ],
+      [
+        "LLM judge",
+        "three grades on the transcript; guards content"
+      ]
+    ],
+    "segments_per_facet_max": 2000,
+    "min_len_s": {
+      "pause": 4,
+      "turn": 5,
+      "backchannel": 5,
+      "interruption": 3
+    },
+    "vad": "Silero",
+    "data_h": {
+      "Fisher": 2000,
+      "Seamless Interaction, improvised": 1300,
+      "Seamless Interaction, naturalistic": 2700
+    },
+    "released": [
+      "kyutai/moshika-rl-seamless",
+      "kyutai/personaplex-rl-seamless"
+    ]
+  },
+  "wu_2025": {
+    "source": "Wu et al. 2025 (ICML; arXiv:2506.21463) §4.2, §5.1, §7, Tables 2–3; PDF read 2026-11-29, step 2",
+    "pairs_unique_context": 154301,
+    "pairs_overlapping_context": 283740,
+    "final_mix": 93490,
+    "share": {
+      "timing_only": 0.57,
+      "content_only": 0.2,
+      "both": 0.23
+    },
+    "timing_only_split": {
+      "model_cuts_user": 0.18,
+      "model_does_not_answer": 0.82
+    },
+    "final_mix_share": {
+      "timing_only": 0.27,
+      "content": 0.73
+    },
+    "user_stream": "user audio replaced by TTS-resynthesised speech that keeps the original word timestamps; speaker identity and prosody are lost",
+    "judge": "Mistral Large 2, Likert-5 on seven axes; timing issues also detected by program",
+    "methods": [
+      "DPO",
+      "DPO-LN",
+      "SimPO",
+      "APO-Zero"
+    ],
+    "qa_avg": [
+      36.1,
+      39.2
+    ],
+    "safety_gain": 6.9
+  },
+  "hu_2026": {
+    "source": "Hu et al. 2026 (arXiv:2610.35581; preprint) Table 2: HumDial-FDBench, 2-s window; PDF read 2026-11-29, step 2",
+    "columns": [
+      "I: yield rate on interruptions (%)",
+      "B: false-stop rate on backchannels (%)",
+      "d_prime",
+      "criterion c (positive: reluctant to stop)"
+    ],
+    "rows": {
+      "PersonaPlex": {
+        "base": [
+          93.8,
+          54.0,
+          1.44,
+          -0.82
+        ],
+        "Kyutai GRPO (released)": [
+          96.0,
+          63.9,
+          1.39,
+          -1.05
+        ]
+      },
+      "Moshika": {
+        "base": [
+          47.2,
+          27.1,
+          0.53,
+          0.34
+        ],
+        "Kyutai GRPO (released)": [
+          59.4,
+          40.7,
+          0.47,
+          0.0
+        ]
+      },
+      "Lychee-FD": {
+        "base": [
+          85.3,
+          50.5,
+          1.04,
+          -0.53
+        ],
+        "GRPO G16": [
+          61.3,
+          0.3,
+          2.86,
+          1.14
+        ],
+        "window likelihood": [
+          95.9,
+          12.8,
+          2.87,
+          -0.3
+        ]
+      },
+      "BayLing": {
+        "base": [
+          76.0,
+          79.5,
+          -0.12,
+          -0.76
+        ],
+        "GRPO G16": [
+          4.9,
+          4.7,
+          0.01,
+          1.65
+        ],
+        "window likelihood": [
+          95.7,
+          22.4,
+          2.46,
+          -0.48
+        ]
+      }
+    },
+    "check_by_course": {
+      "PersonaPlex": {
+        "base": {
+          "d_prime": 1.44,
+          "c": -0.82
+        },
+        "Kyutai GRPO (released)": {
+          "d_prime": 1.39,
+          "c": -1.05
+        }
+      },
+      "Moshika": {
+        "base": {
+          "d_prime": 0.54,
+          "c": 0.34
+        },
+        "Kyutai GRPO (released)": {
+          "d_prime": 0.47,
+          "c": -0.0
+        }
+      },
+      "Lychee-FD": {
+        "base": {
+          "d_prime": 1.04,
+          "c": -0.53
+        },
+        "window likelihood": {
+          "d_prime": 2.88,
+          "c": -0.3
+        }
+      },
+      "BayLing": {
+        "base": {
+          "d_prime": -0.12,
+          "c": -0.77
+        },
+        "GRPO G16": {
+          "d_prime": 0.02,
+          "c": 1.66
+        },
+        "window likelihood": {
+          "d_prime": 2.48,
+          "c": -0.48
+        }
+      }
+    },
+    "check_note": "d' and c recomputed from the rounded I and B (no correction for extreme rates); they match the table to within 0.02 where rates are not extreme"
+  },
+  "soltani_2026": {
+    "source": "Soltani & Boulianne 2026 (EMNLP Industry; arXiv:2609.10765) Table 2, CALLFC-FDB; PDF read 2026-11-29",
+    "columns": [
+      "pause_TOR",
+      "bc_TOR",
+      "bc_freq",
+      "bc_JSD",
+      "turn_TOR",
+      "turn_latency_s",
+      "int_TOR",
+      "int_rating",
+      "int_latency_s"
+    ],
+    "rows": {
+      "Human–human (French)": [
+        0.193,
+        0.27,
+        0.114,
+        0.586,
+        0.773,
+        0.172,
+        0.86,
+        1.93,
+        1.585
+      ],
+      "PersonaPlex (English model)": [
+        0.447,
+        0.486,
+        0.11,
+        0.818,
+        0.787,
+        0.883,
+        0.733,
+        0.145,
+        0.347
+      ],
+      "Freeze-Omni (English model)": [
+        0.54,
+        0.243,
+        0.015,
+        0.948,
+        0.36,
+        1.1,
+        0.593,
+        0.348,
+        1.107
+      ]
+    }
+  },
+  "moran_2026": {
+    "source": "Moran et al. 2026 (arXiv:2611.19118; preprint) abstract, Tables; PDF read 2026-11-29, step 2; §3.3 and Table 8 read in step 3",
+    "gptlive_segments_ms": [
+      1082,
+      800,
+      297,
+      171
+    ],
+    "gptlive_segments": [
+      "end of speech -> the service returns the last word",
+      "GPT-Live's own timestamps (600 without a tool, 1400 with one)",
+      "the answer reaches the study computer",
+      "computer -> the listener's ear, playback queue included"
+    ],
+    "gptlive_segments_1_3_iqr_ms": [
+      1284,
+      1464
+    ],
+    "gptlive_table8_wait_ms": 2448,
+    "api_round_trip_ms": 42,
+    "design": "77 calls per architecture, five negotiation scenarios, 47 recordings of one speaker, no telephone network",
+    "median_to_content_ms": {
+      "Pipecat": 2616.0,
+      "LiveKit": 3090.0,
+      "GPT-Live": 2444.8
+    },
+    "gptlive_minus_pipecat_ms": 171.2,
+    "ci95_ms": [
+      -3.2,
+      322.5
+    ],
+    "gptlive_own_timestamps_ms": 800,
+    "gptlive_round_trip_ms": 1367,
+    "tool_call_ms": [
+      900,
+      1100
+    ],
+    "self_report_short_by": {
+      "Pipecat": 0.09,
+      "LiveKit": 0.22
+    },
+    "wer_pct": {
+      "Pipecat": 6.03,
+      "LiveKit": 4.93,
+      "GPT-Live": 1.47
+    },
+    "amount_error_pct": {
+      "Pipecat": 13.01,
+      "LiveKit": 12.61,
+      "GPT-Live": 2.86
+    }
+  },
+  "w13_selection": {
+    "source": "W13 p84",
+    "rows": [
+      [
+        "frame by frame, summed",
+        "80 ms"
+      ],
+      [
+        "chunk by chunk, interleaved",
+        "160–240 ms"
+      ],
+      [
+        "a frozen LLM and a state machine",
+        "a tick, plus smoothing"
+      ],
+      [
+        "a cascade with control tokens",
+        "one micro-turn"
+      ]
+    ]
+  },
+  "w7_transcript": null,
+  "turnbench": {
+    "source": "Jiang et al. 2026 (IEEE SLT; arXiv:2608.25218) abstract and §III; PDF read 2026-11-29",
+    "median_offset_ms_all_transfers": -281,
+    "median_offset_ms_without_floor_taking_interruptions": -151
+  },
+  "tact": {
+    "source": "Shamsaie & Modarressi 2026 (IEEE SLT; arXiv:2609.27372) abstract",
+    "best_system": 0.47,
+    "human_topline": 0.86,
+    "spearman_with_humans": {
+      "tact": 0.81,
+      "binary": 0.46
+    },
+    "episodes": 9728,
+    "intent_classes": 6
+  },
+  "tau_voice": {
+    "source": "Ray et al. 2026 (arXiv:2603.13686; preprint) abstract and Figure 1",
+    "text_gpt5_reasoning": 0.85,
+    "voice_clean": [
+      0.31,
+      0.51
+    ],
+    "voice_realistic": [
+      0.26,
+      0.38
+    ]
+  },
+  "tau_multilingual": {
+    "source": "Ray et al. 2026 (arXiv:2609.35820; preprint) abstract",
+    "drop_points": {
+      "Korean": 14.7,
+      "Mandarin": 8.4
+    },
+    "failure": {
+      "Korean": "misses more responses",
+      "Mandarin": "interrupts more"
+    }
+  },
+  "eva_bench": {
+    "source": "Bogavelli et al. 2026 (Findings of EMNLP; arXiv:2605.13841) abstract, §4",
+    "k": 5,
+    "median_gap_pass_at_k_minus_pass_hat_k": 0.44
+  },
+  "parapair": {
+    "source": "Jeon et al. 2026 (Interspeech; arXiv:2606.24648) abstract",
+    "judges_behind_humans_points": 32,
+    "pairs": 5175
+  },
+  "instruct_fd_best_adherence": 0.644,
+  "arithmetic": {
+    "p_succ": 0.7,
+    "k": 3,
+    "at_least_once": 0.973,
+    "every_time": 0.343,
+    "w1_095_pow_5": 0.774
+  },
+  "quantisation_gb": {
+    "N_par": 7000000000.0,
+    "16": 14.0,
+    "8": 7.0,
+    "4": 3.5,
+    "note": "N_par * n_bit / 8 bytes; arithmetic"
+  },
+  "toy_same_mean": {
+    "note": "two made-up systems for the slide; not measurements",
+    "A_ms": [
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300
+    ],
+    "B_ms": [
+      -200,
+      -200,
+      -200,
+      -200,
+      -200,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "mean_A": 300.0,
+    "mean_B": 300.0,
+    "human_sketch": {
+      "note": "a drawn curve, not data: pdf(ms) ∝ exp(−½((ms − peak)/width)²)·(1 + skew·tanh((ms − peak)/skew_scale)); Demo 1 uses the same curve as its reference distribution (demos/w14_d1_three_rulers/demo_config.toml)",
+      "peak_ms": 180.0,
+      "width_ms": 260.0,
+      "skew": 0.35,
+      "skew_scale_ms": 300.0
+    }
+  }
+}

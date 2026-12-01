@@ -15,6 +15,6 @@
 | [W9](weeks/w09.qmd) | TTS II | Rafailov et al., *DPO*, NeurIPS 2023 + ITU-T P.808 |
 | [W10](weeks/w10.qmd) | Acoustic front end | Iwamoto et al., *How Bad Are Artifacts?*, Interspeech 2022 + Haeb-Umbach et al., *Far-Field Automatic Speech Recognition*, Proc. IEEE 2021 |
 | [W11](weeks/w11.qmd) | Audio-native LM | Défossez et al., *Moshi*, arXiv:2410.00037 |
-| W12 | Turn-taking | Skantze, *Turn-Taking in Conversational Systems: A Review*, CSL 2021 |
-| W13 | Full-duplex architectures | Nguyen et al., *dGSLM*, TACL 2023 |
-| W14 | Evaluation and alignment | Ohashi et al., *Multi-Faceted Interactivity Alignment in Full-Duplex Speech Models*, EMNLP 2026 |
+| [W12](weeks/w12.qmd) | Turn-taking | Skantze, *Turn-Taking in Conversational Systems: A Review*, CSL 2021 |
+| [W13](weeks/w13.qmd) | Full-duplex architectures | Nguyen et al., *dGSLM*, TACL 2023 |
+| [W14](weeks/w14.qmd) | Evaluation and alignment | Ohashi et al., *Multi-Faceted Interactivity Alignment in Full-Duplex Speech Models*, EMNLP 2026 |

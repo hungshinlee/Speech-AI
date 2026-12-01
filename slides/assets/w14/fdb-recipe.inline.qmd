@@ -1,0 +1,324 @@
+<!-- 由 scripts/make_figs_w14.py 產生，勿手改；投影片用 {{< include assets/w14/fdb-recipe.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 440" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<rect x="20.0" y="14.0" width="214.5" height="72.0" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+<text x="127.2" y="37.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">recorded user audio</text>
+<text x="127.2" y="64.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">streamed in</text>
+<line x1="237.5" y1="50.0" x2="257.5" y2="50.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="265.5,50.0 257.5,55.0 257.5,45.0" fill="#94a3b8"/>
+<rect x="268.5" y="14.0" width="214.5" height="72.0" rx="6" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.2"/>
+<text x="375.8" y="37.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">the model</text>
+<text x="375.8" y="64.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">its audio is recorded</text>
+<line x1="486.0" y1="50.0" x2="506.0" y2="50.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="514.0,50.0 506.0,55.0 506.0,45.0" fill="#94a3b8"/>
+<rect x="517.0" y="14.0" width="214.5" height="72.0" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="624.2" y="37.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">VAD + an ASR</text>
+<text x="624.2" y="64.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">segments, word times</text>
+<line x1="734.5" y1="50.0" x2="754.5" y2="50.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="762.5,50.0 754.5,55.0 754.5,45.0" fill="#94a3b8"/>
+<rect x="765.5" y="14.0" width="214.5" height="72.0" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<text x="872.8" y="37.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">rules</text>
+<text x="872.8" y="64.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">thresholds</text>
+<text x="20.0" y="116.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">no reference answer is used: the rules only ask when sound occurs, on which channel, and how long</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="20.0" y="146.0" width="470.0" height="128.0" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<text x="36.0" y="180.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">pause handling</text>
+<text x="36.0" y="214.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto" textLength="172.4" lengthAdjust="spacing">the user pauses for</text>
+<svg x="213.528" y="196.676" width="29.184" height="22.0661" viewBox="0 0 29.184 22.066125"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="w14t3-figure_1">
+  <g id="w14t3-patch_1">
+   <path d="M 0 22.066125 
+L 29.184 22.066125 
+L 29.184 0 
+L 0 0 
+L 0 22.066125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="w14t3-text_1">
+   <!-- $0.4$ -->
+   <g style="fill: #6b7280" transform="translate(0 17.324437) scale(0.228 -0.228)">
+    <defs>
+     <path id="w14t3-Cmr10-30" d="M 1600 -141 
+Q 816 -141 533 504 
+Q 250 1150 250 2041 
+Q 250 2597 351 3087 
+Q 453 3578 754 3920 
+Q 1056 4263 1600 4263 
+Q 2022 4263 2290 4056 
+Q 2559 3850 2700 3523 
+Q 2841 3197 2892 2823 
+Q 2944 2450 2944 2041 
+Q 2944 1491 2842 1011 
+Q 2741 531 2444 195 
+Q 2147 -141 1600 -141 
+z
+M 1600 25 
+Q 1956 25 2131 390 
+Q 2306 756 2347 1200 
+Q 2388 1644 2388 2144 
+Q 2388 2625 2347 3031 
+Q 2306 3438 2132 3767 
+Q 1959 4097 1600 4097 
+Q 1238 4097 1063 3765 
+Q 888 3434 847 3029 
+Q 806 2625 806 2144 
+Q 806 1788 823 1472 
+Q 841 1156 916 820 
+Q 991 484 1158 254 
+Q 1325 25 1600 25 
+z
+" transform="scale(0.015625)"/>
+     <path id="w14t3-Cmmi10-3a" d="M 538 353 
+Q 538 497 644 600 
+Q 750 703 891 703 
+Q 978 703 1062 656 
+Q 1147 609 1194 525 
+Q 1241 441 1241 353 
+Q 1241 213 1137 106 
+Q 1034 0 891 0 
+Q 750 0 644 106 
+Q 538 213 538 353 
+z
+" transform="scale(0.015625)"/>
+     <path id="w14t3-Cmr10-34" d="M 178 1056 
+L 178 1281 
+L 2156 4231 
+Q 2178 4263 2222 4263 
+L 2316 4263 
+Q 2388 4263 2388 4191 
+L 2388 1281 
+L 3016 1281 
+L 3016 1056 
+L 2388 1056 
+L 2388 428 
+Q 2388 297 2575 261 
+Q 2763 225 3009 225 
+L 3009 0 
+L 1247 0 
+L 1247 225 
+Q 1494 225 1681 261 
+Q 1869 297 1869 428 
+L 1869 1056 
+L 178 1056 
+z
+M 391 1281 
+L 1906 1281 
+L 1906 3547 
+L 391 1281 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#w14t3-Cmr10-30" transform="translate(0 0.390625)"/>
+    <use xlink:href="#w14t3-Cmmi10-3a" transform="translate(50 0.390625)"/>
+    <use xlink:href="#w14t3-Cmr10-34" transform="translate(77.685547 0.390625)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<text x="242.7" y="214.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto" textLength="11.2" lengthAdjust="spacing">–</text>
+<svg x="253.91" y="196.676" width="29.184" height="22.0661" viewBox="0 0 29.184 22.066125"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="w14t4-figure_1">
+  <g id="w14t4-patch_1">
+   <path d="M 0 22.066125 
+L 29.184 22.066125 
+L 29.184 0 
+L 0 0 
+L 0 22.066125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="w14t4-text_1">
+   <!-- $1.0$ -->
+   <g style="fill: #6b7280" transform="translate(0 17.324437) scale(0.228 -0.228)">
+    <defs>
+     <path id="w14t4-Cmr10-31" d="M 594 0 
+L 594 225 
+Q 1394 225 1394 428 
+L 1394 3788 
+Q 1063 3628 556 3628 
+L 556 3853 
+Q 1341 3853 1741 4263 
+L 1831 4263 
+Q 1853 4263 1873 4245 
+Q 1894 4228 1894 4206 
+L 1894 428 
+Q 1894 225 2694 225 
+L 2694 0 
+L 594 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="w14t4-Cmmi10-3a" d="M 538 353 
+Q 538 497 644 600 
+Q 750 703 891 703 
+Q 978 703 1062 656 
+Q 1147 609 1194 525 
+Q 1241 441 1241 353 
+Q 1241 213 1137 106 
+Q 1034 0 891 0 
+Q 750 0 644 106 
+Q 538 213 538 353 
+z
+" transform="scale(0.015625)"/>
+     <path id="w14t4-Cmr10-30" d="M 1600 -141 
+Q 816 -141 533 504 
+Q 250 1150 250 2041 
+Q 250 2597 351 3087 
+Q 453 3578 754 3920 
+Q 1056 4263 1600 4263 
+Q 2022 4263 2290 4056 
+Q 2559 3850 2700 3523 
+Q 2841 3197 2892 2823 
+Q 2944 2450 2944 2041 
+Q 2944 1491 2842 1011 
+Q 2741 531 2444 195 
+Q 2147 -141 1600 -141 
+z
+M 1600 25 
+Q 1956 25 2131 390 
+Q 2306 756 2347 1200 
+Q 2388 1644 2388 2144 
+Q 2388 2625 2347 3031 
+Q 2306 3438 2132 3767 
+Q 1959 4097 1600 4097 
+Q 1238 4097 1063 3765 
+Q 888 3434 847 3029 
+Q 806 2625 806 2144 
+Q 806 1788 823 1472 
+Q 841 1156 916 820 
+Q 991 484 1158 254 
+Q 1325 25 1600 25 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#w14t4-Cmr10-31" transform="translate(0 0.390625)"/>
+    <use xlink:href="#w14t4-Cmmi10-3a" transform="translate(50 0.390625)"/>
+    <use xlink:href="#w14t4-Cmr10-30" transform="translate(77.685547 0.390625)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<text x="288.2" y="214.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto" textLength="125.4" lengthAdjust="spacing">s inside a turn</text>
+<text x="36.0" y="252.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">TOR  ↓</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="510.0" y="146.0" width="470.0" height="128.0" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+<text x="526.0" y="180.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">smooth turn-taking</text>
+<text x="526.0" y="214.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto" textLength="302.2" lengthAdjust="spacing">a real hand-over with a gap below</text>
+<svg x="833.371" y="196.676" width="29.184" height="22.0661" viewBox="0 0 29.184 22.066125"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="w14t5-figure_1">
+  <g id="w14t5-patch_1">
+   <path d="M 0 22.066125 
+L 29.184 22.066125 
+L 29.184 0 
+L 0 0 
+L 0 22.066125 
+z
+" style="fill: none"/>
+  </g>
+  <g id="w14t5-text_1">
+   <!-- $0.4$ -->
+   <g style="fill: #6b7280" transform="translate(0 17.324437) scale(0.228 -0.228)">
+    <defs>
+     <path id="w14t5-Cmr10-30" d="M 1600 -141 
+Q 816 -141 533 504 
+Q 250 1150 250 2041 
+Q 250 2597 351 3087 
+Q 453 3578 754 3920 
+Q 1056 4263 1600 4263 
+Q 2022 4263 2290 4056 
+Q 2559 3850 2700 3523 
+Q 2841 3197 2892 2823 
+Q 2944 2450 2944 2041 
+Q 2944 1491 2842 1011 
+Q 2741 531 2444 195 
+Q 2147 -141 1600 -141 
+z
+M 1600 25 
+Q 1956 25 2131 390 
+Q 2306 756 2347 1200 
+Q 2388 1644 2388 2144 
+Q 2388 2625 2347 3031 
+Q 2306 3438 2132 3767 
+Q 1959 4097 1600 4097 
+Q 1238 4097 1063 3765 
+Q 888 3434 847 3029 
+Q 806 2625 806 2144 
+Q 806 1788 823 1472 
+Q 841 1156 916 820 
+Q 991 484 1158 254 
+Q 1325 25 1600 25 
+z
+" transform="scale(0.015625)"/>
+     <path id="w14t5-Cmmi10-3a" d="M 538 353 
+Q 538 497 644 600 
+Q 750 703 891 703 
+Q 978 703 1062 656 
+Q 1147 609 1194 525 
+Q 1241 441 1241 353 
+Q 1241 213 1137 106 
+Q 1034 0 891 0 
+Q 750 0 644 106 
+Q 538 213 538 353 
+z
+" transform="scale(0.015625)"/>
+     <path id="w14t5-Cmr10-34" d="M 178 1056 
+L 178 1281 
+L 2156 4231 
+Q 2178 4263 2222 4263 
+L 2316 4263 
+Q 2388 4263 2388 4191 
+L 2388 1281 
+L 3016 1281 
+L 3016 1056 
+L 2388 1056 
+L 2388 428 
+Q 2388 297 2575 261 
+Q 2763 225 3009 225 
+L 3009 0 
+L 1247 0 
+L 1247 225 
+Q 1494 225 1681 261 
+Q 1869 297 1869 428 
+L 1869 1056 
+L 178 1056 
+z
+M 391 1281 
+L 1906 1281 
+L 1906 3547 
+L 391 1281 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#w14t5-Cmr10-30" transform="translate(0 0.390625)"/>
+    <use xlink:href="#w14t5-Cmmi10-3a" transform="translate(50 0.390625)"/>
+    <use xlink:href="#w14t5-Cmr10-34" transform="translate(77.685547 0.390625)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<text x="867.7" y="214.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto" textLength="10.1" lengthAdjust="spacing">s</text>
+<text x="526.0" y="252.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="start" dominant-baseline="auto">TOR  ↑   latency  ↓</text>
+</g>
+<g class="fragment" data-fragment-index="2">
+<rect x="20.0" y="292.0" width="470.0" height="128.0" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<text x="36.0" y="326.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">backchannel</text>
+<text x="36.0" y="360.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">a stretch where a listener would say 'mm-hm'</text>
+<text x="36.0" y="398.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">TOR  ↓   frequency  ↑   JSD  ↓</text>
+</g>
+<g class="fragment" data-fragment-index="2">
+<rect x="510.0" y="292.0" width="470.0" height="128.0" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+<text x="526.0" y="326.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">user interruption</text>
+<text x="526.0" y="360.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">the user cuts in (synthetic)</text>
+<text x="526.0" y="398.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="start" dominant-baseline="auto">TOR  ↑   latency  ↓   content  ↑</text>
+</g>
+</svg>
+```

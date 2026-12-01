@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 380" width="100%" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<text x="260.0" y="366.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="auto">channel A: waveform</text>
+<line x1="260.0" y1="346.0" x2="260.0" y2="334.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="260.0,326.0 265.0,334.0 255.0,334.0" fill="#94a3b8"/>
+<rect x="110.0" y="268.0" width="300.0" height="54.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="260.0" y="295.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">HuBERT + k-means: 500 units</text>
+<line x1="260.0" y1="264.0" x2="260.0" y2="252.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="260.0,244.0 265.0,252.0 255.0,252.0" fill="#94a3b8"/>
+<rect x="155.0" y="214.0" width="27.0" height="26.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="185.0" y="214.0" width="27.0" height="26.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="215.0" y="214.0" width="27.0" height="26.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="245.0" y="214.0" width="27.0" height="26.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="275.0" y="214.0" width="27.0" height="26.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="305.0" y="214.0" width="27.0" height="26.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<rect x="335.0" y="214.0" width="27.0" height="26.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<text x="740.0" y="366.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="middle" dominant-baseline="auto">channel B: waveform</text>
+<line x1="740.0" y1="346.0" x2="740.0" y2="334.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="740.0,326.0 745.0,334.0 735.0,334.0" fill="#94a3b8"/>
+<rect x="590.0" y="268.0" width="300.0" height="54.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="740.0" y="295.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">HuBERT + k-means: 500 units</text>
+<line x1="740.0" y1="264.0" x2="740.0" y2="252.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="740.0,244.0 745.0,252.0 735.0,252.0" fill="#94a3b8"/>
+<rect x="635.0" y="214.0" width="27.0" height="26.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="665.0" y="214.0" width="27.0" height="26.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="695.0" y="214.0" width="27.0" height="26.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="725.0" y="214.0" width="27.0" height="26.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="755.0" y="214.0" width="27.0" height="26.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="785.0" y="214.0" width="27.0" height="26.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="815.0" y="214.0" width="27.0" height="26.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+</g>
+<g class="fragment" data-fragment-index="1">
+<line x1="260.0" y1="210.0" x2="260.0" y2="200.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="260.0,192.0 265.0,200.0 255.0,200.0" fill="#94a3b8"/>
+<rect x="110.0" y="78.0" width="300.0" height="110.0" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/>
+<text x="260.0" y="112.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">Transformer tower</text>
+<text x="260.0" y="140.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">6 layers, autoregressive</text>
+<text x="260.0" y="168.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">on its own channel</text>
+<line x1="740.0" y1="210.0" x2="740.0" y2="200.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="740.0,192.0 745.0,200.0 735.0,200.0" fill="#94a3b8"/>
+<rect x="590.0" y="78.0" width="300.0" height="110.0" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.6"/>
+<text x="740.0" y="112.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">Transformer tower</text>
+<text x="740.0" y="140.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">6 layers, autoregressive</text>
+<text x="740.0" y="168.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">on its own channel</text>
+<line x1="414.0" y1="112.0" x2="576.0" y2="112.0" stroke="#dc2626" stroke-width="2.0"/>
+<polygon points="586.0,112.0 576.0,117.0 576.0,107.0" fill="#dc2626"/>
+<line x1="586.0" y1="150.0" x2="424.0" y2="150.0" stroke="#dc2626" stroke-width="2.0"/>
+<polygon points="414.0,150.0 424.0,145.0 424.0,155.0" fill="#dc2626"/>
+<text x="500.0" y="98.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="middle" dominant-baseline="auto">cross-attention</text>
+<text x="500.0" y="176.0" font-size="19" font-weight="400" fill="#dc2626" text-anchor="middle" dominant-baseline="auto">top 4 layers</text>
+<text x="500.0" y="204.0" font-size="19" font-weight="700" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">shared weights</text>
+</g>
+<g class="fragment" data-fragment-index="2">
+<line x1="260.0" y1="74.0" x2="260.0" y2="62.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="260.0,54.0 265.0,62.0 255.0,62.0" fill="#94a3b8"/>
+<text x="260.0" y="40.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="auto">next unit, and how long it lasts</text>
+<line x1="740.0" y1="74.0" x2="740.0" y2="62.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="740.0,54.0 745.0,62.0 735.0,62.0" fill="#94a3b8"/>
+<text x="740.0" y="40.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="middle" dominant-baseline="auto">next unit, and how long it lasts</text>
+<text x="500.0" y="18.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="middle" dominant-baseline="auto">no text anywhere</text>
+</g>
+</svg>

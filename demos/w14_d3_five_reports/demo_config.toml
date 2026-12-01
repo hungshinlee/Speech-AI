@@ -1,0 +1,70 @@
+# 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
+# W14 demo 3：同一個系統，延遲的五種報法。換參數只改這裡。
+
+[system]
+# cascade 是 W1 demo 2 的：辨識器、合成器、文字 LLM 的設定都讀那一個資料夾的 demo_config.toml（[asr]、[tts]、[llm] mlx_lm_repo）。
+w1 = "../w01_d2_pipeline"
+# 這裡的輸入不是訂票的那一句，所以 system prompt 換成一般的（W1 的是「你是一個訂票語音助理……」）。
+system_prompt = "你是一個語音助理。用一兩句話簡短回答，不要條列。"
+max_tokens = 60
+
+[inputs]
+# W13 demo 3 合成好的那段對話裡，使用者（左聲道的 voice）說的九句——進了版控的檔，這裡不合成、不錄任何聲音。
+w13 = "../w13_d3_three_timings"
+every_other = 2             # 第 1、3、5 … 句（同一個 voice）
+# W1 那一句（授課者自己錄的，audio/ 不進版控）：這台機器上有就排在最前面，沒有就只用上面九句。
+w1_utterance = true
+
+[endpoint]
+# 問題的最後一個有聲取樣點進到麥克風之後，程式再等這麼久的靜音才開始辨識（W1 demo 2 定案的門檻）。
+# 程式沒有在麥克風上跑偵測器：它知道自己什麼時候播完問題，加上量過的播錄延遲，就是「麥克風聽到最後一個取樣點」的時刻。
+threshold_ms = 1000
+
+[rounds]
+main = 60                   # 4 bit、有播錄：五種報法都從這一批算（第 1 輪是冷的，另外報）
+tool = 60                   # 4 bit、不播錄：其中每 [tool] every 輪插一次工具呼叫
+q = 30                      # 8 bit、不播錄：第一個 token、每秒幾個 token、記憶體、回答
+live = 5                    # 課堂上按 l 補跑幾輪
+
+[tool]
+sleep_s = 1.0               # 假的工具呼叫：固定睡這麼久（辨識之後、語言模型之前）
+every = 10                  # 每十輪一次
+
+[audio]
+device_fs = 48000
+block = 256                 # 一次回呼幾個取樣點（48 kHz 時 5.3 ms）
+lead_s = 0.3
+tail_s = 0.4
+max_reply_s = 6.0           # 回答的第一段最多播這麼久（只要量到它的開頭）
+loop_ms_default = 131.0     # 這台機器的播錄來回延遲：W10 demo 1 量到 130.5–131.1 ms。./present.sh check 會重量一次、存 runs/check.json，有那個檔就用它的
+min_psr = 8.0               # 錄音裡找一段聲音時，尖峰比背景高不到這個倍數就不信（改用程式自己數的取樣點）
+locate_window_s = 0.3
+
+[llm]
+# 4 bit 的是 W1 demo 2 的那一個（repo 讀它的設定檔）。8 bit 的照順序試，第一個抓得到的記進 model.lock。
+q8_candidates = ["mlx-community/gemma-4-26b-a4b-it-8bit", "lmstudio-community/gemma-4-26B-A4B-it-MLX-8bit"]
+label_4 = "4 bit"
+label_8 = "8 bit"
+
+[tts]
+lock_from = "../w08_d2_nfe_cfg_first_packet/model.lock"   # Kokoro 的 commit（W8 demo 2 的 fetch 記的）
+
+[paper]
+# 「紙上的數字」：這個系統自己的文件上寫的——W1 demo 2 的彩排紀錄（2026-09-21，同一台機器、另一句話、十遍的 p50）。
+# 想換成別的文件上的數字，把 from 留空、在 [paper.cells] 寫數字與出處。
+from = "../w01_d2_pipeline/runs/rehearsal/utterance/result.json"
+source = "W1 Demo 2's rehearsal sheet (21 Sep 2026; one sentence, ten runs, p50 of each cell)"
+[paper.cells]
+[paper.extra]
+
+[display]
+fig_w = 12.8
+fig_h = 7.2
+
+[fake]
+seed = 20261129
+loop_ms = 131.0
+asr_ms = 70.0
+llm_first_ms = 95.0
+tts_ms_per_char = 9.0
+tokens_per_s = 130.0

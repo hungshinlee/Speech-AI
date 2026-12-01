@@ -24,9 +24,9 @@
 <div class="cm-col">
 <div class="cm-part">Part III — Dialogue Systems</div>
 <a class="cm-wk" href="weeks/w11.html"><span class="cm-n">W11</span><span class="cm-t">Audio-native LM</span></a>
-<div class="cm-wk cm-soon"><span class="cm-n">W12</span><span class="cm-t">Turn-taking</span></div>
-<div class="cm-wk cm-soon"><span class="cm-n">W13</span><span class="cm-t">Full-duplex arch. &amp; data</span></div>
-<div class="cm-wk cm-soon"><span class="cm-n">W14</span><span class="cm-t">Evaluation &amp; deployment</span></div>
+<a class="cm-wk" href="weeks/w12.html"><span class="cm-n">W12</span><span class="cm-t">Turn-taking</span></a>
+<a class="cm-wk" href="weeks/w13.html"><span class="cm-n">W13</span><span class="cm-t">Full-duplex arch. &amp; data</span></a>
+<a class="cm-wk" href="weeks/w14.html"><span class="cm-n">W14</span><span class="cm-t">Evaluation &amp; deployment</span></a>
 </div>
 </div>
 <p class="cm-note"><strong>W6 is the hinge.</strong> Everything in Part III rests on what is decided there — the <em>frame rate</em>, the <em>token budget</em>, and the <em>split between semantic and acoustic information</em> — so that is the week not to miss.</p>

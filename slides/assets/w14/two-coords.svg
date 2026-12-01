@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 398" width="100%" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<rect x="110.0" y="30.0" width="500.0" height="292.0" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="110.0" y="344.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">0</text>
+<text x="100.0" y="328.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">0</text>
+<text x="360.0" y="344.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">0.5</text>
+<text x="100.0" y="182.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">0.5</text>
+<line x1="360.0" y1="30.0" x2="360.0" y2="322.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<line x1="110.0" y1="176.0" x2="610.0" y2="176.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="610.0" y="344.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">1</text>
+<text x="100.0" y="36.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">1</text>
+<text x="360.0" y="374.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">take-over rate in the user's pauses  (lower is better)</text>
+<text x="44" y="176" font-size="19" fill="#1f2328" text-anchor="middle" transform="rotate(-90 44 176)">take-over at real hand-overs (higher)</text>
+<rect x="110.0" y="30.0" width="70.0" height="46.0" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.2" opacity="0.8"/>
+<text x="145.0" y="60.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="auto">ideal</text>
+<text x="984.0" y="20.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">points: Ohashi et al. 2026, Table 1 (w14-data.json)</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<circle cx="577.5" cy="37.3" r="8.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="565.5" y="67.3" font-size="19" font-weight="700" fill="#dc2626" text-anchor="end" dominant-baseline="auto">dGSLM</text>
+<circle cx="350.5" cy="223.9" r="8.0" fill="#b45309" stroke="#ffffff" stroke-width="1.5"/>
+<text x="364.5" y="229.9" font-size="19" font-weight="700" fill="#b45309" text-anchor="start" dominant-baseline="auto">Freeze-Omni</text>
+<text x="650.0" y="96.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">top right: it takes over</text>
+<text x="650.0" y="122.0" font-size="19" font-weight="400" fill="#dc2626" text-anchor="start" dominant-baseline="auto">everywhere — pauses included</text>
+<text x="650.0" y="172.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="start" dominant-baseline="auto">lower left: it rarely takes over —</text>
+<text x="650.0" y="198.0" font-size="19" font-weight="400" fill="#b45309" text-anchor="start" dominant-baseline="auto">it also misses real hand-overs</text>
+</g>
+<g class="fragment" data-fragment-index="2">
+<line x1="374.0" y1="106.2" x2="328.3" y2="52.8" stroke="#0b5cad" stroke-width="2.0"/>
+<polygon points="322.5,45.9 332.1,49.5 324.5,56.0" fill="#0b5cad"/>
+<circle cx="374.0" cy="106.2" r="7.0" fill="#ffffff" stroke="#0b5cad" stroke-width="2.0"/>
+<circle cx="318.5" cy="39.9" r="8.0" fill="#0b5cad" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="332.0" y1="42.3" x2="303.5" y2="44.0" stroke="#7c3aed" stroke-width="2.0"/>
+<polygon points="294.5,44.6 303.2,39.1 303.8,49.0" fill="#7c3aed"/>
+<circle cx="332.0" cy="42.3" r="7.0" fill="#ffffff" stroke="#7c3aed" stroke-width="2.0"/>
+<circle cx="290.5" cy="44.6" r="8.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+<text x="386.0" y="128.2" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">Moshi</text>
+<text x="346.0" y="70.3" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="auto">PersonaPlex</text>
+<text x="650.0" y="248.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">hollow → filled: after post-training</text>
+<text x="650.0" y="274.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">(stop 4) — both coordinates move</text>
+<text x="650.0" y="318.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">report one coordinate alone and</text>
+<text x="650.0" y="344.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">the top-right corner looks perfect</text>
+</g>
+</svg>

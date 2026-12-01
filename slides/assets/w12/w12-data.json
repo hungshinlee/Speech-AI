@@ -1,0 +1,215 @@
+{
+  "_note": "make_figs_w12.py 算的。三個 demo 的量測另進 w12-metrics.json（demo 建置後）。",
+  "w1_demo2": {
+    "source": "demos/w01_d2_pipeline/runs/rehearsal/utterance/result.json (2026-09-21, M5 Max)",
+    "sentence": "我想訂一張……嗯……下週三去台南的票",
+    "speech_segments_s": [
+      [
+        0.98,
+        2.29
+      ],
+      [
+        3.33,
+        4.57
+      ],
+      [
+        4.66,
+        4.85
+      ]
+    ],
+    "internal_pauses_ms": [
+      1040,
+      90
+    ],
+    "true_end_s": 4.85,
+    "thresholds": [
+      {
+        "threshold_ms": 300,
+        "false_endpoint_s": 2.59
+      },
+      {
+        "threshold_ms": 700,
+        "false_endpoint_s": 2.99
+      },
+      {
+        "threshold_ms": 1000,
+        "false_endpoint_s": 3.29
+      },
+      {
+        "threshold_ms": 1500,
+        "false_endpoint_s": null
+      }
+    ],
+    "budget_ms": {
+      "endpoint": 1000,
+      "asr_tail": 70,
+      "llm_first_token": 94,
+      "tts_first_packet": 124,
+      "playout_buffer": 100,
+      "total": 1388,
+      "after_endpoint": 388,
+      "endpoint_share": 0.72
+    }
+  },
+  "cut_at_least_once": {
+    "assumption": "pauses within a turn are independent (an assumption)",
+    "rows": [
+      {
+        "S": 0.05,
+        "n1": 0.05,
+        "n2": 0.1,
+        "n3": 0.14,
+        "n5": 0.23
+      },
+      {
+        "S": 0.1,
+        "n1": 0.1,
+        "n2": 0.19,
+        "n3": 0.27,
+        "n5": 0.41
+      },
+      {
+        "S": 0.2,
+        "n1": 0.2,
+        "n2": 0.36,
+        "n3": 0.49,
+        "n5": 0.67
+      },
+      {
+        "S": 0.3,
+        "n1": 0.3,
+        "n2": 0.51,
+        "n3": 0.66,
+        "n5": 0.83
+      }
+    ]
+  },
+  "posterior_illustration": {
+    "assumption": "within-turn pause lengths exponential with mean 0.5 s (assumed, for illustration only); then h_pause = 2 per second, constant, and the rule is a fixed threshold on the posterior",
+    "mean_pause_s": 0.5,
+    "hazard_per_s": 2.0,
+    "priors": [
+      0.2,
+      0.5,
+      0.8
+    ],
+    "ratios_s": {
+      "2.0": {
+        "odds_threshold": 4.0,
+        "posterior_threshold": 0.8,
+        "wait_s": {
+          "0.2": 1.386,
+          "0.5": 0.693,
+          "0.8": 0.0
+        }
+      },
+      "0.5": {
+        "odds_threshold": 1.0,
+        "posterior_threshold": 0.5,
+        "wait_s": {
+          "0.2": 0.693,
+          "0.5": 0.0,
+          "0.8": 0.0
+        }
+      }
+    },
+    "posterior_at_d": {
+      "0.2": [
+        0.2,
+        0.234,
+        0.272,
+        0.313,
+        0.357,
+        0.405,
+        0.454,
+        0.503,
+        0.553,
+        0.602,
+        0.649,
+        0.693,
+        0.734,
+        0.771,
+        0.804,
+        0.834,
+        0.86,
+        0.882,
+        0.901,
+        0.918,
+        0.932
+      ],
+      "0.5": [
+        0.5,
+        0.55,
+        0.599,
+        0.646,
+        0.69,
+        0.731,
+        0.769,
+        0.802,
+        0.832,
+        0.858,
+        0.881,
+        0.9,
+        0.917,
+        0.931,
+        0.943,
+        0.953,
+        0.961,
+        0.968,
+        0.973,
+        0.978,
+        0.982
+      ],
+      "0.8": [
+        0.8,
+        0.83,
+        0.856,
+        0.879,
+        0.899,
+        0.916,
+        0.93,
+        0.942,
+        0.952,
+        0.96,
+        0.967,
+        0.973,
+        0.978,
+        0.982,
+        0.985,
+        0.988,
+        0.99,
+        0.992,
+        0.993,
+        0.994,
+        0.995
+      ]
+    }
+  },
+  "vap_label": {
+    "source": "Ekstedt & Skantze 2022 (arXiv:2205.09812), §2",
+    "window_s": 2.0,
+    "bins_ms": [
+      200,
+      400,
+      600,
+      800
+    ],
+    "N_bin": 4,
+    "bits": 8,
+    "classes": 256,
+    "p_now_ms": [
+      0,
+      600
+    ],
+    "p_future_ms": [
+      600,
+      2000
+    ],
+    "independent_alternative": "Skantze 2017: 60 bins of 50 ms, predicted independently"
+  },
+  "decisions_per_second": {
+    "moshi_frame_rate_hz": 12.5,
+    "vap_output_hz": 50,
+    "source": "Moshi: W6／W11; VAP: Inoue et al. 2024 (arXiv:2403.06487), §2"
+  }
+}

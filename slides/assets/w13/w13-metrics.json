@@ -1,0 +1,1506 @@
+{
+ "demo3": {
+  "source": "demos/w13_d3_three_timings/runs/rehearsal/rehearsal.json",
+  "time": "2026-12-01T00:21:21",
+  "how": "one ruler: energy gate (25 ms RMS every 10 ms; segments ≥ 80 ms, gaps < 200 ms bridged), short reply < 1 s",
+  "definitions": {
+   "g": "start of the incoming speaker minus end of the outgoing speaker, at every change of speaker (short replies included)",
+   "short_reply": "a segment under 1 s inside the other speaker's talk; durations only, no transcript",
+   "model": "only changes of speaker that hand the floor to the model, and the model's own short replies; the other channel is pre-recorded"
+  },
+  "versions": {
+   "python": "3.12.14",
+   "numpy": "2.4.4",
+   "matplotlib": "3.10.9"
+  },
+  "tts": {
+   "repo": "mlx-community/Kokoro-82M-bf16",
+   "revision": "a71e4d38b236d968966a2002c4c895dbd12b1c3c",
+   "time": "2026-11-29T11:41:10",
+   "versions": {
+    "python": "3.13.18",
+    "mlx": "0.32.5",
+    "mlx-audio": "0.5.4",
+    "mlx-lm": null,
+    "misaki": "0.7.4",
+    "numpy": "2.5.5",
+    "huggingface_hub": "2.5.0"
+   }
+  },
+  "voices": [
+   "zf_xiaobei",
+   "zm_yunxi"
+  ],
+  "model_audio": "Ohashi et al., EMNLP 2026 (arXiv:2606.11167) · kyutai/interactivity-alignment-samples · CC BY-NC 4.0",
+  "model_segments": "demos/w12_d3_four_moments/runs/rehearsal/segments.jsonl",
+  "default": {
+   "family": "personaplex",
+   "role": "base"
+  },
+  "scripted": {
+   "fixed": {
+    "label": "scripted · every pause 200 ms",
+    "turns": 18,
+    "seconds": 64.195,
+    "gaps_script_ms": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ],
+    "g_ms": [
+     195,
+     205,
+     205,
+     195,
+     205,
+     195,
+     195,
+     195,
+     205,
+     205,
+     195,
+     205,
+     195,
+     195,
+     195,
+     195,
+     205
+    ],
+    "max_gap_error_ms": 5,
+    "n": 17,
+    "median": 0.195,
+    "p25": 0.195,
+    "p75": 0.205,
+    "sd": 0.005,
+    "below_zero": 0.0,
+    "overlap_share": 0.0,
+    "short_per_min": 0.0,
+    "minutes": 1.07,
+    "files": 1,
+    "n_overlap": 0,
+    "n_pause": 7,
+    "per_min": {
+     "ipu": 23.37,
+     "pause": 6.54,
+     "gap": 15.89,
+     "overlap": 0.0,
+     "ipu_s": 53.44,
+     "pause_s": 1.44,
+     "gap_s": 3.16,
+     "overlap_s": 0.0
+    }
+   },
+   "drawn": {
+    "label": "scripted · pauses drawn from 300–800 ms",
+    "turns": 18,
+    "seconds": 69.849,
+    "gaps_script_ms": [
+     410,
+     380,
+     436,
+     726,
+     649,
+     607,
+     529,
+     559,
+     675,
+     319,
+     572,
+     659,
+     370,
+     785,
+     355,
+     677,
+     346
+    ],
+    "g_ms": [
+     405,
+     385,
+     435,
+     725,
+     655,
+     605,
+     525,
+     555,
+     675,
+     325,
+     565,
+     665,
+     365,
+     775,
+     345,
+     675,
+     345
+    ],
+    "max_gap_error_ms": 10,
+    "n": 17,
+    "median": 0.555,
+    "p25": 0.385,
+    "p75": 0.665,
+    "sd": 0.146,
+    "below_zero": 0.0,
+    "overlap_share": 0.0,
+    "short_per_min": 0.0,
+    "minutes": 1.164,
+    "files": 1,
+    "n_overlap": 0,
+    "n_pause": 7,
+    "per_min": {
+     "ipu": 21.47,
+     "pause": 6.01,
+     "gap": 14.6,
+     "overlap": 0.0,
+     "ipu_s": 49.13,
+     "pause_s": 1.33,
+     "gap_s": 7.75,
+     "overlap_s": 0.0
+    }
+   }
+  },
+  "model": {
+   "personaplex": {
+    "label": "PersonaPlex",
+    "note": "",
+    "base": {
+     "variant": "personaplex-ps0.0",
+     "n": 621,
+     "median": 0.285,
+     "p25": 0.245,
+     "p75": 0.335,
+     "sd": 0.595,
+     "below_zero": 0.0564,
+     "overlap_share": 0.0284,
+     "short_per_min": 1.77,
+     "minutes": 143.144,
+     "files": 392,
+     "per_min": {
+      "ipu": 27.34,
+      "pause": 14.63,
+      "gap": 5.23,
+      "overlap": 4.74,
+      "ipu_s": 47.09,
+      "pause_s": 5.9,
+      "gap_s": 2.02,
+      "overlap_s": 1.71
+     },
+     "hist": {
+      "lo_s": -2.0,
+      "hi_s": 2.0,
+      "bin_s": 0.05,
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1,
+       1,
+       1,
+       4,
+       0,
+       1,
+       4,
+       3,
+       2,
+       2,
+       2,
+       3,
+       4,
+       3,
+       0,
+       4,
+       3,
+       7,
+       25,
+       106,
+       188,
+       145,
+       59,
+       19,
+       7,
+       2,
+       2,
+       1,
+       0,
+       3,
+       2,
+       1,
+       3,
+       0,
+       0,
+       2,
+       0,
+       1,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3
+      ]
+     },
+     "by_task": {
+      "pause": {
+       "n": 117,
+       "median": 0.295,
+       "below_zero": 0.0769,
+       "files": 137,
+       "minutes": 19.799,
+       "overlap_share": 0.0751,
+       "short_per_min": 5.91
+      },
+      "interruption": {
+       "n": 415,
+       "median": 0.285,
+       "below_zero": 0.0361,
+       "files": 200,
+       "minutes": 93.316,
+       "overlap_share": 0.0202,
+       "short_per_min": 0.5
+      },
+      "listening": {
+       "n": 89,
+       "median": 0.285,
+       "below_zero": 0.1236,
+       "files": 55,
+       "minutes": 30.029,
+       "overlap_share": 0.0231,
+       "short_per_min": 3.0
+      }
+     }
+    },
+    "post": {
+     "variant": "74a180f1-ckpt100-ps0.0",
+     "n": 783,
+     "median": 0.245,
+     "p25": 0.185,
+     "p75": 0.295,
+     "sd": 0.217,
+     "below_zero": 0.0741,
+     "overlap_share": 0.025,
+     "short_per_min": 3.05,
+     "minutes": 143.144,
+     "files": 392,
+     "per_min": {
+      "ipu": 26.41,
+      "pause": 11.82,
+      "gap": 6.38,
+      "overlap": 5.47,
+      "ipu_s": 48.76,
+      "pause_s": 4.66,
+      "gap_s": 1.8,
+      "overlap_s": 1.5
+     },
+     "hist": {
+      "lo_s": -2.0,
+      "hi_s": 2.0,
+      "bin_s": 0.05,
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       0,
+       1,
+       0,
+       2,
+       2,
+       2,
+       1,
+       6,
+       4,
+       8,
+       7,
+       10,
+       6,
+       7,
+       9,
+       20,
+       46,
+       90,
+       200,
+       196,
+       89,
+       44,
+       8,
+       6,
+       2,
+       2,
+       1,
+       1,
+       1,
+       0,
+       0,
+       1,
+       0,
+       2,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3
+      ]
+     },
+     "by_task": {
+      "pause": {
+       "n": 142,
+       "median": 0.235,
+       "below_zero": 0.0141,
+       "files": 137,
+       "minutes": 19.799,
+       "overlap_share": 0.0307,
+       "short_per_min": 7.83
+      },
+      "interruption": {
+       "n": 444,
+       "median": 0.255,
+       "below_zero": 0.0428,
+       "files": 200,
+       "minutes": 93.316,
+       "overlap_share": 0.0219,
+       "short_per_min": 0.68
+      },
+      "listening": {
+       "n": 197,
+       "median": 0.205,
+       "below_zero": 0.1878,
+       "files": 55,
+       "minutes": 30.029,
+       "overlap_share": 0.0311,
+       "short_per_min": 7.29
+      }
+     }
+    }
+   },
+   "moshi": {
+    "label": "Moshi",
+    "note": "the input had 3 s of silence prepended (paper, Sec. 4.3); the released files carry no such lead",
+    "base": {
+     "variant": "moshika-ps3.0",
+     "n": 614,
+     "median": 0.025,
+     "p25": -0.045,
+     "p75": 0.205,
+     "sd": 1.773,
+     "below_zero": 0.4055,
+     "overlap_share": 0.0323,
+     "short_per_min": 1.99,
+     "minutes": 143.144,
+     "files": 392,
+     "per_min": {
+      "ipu": 24.13,
+      "pause": 12.93,
+      "gap": 3.95,
+      "overlap": 4.51,
+      "ipu_s": 37.08,
+      "pause_s": 11.96,
+      "gap_s": 4.78,
+      "overlap_s": 1.94
+     },
+     "hist": {
+      "lo_s": -2.0,
+      "hi_s": 2.0,
+      "bin_s": 0.05,
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       2,
+       1,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       2,
+       1,
+       1,
+       1,
+       3,
+       2,
+       4,
+       7,
+       3,
+       5,
+       3,
+       8,
+       8,
+       14,
+       16,
+       27,
+       40,
+       98,
+       121,
+       44,
+       25,
+       20,
+       13,
+       11,
+       5,
+       5,
+       1,
+       6,
+       3,
+       3,
+       4,
+       4,
+       2,
+       0,
+       2,
+       1,
+       2,
+       1,
+       1,
+       3,
+       4,
+       1,
+       1,
+       2,
+       0,
+       1,
+       1,
+       0,
+       2,
+       0,
+       0,
+       0,
+       2,
+       1,
+       2,
+       0,
+       0,
+       71
+      ]
+     },
+     "by_task": {
+      "pause": {
+       "n": 97,
+       "median": -0.005,
+       "below_zero": 0.5567,
+       "files": 137,
+       "minutes": 19.799,
+       "overlap_share": 0.0603,
+       "short_per_min": 4.6
+      },
+      "interruption": {
+       "n": 369,
+       "median": 0.075,
+       "below_zero": 0.2602,
+       "files": 200,
+       "minutes": 93.316,
+       "overlap_share": 0.0219,
+       "short_per_min": 0.28
+      },
+      "listening": {
+       "n": 148,
+       "median": -0.035,
+       "below_zero": 0.6689,
+       "files": 55,
+       "minutes": 30.029,
+       "overlap_share": 0.0463,
+       "short_per_min": 5.59
+      }
+     }
+    },
+    "post": {
+     "variant": "e9b4a3ec-ckpt100-ps3.0",
+     "n": 677,
+     "median": 0.065,
+     "p25": -0.005,
+     "p75": 0.285,
+     "sd": 0.579,
+     "below_zero": 0.26,
+     "overlap_share": 0.0207,
+     "short_per_min": 2.16,
+     "minutes": 143.144,
+     "files": 392,
+     "per_min": {
+      "ipu": 26.88,
+      "pause": 15.52,
+      "gap": 5.08,
+      "overlap": 3.53,
+      "ipu_s": 38.98,
+      "pause_s": 15.33,
+      "gap_s": 3.12,
+      "overlap_s": 1.24
+     },
+     "hist": {
+      "lo_s": -2.0,
+      "hi_s": 2.0,
+      "bin_s": 0.05,
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1,
+       2,
+       2,
+       3,
+       4,
+       3,
+       7,
+       9,
+       19,
+       36,
+       85,
+       143,
+       73,
+       51,
+       26,
+       26,
+       16,
+       10,
+       12,
+       7,
+       6,
+       6,
+       4,
+       4,
+       4,
+       6,
+       7,
+       5,
+       7,
+       7,
+       6,
+       7,
+       3,
+       4,
+       3,
+       2,
+       4,
+       3,
+       5,
+       1,
+       2,
+       3,
+       7,
+       4,
+       4,
+       3,
+       3,
+       1,
+       0,
+       0,
+       16
+      ]
+     },
+     "by_task": {
+      "pause": {
+       "n": 100,
+       "median": 0.015,
+       "below_zero": 0.44,
+       "files": 137,
+       "minutes": 19.799,
+       "overlap_share": 0.0274,
+       "short_per_min": 4.95
+      },
+      "interruption": {
+       "n": 431,
+       "median": 0.105,
+       "below_zero": 0.1717,
+       "files": 200,
+       "minutes": 93.316,
+       "overlap_share": 0.0185,
+       "short_per_min": 0.38
+      },
+      "listening": {
+       "n": 146,
+       "median": 0.02,
+       "below_zero": 0.3973,
+       "files": 55,
+       "minutes": 30.029,
+       "overlap_share": 0.0228,
+       "short_per_min": 5.86
+      }
+     }
+    }
+   }
+  },
+  "people": {
+   "median_ms": [
+    110,
+    130
+   ],
+   "sd_ms": [
+    661,
+    1182
+   ],
+   "pct_overlap": [
+    40.0,
+    41.7
+   ],
+   "overlap_share": 0.06,
+   "overlap_s_per_min": 3.6
+  },
+  "literature": {
+   "heldner_edlund_2010": {
+    "cite": "Heldner & Edlund, Journal of Phonetics 38(4):555–568, 2010",
+    "read": "full text, Tables 4–6 and Sec. 3–4; read 2026-11-29",
+    "what": "between-speaker intervals (gaps and overlaps as one signed distribution), in ms",
+    "method": "VADER speech detection per channel, 10 ms frames, silences < 180 ms bridged, talkspurts < 90 ms removed; no transcript, backchannels counted like any other speech; intervals within ±2000 ms",
+    "mode_ms": 200,
+    "corpora": {
+     "CGN": {
+      "name": "Spoken Dutch Corpus",
+      "median_ms": 111,
+      "sd_ms": 661,
+      "n": 43374,
+      "pct_gap": 59.6,
+      "pct_overlap": 40.0,
+      "pct_ngno": 0.4
+     },
+     "MTC": {
+      "name": "HCRC Map Task Corpus (Scottish English)",
+      "median_ms": 110,
+      "sd_ms": 985,
+      "n": 15487,
+      "pct_gap": 57.6,
+      "pct_overlap": 41.7,
+      "pct_ngno": 0.7
+     },
+     "SMTC": {
+      "name": "Swedish Map Task Corpus",
+      "median_ms": 130,
+      "sd_ms": 1182,
+      "n": 2060,
+      "pct_gap": 59.5,
+      "pct_overlap": 40.0,
+      "pct_ngno": 0.5
+     }
+    }
+   },
+   "dgslm_table2": {
+    "cite": "Nguyen et al., TACL 2023 (arXiv:2203.16502), Table 2",
+    "what": "turn-taking events in Fisher (English telephone conversations): occurrences per minute and cumulated seconds per minute",
+    "method": "the paper's own voice activity detection on each channel; IPUs separated by silences over 200 ms",
+    "ground_truth": {
+     "ipu": 21.6,
+     "pause": 7.0,
+     "gap": 7.5,
+     "overlap": 6.5,
+     "ipu_s": 53.5,
+     "pause_s": 5.5,
+     "gap_s": 4.4,
+     "overlap_s": 3.6
+    },
+    "cascaded": {
+     "ipu": 17.5,
+     "pause": 0.0,
+     "gap": 14.9,
+     "overlap": 0.0,
+     "ipu_s": 54.8,
+     "pause_s": 0.0,
+     "gap_s": 5.3,
+     "overlap_s": 0.0
+    }
+   }
+  }
+ },
+ "demo1": {
+  "source": "demos/w13_d1_seventeen_streams/runs/rehearsal/rehearsal.json",
+  "time": "2026-12-01T00:38:36",
+  "how": "Mimi (transformers MimiModel); Whisper small (token timestamps); Moshi's SentencePiece tokenizer",
+  "audio": "Ohashi et al., EMNLP 2026 (arXiv:2606.11167) · kyutai/interactivity-alignment-samples · CC-BY-4.0",
+  "frame_rate": 12.5,
+  "n_q": 8,
+  "n_dly": 1,
+  "n_str": 17,
+  "activity": "energy detector (streams.energy_vad); a frame counts as speaking when at least half of it is covered",
+  "versions": {
+   "python": "3.12.14",
+   "numpy": "2.4.4",
+   "torch": "2.14.0",
+   "transformers": "5.17.0",
+   "sentencepiece": "0.2.2"
+  },
+  "models": {
+   "mimi": {
+    "repo": "kyutai/mimi",
+    "commit": "89091b3e466eb6a9d11e537bf26b144f194978f7",
+    "device": "cpu",
+    "n_params": 79308609,
+    "sampling_rate": 24000,
+    "frame_rate_cfg": 12.5,
+    "codebook_size": 2048,
+    "n_q_cfg": 32,
+    "n_semantic_quantizers": 1
+   },
+   "words": {
+    "repo": "openai/whisper-small",
+    "commit": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "device": "cpu"
+   },
+   "tokenizer": {
+    "repo": "kyutai/moshiko-mlx-q4",
+    "file": "tokenizer_spm_32k_3.model",
+    "commit": "18e4df760a34d5977a34517d7d1580e07acbb2f1",
+    "vocab": 32000,
+    "pad": [
+     3,
+     "<pad>"
+    ],
+    "epad": [
+     0,
+     "<unk>"
+    ]
+   }
+  },
+  "default": "candor_2",
+  "order": [
+   "candor_2",
+   "candor_3",
+   "candor_1"
+  ],
+  "clips": {
+   "candor_2": {
+    "label": "CANDOR turn-taking 2 · Moshi (moshika)",
+    "file": "audio/candor_2.wav",
+    "seconds": 10.8,
+    "T": 135,
+    "segs": {
+     "usr": [
+      [
+       0.0,
+       5.81
+      ]
+     ],
+     "sys": [
+      [
+       5.28,
+       10.33
+      ]
+     ]
+    },
+    "p_sil": 0.5333333333333333,
+    "sys_silent_frames": 72,
+    "p_sil_usr": 0.45925925925925926,
+    "both_speaking_frames": 7,
+    "text_all": {
+     "frames": 135,
+     "pad": 102,
+     "epad": 14,
+     "tokens": 19,
+     "padding_share": 0.8592592592592593,
+     "pad_share": 0.7555555555555555
+    },
+    "text_while_speaking": {
+     "frames": 63,
+     "pad": 31,
+     "epad": 13,
+     "tokens": 19,
+     "padding_share": 0.6984126984126984,
+     "pad_share": 0.49206349206349204
+    },
+    "words": 16,
+    "words_moved": 1,
+    "words_dropped": 0,
+    "silent": {
+     "frames": 72,
+     "distinct_per_level": [
+      14,
+      5,
+      7,
+      13,
+      12,
+      15,
+      17,
+      13
+     ],
+     "distinct_frames": 71,
+     "top": [
+      {
+       "token": 1316,
+       "frames": 21,
+       "share": 0.2916666666666667
+      },
+      {
+       "token": 581,
+       "frames": 16,
+       "share": 0.2222222222222222
+      },
+      {
+       "token": 395,
+       "frames": 9,
+       "share": 0.125
+      },
+      {
+       "token": 2029,
+       "frames": 6,
+       "share": 0.08333333333333333
+      },
+      {
+       "token": 318,
+       "frames": 5,
+       "share": 0.06944444444444445
+      },
+      {
+       "token": 972,
+       "frames": 4,
+       "share": 0.05555555555555555
+      }
+     ],
+     "runs": [
+      [
+       1049,
+       1
+      ],
+      [
+       127,
+       1
+      ],
+      [
+       1880,
+       1
+      ],
+      [
+       972,
+       4
+      ],
+      [
+       395,
+       8
+      ],
+      [
+       581,
+       1
+      ],
+      [
+       395,
+       1
+      ],
+      [
+       581,
+       9
+      ],
+      [
+       2029,
+       2
+      ],
+      [
+       581,
+       4
+      ],
+      [
+       1316,
+       1
+      ],
+      [
+       2029,
+       2
+      ],
+      [
+       1316,
+       1
+      ],
+      [
+       2029,
+       2
+      ],
+      [
+       581,
+       2
+      ],
+      [
+       509,
+       2
+      ],
+      [
+       318,
+       4
+      ],
+      [
+       1316,
+       19
+      ],
+      [
+       318,
+       1
+      ],
+      [
+       709,
+       1
+      ],
+      [
+       729,
+       1
+      ],
+      [
+       396,
+       3
+      ],
+      [
+       404,
+       1
+      ]
+     ]
+    },
+    "speaking": {
+     "frames": 63,
+     "distinct_per_level": [
+      56,
+      58,
+      60,
+      62,
+      61,
+      60,
+      63,
+      61
+     ],
+     "distinct_frames": 63
+    },
+    "level_db": {
+     "sys_silent_median": -58.06045733409472,
+     "sys_speaking_median": -22.40593675379509,
+     "sys_zero_sample_share": 0.006338734567901234,
+     "usr_zero_sample_share": 0.4640354938271605
+    },
+    "bill": {
+     "T": 135,
+     "N_str": 17,
+     "seconds": 10.8,
+     "tokens_in_target": 2295,
+     "positions_flattened": 2295,
+     "positions_summed": 135,
+     "backbone_steps_flattened": 2295,
+     "backbone_steps_summed": 135,
+     "depth_steps_in_use": 1080,
+     "per_second": {
+      "flattened": 212.5,
+      "summed": 12.5,
+      "depth_in_use": 100.0
+     }
+    }
+   },
+   "candor_3": {
+    "label": "CANDOR turn-taking 3 · Moshi (moshika)",
+    "file": "audio/candor_3.wav",
+    "seconds": 14.35,
+    "T": 180,
+    "segs": {
+     "usr": [
+      [
+       0.0,
+       9.36
+      ]
+     ],
+     "sys": [
+      [
+       12.89,
+       14.33
+      ]
+     ]
+    },
+    "p_sil": 0.9,
+    "sys_silent_frames": 162,
+    "p_sil_usr": 0.35,
+    "both_speaking_frames": 0,
+    "text_all": {
+     "frames": 180,
+     "pad": 175,
+     "epad": 2,
+     "tokens": 3,
+     "padding_share": 0.9833333333333333,
+     "pad_share": 0.9722222222222222
+    },
+    "text_while_speaking": {
+     "frames": 18,
+     "pad": 14,
+     "epad": 1,
+     "tokens": 3,
+     "padding_share": 0.8333333333333334,
+     "pad_share": 0.7777777777777778
+    },
+    "words": 2,
+    "words_moved": 1,
+    "words_dropped": 0,
+    "silent": {
+     "frames": 162,
+     "distinct_per_level": [
+      12,
+      4,
+      6,
+      7,
+      5,
+      5,
+      5,
+      4
+     ],
+     "distinct_frames": 40,
+     "top": [
+      {
+       "token": 1316,
+       "frames": 114,
+       "share": 0.7037037037037037
+      },
+      {
+       "token": 2029,
+       "frames": 27,
+       "share": 0.16666666666666666
+      },
+      {
+       "token": 768,
+       "frames": 6,
+       "share": 0.037037037037037035
+      },
+      {
+       "token": 318,
+       "frames": 4,
+       "share": 0.024691358024691357
+      },
+      {
+       "token": 1031,
+       "frames": 3,
+       "share": 0.018518518518518517
+      },
+      {
+       "token": 1492,
+       "frames": 2,
+       "share": 0.012345679012345678
+      }
+     ],
+     "runs": [
+      [
+       1049,
+       1
+      ],
+      [
+       127,
+       1
+      ],
+      [
+       1880,
+       1
+      ],
+      [
+       1031,
+       3
+      ],
+      [
+       1492,
+       2
+      ],
+      [
+       1926,
+       1
+      ],
+      [
+       2029,
+       25
+      ],
+      [
+       1316,
+       1
+      ],
+      [
+       2029,
+       1
+      ],
+      [
+       1316,
+       1
+      ],
+      [
+       2029,
+       1
+      ],
+      [
+       1316,
+       103
+      ],
+      [
+       318,
+       4
+      ],
+      [
+       768,
+       4
+      ],
+      [
+       163,
+       1
+      ],
+      [
+       768,
+       2
+      ],
+      [
+       1316,
+       9
+      ],
+      [
+       1104,
+       1
+      ]
+     ]
+    },
+    "speaking": {
+     "frames": 18,
+     "distinct_per_level": [
+      11,
+      11,
+      14,
+      16,
+      14,
+      16,
+      15,
+      17
+     ],
+     "distinct_frames": 18
+    },
+    "level_db": {
+     "sys_silent_median": -74.79169921085105,
+     "sys_speaking_median": -41.01737091246438,
+     "sys_zero_sample_share": 0.006318252956599758,
+     "usr_zero_sample_share": 0.3679366084105935
+    },
+    "bill": {
+     "T": 180,
+     "N_str": 17,
+     "seconds": 14.4,
+     "tokens_in_target": 3060,
+     "positions_flattened": 3060,
+     "positions_summed": 180,
+     "backbone_steps_flattened": 3060,
+     "backbone_steps_summed": 180,
+     "depth_steps_in_use": 1440,
+     "per_second": {
+      "flattened": 212.5,
+      "summed": 12.5,
+      "depth_in_use": 100.0
+     }
+    }
+   },
+   "candor_1": {
+    "label": "CANDOR turn-taking 1 · Moshi (moshika)",
+    "file": "audio/candor_1.wav",
+    "seconds": 10.9,
+    "T": 137,
+    "segs": {
+     "usr": [
+      [
+       0.01,
+       1.39
+      ],
+      [
+       1.66,
+       5.64
+      ]
+     ],
+     "sys": []
+    },
+    "p_sil": 1.0,
+    "sys_silent_frames": 137,
+    "p_sil_usr": 0.5109489051094891,
+    "both_speaking_frames": 0,
+    "text_all": {
+     "frames": 137,
+     "pad": 137,
+     "epad": 0,
+     "tokens": 0,
+     "padding_share": 1.0,
+     "pad_share": 1.0
+    },
+    "text_while_speaking": {
+     "frames": 0,
+     "pad": 0,
+     "epad": 0,
+     "tokens": 0,
+     "padding_share": null,
+     "pad_share": null
+    },
+    "words": 1,
+    "words_moved": 0,
+    "words_dropped": 1,
+    "silent": {
+     "frames": 137,
+     "distinct_per_level": [
+      9,
+      4,
+      6,
+      6,
+      5,
+      5,
+      6,
+      4
+     ],
+     "distinct_frames": 33,
+     "top": [
+      {
+       "token": 1316,
+       "frames": 98,
+       "share": 0.7153284671532847
+      },
+      {
+       "token": 2029,
+       "frames": 25,
+       "share": 0.18248175182481752
+      },
+      {
+       "token": 1926,
+       "frames": 5,
+       "share": 0.0364963503649635
+      },
+      {
+       "token": 1031,
+       "frames": 3,
+       "share": 0.021897810218978103
+      },
+      {
+       "token": 1492,
+       "frames": 2,
+       "share": 0.014598540145985401
+      },
+      {
+       "token": 127,
+       "frames": 1,
+       "share": 0.0072992700729927005
+      }
+     ],
+     "runs": [
+      [
+       1049,
+       1
+      ],
+      [
+       127,
+       1
+      ],
+      [
+       1880,
+       1
+      ],
+      [
+       1031,
+       3
+      ],
+      [
+       1492,
+       2
+      ],
+      [
+       1926,
+       5
+      ],
+      [
+       2029,
+       25
+      ],
+      [
+       1316,
+       98
+      ],
+      [
+       727,
+       1
+      ]
+     ]
+    },
+    "speaking": {
+     "frames": 0,
+     "distinct_per_level": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "distinct_frames": 0
+    },
+    "level_db": {
+     "sys_silent_median": -75.68462346125374,
+     "sys_speaking_median": null,
+     "sys_zero_sample_share": 0.006364703228987878,
+     "usr_zero_sample_share": 0.5193941872866487
+    },
+    "bill": {
+     "T": 137,
+     "N_str": 17,
+     "seconds": 10.96,
+     "tokens_in_target": 2329,
+     "positions_flattened": 2329,
+     "positions_summed": 137,
+     "backbone_steps_flattened": 2329,
+     "backbone_steps_summed": 137,
+     "depth_steps_in_use": 1096,
+     "per_second": {
+      "flattened": 212.5,
+      "summed": 12.5,
+      "depth_in_use": 100.0
+     }
+    }
+   }
+  },
+  "zeros": {
+   "seconds": 5.0,
+   "T": 63,
+   "skip_frames": 12,
+   "after_skip": {
+    "frames": 51,
+    "distinct_per_level": [
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     1
+    ],
+    "distinct_frames": 6,
+    "top": [
+     {
+      "token": 1316,
+      "frames": 51,
+      "share": 1.0
+     }
+    ],
+    "runs": [
+     [
+      1316,
+      51
+     ]
+    ]
+   }
+  }
+ },
+ "demo2": {
+  "created": "2026-12-01T00:51:35",
+  "frame_ms": 80.0,
+  "minutes": 10.0,
+  "input": "user channels of the three W13 Demo 1 recordings (kyutai/interactivity-alignment-samples, CC-BY-4.0), looped",
+  "variants": {
+   "q4": {
+    "label": "4-bit",
+    "failed": "子程序沒有跑完（q4）：看 speech_ai/demos/_media/w13_d2/rehearsal/q4/worker.log"
+   },
+   "q8": {
+    "label": "8-bit",
+    "failed": "子程序沒有跑完（q8）：看 speech_ai/demos/_media/w13_d2/rehearsal/q8/worker.log"
+   }
+  }
+ }
+}

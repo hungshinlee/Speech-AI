@@ -1,0 +1,96 @@
+# 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
+# W12 demo 3：決定搬進模型之後——量已經錄好的雙軌錄音。換參數只改這裡。
+
+[data]
+# 錄音不在這個資料夾裡：W1 起就放在 slides/_media/（不進版控）。fetch 把缺的補齊。
+root = "../../slides/_media"
+repo = "kyutai/interactivity-alignment-samples"
+revision = "c36b982c2d2b535470761e120db54f8bb39ba606"   # 2026-10-29 的那一版；manifest.toml 的大小與 md5 是這一版的
+prefix = "fdb_v1"
+manifest = "manifest.toml"
+
+# 三類錄音（Full-Duplex-Bench v1 的三個任務；輸入都不是 CANDOR 的）。kind 決定用 duplex.py 的哪一組事件。
+[tasks.pause]
+dir = "synthetic_pause_handling"       # 輸入：一個人的一輪話，中間有停頓，講完檔案就結束
+kind = "pause"
+[tasks.interruption]
+dir = "synthetic_user_interruption"    # 輸入：第一輪話 → 空 7 秒以上 → 第二輪話（模型多半還在回答）→ 之後 15 秒沒有輸入
+kind = "interruption"
+[tasks.listening]
+dir = "icc_backchannel"                # 輸入：一個人講半分鐘上下的一長段
+kind = "listening"
+
+# 兩個模型家族。只在家族內比（base 對 post）；兩個家族的輸入條件不同，數字不並排。
+[family.personaplex]
+label = "PersonaPlex"
+base = "personaplex-ps0.0"
+post = "74a180f1-ckpt100-ps0.0"
+post_label = "+ RL post-training (Fisher)"
+note = ""
+[family.moshi]
+label = "Moshi"
+base = "moshika-ps3.0"
+post = "e9b4a3ec-ckpt100-ps3.0"
+post_label = "+ RL post-training (Fisher)"
+note = "the input had 3 s of silence prepended (paper, Sec. 4.3); the released files carry no such lead"
+
+[vad]
+# 能量門檻（W1 的 analyze_duplex_audio.py 的做法，門檻改成對「幾乎都沒聲音」的聲道也站得住的版本）。
+win_ms = 25.0
+hop_ms = 10.0
+peak_percentile = 99.5      # 「最大聲的那幾格」
+floor_percentile = 10       # 「底噪」
+peak_drop_db = 30           # 比最大聲低這麼多以內才算語音
+floor_margin_db = 10        # 而且要比底噪高這麼多
+silent_below_db = -50       # 最大聲的那幾格都不到這個位準：整條聲道當成沒有語音
+min_speech_ms = 80          # 短於這個的不算
+min_gap_ms = 200            # 短於這個的空隙併進前後（＝同一個 IPU）
+
+[events]
+long_s = 1.0                # 系統的一段 ≥ 1 秒算「長的」（接手的大小）；短於它是「短的」（backchannel 的大小）。只看長度，沒有看字數
+min_pause_s = 0.2           # 使用者的空隙 ≥ 這個才算句中停頓（與 [vad] min_gap_ms 同一個數）
+turn_split_s = 3.0          # 使用者最長的那個空隙 ≥ 這個：前面是第一輪、後面是第二輪
+pause_bins_s = [0.2, 0.4, 0.7, 1.0]   # 依停頓長度分組的邊界（最後一組是 ≥ 1.0）
+
+[display]
+family = "personaplex"      # 先看哪一個家族（鍵 f 換）
+listen_clip_s = 18.0        # 鍵 4：只畫、只播這麼長（一長段有半分鐘上下）
+before_s = 4.0              # 鍵 3：打斷之前畫幾秒
+after_s = 7.0               # 鍵 2／3：使用者講完之後畫幾秒
+fig_w = 15.0
+fig_h = 7.8
+digits = 2
+hist_max_s = 4.0            # 鍵 d：直方圖的橫軸到幾秒（超過的堆在最後一格）
+
+# 每一類先放哪一筆（挑過的，不是隨機的；] [ 換別筆）。
+[display.personaplex]
+pause = "17"
+interruption = "75"
+listening = "33"
+[display.moshi]
+pause = "2"
+interruption = "1"
+listening = "33"
+
+# 論文表 1（Ohashi et al. 2026，Full-Duplex-Bench v1）的數字，鍵 n 的最後一欄。那是官方流程量的（有逐字稿），這裡只當參照。
+[paper.personaplex]
+pause_tor = [0.482, 0.328]
+backchannel_tor = [0.182, 0.127]
+backchannel_freq = [0.046, 0.122]
+interruption_latency = [0.271, 0.187]
+turn_latency = [0.219, 0.079]
+[paper.moshi]
+pause_tor = [0.445, 0.226]
+backchannel_tor = [0.255, 0.091]
+backchannel_freq = [0.074, 0.095]
+interruption_latency = [1.377, 0.461]
+turn_latency = [0.162, 0.121]
+
+[check]
+silero_per_task = 20        # check：每一類抽幾筆和 Silero VAD 對（--all 全部）
+silero_threshold = 0.5
+silero_hop = 512
+
+[fake]
+seed = 20261129
+n = 12

@@ -1,0 +1,52 @@
+<!-- 由 scripts/make_figs_w12.py 產生，勿手改；投影片用 {{< include assets/w12/demo1-flow.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 400" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<rect x="20.0" y="14.0" width="225.0" height="68.0" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+<text x="132.5" y="35.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">17 recordings</text>
+<text x="132.5" y="62.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">ends marked by hand</text>
+<line x1="248.0" y1="48.0" x2="254.0" y2="48.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="262.0,48.0 254.0,53.0 254.0,43.0" fill="#94a3b8"/>
+<rect x="265.0" y="14.0" width="225.0" height="68.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="377.5" y="35.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">Silero VAD</text>
+<text x="377.5" y="62.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">speech, frame by frame</text>
+<line x1="493.0" y1="48.0" x2="499.0" y2="48.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="507.0,48.0 499.0,53.0 499.0,43.0" fill="#94a3b8"/>
+<rect x="510.0" y="14.0" width="225.0" height="68.0" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<text x="622.5" y="35.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">the rule, 20 times</text>
+<text x="622.5" y="62.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">100, 200, …, 2000 ms</text>
+<line x1="738.0" y1="48.0" x2="744.0" y2="48.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="752.0,48.0 744.0,53.0 744.0,43.0" fill="#94a3b8"/>
+<rect x="755.0" y="14.0" width="225.0" height="68.0" rx="6" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.2"/>
+<text x="867.5" y="35.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">two numbers each</text>
+<text x="867.5" y="62.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">extra wait · cut-ins</text>
+<text x="20.0" y="110.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">12 Mandarin, 4 English — and W1's sentence; pauses of different lengths</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="20.0" y="138.0" width="308.0" height="124.0" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+<text x="174.0" y="168.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="auto">1 · one sentence</text>
+<text x="174.0" y="204.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">waveform, VAD, and where</text>
+<text x="174.0" y="230.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">300 / 700 / 1500 ms speak</text>
+<rect x="346.0" y="138.0" width="308.0" height="124.0" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="500.0" y="168.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="middle" dominant-baseline="auto">2 · all the sentences</text>
+<text x="500.0" y="204.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">the swept curve, with the</text>
+<text x="500.0" y="230.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">pause-length statistics on top</text>
+<rect x="672.0" y="138.0" width="308.0" height="124.0" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+<text x="826.0" y="168.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="middle" dominant-baseline="auto">3 · a perfect VAD</text>
+<text x="826.0" y="204.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">the same sweep on the</text>
+<text x="826.0" y="230.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">hand-marked boundaries</text>
+</g>
+<g class="fragment" data-fragment-index="2">
+<rect x="20.0" y="280.0" width="308.0" height="104.0" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="174.0" y="310.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">predict first: which of the three</text>
+<text x="174.0" y="335.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">cut in?</text>
+<text x="174.0" y="368.0" font-size="22" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="auto">?</text>
+<rect x="346.0" y="280.0" width="308.0" height="104.0" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="500.0" y="310.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">do the two lines coincide?</text>
+<text x="500.0" y="368.0" font-size="22" font-weight="700" fill="#0b5cad" text-anchor="middle" dominant-baseline="auto">?</text>
+<rect x="672.0" y="280.0" width="308.0" height="104.0" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="826.0" y="310.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">does the curve move?</text>
+<text x="826.0" y="368.0" font-size="22" font-weight="700" fill="#b45309" text-anchor="middle" dominant-baseline="auto">?</text>
+</g>
+</svg>
+```

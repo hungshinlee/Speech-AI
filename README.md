@@ -31,13 +31,9 @@ Three threads run through all fourteen weeks and are asked of every layer: **Rep
 
 ## What is published so far
 
-Weeks are opened on the site as they are taught. As of 2026-11-30, **W1–W11** are open: week pages, slides, and the demo code for every week — Parts I and II, and the first week of Part III. The remaining weeks appear on the course map as greyed-out placeholders; their pages are generated but not rendered, so there are no dead links.
+As of 2026-12-01, **all fourteen weeks** are open: for every week, the week page (positioning, learning objectives, demos, references), the slides (`slides/wNN.qmd`, reveal.js), and the demo code (`demos/wNN_dK_*/`) — Parts I, II and III.
 
-| | W1–W11 | W12–W14 |
-|---|---|---|
-| Week page (positioning, learning objectives, references, demos) | ✓ | generated, not yet published |
-| Slides (`slides/wNN.qmd`, reveal.js) | ✓ | — |
-| Demo code (`demos/wNN_dK_*/`) | ✓ | — |
+A few demos are not finished, and their week pages and READMEs say so: W12 demo 2 has not been rehearsed yet, W12 demo 1's hand-marked boundaries are still to be corrected, and W13 demo 2's frame-by-frame record will come from a second run. Some recordings are not published — the lecturer's own voice, and audio from the CANDOR corpus, whose terms do not allow redistribution; the READMEs say how to run those demos on recordings of your own.
 
 Beyond the week pages:
 

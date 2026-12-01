@@ -1,0 +1,166 @@
+<!-- 由 scripts/make_figs_w13.py 產生，勿手改；投影片用 {{< include assets/w13/architecture.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 372" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<rect x="20.0" y="40.0" width="150.0" height="70.0" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+<text x="95.0" y="62.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">microphone</text>
+<text x="95.0" y="89.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">front end (W10)</text>
+<line x1="174.0" y1="75.0" x2="198.0" y2="75.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="206.0,75.0 198.0,80.0 198.0,70.0" fill="#94a3b8"/>
+<rect x="210.0" y="40.0" width="190.0" height="70.0" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+<text x="305.0" y="62.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">tokenizer / encoder</text>
+<text x="305.0" y="89.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">W5, W6</text>
+<text x="20.0" y="24.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="start" dominant-baseline="auto">the user's stream, up to the last frame</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<line x1="404.0" y1="75.0" x2="441.6" y2="142.1" stroke="#15803d" stroke-width="1.8"/>
+<polygon points="446.0,150.0 437.2,144.6 446.0,139.7" fill="#15803d"/>
+<rect x="450.0" y="110.0" width="240.0" height="150.0" rx="8" fill="#ffffff" stroke="#1f2328" stroke-width="1.8"/>
+<text x="570.0" y="152.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">backbone</text>
+<text x="570.0" y="184.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">a causal Transformer</text>
+<text x="570.0" y="212.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">the size of an LLM (W4)</text>
+<text x="570.0" y="242.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">one step per frame</text>
+<rect x="210.0" y="262.0" width="190.0" height="70.0" rx="6" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.2"/>
+<text x="305.0" y="284.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">its own output</text>
+<text x="305.0" y="311.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">up to the last frame</text>
+<line x1="404.0" y1="297.0" x2="441.6" y2="229.9" stroke="#0b5cad" stroke-width="1.8"/>
+<polygon points="446.0,222.0 446.0,232.3 437.2,227.4" fill="#0b5cad"/>
+<circle cx="432.0" cy="186.0" r="9.0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="20.0" y="186.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">the two streams meet at the</text>
+<text x="20.0" y="212.0" font-size="19" font-weight="400" fill="#dc2626" text-anchor="start" dominant-baseline="auto">backbone's input: how? (stop 3)</text>
+</g>
+<g class="fragment" data-fragment-index="2">
+<line x1="694.0" y1="150.0" x2="730.9" y2="106.1" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="736.0,100.0 734.7,109.3 727.0,102.9" fill="#94a3b8"/>
+<line x1="694.0" y1="222.0" x2="731.1" y2="269.7" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="736.0,276.0 727.1,272.8 735.0,266.6" fill="#94a3b8"/>
+<rect x="740.0" y="30.0" width="240.0" height="110.0" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="860.0" y="58.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">this frame's tokens</text>
+<text x="780.7" y="86.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto" textLength="72.2" lengthAdjust="spacing">1 text  +</text>
+<svg x="858.028" y="70.268" width="26.904" height="22.8" viewBox="0 0 26.904 22.8"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="w13t7-figure_1">
+  <g id="w13t7-patch_1">
+   <path d="M 0 22.8 
+L 26.904 22.8 
+L 26.904 0 
+L 0 0 
+L 0 22.8 
+z
+" style="fill: none"/>
+  </g>
+  <g id="w13t7-text_1">
+   <!-- $N_q$ -->
+   <g style="fill: #6b7280" transform="translate(0 15.732) scale(0.228 -0.228)">
+    <defs>
+     <path id="w13t7-Cmmi10-4e" d="M 300 0 
+Q 238 0 238 84 
+Q 241 100 250 139 
+Q 259 178 276 201 
+Q 294 225 319 225 
+Q 931 225 1031 616 
+L 1900 4116 
+Q 1722 4147 1338 4147 
+Q 1275 4147 1275 4231 
+Q 1278 4247 1287 4286 
+Q 1297 4325 1314 4348 
+Q 1331 4372 1356 4372 
+L 2463 4372 
+Q 2509 4372 2522 4331 
+L 3944 947 
+L 4653 3781 
+Q 4666 3850 4666 3878 
+Q 4666 4147 4172 4147 
+Q 4109 4147 4109 4231 
+Q 4131 4313 4143 4342 
+Q 4156 4372 4219 4372 
+L 5588 4372 
+Q 5650 4372 5650 4288 
+Q 5647 4272 5637 4233 
+Q 5628 4194 5611 4170 
+Q 5594 4147 5569 4147 
+Q 4956 4147 4856 3756 
+L 3938 56 
+Q 3916 0 3872 0 
+L 3794 0 
+Q 3750 0 3738 44 
+L 2106 3916 
+L 2094 3956 
+Q 2081 3969 2081 3975 
+L 1234 588 
+Q 1228 572 1225 548 
+Q 1222 525 1216 494 
+Q 1216 328 1359 276 
+Q 1503 225 1716 225 
+Q 1778 225 1778 141 
+Q 1756 53 1740 26 
+Q 1725 0 1672 0 
+L 300 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="w13t7-Cmmi10-71" d="M 941 -1159 
+Q 963 -1019 1025 -1019 
+Q 1256 -1019 1389 -981 
+Q 1522 -944 1563 -800 
+L 1838 288 
+Q 1472 -72 1106 -72 
+Q 703 -72 473 233 
+Q 244 538 244 953 
+Q 244 1363 455 1803 
+Q 666 2244 1027 2536 
+Q 1388 2828 1806 2828 
+Q 2000 2828 2156 2712 
+Q 2313 2597 2394 2406 
+Q 2431 2481 2601 2654 
+Q 2772 2828 2841 2828 
+Q 2913 2828 2913 2747 
+L 2016 -825 
+Q 2000 -919 1997 -934 
+Q 1997 -1019 2419 -1019 
+Q 2450 -1019 2467 -1044 
+Q 2484 -1069 2484 -1100 
+Q 2463 -1184 2448 -1212 
+Q 2434 -1241 2375 -1241 
+L 1006 -1241 
+Q 941 -1241 941 -1159 
+z
+M 1119 97 
+Q 1344 97 1558 267 
+Q 1772 438 1931 672 
+L 2291 2113 
+Q 2253 2338 2126 2500 
+Q 2000 2663 1791 2663 
+Q 1575 2663 1389 2486 
+Q 1203 2309 1075 2069 
+Q 950 1813 836 1366 
+Q 722 919 722 672 
+Q 722 450 817 273 
+Q 913 97 1119 97 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#w13t7-Cmmi10-4e" transform="translate(0 0.6875)"/>
+    <use xlink:href="#w13t7-Cmmi10-71" transform="translate(80.322266 -16.31875) scale(0.7)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<text x="890.1" y="86.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto" textLength="49.3" lengthAdjust="spacing">audio</text>
+<rect x="779.0" y="102.0" width="24.0" height="24.0" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.1"/>
+<rect x="813.0" y="102.0" width="24.0" height="24.0" rx="2" fill="#bfdbfe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="840.0" y="102.0" width="24.0" height="24.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="867.0" y="102.0" width="24.0" height="24.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="894.0" y="102.0" width="24.0" height="24.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="921.0" y="102.0" width="24.0" height="24.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.1"/>
+<rect x="740.0" y="240.0" width="240.0" height="70.0" rx="6" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.2"/>
+<text x="860.0" y="262.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">codec decoder</text>
+<text x="860.0" y="289.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">W6, W8 → loudspeaker</text>
+<line x1="860.0" y1="144.0" x2="860.0" y2="228.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="860.0,236.0 855.0,228.0 865.0,228.0" fill="#94a3b8"/>
+<path d="M 742.0 318.0 Q 573.0 362.0 413.7 320.5" fill="none" stroke="#0b5cad" stroke-width="1.6"/>
+<polygon points="404.0,318.0 414.9,315.7 412.4,325.4" fill="#0b5cad"/>
+<text x="574.0" y="364.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="middle" dominant-baseline="auto">fed back as history — silence included</text>
+</g>
+</svg>
+```

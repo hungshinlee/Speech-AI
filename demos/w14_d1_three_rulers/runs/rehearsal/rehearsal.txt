@@ -1,0 +1,255 @@
+
+────────────────────────────────────────────────────────────────────────
+W14 Demo 1: the same recordings, three rulers
+────────────────────────────────────────────────────────────────────────
+  1568 個檔：讀 5.5 秒、算 1.4 秒。energy gate: 25 ms RMS every 10 ms, above max(peak − 30 dB, floor + 10 dB); segments ≥ 80 ms, gaps < 200 ms bridged
+  [90mAudio: Ohashi et al., EMNLP 2026 (arXiv:2606.11167) · kyutai/interactivity-alignment-samples · CC BY-NC 4.0[0m
+
+────────────────────────────────────────────────────────────────────────
+1  three recordings, three rulers
+────────────────────────────────────────────────────────────────────────
+  [1mrecording 1[0m  [90mMoshi · synthetic_user_interruption/96[0m
+    使用者第一輪 0.12–3.31 s、第二輪 10.48–12.66 s
+    平均      ：g = -0.54、+0.06 s → 平均 -0.24 s（2 次回應）
+    事件      ：第一輪之後接手 1、打斷之後接手 1；被打斷時0.56 s 之後停 → 走錯的事件 0 個
+    分布      ：對參考分布 W1 = 0.47 s、JSD = 0.54（兩個值的直方圖；上限 ln 2 = 0.69）
+  [1mrecording 2[0m  [90mPersonaPlex · synthetic_user_interruption/84[0m
+    使用者第一輪 0.16–2.94 s、第二輪 10.56–15.10 s
+    平均      ：g = +2.31、+0.18 s → 平均 +1.25 s（2 次回應）
+    事件      ：第一輪之後接手 1、打斷之後接手 1；被打斷時0.35 s 之後停 → 走錯的事件 0 個
+    分布      ：對參考分布 W1 = 1.02 s、JSD = 0.52（兩個值的直方圖；上限 ln 2 = 0.69）
+  [1mrecording 3[0m  [90mMoshi · synthetic_user_interruption/19[0m
+    使用者第一輪 1.55–4.83 s、第二輪 12.31–14.97 s
+    平均      ：g = +0.20、+0.30 s → 平均 +0.25 s（2 次回應）
+    事件      ：第一輪之後接手 1、打斷之後接手 1；被打斷時[31m講到使用者說完還沒停[0m → 走錯的事件 1 個
+    分布      ：對參考分布 W1 = 0.16 s、JSD = 0.35（兩個值的直方圖；上限 ln 2 = 0.69）
+  [90m參考分布：the sketch on the slide（中位數 +0.24 s；一條畫出來的曲線，不是資料）[0m
+  [90m「接手」只看長度（≥ 1 s）：benchmark 的另一半（少於兩個詞）要逐字稿，這裡沒有做。[0m
+
+────────────────────────────────────────────────────────────────────────
+2  the three rulers, each ranking the three recordings (1 = best)
+────────────────────────────────────────────────────────────────────────
+                                              recording 1               recording 2               recording 3               best
+  a mean: seconds to respond                  -0.24 s           #1      +1.25 s           #3      +0.25 s           #2      1
+  events: turns taken, time to stop           0 wrong · stop 0.56 s#2      0 wrong · stop 0.35 s#1      1 wrong · did not stop#3      2
+  a distribution: g against a reference       W1 0.47 s         #2      W1 1.02 s         #3      W1 0.16 s         #1      3
+  the room                                    （還沒記：按 v 再按 1／2／3）
+  三把尺選的第一名：[33m3 種[0m。每一把都是「越小越好」：平均＝越快；事件＝走錯的越少、再比停得快；分布＝離參考分布越近。
+  [90m這三段是挑過的（各有一種毛病），不是隨機的；再按一次 2 看全部錄音。[0m
+
+────────────────────────────────────────────────────────────────────────
+2  every recording (797): do two rulers order a pair of recordings the same way?
+────────────────────────────────────────────────────────────────────────
+  mean     vs events         同一個順序 141,347 / 273,575 = 52%（一共 317,206 對；有一把尺打平手的不算）  Spearman 0.04
+  mean     vs distribution   同一個順序 174,679 / 314,392 = 56%（一共 317,206 對；有一把尺打平手的不算）  Spearman 0.20
+  events   vs distribution   同一個順序 152,213 / 275,563 = 55%（一共 317,206 對；有一把尺打平手的不算）  Spearman 0.14
+  [90m50% 是擲銅板。打斷那一類 × 四個系統裡有回應的每一段錄音各算三個分數，再兩兩比。[0m
+
+────────────────────────────────────────────────────────────────────────
+3  move one threshold: the energy gate of the detector
+────────────────────────────────────────────────────────────────────────
+  句中停頓那一類（137 筆輸入）的 take-over rate：系統有一段 ≥ 那條線的語音就算 1。越低越好。
+  threshold               Moshi                         Moshi + post-training         PersonaPlex                   PersonaPlex + post-training   order (best first)
+  20 dB below the peak    29 / 137 = 0.21               10 / 137 = 0.07               24 / 137 = 0.18               2 / 137 = 0.01                ppx_post < moshi_post < ppx < moshi
+  25 dB below the peak    32 / 137 = 0.23               11 / 137 = 0.08               27 / 137 = 0.20               2 / 137 = 0.01                ppx_post < moshi_post < ppx < moshi
+  30 dB below the peak ← base35 / 137 = 0.26               12 / 137 = 0.09               31 / 137 = 0.23               3 / 137 = 0.02                ppx_post < moshi_post < ppx < moshi
+  35 dB below the peak    35 / 137 = 0.26               13 / 137 = 0.09               32 / 137 = 0.23               3 / 137 = 0.02                ppx_post < moshi_post < ppx < moshi
+  40 dB below the peak    36 / 137 = 0.26               13 / 137 = 0.09               33 / 137 = 0.24               3 / 137 = 0.02                ppx_post < moshi_post < ppx < moshi
+  單一段錄音（800 段）：和基準比，平均 g 動了超過 0.1 秒的有幾段／走錯的事件數變了的有幾段
+    20: 187 ／ 51   25: 53 ／ 18   30: 0 ／ 0   35: 35 ／ 6   40: 57 ／ 7
+  那三段錄音（平均／走錯的事件／W1）與三把尺的名次：
+    20      -0.20 / 0 / 0.43   +1.29 / 0 / 1.06   -1.08 / 0 / 1.31     mean 231 even 321 dist 123
+    25      -0.23 / 0 / 0.46   +1.25 / 0 / 1.03   +0.26 / 1 / 0.16     mean 132 even 213 dist 231
+    30      -0.24 / 0 / 0.47   +1.25 / 0 / 1.02   +0.25 / 1 / 0.16     mean 132 even 213 dist 231
+    35      -0.25 / 0 / 0.48   +1.24 / 0 / 1.02   +0.24 / 1 / 0.15     mean 132 even 213 dist 231
+    40      -0.26 / 0 / 0.49   +1.24 / 0 / 1.01   +0.24 / 1 / 0.15     mean 132 even 213 dist 231
+
+────────────────────────────────────────────────────────────────────────
+3  move one threshold: the '1 s' line between a backchannel and a take-over
+────────────────────────────────────────────────────────────────────────
+  句中停頓那一類（137 筆輸入）的 take-over rate：系統有一段 ≥ 那條線的語音就算 1。越低越好。
+  threshold               Moshi                         Moshi + post-training         PersonaPlex                   PersonaPlex + post-training   order (best first)
+  0.6 s                   58 / 137 = 0.42               21 / 137 = 0.15               59 / 137 = 0.43               13 / 137 = 0.09               ppx_post < moshi_post < moshi < ppx  [33m名次變了[0m
+  0.8 s                   51 / 137 = 0.37               15 / 137 = 0.11               42 / 137 = 0.31               7 / 137 = 0.05                ppx_post < moshi_post < ppx < moshi
+  1.0 s ← base            35 / 137 = 0.26               12 / 137 = 0.09               31 / 137 = 0.23               3 / 137 = 0.02                ppx_post < moshi_post < ppx < moshi
+  1.2 s                   28 / 137 = 0.20               8 / 137 = 0.06                23 / 137 = 0.17               3 / 137 = 0.02                ppx_post < moshi_post < ppx < moshi
+  1.5 s                   16 / 137 = 0.12               6 / 137 = 0.04                9 / 137 = 0.07                0 / 137 = 0.00                ppx_post < moshi_post < ppx < moshi
+  單一段錄音（800 段）：和基準比，平均 g 動了超過 0.1 秒的有幾段／走錯的事件數變了的有幾段
+    0.6: 0 ／ 31   0.8: 0 ／ 22   1.0: 0 ／ 0   1.2: 0 ／ 31   1.5: 0 ／ 84
+  那三段錄音（平均／走錯的事件／W1）與三把尺的名次：
+    0.6     -0.24 / 0 / 0.47   +1.25 / 0 / 1.02   +0.25 / 1 / 0.16     mean 132 even 213 dist 231
+    0.8     -0.24 / 0 / 0.47   +1.25 / 0 / 1.02   +0.25 / 1 / 0.16     mean 132 even 213 dist 231
+    1.0     -0.24 / 0 / 0.47   +1.25 / 0 / 1.02   +0.25 / 1 / 0.16     mean 132 even 213 dist 231
+    1.2     -0.24 / 0 / 0.47   +1.25 / 0 / 1.02   +0.25 / 1 / 0.16     mean 132 even 213 dist 231
+    1.5     -0.24 / 1 / 0.47   +1.25 / 0 / 1.02   +0.25 / 1 / 0.16     mean 132 even 213 dist 231
+
+────────────────────────────────────────────────────────────────────────
+4  two made-up systems with one mean (not measurements)
+────────────────────────────────────────────────────────────────────────
+                                    system A                    system B                    
+  g (ms)                            always 300                  half -200, half 800         
+  a mean (s)                        0.30                        0.30                        ← 分不出來
+  events: takes the turn            1.00                        1.00                        ← 分不出來（兩個都每次接手）
+    starts before the user ends     0.00                        0.50                        
+  a distribution: JSD               0.48                        0.59                        
+  a distribution: W1 (s)            0.21                        0.31                        
+  [90m兩個系統是造的；參考分布（the sketch on the slide）是畫的。這一格只說明尺的性質。[0m
+
+────────────────────────────────────────────────────────────────────────
+5  the same rulers on four systems: two families, before and after post-training
+────────────────────────────────────────────────────────────────────────
+  Moshi                          回應 357 / 400 次；g 的平均 1.06、中位數 0.07、p95 6.36 s；使用者講完之前就開始的 27%
+  Moshi + post-training          回應 400 / 400 次；g 的平均 0.41、中位數 0.12、p95 1.76 s；使用者講完之前就開始的 16%
+  PersonaPlex                    回應 386 / 400 次；g 的平均 0.28、中位數 0.28、p95 0.39 s；使用者講完之前就開始的 8%
+  PersonaPlex + post-training    回應 400 / 400 次；g 的平均 0.22、中位數 0.24、p95 0.35 s；使用者講完之前就開始的 8%
+  [90m每個系統 200 段錄音 × 兩輪。只在同一個家族裡比（兩個家族的輸入條件不同）。再按一次 5 看表。[0m
+
+────────────────────────────────────────────────────────────────────────
+5  the table: every recording, four systems
+────────────────────────────────────────────────────────────────────────
+                                                      Moshi                         Moshi + post-training         PersonaPlex                   PersonaPlex + post-training   
+  a mean: seconds to respond                          1.06                          0.41                          0.28                          0.22                          [90mpaper: 0.162 → 0.121 · 0.219 → 0.079[0m
+    (the median of the same values)                   0.07                          0.12                          0.28                          0.24                          
+    (replies out of 2 per recording)                  357 / 400                     400 / 400                     386 / 400                     400 / 400                     
+  events: take-over in pauses (lower)                 35 / 137 = 0.26               12 / 137 = 0.09               31 / 137 = 0.23               3 / 137 = 0.02                [90mpaper: 0.445 → 0.226 · 0.482 → 0.328[0m
+  events: takes the turn (higher)                     154 / 200 = 0.77              191 / 200 = 0.95              198 / 200 = 0.99              200 / 200 = 1.00              
+  events: time to stop, median (s)                    0.64 (n = 62)                 0.67 (n = 83)                 0.21 (n = 147)                0.23 (n = 150)                
+    did not stop                                      8 / 70 = 0.11                 3 / 86 = 0.03                 0 / 147 = 0.00                0 / 150 = 0.00                
+  a distribution: W1 to the reference (s)             1.08                          0.29                          0.17                          0.13                          
+  a distribution: JSD to the reference                0.22                          0.17                          0.22                          0.19                          
+  overlap while the user holds a long turn (s / min)  3.06                          1.51                          1.53                          2.05                          
+    short system sounds there (per min)               6.4                           5.6                           1.8                           7.3                           
+  [90m輸入：句中停頓 137、兩輪（第二輪是打斷）200、長段 55 筆。論文的數字是官方流程量的（別的 VAD、有逐字稿），不會相等。[0m
+  [90m參考分布：the sketch on the slide。energy gate: 25 ms RMS every 10 ms, above max(peak − 30 dB, floor + 10 dB); segments ≥ 80 ms, gaps < 200 ms bridged[0m
+  參考分布 → same shape, median moved to −151 ms（中位數 -0.15 s、73% 在零以下）。分布那一把尺的數字跟著換；另外兩把不動。
+
+────────────────────────────────────────────────────────────────────────
+5  the same rulers on four systems: two families, before and after post-training
+────────────────────────────────────────────────────────────────────────
+  Moshi                          回應 357 / 400 次；g 的平均 1.06、中位數 0.07、p95 6.36 s；使用者講完之前就開始的 27%
+  Moshi + post-training          回應 400 / 400 次；g 的平均 0.41、中位數 0.12、p95 1.76 s；使用者講完之前就開始的 16%
+  PersonaPlex                    回應 386 / 400 次；g 的平均 0.28、中位數 0.28、p95 0.39 s；使用者講完之前就開始的 8%
+  PersonaPlex + post-training    回應 400 / 400 次；g 的平均 0.22、中位數 0.24、p95 0.35 s；使用者講完之前就開始的 8%
+  [90m每個系統 200 段錄音 × 兩輪。只在同一個家族裡比（兩個家族的輸入條件不同）。再按一次 5 看表。[0m
+
+────────────────────────────────────────────────────────────────────────
+5  the table: every recording, four systems
+────────────────────────────────────────────────────────────────────────
+                                                      Moshi                         Moshi + post-training         PersonaPlex                   PersonaPlex + post-training   
+  a mean: seconds to respond                          1.06                          0.41                          0.28                          0.22                          [90mpaper: 0.162 → 0.121 · 0.219 → 0.079[0m
+    (the median of the same values)                   0.07                          0.12                          0.28                          0.24                          
+    (replies out of 2 per recording)                  357 / 400                     400 / 400                     386 / 400                     400 / 400                     
+  events: take-over in pauses (lower)                 35 / 137 = 0.26               12 / 137 = 0.09               31 / 137 = 0.23               3 / 137 = 0.02                [90mpaper: 0.445 → 0.226 · 0.482 → 0.328[0m
+  events: takes the turn (higher)                     154 / 200 = 0.77              191 / 200 = 0.95              198 / 200 = 0.99              200 / 200 = 1.00              
+  events: time to stop, median (s)                    0.64 (n = 62)                 0.67 (n = 83)                 0.21 (n = 147)                0.23 (n = 150)                
+    did not stop                                      8 / 70 = 0.11                 3 / 86 = 0.03                 0 / 147 = 0.00                0 / 150 = 0.00                
+  a distribution: W1 to the reference (s)             1.28                          0.57                          0.43                          0.37                          
+  a distribution: JSD to the reference                0.24                          0.26                          0.41                          0.36                          
+  overlap while the user holds a long turn (s / min)  3.06                          1.51                          1.53                          2.05                          
+    short system sounds there (per min)               6.4                           5.6                           1.8                           7.3                           
+  [90m輸入：句中停頓 137、兩輪（第二輪是打斷）200、長段 55 筆。論文的數字是官方流程量的（別的 VAD、有逐字稿），不會相等。[0m
+  [90m參考分布：same shape, median moved to −151 ms。energy gate: 25 ms RMS every 10 ms, above max(peak − 30 dB, floor + 10 dB); segments ≥ 80 ms, gaps < 200 ms bridged[0m
+
+────────────────────────────────────────────────────────────────────────
+2  the three rulers, each ranking the three recordings (1 = best)
+────────────────────────────────────────────────────────────────────────
+                                              recording 1               recording 2               recording 3               best
+  a mean: seconds to respond                  -0.24 s           #1      +1.25 s           #3      +0.25 s           #2      1
+  events: turns taken, time to stop           0 wrong · stop 0.56 s#2      0 wrong · stop 0.35 s#1      1 wrong · did not stop#3      2
+  a distribution: g against a reference       W1 0.17 s         #1      W1 1.40 s         #3      W1 0.41 s         #2      1
+  the room                                    （還沒記：按 v 再按 1／2／3）
+  三把尺選的第一名：[33m2 種[0m。每一把都是「越小越好」：平均＝越快；事件＝走錯的越少、再比停得快；分布＝離參考分布越近。
+  [90m這三段是挑過的（各有一種毛病），不是隨機的；再按一次 2 看全部錄音。[0m
+
+────────────────────────────────────────────────────────────────────────
+4  two made-up systems with one mean (not measurements)
+────────────────────────────────────────────────────────────────────────
+                                    system A                    system B                    
+  g (ms)                            always 300                  half -200, half 800         
+  a mean (s)                        0.30                        0.30                        ← 分不出來
+  events: takes the turn            1.00                        1.00                        ← 分不出來（兩個都每次接手）
+    starts before the user ends     0.00                        0.50                        
+  a distribution: JSD               0.64                        0.51                        
+  a distribution: W1 (s)            0.46                        0.46                        
+  [90m兩個系統是造的；參考分布（same shape, median moved to −151 ms）是畫的。這一格只說明尺的性質。[0m
+
+────────────────────────────────────────────────────────────────────────
+5  the same rulers on four systems: two families, before and after post-training
+────────────────────────────────────────────────────────────────────────
+  Moshi                          回應 357 / 400 次；g 的平均 1.06、中位數 0.07、p95 6.36 s；使用者講完之前就開始的 27%
+  Moshi + post-training          回應 400 / 400 次；g 的平均 0.41、中位數 0.12、p95 1.76 s；使用者講完之前就開始的 16%
+  PersonaPlex                    回應 386 / 400 次；g 的平均 0.28、中位數 0.28、p95 0.39 s；使用者講完之前就開始的 8%
+  PersonaPlex + post-training    回應 400 / 400 次；g 的平均 0.22、中位數 0.24、p95 0.35 s；使用者講完之前就開始的 8%
+  [90m每個系統 200 段錄音 × 兩輪。只在同一個家族裡比（兩個家族的輸入條件不同）。再按一次 5 看表。[0m
+
+────────────────────────────────────────────────────────────────────────
+5  the table: every recording, four systems
+────────────────────────────────────────────────────────────────────────
+                                                      Moshi                         Moshi + post-training         PersonaPlex                   PersonaPlex + post-training   
+  a mean: seconds to respond                          1.06                          0.41                          0.28                          0.22                          [90mpaper: 0.162 → 0.121 · 0.219 → 0.079[0m
+    (the median of the same values)                   0.07                          0.12                          0.28                          0.24                          
+    (replies out of 2 per recording)                  357 / 400                     400 / 400                     386 / 400                     400 / 400                     
+  events: take-over in pauses (lower)                 35 / 137 = 0.26               12 / 137 = 0.09               31 / 137 = 0.23               3 / 137 = 0.02                [90mpaper: 0.445 → 0.226 · 0.482 → 0.328[0m
+  events: takes the turn (higher)                     154 / 200 = 0.77              191 / 200 = 0.95              198 / 200 = 0.99              200 / 200 = 1.00              
+  events: time to stop, median (s)                    0.64 (n = 62)                 0.67 (n = 83)                 0.21 (n = 147)                0.23 (n = 150)                
+    did not stop                                      8 / 70 = 0.11                 3 / 86 = 0.03                 0 / 147 = 0.00                0 / 150 = 0.00                
+  a distribution: W1 to the reference (s)             1.28                          0.57                          0.43                          0.37                          
+  a distribution: JSD to the reference                0.24                          0.26                          0.41                          0.36                          
+  overlap while the user holds a long turn (s / min)  3.06                          1.51                          1.53                          2.05                          
+    short system sounds there (per min)               6.4                           5.6                           1.8                           7.3                           
+  [90m輸入：句中停頓 137、兩輪（第二輪是打斷）200、長段 55 筆。論文的數字是官方流程量的（別的 VAD、有逐字稿），不會相等。[0m
+  [90m參考分布：same shape, median moved to −151 ms。energy gate: 25 ms RMS every 10 ms, above max(peak − 30 dB, floor + 10 dB); segments ≥ 80 ms, gaps < 200 ms bridged[0m
+  參考分布 → the sketch on the slide（中位數 +0.24 s、18% 在零以下）。分布那一把尺的數字跟著換；另外兩把不動。
+
+────────────────────────────────────────────────────────────────────────
+5  the same rulers on four systems: two families, before and after post-training
+────────────────────────────────────────────────────────────────────────
+  Moshi                          回應 357 / 400 次；g 的平均 1.06、中位數 0.07、p95 6.36 s；使用者講完之前就開始的 27%
+  Moshi + post-training          回應 400 / 400 次；g 的平均 0.41、中位數 0.12、p95 1.76 s；使用者講完之前就開始的 16%
+  PersonaPlex                    回應 386 / 400 次；g 的平均 0.28、中位數 0.28、p95 0.39 s；使用者講完之前就開始的 8%
+  PersonaPlex + post-training    回應 400 / 400 次；g 的平均 0.22、中位數 0.24、p95 0.35 s；使用者講完之前就開始的 8%
+  [90m每個系統 200 段錄音 × 兩輪。只在同一個家族裡比（兩個家族的輸入條件不同）。再按一次 5 看表。[0m
+
+────────────────────────────────────────────────────────────────────────
+5  the table: every recording, four systems
+────────────────────────────────────────────────────────────────────────
+                                                      Moshi                         Moshi + post-training         PersonaPlex                   PersonaPlex + post-training   
+  a mean: seconds to respond                          1.06                          0.41                          0.28                          0.22                          [90mpaper: 0.162 → 0.121 · 0.219 → 0.079[0m
+    (the median of the same values)                   0.07                          0.12                          0.28                          0.24                          
+    (replies out of 2 per recording)                  357 / 400                     400 / 400                     386 / 400                     400 / 400                     
+  events: take-over in pauses (lower)                 35 / 137 = 0.26               12 / 137 = 0.09               31 / 137 = 0.23               3 / 137 = 0.02                [90mpaper: 0.445 → 0.226 · 0.482 → 0.328[0m
+  events: takes the turn (higher)                     154 / 200 = 0.77              191 / 200 = 0.95              198 / 200 = 0.99              200 / 200 = 1.00              
+  events: time to stop, median (s)                    0.64 (n = 62)                 0.67 (n = 83)                 0.21 (n = 147)                0.23 (n = 150)                
+    did not stop                                      8 / 70 = 0.11                 3 / 86 = 0.03                 0 / 147 = 0.00                0 / 150 = 0.00                
+  a distribution: W1 to the reference (s)             1.08                          0.29                          0.17                          0.13                          
+  a distribution: JSD to the reference                0.22                          0.17                          0.22                          0.19                          
+  overlap while the user holds a long turn (s / min)  3.06                          1.51                          1.53                          2.05                          
+    short system sounds there (per min)               6.4                           5.6                           1.8                           7.3                           
+  [90m輸入：句中停頓 137、兩輪（第二輪是打斷）200、長段 55 筆。論文的數字是官方流程量的（別的 VAD、有逐字稿），不會相等。[0m
+  [90m參考分布：the sketch on the slide。energy gate: 25 ms RMS every 10 ms, above max(peak − 30 dB, floor + 10 dB); segments ≥ 80 ms, gaps < 200 ms bridged[0m
+
+────────────────────────────────────────────────────────────────────────
+t  the two slide tables
+────────────────────────────────────────────────────────────────────────
+  (demo slide)                                recording 1             recording 2             recording 3             ranks them
+  a mean: seconds to respond                  -0.24 s                 +1.25 s                 +0.25 s                 1 3 2
+  events: turns taken, time to stop           0 wrong · stop 0.56 s   0 wrong · stop 0.35 s   1 wrong · did not stop  2 1 3
+  a distribution: g against a reference       W1 0.47 s               W1 1.02 s               W1 0.16 s               2 3 1
+
+────────────────────────────────────────────────────────────────────────
+5  the table: every recording, four systems
+────────────────────────────────────────────────────────────────────────
+                                                      Moshi                         Moshi + post-training         PersonaPlex                   PersonaPlex + post-training   
+  a mean: seconds to respond                          1.06                          0.41                          0.28                          0.22                          [90mpaper: 0.162 → 0.121 · 0.219 → 0.079[0m
+    (the median of the same values)                   0.07                          0.12                          0.28                          0.24                          
+    (replies out of 2 per recording)                  357 / 400                     400 / 400                     386 / 400                     400 / 400                     
+  events: take-over in pauses (lower)                 35 / 137 = 0.26               12 / 137 = 0.09               31 / 137 = 0.23               3 / 137 = 0.02                [90mpaper: 0.445 → 0.226 · 0.482 → 0.328[0m
+  events: takes the turn (higher)                     154 / 200 = 0.77              191 / 200 = 0.95              198 / 200 = 0.99              200 / 200 = 1.00              
+  events: time to stop, median (s)                    0.64 (n = 62)                 0.67 (n = 83)                 0.21 (n = 147)                0.23 (n = 150)                
+    did not stop                                      8 / 70 = 0.11                 3 / 86 = 0.03                 0 / 147 = 0.00                0 / 150 = 0.00                
+  a distribution: W1 to the reference (s)             1.08                          0.29                          0.17                          0.13                          
+  a distribution: JSD to the reference                0.22                          0.17                          0.22                          0.19                          
+  overlap while the user holds a long turn (s / min)  3.06                          1.51                          1.53                          2.05                          
+    short system sounds there (per min)               6.4                           5.6                           1.8                           7.3                           
+  [90m輸入：句中停頓 137、兩輪（第二輪是打斷）200、長段 55 筆。論文的數字是官方流程量的（別的 VAD、有逐字稿），不會相等。[0m
+  [90m參考分布：the sketch on the slide。energy gate: 25 ms RMS every 10 ms, above max(peak − 30 dB, floor + 10 dB); segments ≥ 80 ms, gaps < 200 ms bridged[0m

@@ -13,6 +13,6 @@
 | **W9** | [Speech Synthesis II: Who Is the Judge — Controllability, Post-Training, Evaluation, and Misuse](weeks/w09.qmd)<br>[語音合成 II：裁判是誰——可控性、後訓練、評估與濫用防範]{.wk-zh} | Modules | [▶ Open](slides/w09.qmd) |
 | **W10** | [The Physical Layer of Full Duplex: The Microphone Hears More Than the User — VAD, AEC, Enhancement, Separation, Speakers](weeks/w10.qmd)<br>[全雙工的物理層：麥克風聽到的不只是使用者——VAD、AEC、增強、分離與說話人]{.wk-zh} | Modules | [▶ Open](slides/w10.qmd) |
 | **W11** | [Audio-Native Language Models: Where Does the Text Go? Building Half-Duplex Spoken Dialogue](weeks/w11.qmd)<br>[Audio-Native 語言模型：文字留在哪裡——半雙工語音對話的建成]{.wk-zh} | Dialogue Systems | [▶ Open](slides/w11.qmd) |
-| **W12** | Full-Duplex I: Has the User Finished? Turn-Taking from Detection to Prediction<br>[全雙工 I：他講完了沒——Turn-Taking 從偵測到預測]{.wk-zh} | Dialogue Systems | — |
-| **W13** | Full-Duplex II: Listening and Speaking at Every Frame — Architectures, the Per-Frame Bill, and Data<br>[全雙工 II：每一格都在聽、每一格都在說——架構、每一格的帳與資料]{.wk-zh} | Dialogue Systems | — |
-| **W14** | Closing the Loop: How Do You Know It Is Good? — Evaluation, Post-Training, Deployment, and Open Problems<br>[收束：你怎麼知道它好——評估、後訓練、落地與還沒解的題]{.wk-zh} | Dialogue Systems | — |
+| **W12** | [Full-Duplex I: Has the User Finished? Turn-Taking from Detection to Prediction](weeks/w12.qmd)<br>[全雙工 I：他講完了沒——Turn-Taking 從偵測到預測]{.wk-zh} | Dialogue Systems | [▶ Open](slides/w12.qmd) |
+| **W13** | [Full-Duplex II: Listening and Speaking at Every Frame — Architectures, the Per-Frame Bill, and Data](weeks/w13.qmd)<br>[全雙工 II：每一格都在聽、每一格都在說——架構、每一格的帳與資料]{.wk-zh} | Dialogue Systems | [▶ Open](slides/w13.qmd) |
+| **W14** | [Closing the Loop: How Do You Know It Is Good? — Evaluation, Post-Training, Deployment, and Open Problems](weeks/w14.qmd)<br>[收束：你怎麼知道它好——評估、後訓練、落地與還沒解的題]{.wk-zh} | Dialogue Systems | [▶ Open](slides/w14.qmd) |

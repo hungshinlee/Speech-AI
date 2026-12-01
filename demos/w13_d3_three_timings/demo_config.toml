@@ -1,0 +1,45 @@
+# 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
+# W13 demo 3：三種時序，一把尺。換參數只改這裡。
+
+[ruler]
+# 尺是 W12 demo 3 的：偵測器（duplex.activity）與它的 [vad]、[events] long_s 都直接讀那一個資料夾，這裡不重寫。
+w12 = "../w12_d3_four_moments"
+segments = "runs/rehearsal/segments.jsonl"     # (b) 模型的：W12 demo 3 量過的 1,568 個檔的語音段（進了版控，所以這裡不需要那 4 GB 的錄音）
+media = "../../slides/_media"                  # 鍵 m 要播模型那一筆時才讀（W12 demo 3 的 fetch 抓的；沒有就只畫不播）
+
+[tts]
+# (a) 腳本的：W8 demo 2 的 worker（mlx-audio 的 Kokoro，共用 .venv）。repo 與 commit 讀 W8 demo 2 的 model.lock。
+worker = "../w08_d2_nfe_cfg_first_packet/mlx_worker.py"
+lock = "../w08_d2_nfe_cfg_first_packet/model.lock"
+repo = "mlx-community/Kokoro-82M-bf16"
+lang_code = "z"
+voice_a = "zf_xiaobei"      # 左聲道（W1、W8 用過的那一個）
+voice_b = "zm_yunxi"        # 右聲道
+seed = 1
+sr = 24000
+
+[script]
+fixed_s = 0.2               # 第一版：每兩句之間固定空 200 ms
+drawn_lo_s = 0.3            # 第二版：每次從這個範圍均勻抽一個數（p66 那張圖上畫的範圍）
+drawn_hi_s = 0.8
+seed = 20261129
+lead_s = 0.5
+tail_s = 0.5
+
+[model]
+family = "personaplex"      # 先看哪一個家族（鍵 f 換；只在家族內比，理由在 W12 demo 3）
+role = "base"               # 先看 base（鍵 b 換成後訓練的）
+example_task = "interruption"
+example_id = "75"           # 鍵 m 畫、播的那一筆（W12 demo 3 挑的同一筆）
+
+[display]
+g_lo_s = -2.0               # 鍵 2 的橫軸（Heldner & Edlund 的圖也是 ±2 秒）
+g_hi_s = 2.0
+bin_s = 0.05                # 一格 50 ms（同上）
+timeline_s = 32.0           # 鍵 1／r／m：畫前面這麼多秒
+fig_w = 15.0
+fig_h = 7.8
+digits = 2
+
+[fake]
+seed = 20261129
