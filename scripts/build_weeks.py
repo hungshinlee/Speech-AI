@@ -248,7 +248,7 @@ def build_supplements():
     written.append(write(os.path.join(ROOT, "supplements.qmd"), "\n".join([
         "---",
         'title: "Supplements"',
-        'subtitle: "Guides for the midterm report, the final paper, and writing them up"',
+        'subtitle: "Guides for the midterm report, the final paper, and writing them up — and special topics"',
         "toc: false",
         "---",
         "",
@@ -260,6 +260,9 @@ def build_supplements():
         "below, and held to the standard of a conference submission rather than of "
         "coursework. The guides are roadmaps; the details are in the guidance boxes of "
         "the template, and where the two differ, the template governs.",
+        "",
+        "One entry is of a different kind: **Special Topic S1** is the companion page "
+        "of a lecture outside the fourteen weeks. It is not assessed.",
         "",
         "**The guides themselves are in Chinese**, matching how the course is taught; "
         "the report template is in English, like the papers you will write.",

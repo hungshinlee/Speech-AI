@@ -1,0 +1,246 @@
+{
+  "_source": "Yao et al., ICLR 2024, arXiv:2310.11230v4 (PDF read 2026-11-29); icefall master 3808508",
+  "table1_M": {
+    "layers": [
+      2,
+      2,
+      3,
+      4,
+      3,
+      2
+    ],
+    "dims": [
+      192,
+      256,
+      384,
+      512,
+      384,
+      256
+    ],
+    "rates_hz": [
+      50,
+      25,
+      12.5,
+      6.25,
+      12.5,
+      25
+    ]
+  },
+  "table2": {
+    "_cols": [
+      "params_M",
+      "gflops",
+      "test_clean",
+      "test_other"
+    ],
+    "conformer_repro": {
+      "S": [
+        9.8,
+        29.1,
+        3.75,
+        9.24
+      ],
+      "M": [
+        28.4,
+        77.0,
+        2.96,
+        7.11
+      ],
+      "L": [
+        122.5,
+        294.2,
+        2.46,
+        5.55
+      ]
+    },
+    "zipformer": {
+      "S": [
+        23.3,
+        40.8,
+        2.42,
+        5.73
+      ],
+      "M": [
+        65.6,
+        62.9,
+        2.21,
+        4.79
+      ],
+      "L": [
+        148.4,
+        107.7,
+        2.06,
+        4.63
+      ]
+    },
+    "zipformer_L_star": [
+      148.4,
+      107.7,
+      2.0,
+      4.38
+    ]
+  },
+  "table5": {
+    "_cols": [
+      "params_M",
+      "test_clean",
+      "test_other",
+      "group"
+    ],
+    "base": [
+      65.6,
+      2.21,
+      4.79
+    ],
+    "rows": [
+      [
+        "No temporal downsampling",
+        94.2,
+        2.23,
+        5.09,
+        "s"
+      ],
+      [
+        "Double Conformer-style blocks",
+        73.9,
+        2.18,
+        4.95,
+        "s"
+      ],
+      [
+        "No NLA",
+        58.7,
+        2.16,
+        4.97,
+        "s"
+      ],
+      [
+        "No NLA, no weight sharing",
+        60.9,
+        2.2,
+        5.1,
+        "s"
+      ],
+      [
+        "No Bypass",
+        65.5,
+        2.25,
+        4.86,
+        "s"
+      ],
+      [
+        "LayerNorm",
+        65.6,
+        2.29,
+        4.97,
+        "n"
+      ],
+      [
+        "Only SwooshR",
+        65.5,
+        2.32,
+        5.21,
+        "a"
+      ],
+      [
+        "Swish",
+        65.5,
+        2.27,
+        5.37,
+        "a"
+      ],
+      [
+        "Adam",
+        65.6,
+        2.38,
+        5.51,
+        "o"
+      ]
+    ]
+  },
+  "table6": {
+    "base": [
+      2.21,
+      4.91
+    ],
+    "no_balancer": [
+      2.23,
+      4.97
+    ],
+    "no_whitener": [
+      2.25,
+      5.15
+    ],
+    "neither": [
+      2.25,
+      5.07
+    ]
+  },
+  "bill_by_course": {
+    "_note": "layers x frames only, in units of one block at 25 Hz; not FLOPs",
+    "linear": [
+      4.0,
+      2.0,
+      1.5,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "quadratic": [
+      8.0,
+      2.0,
+      0.75,
+      0.25,
+      0.75,
+      2.0
+    ],
+    "linear_total": 12.0,
+    "quadratic_total": 13.75,
+    "all_at_25hz": 16.0
+  },
+  "ln_toy_by_course": {
+    "x": [
+      1.0,
+      -0.5,
+      0.8,
+      -1.2,
+      0.3,
+      -0.7
+    ],
+    "plain": [
+      1.0,
+      0.9999999999999998
+    ],
+    "with_const_50": [
+      0.04596241953726252,
+      0.1366306540134322
+    ],
+    "ratio_with_const": 2.9726601730064144
+  },
+  "zapformer_defaults": {
+    "layers": [
+      6,
+      8,
+      20,
+      8
+    ],
+    "downsampling": [
+      1,
+      2,
+      4,
+      2
+    ],
+    "conv_params": [
+      31,
+      31,
+      0,
+      31
+    ],
+    "rates_hz": [
+      50,
+      25,
+      12.5,
+      25
+    ]
+  }
+}

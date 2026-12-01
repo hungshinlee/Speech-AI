@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 332" width="100%" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<rect x="20.0" y="36.0" width="150.0" height="260.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="95.0" y="120.0" font-size="22" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="auto">MHAW</text>
+<text x="95.0" y="160.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">attention</text>
+<text x="95.0" y="186.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">weights,</text>
+<text x="95.0" y="212.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">computed once</text>
+<line x1="180.0" y1="68.0" x2="201.0" y2="68.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="208.0,68.0 201.0,73.0 201.0,63.0" fill="#94a3b8"/>
+<text x="192.0" y="56.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">in</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="210.0" y="36.0" width="118.0" height="64.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="269.0" y="68.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">FF 1</text>
+<line x1="329.0" y1="68.0" x2="332.0" y2="68.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="339.0,68.0 332.0,73.0 332.0,63.0" fill="#94a3b8"/>
+<rect x="340.0" y="36.0" width="118.0" height="64.0" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="399.0" y="68.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">NLA</text>
+<line x1="170.0" y1="166.0" x2="399.0" y2="166.0" stroke="#7c3aed" stroke-width="2.2"/>
+<line x1="399.0" y1="166.0" x2="399.0" y2="110.0" stroke="#7c3aed" stroke-width="2.2"/>
+<line x1="399.0" y1="112.0" x2="399.0" y2="111.0" stroke="#7c3aed" stroke-width="2.2"/>
+<polygon points="399.0,102.0 404.0,111.0 394.0,111.0" fill="#7c3aed"/>
+</g>
+<g class="fragment" data-fragment-index="2">
+<line x1="459.0" y1="68.0" x2="462.0" y2="68.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="469.0,68.0 462.0,73.0 462.0,63.0" fill="#94a3b8"/>
+<rect x="470.0" y="36.0" width="118.0" height="64.0" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="529.0" y="68.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">SA 1</text>
+<line x1="589.0" y1="68.0" x2="592.0" y2="68.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="599.0,68.0 592.0,73.0 592.0,63.0" fill="#94a3b8"/>
+<rect x="600.0" y="36.0" width="118.0" height="64.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="659.0" y="68.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">Conv 1</text>
+<line x1="719.0" y1="68.0" x2="722.0" y2="68.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="729.0,68.0 722.0,73.0 722.0,63.0" fill="#94a3b8"/>
+<rect x="730.0" y="36.0" width="118.0" height="64.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="789.0" y="68.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">FF 2</text>
+<line x1="849.0" y1="68.0" x2="852.0" y2="68.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="859.0,68.0 852.0,73.0 852.0,63.0" fill="#94a3b8"/>
+<rect x="860.0" y="36.0" width="118.0" height="64.0" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+<text x="919.0" y="68.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">Bypass</text>
+<line x1="399.0" y1="166.0" x2="529.0" y2="166.0" stroke="#7c3aed" stroke-width="2.2"/>
+<line x1="529.0" y1="166.0" x2="529.0" y2="110.0" stroke="#7c3aed" stroke-width="2.2"/>
+<line x1="529.0" y1="112.0" x2="529.0" y2="111.0" stroke="#7c3aed" stroke-width="2.2"/>
+<polygon points="529.0,102.0 534.0,111.0 524.0,111.0" fill="#7c3aed"/>
+</g>
+<g class="fragment" data-fragment-index="3">
+<path d="M 919.0 101.0 L 919.0 198 L 190 198 L 190 264.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+<line x1="190.0" y1="264.0" x2="202.0" y2="264.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="209.0,264.0 202.0,269.0 202.0,259.0" fill="#94a3b8"/>
+<rect x="210.0" y="232.0" width="118.0" height="64.0" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="269.0" y="264.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">SA 2</text>
+<line x1="329.0" y1="264.0" x2="332.0" y2="264.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="339.0,264.0 332.0,269.0 332.0,259.0" fill="#94a3b8"/>
+<rect x="340.0" y="232.0" width="118.0" height="64.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="399.0" y="264.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">Conv 2</text>
+<line x1="459.0" y1="264.0" x2="462.0" y2="264.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="469.0,264.0 462.0,269.0 462.0,259.0" fill="#94a3b8"/>
+<rect x="470.0" y="232.0" width="118.0" height="64.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="529.0" y="264.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">FF 3</text>
+<line x1="269.0" y1="166.0" x2="269.0" y2="222.0" stroke="#7c3aed" stroke-width="2.2"/>
+<line x1="269.0" y1="220.0" x2="269.0" y2="221.0" stroke="#7c3aed" stroke-width="2.2"/>
+<polygon points="269.0,230.0 264.0,221.0 274.0,221.0" fill="#7c3aed"/>
+</g>
+<g class="fragment" data-fragment-index="4">
+<line x1="589.0" y1="264.0" x2="592.0" y2="264.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="599.0,264.0 592.0,269.0 592.0,259.0" fill="#94a3b8"/>
+<rect x="600.0" y="232.0" width="118.0" height="64.0" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<text x="659.0" y="264.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">BiasNorm</text>
+<line x1="719.0" y1="264.0" x2="722.0" y2="264.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="729.0,264.0 722.0,269.0 722.0,259.0" fill="#94a3b8"/>
+<rect x="730.0" y="232.0" width="118.0" height="64.0" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+<text x="789.0" y="264.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">Bypass</text>
+<line x1="849.0" y1="264.0" x2="883.0" y2="264.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="890.0,264.0 883.0,269.0 883.0,259.0" fill="#94a3b8"/>
+<text x="898.0" y="265.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="middle">out</text>
+</g>
+<text x="620.0" y="172.0" font-size="19" font-weight="400" fill="#7c3aed" text-anchor="start" dominant-baseline="auto">violet: uses the shared weights</text>
+</svg>

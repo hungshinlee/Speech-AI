@@ -1,0 +1,50 @@
+<!-- 由 scripts/make_figs_s01.py 產生，勿手改；投影片用 {{< include assets/s01/flops.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 380" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<rect x="80.0" y="44.0" width="620.0" height="266.0" rx="0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.0"/>
+<line x1="80.0" y1="44.0" x2="80.0" y2="310.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="80.0" y="330.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">0</text>
+<line x1="273.8" y1="44.0" x2="273.8" y2="310.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="273.8" y="330.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">100</text>
+<line x1="467.5" y1="44.0" x2="467.5" y2="310.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="467.5" y="330.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">200</text>
+<line x1="661.2" y1="44.0" x2="661.2" y2="310.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="661.2" y="330.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">300</text>
+<line x1="80.0" y1="310.0" x2="700.0" y2="310.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="72.0" y="315.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">4</text>
+<line x1="80.0" y1="221.3" x2="700.0" y2="221.3" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="72.0" y="226.3" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">6</text>
+<line x1="80.0" y1="132.7" x2="700.0" y2="132.7" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="72.0" y="137.7" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">8</text>
+<line x1="80.0" y1="44.0" x2="700.0" y2="44.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="72.0" y="49.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">10</text>
+<text x="390.0" y="358.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">encoder GFLOPs for 30 s of audio</text>
+<text x="80.0" y="30.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">test-other WER (%)</text>
+<polyline points="136.4,77.7 229.2,172.1 650.0,241.3" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="128.4" y="69.7" width="16.0" height="16.0" rx="2" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.6"/>
+<text x="150.4" y="65.7" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">S · 9.8 M</text>
+<rect x="221.2" y="164.1" width="16.0" height="16.0" rx="2" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.6"/>
+<text x="243.2" y="160.1" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">M · 28.4 M</text>
+<rect x="642.0" y="233.3" width="16.0" height="16.0" rx="2" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.6"/>
+<text x="658.0" y="271.3" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">L · 122.5 M</text>
+<text x="730.0" y="70.0" font-size="22" font-weight="700" fill="#6b7280" text-anchor="start" dominant-baseline="auto">Conformer</text>
+<text x="730.0" y="98.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">re-implemented by the</text>
+<text x="730.0" y="124.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">authors, same loss</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<polyline points="159.1,233.3 201.9,275.0 288.7,282.1" fill="none" stroke="#0b5cad" stroke-width="2.0"/>
+<circle cx="159.1" cy="233.3" r="9.0" fill="#dbeafe" stroke="#0b5cad" stroke-width="2.0"/>
+<text x="173.1" y="221.3" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">S · 23.3 M</text>
+<circle cx="201.9" cy="275.0" r="9.0" fill="#dbeafe" stroke="#0b5cad" stroke-width="2.0"/>
+<text x="193.9" y="303.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="end" dominant-baseline="auto">M · 65.6 M</text>
+<circle cx="288.7" cy="282.1" r="9.0" fill="#dbeafe" stroke="#0b5cad" stroke-width="2.0"/>
+<text x="302.7" y="270.1" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">L · 148.4 M</text>
+<text x="730.0" y="190.0" font-size="22" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">Zipformer</text>
+<text x="730.0" y="218.0" font-size="19" font-weight="400" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">L: more parameters than</text>
+<text x="730.0" y="244.0" font-size="19" font-weight="400" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">Conformer-L, about a</text>
+<text x="730.0" y="270.0" font-size="19" font-weight="400" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">third of the GFLOPs</text>
+</g>
+<text x="984.0" y="374.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">Table 2 of the paper · s01-data.json</text>
+</svg>
+```

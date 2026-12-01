@@ -1,0 +1,466 @@
+<!-- 由 scripts/make_figs_s01.py 產生，勿手改；投影片用 {{< include assets/s01/conformer-bill.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 300" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<text x="40.0" y="30.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">a Conformer encoder</text>
+<rect x="40.0" y="48.0" width="380.0" height="22.0" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="40.0" y="78.0" width="380.0" height="22.0" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="40.0" y="108.0" width="380.0" height="22.0" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="40.0" y="138.0" width="380.0" height="22.0" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="230.0" y="182.0" font-size="22" font-weight="700" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">…</text>
+<rect x="40.0" y="198.0" width="380.0" height="22.0" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="40.0" y="228.0" width="380.0" height="22.0" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="40.0" y1="268.0" x2="420.0" y2="268.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="40.0" y1="261.0" x2="40.0" y2="268.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="420.0" y1="261.0" x2="420.0" y2="268.0" stroke="#6b7280" stroke-width="1.6"/>
+<svg x="99.5462" y="274.677" width="18.468" height="22.8" viewBox="0 0 18.468 22.8"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="s01t1-figure_1">
+  <g id="s01t1-patch_1">
+   <path d="M 0 22.8 
+L 18.468 22.8 
+L 18.468 0 
+L 0 0 
+L 0 22.8 
+z
+" style="fill: none"/>
+  </g>
+  <g id="s01t1-text_1">
+   <!-- $N$ -->
+   <g style="fill: #6b7280" transform="translate(0 17.322656) scale(0.228 -0.228)">
+    <defs>
+     <path id="s01t1-Cmmi10-5d" d="M 300 0 
+Q 238 0 238 84 
+Q 241 100 250 139 
+Q 259 178 276 201 
+Q 294 225 319 225 
+Q 931 225 1031 616 
+L 1900 4116 
+Q 1722 4147 1338 4147 
+Q 1275 4147 1275 4231 
+Q 1278 4247 1287 4286 
+Q 1297 4325 1314 4348 
+Q 1331 4372 1356 4372 
+L 2463 4372 
+Q 2509 4372 2522 4331 
+L 3944 947 
+L 4653 3781 
+Q 4666 3850 4666 3878 
+Q 4666 4147 4172 4147 
+Q 4109 4147 4109 4231 
+Q 4131 4313 4143 4342 
+Q 4156 4372 4219 4372 
+L 5588 4372 
+Q 5650 4372 5650 4288 
+Q 5647 4272 5637 4233 
+Q 5628 4194 5611 4170 
+Q 5594 4147 5569 4147 
+Q 4956 4147 4856 3756 
+L 3938 56 
+Q 3916 0 3872 0 
+L 3794 0 
+Q 3750 0 3738 44 
+L 2106 3916 
+L 2094 3956 
+Q 2081 3969 2081 3975 
+L 1234 588 
+Q 1228 572 1225 548 
+Q 1222 525 1216 494 
+Q 1216 328 1359 276 
+Q 1503 225 1716 225 
+Q 1778 225 1778 141 
+Q 1756 53 1740 26 
+Q 1725 0 1672 0 
+L 300 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#s01t1-Cmmi10-5d" transform="translate(0 0.6875)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<text x="123.1" y="292.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto" textLength="237.3" lengthAdjust="spacing">blocks, every one at 25 Hz</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<text x="470.0" y="76.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto" textLength="217.2" lengthAdjust="spacing">30 s of speech at 25 Hz:</text>
+<svg x="692.32" y="58.6773" width="74.556" height="22.8" viewBox="0 0 74.556 22.8"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="s01t2-figure_1">
+  <g id="s01t2-patch_1">
+   <path d="M 0 22.8 
+L 74.556 22.8 
+L 74.556 0 
+L 0 0 
+L 0 22.8 
+z
+" style="fill: none"/>
+  </g>
+  <g id="s01t2-text_1">
+   <!-- $T = 750$ -->
+   <g style="fill: #1f2328" transform="translate(0 17.322656) scale(0.228 -0.228)">
+    <defs>
+     <path id="s01t2-Cmmi10-78" d="M 294 84 
+Q 297 100 308 140 
+Q 319 181 336 203 
+Q 353 225 384 225 
+Q 934 225 1113 256 
+Q 1284 300 1319 441 
+L 2194 3956 
+Q 2222 4034 2222 4097 
+Q 2222 4147 1997 4147 
+L 1625 4147 
+Q 1197 4147 964 4015 
+Q 731 3884 622 3668 
+Q 513 3453 341 2963 
+Q 319 2906 275 2906 
+L 219 2906 
+Q 153 2906 153 2988 
+L 609 4313 
+Q 622 4372 672 4372 
+L 4453 4372 
+Q 4519 4372 4519 4288 
+L 4306 2963 
+Q 4306 2944 4284 2925 
+Q 4263 2906 4244 2906 
+L 4184 2906 
+Q 4122 2906 4122 2988 
+Q 4191 3441 4191 3628 
+Q 4191 3853 4097 3968 
+Q 4003 4084 3853 4115 
+Q 3703 4147 3463 4147 
+L 3084 4147 
+Q 2913 4147 2853 4115 
+Q 2794 4084 2753 3928 
+L 1875 416 
+Q 1872 403 1870 390 
+Q 1869 378 1863 359 
+Q 1863 278 1959 256 
+Q 2125 225 2669 225 
+Q 2731 225 2731 141 
+Q 2709 50 2696 25 
+Q 2684 0 2625 0 
+L 359 0 
+Q 294 0 294 84 
+z
+" transform="scale(0.015625)"/>
+     <path id="s01t2-Cmr10-29" d="M 481 850 
+Q 428 850 393 890 
+Q 359 931 359 978 
+Q 359 1031 393 1068 
+Q 428 1106 481 1106 
+L 4500 1106 
+Q 4547 1106 4581 1068 
+Q 4616 1031 4616 978 
+Q 4616 931 4581 890 
+Q 4547 850 4500 850 
+L 481 850 
+z
+M 481 2094 
+Q 428 2094 393 2131 
+Q 359 2169 359 2222 
+Q 359 2269 393 2309 
+Q 428 2350 481 2350 
+L 4500 2350 
+Q 4547 2350 4581 2309 
+Q 4616 2269 4616 2222 
+Q 4616 2169 4581 2131 
+Q 4547 2094 4500 2094 
+L 481 2094 
+z
+" transform="scale(0.015625)"/>
+     <path id="s01t2-Cmr10-7f" d="M 1113 166 
+Q 1113 522 1175 862 
+Q 1238 1203 1358 1536 
+Q 1478 1869 1648 2189 
+Q 1819 2509 2022 2791 
+L 2606 3603 
+L 1875 3603 
+Q 738 3603 703 3572 
+Q 619 3469 544 2981 
+L 359 2981 
+L 569 4325 
+L 756 4325 
+L 756 4306 
+Q 756 4191 1147 4156 
+Q 1538 4122 1913 4122 
+L 3103 4122 
+L 3103 3956 
+Q 3103 3950 3101 3947 
+Q 3100 3944 3097 3938 
+L 2216 2700 
+Q 1891 2219 1809 1631 
+Q 1728 1044 1728 166 
+Q 1728 41 1637 -50 
+Q 1547 -141 1422 -141 
+Q 1294 -141 1203 -50 
+Q 1113 41 1113 166 
+z
+" transform="scale(0.015625)"/>
+     <path id="s01t2-Cmr10-78" d="M 556 728 
+Q 622 541 758 387 
+Q 894 234 1080 148 
+Q 1266 63 1466 63 
+Q 1928 63 2103 422 
+Q 2278 781 2278 1294 
+Q 2278 1516 2270 1667 
+Q 2263 1819 2228 1959 
+Q 2169 2184 2020 2353 
+Q 1872 2522 1656 2522 
+Q 1441 2522 1286 2456 
+Q 1131 2391 1034 2303 
+Q 938 2216 863 2119 
+Q 788 2022 769 2016 
+L 697 2016 
+Q 681 2016 657 2036 
+Q 634 2056 634 2075 
+L 634 4213 
+Q 634 4228 654 4245 
+Q 675 4263 697 4263 
+L 716 4263 
+Q 1147 4056 1631 4056 
+Q 2106 4056 2547 4263 
+L 2566 4263 
+Q 2588 4263 2606 4247 
+Q 2625 4231 2625 4213 
+L 2625 4153 
+Q 2625 4122 2613 4122 
+Q 2394 3831 2064 3668 
+Q 1734 3506 1381 3506 
+Q 1125 3506 856 3578 
+L 856 2369 
+Q 1069 2541 1236 2614 
+Q 1403 2688 1663 2688 
+Q 2016 2688 2295 2484 
+Q 2575 2281 2725 1954 
+Q 2875 1628 2875 1288 
+Q 2875 903 2686 575 
+Q 2497 247 2172 53 
+Q 1847 -141 1466 -141 
+Q 1150 -141 886 21 
+Q 622 184 470 459 
+Q 319 734 319 1044 
+Q 319 1188 412 1278 
+Q 506 1369 647 1369 
+Q 788 1369 883 1276 
+Q 978 1184 978 1044 
+Q 978 906 883 811 
+Q 788 716 647 716 
+Q 625 716 597 720 
+Q 569 725 556 728 
+z
+" transform="scale(0.015625)"/>
+     <path id="s01t2-Cmr10-28" d="M 1600 -141 
+Q 816 -141 533 504 
+Q 250 1150 250 2041 
+Q 250 2597 351 3087 
+Q 453 3578 754 3920 
+Q 1056 4263 1600 4263 
+Q 2022 4263 2290 4056 
+Q 2559 3850 2700 3523 
+Q 2841 3197 2892 2823 
+Q 2944 2450 2944 2041 
+Q 2944 1491 2842 1011 
+Q 2741 531 2444 195 
+Q 2147 -141 1600 -141 
+z
+M 1600 25 
+Q 1956 25 2131 390 
+Q 2306 756 2347 1200 
+Q 2388 1644 2388 2144 
+Q 2388 2625 2347 3031 
+Q 2306 3438 2132 3767 
+Q 1959 4097 1600 4097 
+Q 1238 4097 1063 3765 
+Q 888 3434 847 3029 
+Q 806 2625 806 2144 
+Q 806 1788 823 1472 
+Q 841 1156 916 820 
+Q 991 484 1158 254 
+Q 1325 25 1600 25 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#s01t2-Cmmi10-78" transform="translate(0 0.6875)"/>
+    <use xlink:href="#s01t2-Cmr10-29" transform="translate(78.398495 0.6875)"/>
+    <use xlink:href="#s01t2-Cmr10-7f" transform="translate(176.084099 0.6875)"/>
+    <use xlink:href="#s01t2-Cmr10-78" transform="translate(226.084099 0.6875)"/>
+    <use xlink:href="#s01t2-Cmr10-28" transform="translate(276.084099 0.6875)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<text x="772.0" y="76.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto" textLength="61.5" lengthAdjust="spacing">frames</text>
+<text x="470.0" y="122.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto" textLength="195.9" lengthAdjust="spacing">attention weights: one</text>
+<svg x="671.052" y="104.677" width="53.58" height="22.8" viewBox="0 0 53.58 22.8"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="s01t3-figure_1">
+  <g id="s01t3-patch_1">
+   <path d="M 0 22.8 
+L 53.58 22.8 
+L 53.58 0 
+L 0 0 
+L 0 22.8 
+z
+" style="fill: none"/>
+  </g>
+  <g id="s01t3-text_1">
+   <!-- $T \times T$ -->
+   <g style="fill: #1f2328" transform="translate(0 17.322656) scale(0.228 -0.228)">
+    <defs>
+     <path id="s01t3-Cmmi10-78" d="M 294 84 
+Q 297 100 308 140 
+Q 319 181 336 203 
+Q 353 225 384 225 
+Q 934 225 1113 256 
+Q 1284 300 1319 441 
+L 2194 3956 
+Q 2222 4034 2222 4097 
+Q 2222 4147 1997 4147 
+L 1625 4147 
+Q 1197 4147 964 4015 
+Q 731 3884 622 3668 
+Q 513 3453 341 2963 
+Q 319 2906 275 2906 
+L 219 2906 
+Q 153 2906 153 2988 
+L 609 4313 
+Q 622 4372 672 4372 
+L 4453 4372 
+Q 4519 4372 4519 4288 
+L 4306 2963 
+Q 4306 2944 4284 2925 
+Q 4263 2906 4244 2906 
+L 4184 2906 
+Q 4122 2906 4122 2988 
+Q 4191 3441 4191 3628 
+Q 4191 3853 4097 3968 
+Q 4003 4084 3853 4115 
+Q 3703 4147 3463 4147 
+L 3084 4147 
+Q 2913 4147 2853 4115 
+Q 2794 4084 2753 3928 
+L 1875 416 
+Q 1872 403 1870 390 
+Q 1869 378 1863 359 
+Q 1863 278 1959 256 
+Q 2125 225 2669 225 
+Q 2731 225 2731 141 
+Q 2709 50 2696 25 
+Q 2684 0 2625 0 
+L 359 0 
+Q 294 0 294 84 
+z
+" transform="scale(0.015625)"/>
+     <path id="s01t3-Cmsy10-d" d="M 941 184 
+Q 941 234 972 275 
+L 2303 1600 
+L 972 2931 
+Q 941 2963 941 3016 
+Q 941 3063 978 3103 
+Q 1016 3144 1069 3144 
+Q 1113 3144 1166 3103 
+L 2491 1778 
+L 3809 3103 
+Q 3863 3144 3903 3144 
+Q 3956 3144 3993 3106 
+Q 4031 3069 4031 3016 
+Q 4031 2963 4000 2931 
+L 2669 1600 
+L 4000 275 
+Q 4031 234 4031 184 
+Q 4031 131 3993 93 
+Q 3956 56 3903 56 
+Q 3856 56 3809 103 
+L 2491 1422 
+L 1166 103 
+Q 1119 56 1069 56 
+Q 1016 56 978 97 
+Q 941 138 941 184 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#s01t3-Cmmi10-78" transform="translate(0 0.6875)"/>
+    <use xlink:href="#s01t3-Cmsy10-d" transform="translate(78.398495 0.6875)"/>
+    <use xlink:href="#s01t3-Cmmi10-78" transform="translate(176.084099 0.6875)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<text x="729.8" y="122.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto" textLength="43.7" lengthAdjust="spacing">table</text>
+<text x="470.0" y="150.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">per head = 562,500 numbers</text>
+<text x="470.0" y="196.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">computed again in every block</text>
+<text x="470.0" y="242.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto" textLength="230.6" lengthAdjust="spacing">everything else grows like</text>
+<svg x="705.693" y="224.677" width="13.452" height="22.8" viewBox="0 0 13.452 22.8"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="s01t4-figure_1">
+  <g id="s01t4-patch_1">
+   <path d="M 0 22.8 
+L 13.452 22.8 
+L 13.452 0 
+L 0 0 
+L 0 22.8 
+z
+" style="fill: none"/>
+  </g>
+  <g id="s01t4-text_1">
+   <!-- $T$ -->
+   <g style="fill: #6b7280" transform="translate(0 17.322656) scale(0.228 -0.228)">
+    <defs>
+     <path id="s01t4-Cmmi10-78" d="M 294 84 
+Q 297 100 308 140 
+Q 319 181 336 203 
+Q 353 225 384 225 
+Q 934 225 1113 256 
+Q 1284 300 1319 441 
+L 2194 3956 
+Q 2222 4034 2222 4097 
+Q 2222 4147 1997 4147 
+L 1625 4147 
+Q 1197 4147 964 4015 
+Q 731 3884 622 3668 
+Q 513 3453 341 2963 
+Q 319 2906 275 2906 
+L 219 2906 
+Q 153 2906 153 2988 
+L 609 4313 
+Q 622 4372 672 4372 
+L 4453 4372 
+Q 4519 4372 4519 4288 
+L 4306 2963 
+Q 4306 2944 4284 2925 
+Q 4263 2906 4244 2906 
+L 4184 2906 
+Q 4122 2906 4122 2988 
+Q 4191 3441 4191 3628 
+Q 4191 3853 4097 3968 
+Q 4003 4084 3853 4115 
+Q 3703 4147 3463 4147 
+L 3084 4147 
+Q 2913 4147 2853 4115 
+Q 2794 4084 2753 3928 
+L 1875 416 
+Q 1872 403 1870 390 
+Q 1869 378 1863 359 
+Q 1863 278 1959 256 
+Q 2125 225 2669 225 
+Q 2731 225 2731 141 
+Q 2709 50 2696 25 
+Q 2684 0 2625 0 
+L 359 0 
+Q 294 0 294 84 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#s01t4-Cmmi10-78" transform="translate(0 0.6875)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</g>
+</svg>
+```

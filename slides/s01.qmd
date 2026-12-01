@@ -1,0 +1,999 @@
+---
+# 此檔由 bin/publish_slides.py 從投影片正本產生（中文講稿區塊已剝除），請勿直接編輯。正本在 private repo 的 <course>/slides/。
+title: "The Zipformer Family: What Earned Each Piece Its Place"
+subtitle: "Speech Processing & Human–Machine Interaction · Special Topic S1"
+author: "Hung-Shin Lee"
+lang: en
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    slide-number: c/t
+    show-slide-number: all
+    # 目標顯示尺寸：1280×800（16:10）。設成剛好填滿。
+    # margin 預設 0.1 會把 deck 縮到 90% 才顯示（1152×720），白白損失一成字級。
+    width: 1280
+    height: 800
+    margin: 0.04
+    center: false
+    progress: true
+    transition: none
+    # 章節標題會產生垂直堆疊；linear 讓左右鍵逐張前進，講課時才不會跳章
+    navigation-mode: linear
+    incremental: false
+    # inline SVG 的 fragment（{{< include *.inline.qmd >}}）在 ?print-pdf 裡要全部可見，不要每個 fragment 一頁
+    pdf-separate-fragments: false
+    chalkboard:
+      buttons: true
+    html-math-method:
+      method: katex
+      url: "https://cdn.jsdelivr.net/npm/katex@0.18.7/dist/"
+    # 講稿（notes 區塊）裡的數學只輸出 MathML（與每週的 deck 相同的做法）。
+    # presenter view 是另一個視窗，沒有 KaTeX 的 CSS；KaTeX 預設同時輸出 HTML 與 MathML，
+    # 沒有 CSS 時兩份都會顯示，符號就重複了（例如 ℓℓ）。MathML 由瀏覽器原生排版，不需要 CSS。
+    include-after-body:
+      - text: |
+          <script>
+          (function () {
+            var items = [];
+            document.querySelectorAll('aside.notes .math').forEach(function (el) {
+              items.push({ el: el, tex: el.textContent, display: el.classList.contains('display') });
+              el.classList.remove('math');
+              el.classList.add('notes-math');
+            });
+            document.addEventListener('DOMContentLoaded', function () {
+              items.forEach(function (it) {
+                katex.render(it.tex, it.el, { displayMode: it.display, output: 'mathml', throwOnError: false });
+              });
+            });
+          })();
+          </script>
+---
+
+# A good encoder already exists. What is left to change? {.section-title}
+
+## Where this lecture sits: outside the fourteen weeks
+
+{{< include assets/s01/position.inline.qmd >}}
+
+::: {.claim}
+Not Week 15. No assessment rides on it. **One encoder, opened all the way down to its code.**
+:::
+
+::: {.footer}
+Special Topics: S1 · pairs with Week 4 (Conformer, RNN-T, streaming)
+:::
+
+## Three names, one paper
+
+{{< include assets/s01/names.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=3}
+"Zipformer 2" is **not a second paper**. It is the class in the code that the one paper describes.
+:::
+
+::: {.footer}
+all three live in `k2-fsa/icefall`, `egs/librispeech/ASR/` · pinned to master `3808508` (28 Nov 2026)
+:::
+
+## Today's route: seven stops, in two halves
+
+{{< include assets/s01/route.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+**First half:** what it looks like, and why it looks that way. **Second half:** why you should believe any of it.
+:::
+
+::: {.footer}
+seven stops = the seven section pages · half-time: p39 · answered: p64
+:::
+
+## Notation for today
+
+| Symbol | Meaning |
+|:--------|:------------------|
+| $T$, $D$; $\mathbf{x}$, $\mathbf{y}$, $\mathbf{c}$ | frames, channels; a module's input and output, and the **bypass weights** (one per channel) |
+| $\mathbf{A}$, $\mathbf{B}$, $\mathbf{C}$ | the three projections inside non-linear attention |
+| $\boldsymbol{\gamma}$, $\boldsymbol{\beta}$; $\mathbf{b}$, $\gamma$ | LayerNorm's scale and bias (per channel); BiasNorm's bias (per channel) and its **scalar** log-scale |
+| $\boldsymbol{\theta}$, $\mathbf{g}_t$, $\mathbf{m}_t$, $\mathbf{v}_t$, $\alpha_t$, $\Delta_t$ | a parameter tensor, its gradient, Adam's two moments, the learning rate, the update |
+| $r_t$, $h_t$, $n_t$, $w_t$, $\eta$ | ScaledAdam: the tensor's scale, the gradient of that scale, its two moments, a factor |
+| $\lambda_i$; $\tilde{\mathbf{X}}$, $\mathbf{P}$, $\boldsymbol{\Delta}$, $d$ | eigenvalues of a covariance; Zapformer: stacked frames, a projection, a correction, the stacking factor |
+
+::: {.footer}
+vectors, matrices bold · scalars italic · bold $\boldsymbol{\gamma}$ (LayerNorm) is **not** $\gamma$ (BiasNorm)
+:::
+
+## Six things to leave with today
+
+1. **The six-stack U-Net, drawn from memory** — each stack's frame rate, and why running the middle at 6.25 Hz loses nothing the output needs.
+2. **One set of attention weights, three users** — which modules share it, and which part of the computation that saves.
+3. **From a failure to its fix**, three times: LayerNorm → BiasNorm; Swish → Swoosh; Adam → ScaledAdam.
+4. **How to read an ablation table** — which gaps can carry weight, and which questions the table never asked.
+5. **Three layers of evidence** for an architecture with no paper — and where the layers disagree.
+6. **Acceptance tests** for re-implementing a component with a coding agent.
+
+::: {.footer}
+outline 〈Learning objectives〉 1–6 · no demo today: a build-it-yourself ladder instead
+:::
+
+# Where does a Conformer pay — and where does it wobble? {.section-title}
+
+## Week 4's encoder, as a bill
+
+::: {.ask}
+A Conformer encoder with $N$ blocks. **Which operation grows like $T^2$ — and how many times is it done?**
+:::
+
+{{< include assets/s01/conformer-bill.inline.qmd >}}
+
+::: {.footer}
+"a fixed frame rate of 25 Hz": the Zipformer paper, Sec. 3.1 · $T = 30 \times 25$
+:::
+
+## Two things the authors saw inside a trained Conformer
+
+::: {.prose}
+| | What they saw | Their reading |
+|:---|:-----------------|:-----------------|
+| **1** | One channel is sometimes set to a **large constant, e.g. 50** | The model is trying to "defeat" LayerNorm, which removes the vector's length |
+| **2** | Some modules are **"dead"**: outputs near $10^{-6}$ | The LayerNorm scale sits near zero and flips sign; the module never gets a consistent gradient |
+:::
+
+::: {.claim}
+Both were found by **looking inside a trained model** — not predicted in advance. Stop 4 takes them one at a time.
+:::
+
+::: {.footer}
+Yao et al., ICLR 2024, Sec. 3.3 · "defeat" is the paper's word
+:::
+
+## At a glance: Zipformer (class `Zipformer2`)
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Name** | *Zipformer: A Faster and Better Encoder for Automatic Speech Recognition.* Yao, Guo, Yang, Kang, Kuang, Yang, Jin, Lin & Povey, ICLR 2024. |
+| **The question** | The Conformer works. Where can an encoder still be made **cheaper and better** at once? |
+| **The idea** | Run most blocks at **lower frame rates** (a U-Net in time); compute attention weights **once per block** and reuse them; replace the pieces that were seen to fail. |
+| **What it added** | BiasNorm, SwooshR / SwooshL, the ScaledAdam optimizer — and an ablation table for each. |
+| **What it leaves open** | What each piece is really worth (p41) · what the code does that the paper omits (p47) · what its own author later removed (p56). |
+:::
+
+::: {.footer}
+arXiv:2310.11230 · code: `egs/librispeech/ASR/zipformer/` · "Zip" is not an acronym
+:::
+
+# How coarse can the middle layers look? {.section-title}
+
+## Six stacks, six frame rates
+
+{{< include assets/s01/unet.inline.qmd >}}
+
+::: {.small}
+Each box: frame rate, then **blocks × width** for Zipformer-M. Sixteen blocks in all.
+:::
+
+::: {.footer}
+paper Fig. 1 and Table 1 · code: `--downsampling-factor 1,2,4,8,4,2` (relative to 50 Hz)
+:::
+
+## How long is one frame at 6.25 Hz?
+
+::: {.ask}
+Guess first: at 6.25 Hz, roughly **how many frames does one syllable get**?
+:::
+
+::: {.fragment}
+| Frame rate | One frame lasts | Frames in 30 s | $T^2$, relative to 25 Hz |
+|:--------|:--------|:--------|:--------|
+| 100 Hz (input) | 10 ms | 3,000 | 16 |
+| 50 Hz | 20 ms | 1,500 | 4 |
+| 25 Hz | 40 ms | 750 | 1 |
+| 12.5 Hz | 80 ms | 375 | 1/4 |
+| **6.25 Hz** | **160 ms** | **187.5** | **1/16** |
+:::
+
+::: {.claim .fragment}
+At 6.25 Hz a frame is about **as long as a syllable**. No single frame there can say where a phone begins.
+:::
+
+::: {.footer}
+arithmetic · "a syllable ≈ 200 ms" is an assumed order of magnitude, not a measurement
+:::
+
+## Downsample and Upsample: almost the simplest methods
+
+{{< include assets/s01/down-up.inline.qmd >}}
+
+::: {.footer}
+paper Sec. 3.1 ("almost the simplest methods") · code: `SimpleDownsample`, `SimpleUpsample`
+:::
+
+## One stack: the 50 Hz copy never goes away
+
+{{< include assets/s01/stack-flow.inline.qmd >}}
+
+::: {.small}
+$\mathbf{c}$: one learned number per channel. Limited to $[0.9, 1]$ early in training; after 20,000 steps the floor drops to $0.2$.
+:::
+
+::: {.footer}
+paper Sec. 3.2, "Bypass" · code: `DownsampledZipformer2Encoder`, `BypassModule`
+:::
+
+## MC 1 — "the U-Net squeezes speech down to 6.25 Hz, then restores it"
+
+::: {.claim .warn}
+**No.** At no moment does the information exist only at 6.25 Hz. Every stack's output is its 50 Hz input **plus a correction**.
+:::
+
+- A compress-then-restore network has a **bottleneck**: what does not fit through it is gone.
+- Here the widest, coarsest stack is a **side branch**. Set its $\mathbf{c}$ to zero and the 50 Hz signal passes untouched.
+- The picture to keep: **one 50 Hz line from left to right**, with six branches hanging below it.
+
+::: {.footer}
+skim-then-read fails as an analogy here: those are two passes; this is one
+:::
+
+## Six widths: truncate, pad, and what comes out
+
+::: {.prose}
+| Where | What happens |
+|:---|:-----------------|
+| **Into a wider stack** (256 → 384) | Pad the extra channels with **zeros** |
+| **Into a narrower stack** (512 → 384) | **Truncate**: the stack sees only the first 384 channels |
+| **The encoder output** | As wide as the widest stack (512). Each channel is taken from **the most recent stack that has it** |
+| **Then** | One last Downsample: 50 Hz → **25 Hz** |
+:::
+
+::: {.claim}
+Narrow stacks edit the first channels; only the middle stack can write to all 512.
+:::
+
+::: {.footer}
+paper Sec. 3.1 · widths for Zipformer-M: 192, 256, 384, 512, 384, 256
+:::
+
+## The bill again: where the wide blocks sit
+
+{{< include assets/s01/bill.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=3}
+The saving is **not** in the count of blocks × frames. It is in **which** blocks sit where: the widest ones run where frames are few.
+:::
+
+::: {.footer}
+the course's arithmetic, not the paper's · the paper's own measure is GFLOPs (p45)
+:::
+
+## MC 2 — "Zipformer is faster because its attention is cheaper"
+
+::: {.claim .warn}
+**Mostly no.** It is faster because **most blocks run at low frame rates**. Reusing attention weights is the second saving, not the first.
+:::
+
+- Ten of sixteen blocks run at 12.5 Hz or below — and they are the wide ones.
+- Remove the downsampling — 12 blocks, all 512 wide, all at 25 Hz: **94.2 M** parameters instead of 65.6 M, and test-other WER goes **up** from 4.79 to 5.09.
+- Weight sharing saves one of the two $T^2$ steps inside a block. That is stop 3.
+
+::: {.footer}
+Table 5, row "No temporal downsampling": 12 blocks, width 512, 25 Hz throughout
+:::
+
+## Build it yourself, step 2: Downsample, Upsample, Bypass
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Build** | `Downsample`, `Upsample`, `Bypass`, and the wrapper that makes one stack. No training. |
+| **Accept when** | Shapes are right **for lengths that are not a multiple of the factor**. With $\mathbf{c} = 0$ the stack returns its input; with $\mathbf{c} = 1$, the blocks' output. |
+| **Expect an agent to** | Truncate the odd frame (the reference **repeats the last frame**). Interpolate on the way up (the reference **repeats**). |
+:::
+
+::: {.claim}
+No prompts on these pages. A **specification**, an **acceptance test**, and **the mistakes to expect**.
+:::
+
+::: {.footer}
+the ladder has six steps; they appear out of order, where the lecture reaches them · all six: p65
+:::
+
+# One set of attention weights. How many times can it be used? {.section-title}
+
+## Self-attention is two steps
+
+::: {.prose}
+| Step | What it computes | Cost in $T$ |
+|:---|:-----------------|:--------|
+| **1 · weights** | For every pair of frames: how much should frame $i$ listen to frame $j$? A $T \times T$ table per head | $T^2$ |
+| **2 · mixing** | Use the table to take weighted sums of the frames' vectors | $T^2$ |
+:::
+
+::: {.ask}
+A Conformer block does step 1, uses the table **once** in step 2, and throws it away. What else could the table be used for?
+:::
+
+::: {.footer}
+paper Sec. 3.2: MHSA split into **MHAW** (multi-head attention weight) and **SA** (self-attention)
+:::
+
+## One Zipformer block
+
+{{< include assets/s01/block.inline.qmd >}}
+
+::: {.small}
+About twice the depth of a Conformer block (FF → attention → Conv → FF). FF: feed-forward module. One $T^2$ table, three users.
+:::
+
+::: {.footer}
+paper Fig. 2 (left) · box order = code order: `Zipformer2EncoderLayer.forward`
+:::
+
+## Non-linear attention: not a fourth self-attention
+
+{{< include assets/s01/nla.inline.qmd >}}
+
+$$
+\mathrm{NLA}(\mathbf{x}) = \mathrm{linear}\big(\mathbf{A} \odot \mathrm{attention}(\tanh(\mathbf{B}) \odot \mathbf{C})\big)
+$$
+
+::: {.footer}
+paper Sec. 3.2, Fig. 2 (right) · $\odot$: element-wise product · code: `attn_weights[0:1]`
+:::
+
+## What sharing saves — and what it assumes
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Saves** | Step 1 — queries, keys, positions, the $T \times T$ table — is done **once** for two self-attentions and the NLA |
+| **Still paid** | Step 2, the mixing, three times — each user has **its own values** |
+| **Assumes** | That one answer to "who should listen to whom" is good enough for all three |
+:::
+
+::: {.claim}
+The paper's test: stop sharing (after removing NLA) and the model is slightly larger, slower — and **no better**: 5.10 against 4.97 on test-other.
+:::
+
+::: {.footer}
+Table 5: "No NLA" 58.7 M, 2.16 / 4.97 · "No NLA, no attention weights sharing" 60.9 M, 2.20 / 5.10
+:::
+
+## Build it yourself, step 3: one block
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Build** | One complete block: MHAW once; NLA, SA 1 and SA 2 reuse its output. |
+| **Accept when** | You load the reference layer's `state_dict` into yours and, in `eval()` mode, the outputs agree. **And** the weights are computed exactly once per forward pass. |
+| **Expect an agent to** | Give each SA its own weight computation. The output still matches — the reuse was never built. |
+:::
+
+::: {.claim}
+A test of outputs cannot see **how** the output was computed. Count the calls.
+:::
+
+::: {.footer}
+reference side: icefall `zipformer/` needs **k2** to import (Linux + CUDA) · yours should not
+:::
+
+# It is twice as deep. Does it train? {.section-title}
+
+## Observation 1: one channel sits at 50
+
+$$
+\mathrm{LayerNorm}(\mathbf{x}) = \frac{\mathbf{x} - \mathrm{E}[\mathbf{x}]}{\sqrt{\mathrm{Var}[\mathbf{x}] + \epsilon}} \odot \boldsymbol{\gamma} + \boldsymbol{\beta}
+$$
+
+::: {.ask}
+Why would a model **choose** to waste a channel on a constant?
+:::
+
+{{< include assets/s01/ln-toy.inline.qmd >}}
+
+::: {.footer}
+paper Eq. 1 and Sec. 3.3 · the bars: a toy vector, $\boldsymbol{\gamma} = \mathbf{1}$, $\boldsymbol{\beta} = \mathbf{0}$
+:::
+
+## Observation 2: modules that died
+
+::: {.prose}
+| Step | What happens |
+|:---|:-----------------|
+| **1** | Early in training a module is not yet useful. The cheapest way to silence it: push its LayerNorm scale $\boldsymbol{\gamma}$ **towards zero** |
+| **2** | Near zero, $\boldsymbol{\gamma}$ wobbles: a little positive, a little negative |
+| **3** | Every sign flip **reverses the gradient** that flows back into the module |
+| **4** | The module is told "more" and "less" in turn. It learns nothing. Output: about $10^{-6}$ |
+:::
+
+::: {.claim}
+A switch that can pass through zero can get stuck there.
+:::
+
+::: {.footer}
+paper Sec. 3.3 — the authors' explanation ("we argue"), not a measured mechanism
+:::
+
+## BiasNorm: write the bias down
+
+$$
+\mathrm{BiasNorm}(\mathbf{x}) = \frac{\mathbf{x}}{\mathrm{RMS}[\mathbf{x} - \mathbf{b}]} \cdot \exp(\gamma)
+$$
+
+::: {.prose}
+| Observed failure | What BiasNorm changes |
+|:---|:-----------------|
+| A channel hijacked to hold a constant | $\mathbf{b}$: a learned **bias per channel**, used only inside the RMS (root mean square) — the "large constant", made explicit |
+| A scale that flips sign | $\exp(\gamma)$: one scalar, **always positive** |
+| (and) mean subtraction | removed — "a waste of time unless it follows a non-linearity" |
+:::
+
+::: {.footer}
+paper Eq. 2 · RMS over channels · Table 5, LayerNorm instead: 2.29 / 4.97 (base 2.21 / 4.79)
+:::
+
+## Swish, SwooshR, SwooshL
+
+{{< include assets/s01/swoosh.inline.qmd >}}
+
+::: {.small}
+$\mathrm{SwooshR}(x) = \log(1 + e^{x - 1}) - 0.08x - 0.313261687 \qquad \mathrm{SwooshL}(x) = \log(1 + e^{x - 4}) - 0.08x - 0.035$
+:::
+
+::: {.footer}
+paper Eq. 3, 4 · Table 5: Swish everywhere 2.27 / 5.37 · only SwooshR 2.32 / 5.21
+:::
+
+## Balancer and Whitener: nothing forward, a nudge backward
+
+::: {.prose}
+| | Watches for | When it trips |
+|:---|:-----------------|:-----------------|
+| **Balancer** | A channel whose values are too large or too small; a channel that is almost always negative | Adds a gradient that pushes the channel back into range |
+| **Whitener** | Activations collapsing onto **a few directions** | Adds a gradient that spreads them out |
+:::
+
+$$
+\mathcal{L}_{\text{whitener}} = \frac{\sum_i \lambda_i^2 / D}{\big(\sum_i \lambda_i / D\big)^2} \qquad \text{all } \lambda_i \text{ equal} \Rightarrow 1
+$$
+
+::: {.claim}
+In the forward pass both are **the identity**. They exist only as an extra term in the gradient.
+:::
+
+::: {.footer}
+paper App. A.3 · $\lambda_i$: eigenvalues of the feature covariance · threshold: usually 10
+:::
+
+## Training and use are two different pictures
+
+{{< include assets/s01/train-use.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+The architecture figure in the paper is the **right-hand** picture. Most of what makes it train is on the left — and only in the code.
+:::
+
+::: {.footer}
+code: `zipformer/zipformer.py`, `scaling.py` · every item on the left is gated by `self.training`
+:::
+
+## Adam does not see the size of a tensor
+
+{{< include assets/s01/scaled-adam.inline.qmd >}}
+
+$$
+\Delta'_t = -\alpha_t \cdot r_{t-1} \cdot \frac{\sqrt{1 - \beta_2^t}}{1 - \beta_1^t} \cdot \frac{\mathbf{m}_t}{\sqrt{\mathbf{v}_t} + \epsilon}, \qquad r_{t-1} = \mathrm{RMS}[\boldsymbol{\theta}_{t-1}]
+$$
+
+::: {.footer}
+paper Eq. 5, 6 · remove $r_{t-1}$ and this is Adam · the bars: arithmetic for one learning rate $\alpha$
+:::
+
+## ScaledAdam, second half: learn the scale itself
+
+Write the tensor as **a size times a shape**: $\boldsymbol{\theta} = r \cdot \boldsymbol{\theta}'$.
+
+$$
+h_t = \mathbf{g}_t \cdot \boldsymbol{\theta}_{t-1} \qquad \Delta'_{t,r} = -\eta \cdot \alpha_t \cdot \frac{\sqrt{1 - \beta_2^t}}{1 - \beta_1^t} \cdot \frac{n_t}{\sqrt{w_t} + \epsilon} \odot \boldsymbol{\theta}_{t-1}
+$$
+
+- $h_t$: one number per tensor — the gradient with respect to its **size**. Chain rule: $\partial \mathcal{L} / \partial r = \mathbf{g} \cdot \boldsymbol{\theta}'$; the paper puts $\boldsymbol{\theta}$ for $\boldsymbol{\theta}'$, as Adam ignores a gradient's scale.
+- $n_t$, $w_t$: Adam's two moments, kept for $h_t$.
+- The update moves the whole tensor **along itself**: grow, or shrink. $\eta = 0.1$.
+- Final step: $\Delta'_t + \Delta'_{t,r}$.
+
+::: {.claim}
+Each tensor can now change its own scale directly — so the block needs **one** normalization, not one per module.
+:::
+
+::: {.footer}
+paper Eq. 7 · Table 5, Adam instead: 2.38 / 5.51 — and BiasNorm in every module, or it diverges
+:::
+
+## Eden: a schedule without the long warm-up
+
+$$
+\alpha_t = \alpha_{\text{base}} \cdot \left(\frac{t^2 + \alpha_{\text{step}}^2}{\alpha_{\text{step}}^2}\right)^{-0.25} \cdot \left(\frac{e^2 + \alpha_{\text{epoch}}^2}{\alpha_{\text{epoch}}^2}\right)^{-0.25} \cdot \mathrm{linear}(\alpha_{\text{start}}, t_{\text{warmup}}, t)
+$$
+
+| | Value | Where it is stated |
+|:--------|:--------|:------------------|
+| $\alpha_{\text{base}}$, $\alpha_{\text{start}}$, $t_{\text{warmup}}$ | 0.045, 0.5, 500 steps | the paper |
+| $\alpha_{\text{step}}$, $\alpha_{\text{epoch}}$ | 7,500 steps, 3.5 epochs | **only the code**: defaults of `zipformer/train.py` |
+
+::: {.claim}
+Two of the five numbers that define the schedule are **not in the paper**.
+:::
+
+::: {.footer}
+paper Eq. 8 · $t$: step, $e$: epoch · a Conformer-style schedule warms up for 10,000 steps
+:::
+
+## Build it yourself, steps 1 and 5
+
+::: {.prose}
+| | **Step 1** · BiasNorm, SwooshR, SwooshL | **Step 5** (optional) · ScaledAdam's two moves |
+|:---|:-----------------|:-----------------|
+| **Build** | About twenty lines each | Scale the step by the tensor's RMS; learn the scale |
+| **Accept when** | Outputs match the reference element by element (**write your tolerance down**); $\mathrm{SwooshR}(0) = 0$ | On a toy regression, with one layer's initial weights multiplied by 100: one convergence curve for Adam, one for yours |
+| **Expect an agent to** | Subtract $\mathbf{b}$ from the output too; make $\gamma$ per-channel | Compute $r$ once and freeze it; forget the bias correction |
+:::
+
+::: {.footer}
+reference: `zipformer/scaling.py` and `zipformer/optim.py`
+:::
+
+## Half-time: what it looks like, and why. Next — why believe it
+
+{{< include assets/s01/half-time.inline.qmd >}}
+
+::: {.claim}
+**So far:** every piece came with a reason. **From here:** a reason is not yet evidence.
+:::
+
+::: {.footer}
+the route: p5 · first half p9–p38 · second half p41–p61
+:::
+
+# Every piece claims to help. Where is the evidence? {.section-title}
+
+## Table 5: guess the largest row first
+
+::: {.ask}
+Nine changes to Zipformer-M, one at a time. **Which one costs the most?** Write it down before the bars appear.
+:::
+
+{{< include assets/s01/ablation.inline.qmd >}}
+
+::: {.footer}
+LibriSpeech, WER % · bars: test-other minus base · right: test-clean (green = better than base)
+:::
+
+## Reading the table: which differences can carry weight?
+
+::: {.columns}
+::: {.column width="46%"}
+**Table 6** — 40 epochs
+
+| | test-clean | test-other |
+|:--------|:----|:----|
+| Zipformer-M | 2.21 | 4.91 |
+| No Balancer | 2.23 | 4.97 |
+| No Whitener | 2.25 | **5.15** |
+| No Balancer, no Whitener | 2.25 | **5.07** |
+:::
+::: {.column width="54%"}
+- Remove **both**, and the result is *better* than removing one: 5.07 against 5.15.
+- Table 5: "No NLA" and "Double Conformer-style blocks" beat the base on test-clean.
+- The paper reports **no repeated runs** — no seeds, no spread.
+:::
+:::
+
+::: {.claim}
+A reading, not a result: on these tables, gaps of **0.05–0.1 are not stable**. Bypass (+0.07) and Balancer (+0.06) live inside that band.
+:::
+
+::: {.footer}
+paper Table 6 · its base is 4.91, not 4.79: forty epochs, not fifty — do not mix the tables
+:::
+
+## MC 3 — "every row of an ablation table proves its piece"
+
+::: {.claim .warn}
+**No.** A row shows what one run did when one thing was changed. Whether that is the piece or the dice depends on the size of the gap.
+:::
+
+::: {.prose}
+| Gap on test-other | Rows | What can be said |
+|:---|:-----------------|:-----------------|
+| **≥ 0.4** | Adam, Swish, only SwooshR | The change matters |
+| **0.15–0.3** | No downsampling, no sharing, LayerNorm, no NLA, double blocks | Probably matters; one more run would settle it |
+| **< 0.1** | No Bypass (Table 6: no Balancer) | Not distinguishable from a rerun |
+:::
+
+::: {.footer}
+the three bands are the course's reading of Tables 5 and 6, not the paper's
+:::
+
+## What the table does not answer
+
+::: {.prose}
+| Not asked | Why it matters |
+|:---|:-----------------|
+| **Run-to-run spread** | One run per row; small gaps cannot be read |
+| **Other data** | Every ablation is on LibriSpeech — read English audiobooks |
+| **Interactions** | Each row removes one piece from the full model. What is NLA worth *without* weight sharing? BiasNorm *with* Adam? |
+| **The unlisted** | Nothing in the table covers what is only in the code (stop 6) |
+:::
+
+::: {.claim}
+The pieces are coupled: with Adam, the model needed BiasNorm **in every module** or it diverged. An optimizer is not a drop-in part.
+:::
+
+::: {.footer}
+paper Sec. 4.0.3 · main results also cover Aishell-1 and WenetSpeech; the ablations do not
+:::
+
+## Faster and better — against which Conformer?
+
+{{< include assets/s01/flops.inline.qmd >}}
+
+::: {.small}
+GFLOPs: $10^9$ floating-point operations. The original Conformer-L reported **2.1 / 4.3** with 118.8 M parameters. The reproduction here: **2.46 / 5.55**. The paper says so itself: "a performance gap".
+:::
+
+::: {.footer}
+paper Table 2 · pruned transducer, beam 4, no LM · Zipformer-L, 8 A100s, 170 epochs: 2.00 / 4.38
+:::
+
+# What is in the code and not in the paper? {.section-title}
+
+## In the code, not in the figure
+
+::: {.prose}
+| In `zipformer/zipformer.py` | What it does, in training only |
+|:--------|:-----------------|
+| **`ScheduledFloat`** — 21 uses | A setting that is a **curve over the batch count**, not a number |
+| **Layer skip** via Bypass | Per utterance, a whole block is dropped: probability 0.5 early on; **0.035–0.10** once the 4,000-batch warm-up is over — more in the coarser stacks |
+| **Attention / conv skip** | 0.2 → 0.05 → 0 over the first 16,000 batches |
+| **Feature mask** | Per utterance, the channels above a cut-off are zeroed with probability **0.125** — the upper half of them, about 0.23 |
+| **`Balancer`** × 10, **`Whiten`** × 7 | Constructed in this one file |
+:::
+
+::: {.claim}
+None of it appears in Fig. 1 or Fig. 2. Only the last row has an ablation — Table 6, in the appendix.
+:::
+
+::: {.footer}
+icefall master `3808508` · counts by `grep` on this one file · none of these is peer-reviewed text
+:::
+
+## 2022 → the paper: module by module
+
+| Where | 2022 (`Zipformer`) | The paper version (`Zipformer2`) |
+|:--------|:------------------|:------------------|
+| Stacks | 5, all 384 wide | 6, widths 192–512 |
+| Downsample | weights from a learned **query** — looks at the content | learned **scalars** — does not |
+| Attention weights | computed once, **used twice** | computed once, used three times |
+| Global information | **pooling**: mean over time, then a linear layer | NLA |
+| Bypass in a block | one **scalar** | two, each per channel |
+| Normalization | `BasicNorm` (no bias) | BiasNorm |
+| Activation | `DoubleSwish` | SwooshR / SwooshL |
+| Optimizer | **ScaledAdam, Eden** — already there | the same names |
+
+::: {.claim}
+The U-Net, weight reuse and ScaledAdam **predate the paper**. New in the paper: NLA, BiasNorm, Swoosh, per-channel Bypass.
+:::
+
+::: {.footer}
+read from `pruned_transducer_stateless7/`, master `3808508` · the paper does not mention 2022
+:::
+
+## Build it yourself, step 4: someone else's weights
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Build** | The whole encoder — your own class. |
+| **Accept when** | It loads the **official checkpoint's** encoder weights (key names match, or you write the mapping), and for the same audio your output agrees with the reference. |
+| **Weights** | Hugging Face `Zengwei/icefall-asr-librispeech-zipformer-2023-05-15` · Zipformer-M, 65.5 M parameters (65,549,011) · `exp/pretrained.pt` |
+| **Expect an agent to** | Pass — while missing everything that exists only in training. **List what this test cannot see.** |
+:::
+
+::: {.claim}
+Loading someone else's weights and matching their output is the one acceptance test that cannot be gamed. It still has a blind side.
+:::
+
+::: {.footer}
+repo named in icefall `RESULTS.md` · file list checked 29 Nov 2026 · settings = `train.py` defaults
+:::
+
+## MC 4 — "the forward pass matches, so the implementation is right"
+
+::: {.claim .warn}
+**Right for use. Unknown for training.** A matching forward pass checks the right-hand picture only.
+:::
+
+- Invisible to a forward test in `eval()` mode: every schedule, every random skip, the feature mask, Balancer, Whitener.
+- Also invisible: the optimizer, the learning-rate schedule, the loss — none of them is in the encoder.
+- Leave one out and inference still matches; **train from scratch and the result may not** — with no error message to tell you why.
+
+::: {.footer}
+this is why the ladder stops at "forward agrees" — and why that is its limit
+:::
+
+# Three years on: what was removed, and on what evidence? {.section-title}
+
+## At a glance: Zapformer
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Name** | *Zapformer* — a name for a code release, not for a paper. Daniel Povey; merged into icefall as "Zapformer preview" on 25 Nov 2026. |
+| **The question** | Which of Zipformer's pieces were **needed**? |
+| **The idea** | Fewer kinds of parts: plain stacking instead of learned downsampling, one attention per layer, constraints moved into the loss, a new optimizer. |
+| **What it added** | An orthogonal projection in and out of each stack; `ScaledMuon`. |
+| **What it leaves open** | Everything a paper would settle: which change does what (p56), on what evidence (p57), measured how (p59). |
+:::
+
+::: {.footer}
+no paper as of 29 Nov 2026 · this section describes **one commit**: icefall master `3808508`
+:::
+
+## Four stacks, and a centre with no convolution
+
+{{< include assets/s01/zap-stacks.inline.qmd >}}
+
+::: {.small}
+Defaults of `zapformer/train.py`: 6, 8, 20, 8 layers — **42 layers**, where Zipformer-M has 16 blocks. The deepest rate is 12.5 Hz, not 6.25.
+:::
+
+::: {.footer}
+`zapformer/train.py` defaults: layers `6,8,20,8` · downsampling `1,2,4,2` · conv `31,31,0,31`
+:::
+
+## Downsampling by stacking frames; one matrix in and out
+
+{{< include assets/s01/zap-down.inline.qmd >}}
+
+$$
+\mathbf{X}_{\text{out}} = \mathrm{unstack}\big(\tilde{\mathbf{X}} + \boldsymbol{\Delta}\, \mathbf{P}\big), \qquad \boldsymbol{\Delta} \text{ computed from } \tilde{\mathbf{X}} \mathbf{P}^{\top}
+$$
+
+::: {.claim .fragment fragment-index=3}
+The stack can only change what lies in the subspace of $\mathbf{P}$. Everything else passes through. **Bypass is no longer a module — it is a property of the formula.**
+:::
+
+::: {.footer}
+code: `downsample_by`, `upsample_by`, `OrthogonalLinear`, `ZapformerEncoder.forward` · not a paper
+:::
+
+## One layer: one attention, used once
+
+{{< include assets/s01/zap-layer.inline.qmd >}}
+
+::: {.small}
+Compare stop 3: no MHAW shared by three users, no NLA, no second attention, no Bypass module, no BiasNorm.
+:::
+
+::: {.footer}
+code: `ZapformerEncoderLayer.forward` · master `3808508` · not from a paper
+:::
+
+## What is gone, and what stands in its place
+
+| In Zipformer2 | In Zapformer (`3808508`) |
+|:--------|:------------------|
+| Six stacks, down to 6.25 Hz | Four stacks, down to 12.5 Hz |
+| Downsample, Upsample, Bypass modules | Stack frames; one orthogonal projection, in and out |
+| MHAW shared by NLA, SA 1, SA 2 | One attention per layer, used once |
+| BiasNorm | SequenceNorm / RmsNorm: one RMS per utterance |
+| SwooshR, SwooshL | SiLU (the same function as Swish) |
+| Balancer, Whitener — gradient only | Limits added **to the loss**, weighted by `aux_loss_scale` |
+| Dropout, random skips | No dropout in the model files |
+| ScaledAdam | `ScaledMuon` |
+
+::: {.claim}
+Not "Zipformer with more". Of the paper's four new pieces — NLA, BiasNorm, Swoosh, per-channel Bypass — **none is still there**.
+:::
+
+::: {.footer}
+SiLU: sigmoid linear unit · `Swash` is still defined; its two uses became SiLU in July 2026 · not a paper
+:::
+
+## Three layers of evidence
+
+::: {.prose}
+| Layer | Source | What it can tell you | Its limit |
+|:---|:--------|:-----------------|:-----------------|
+| **The author's claims** | A talk (Dec 2025), as reported in the press | The intent: a general audio backbone; designed around gradient flow; no dropout | Second-hand. No dataset, no metric |
+| **The code** | icefall master `3808508` | Exactly what one version does | It is a preview, and it moves: two fixes in the three days after the merge |
+| **Third-party use** | Sber's GigaAM-v4 model card and article | It works for someone else, at very large scale | A vendor's own account; data, recipe and settings all changed too |
+:::
+
+::: {.claim}
+None of the three is a paper. Each is good for a **different kind** of statement.
+:::
+
+::: {.footer}
+none of these is peer-reviewed · GigaAM-v4: Hugging Face `ai-sage/GigaAM-v4`, 27 Nov 2026
+:::
+
+## Where the layers disagree
+
+::: {.prose}
+| | One layer says | Another says | Who is wrong? |
+|:---|:-----------------|:-----------------|:-----------------|
+| **The optimizer's name** | The talk: *TransformAdam* | The code: `ScaledMuon` — renamed from `BatchedRubik` on 10 Nov 2026; a comment still says `TransformedAdam` | Maybe no one: three names in a year, and no document that says how they relate |
+| **Frame rates** | Sber's article: 40 ms at the ends, 80 ms in the middle | icefall's defaults: 20 / 40 / 80 / 40 ms, output 40 ms | No one: two configurations of one design |
+| **"25 layers"** | Circulates online about a GigaAM model | Its model card names no encoder and no layer count | No source found — **not on these slides** |
+:::
+
+::: {.ask}
+Three sources, three answers. **Which do you believe, and why?**
+:::
+
+::: {.footer}
+a mismatch is often one thing at two dates, or under two settings — check that first
+:::
+
+## The numbers that exist — in a table of their own
+
+| Zapformer, from the repository's `RESULTS.md` | test-clean | test-other |
+|:------------------|:----|:----|
+| LibriSpeech 960 h · RNN-T, **greedy** | 1.85 | 3.64 |
+| the same model · CTC, greedy | 2.03 | 4.07 |
+| + GigaSpeech in training · RNN-T, greedy | 1.73 | 3.21 |
+
+::: {.claim .warn}
+Do **not** put these beside Table 2. Different decoding, model size not stated, a different recipe, a different optimizer — and the author's own local runs.
+:::
+
+::: {.small}
+The file's own note: this model has **more** FLOPs than the Zipformer recipe — its centre runs at a higher frame rate.
+:::
+
+::: {.footer}
+icefall master `3808508`, `RESULTS.md` · "my local experiment 3732 / 3736" · not peer-reviewed
+:::
+
+## MC 5 — "10–15% better" is a benchmark number
+
+::: {.claim .warn}
+**It is one sentence in a news report of a talk.** No dataset. No metric. Not even whether it is relative or absolute.
+:::
+
+- What it can support: *the author believes the new design is clearly better.*
+- What it cannot support: any table, any ranking, any comparison with a number from a paper.
+- The repository does have numbers (previous slide) — under conditions that match neither the talk nor the paper.
+
+::: {.footer}
+an unconditioned number: the last of a family met since Week 7 — WER, MOS, latency, EER
+:::
+
+## Build it yourself, step 6: make the agent cite line numbers
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Do** | Ask a coding agent to list the differences between Zapformer (master `3808508`) and Zipformer2. |
+| **Accept when** | **Every item points to a file and a line.** You mark each item the agent got wrong, or could not ground. |
+| **Expect an agent to** | State a press report's claim as a fact about the code. Say something is "used" because it is still *defined*. |
+:::
+
+::: {.claim}
+A summary is a claim about a source. **Every sentence must be able to point back.**
+:::
+
+::: {.footer}
+the acceptance test is the citation, not the fluency — for any summary, including your own
+:::
+
+# What survived? {.section-title}
+
+## Three generations, one table
+
+| | 2022 | The paper (2024) | Zapformer (Nov 2026) |
+|:--------|:-----------|:-----------|:-----------|
+| Several time resolutions | ✓ 5 stacks | ✓ 6 stacks | ✓ 4 stacks |
+| A fine-rate path that is never dropped | ✓ combiner | ✓ Bypass | ✓ by construction |
+| An optimizer that knows each tensor's scale | ✓ ScaledAdam | ✓ ScaledAdam | ✓ `ScaledMuon` |
+| Something that polices activation statistics | ✓ balancer, whiten | ✓ Balancer, Whitener | ✓ loss terms |
+| Attention weights reused in a block | ✓ twice | ✓ three times | — |
+| Convolution in every layer | ✓ | ✓ | — not in the centre |
+| The norm, the activation | BasicNorm, DoubleSwish | BiasNorm, Swoosh | SequenceNorm, SiLU |
+
+::: {.claim}
+Four **ideas** are in all three. No **component** is.
+:::
+
+::: {.footer}
+rows 1–4 survived, rows 5–7 did not · read from code at `3808508` · only the middle has a paper
+:::
+
+## The opening question, answered
+
+| Stop | The question | The answer |
+|:--|:---------------|:--------------------|
+| **1** | Where is a Conformer costly, or fragile? | Every block at 25 Hz; a LayerNorm the model learns to defeat |
+| **2** | How coarse can the middle look? | Very — as long as the fine copy is never dropped |
+| **3** | One table of weights: how many uses? | Three in 2024. One in 2026 |
+| **4** | What breaks, what fixes it? | Each fix answered an observation; the optimizer mattered most |
+| **5** | What is each piece worth? | Three rows are clear; small gaps cannot be read from one run |
+| **6** | What is only in the code? | Most of what makes it train — and two numbers of the schedule |
+| **7** | What was removed, on what evidence? | Every named piece; on evidence that is not yet a paper |
+
+::: {.claim}
+A good encoder can still be changed — and **what earns a piece its place is evidence that outlives the next redesign**.
+:::
+
+::: {.footer}
+the route: p5 · half-time: p39 · the driving question: this deck's first section page
+:::
+
+## The ladder: six steps, six acceptance tests
+
+| Step | Build | Accept when | Shown at |
+|:--|:-----------|:------------------|:--|
+| 1 | BiasNorm, SwooshR, SwooshL | Element-wise match with the reference; $\mathrm{SwooshR}(0) = 0$ | p38 |
+| 2 | Downsample, Upsample, Bypass | Shapes for awkward lengths; $\mathbf{c} = 0$ and $\mathbf{c} = 1$ | p21 |
+| 3 | One block | Reference `state_dict` loads; outputs agree; weights computed once | p27 |
+| 4 | The whole encoder | **Official checkpoint loads; outputs agree** — and a list of what the test cannot see | p49 |
+| 5 | ScaledAdam's two moves (optional) | Two convergence curves on a badly-scaled toy problem | p38 |
+| 6 | A grounded list of differences | Every item cites a file and a line | p61 |
+
+::: {.claim}
+Step 0: the reference side needs **k2**. Your own code should not.
+:::
+
+::: {.footer}
+none of the steps trains a speech recogniser · step numbers follow difficulty, not today's order
+:::
+
+## Open questions
+
+- **Which of the removals matters?** Zapformer changed the stacks, the layer, the norm, the activation, the optimizer and the recipe together. No ablation separates them yet.
+- **Is weight sharing wrong, or just unnecessary now?** The 2024 table said sharing costs nothing. The 2026 code does not share.
+- **Does any of this transfer?** Every ablation in this lecture is on read English. Tonal languages, code-switching, far-field speech: not measured.
+- **What is the unit of an architecture claim?** A component? A component plus its optimizer? A commit?
+
+::: {.claim}
+When the Zapformer paper appears, the first thing to read is **its ablation table — with today's questions in hand**.
+:::
+
+::: {.footer}
+stop 7 will be revised when a paper exists · pinned today: master `3808508`, 28 Nov 2026
+:::
+
+## Reading
+
+- **Yao, Guo, Yang, Kang, Kuang, Yang, Jin, Lin & Povey**, *Zipformer: A Faster and Better Encoder for Automatic Speech Recognition*, ICLR 2024 (arXiv:2310.11230) — the paper. Read Sec. 3, then Table 5 and Appendix A.3.
+- **Gulati et al.**, *Conformer: Convolution-augmented Transformer for Speech Recognition*, Interspeech 2020 (arXiv:2005.08100) — the starting point.
+- **Kuang et al.**, *Pruned RNN-T for fast, memory-efficient ASR training*, Interspeech 2022 (arXiv:2206.13236) — the loss (Week 4).
+- **Source code, not papers** — `k2-fsa/icefall`, `egs/librispeech/ASR/`: `zipformer/` (the paper version), `pruned_transducer_stateless7/` (2022), `zapformer/` (the preview; Pull Request #2082, merged 25 Nov 2026).
+- **A vendor's own description, not peer-reviewed** — Sber, the GigaAM-v4 model card (Hugging Face `ai-sage/GigaAM-v4`) and its article of 27 Nov 2026.
+
+::: {.footer}
+code and model cards change: this lecture is pinned to icefall master `3808508` (28 Nov 2026)
+:::
+
+## Acronyms in this deck, A–W
+
+| | |
+|:----|:----------------|
+| AED | attention-based encoder–decoder (Week 4) |
+| CTC | connectionist temporal classification (Week 3) |
+| FF | feed-forward module (p24) |
+| GFLOPs | $10^9$ floating-point operations (p45) |
+| LM | language model (Week 7) |
+| MHAW | multi-head attention weight — the module that computes the weights (p23) |
+| MHSA | multi-head self-attention (Week 4) |
+| NLA | non-linear attention (p25) |
+| RMS | root mean square (p31) |
+| RNN-T | recurrent neural network transducer (Week 4) |
+| SA | self-attention — here, the module that *uses* the weights (p23) |
+| SiLU | sigmoid linear unit — the same function as Swish (p56) |
+| WER | word error rate (Week 1) |
+
+::: {.footer}
+Zipformer, BiasNorm, Swoosh, ScaledAdam, `ScaledMuon`, Eden, GigaAM are names, not acronyms
+:::

@@ -1,0 +1,372 @@
+<!-- 由 scripts/make_figs_s01.py 產生，勿手改；投影片用 {{< include assets/s01/ln-toy.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 330" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<rect x="20.0" y="10.0" width="470.0" height="310.0" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="34.0" y="38.0" font-size="22" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">LayerNorm, 6 channels</text>
+<text x="40.0" y="76.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">spread of the outputs in channels 1–6</text>
+<text x="40.0" y="140.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto" textLength="43.7" lengthAdjust="spacing">input</text>
+<svg x="88.7935" y="122.677" width="12.084" height="22.8" viewBox="0 0 12.084 22.8"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="s01t34-figure_1">
+  <g id="s01t34-patch_1">
+   <path d="M 0 22.8 
+L 12.084 22.8 
+L 12.084 0 
+L 0 0 
+L 0 22.8 
+z
+" style="fill: none"/>
+  </g>
+  <g id="s01t34-text_1">
+   <!-- $\mathbf{x}$ -->
+   <g style="fill: #1f2328" transform="translate(0 17.322656) scale(0.228 -0.228)">
+    <defs>
+     <path id="s01t34-Cmb10-2d" d="M 109 0 
+L 109 325 
+Q 628 325 678 384 
+L 1381 1350 
+L 588 2516 
+L 141 2516 
+L 141 2841 
+L 1606 2841 
+L 1606 2516 
+L 1331 2516 
+L 1766 1881 
+L 2181 2463 
+Q 2181 2491 2072 2503 
+Q 1963 2516 1888 2516 
+L 1888 2841 
+L 3156 2841 
+L 3156 2516 
+Q 2638 2516 2584 2456 
+L 1959 1594 
+L 2816 325 
+L 3272 325 
+L 3272 0 
+L 1797 0 
+L 1797 325 
+L 2075 325 
+L 1575 1063 
+L 1081 378 
+Q 1081 356 1193 340 
+Q 1306 325 1381 325 
+L 1381 0 
+L 109 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#s01t34-Cmb10-2d" transform="translate(0 0.609375)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<rect x="150.0" y="116.0" width="250.0" height="36.0" rx="3" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="410.0" y="141.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">1.00</text>
+<text x="40.0" y="206.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto" textLength="43.7" lengthAdjust="spacing">input</text>
+<svg x="88.7935" y="188.677" width="23.484" height="22.8" viewBox="0 0 23.484 22.8"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="s01t35-figure_1">
+  <g id="s01t35-patch_1">
+   <path d="M 0 22.8 
+L 23.484 22.8 
+L 23.484 0 
+L 0 0 
+L 0 22.8 
+z
+" style="fill: none"/>
+  </g>
+  <g id="s01t35-text_1">
+   <!-- $3\mathbf{x}$ -->
+   <g style="fill: #1f2328" transform="translate(0 17.322656) scale(0.228 -0.228)">
+    <defs>
+     <path id="s01t35-Cmr10-6e" d="M 609 494 
+Q 759 275 1012 169 
+Q 1266 63 1556 63 
+Q 1928 63 2084 380 
+Q 2241 697 2241 1100 
+Q 2241 1281 2208 1462 
+Q 2175 1644 2097 1800 
+Q 2019 1956 1883 2050 
+Q 1747 2144 1550 2144 
+L 1125 2144 
+Q 1069 2144 1069 2203 
+L 1069 2259 
+Q 1069 2309 1125 2309 
+L 1478 2338 
+Q 1703 2338 1851 2506 
+Q 2000 2675 2069 2917 
+Q 2138 3159 2138 3378 
+Q 2138 3684 1994 3881 
+Q 1850 4078 1556 4078 
+Q 1313 4078 1091 3986 
+Q 869 3894 738 3706 
+Q 750 3709 759 3711 
+Q 769 3713 781 3713 
+Q 925 3713 1022 3613 
+Q 1119 3513 1119 3372 
+Q 1119 3234 1022 3134 
+Q 925 3034 781 3034 
+Q 641 3034 541 3134 
+Q 441 3234 441 3372 
+Q 441 3647 606 3850 
+Q 772 4053 1033 4158 
+Q 1294 4263 1556 4263 
+Q 1750 4263 1965 4205 
+Q 2181 4147 2356 4039 
+Q 2531 3931 2642 3762 
+Q 2753 3594 2753 3378 
+Q 2753 3109 2633 2881 
+Q 2513 2653 2303 2487 
+Q 2094 2322 1844 2241 
+Q 2122 2188 2372 2031 
+Q 2622 1875 2773 1631 
+Q 2925 1388 2925 1106 
+Q 2925 753 2731 467 
+Q 2538 181 2222 20 
+Q 1906 -141 1556 -141 
+Q 1256 -141 954 -26 
+Q 653 88 461 316 
+Q 269 544 269 863 
+Q 269 1022 375 1128 
+Q 481 1234 641 1234 
+Q 744 1234 830 1186 
+Q 916 1138 964 1050 
+Q 1013 963 1013 863 
+Q 1013 706 903 600 
+Q 794 494 641 494 
+L 609 494 
+z
+" transform="scale(0.015625)"/>
+     <path id="s01t35-Cmb10-2d" d="M 109 0 
+L 109 325 
+Q 628 325 678 384 
+L 1381 1350 
+L 588 2516 
+L 141 2516 
+L 141 2841 
+L 1606 2841 
+L 1606 2516 
+L 1331 2516 
+L 1766 1881 
+L 2181 2463 
+Q 2181 2491 2072 2503 
+Q 1963 2516 1888 2516 
+L 1888 2841 
+L 3156 2841 
+L 3156 2516 
+Q 2638 2516 2584 2456 
+L 1959 1594 
+L 2816 325 
+L 3272 325 
+L 3272 0 
+L 1797 0 
+L 1797 325 
+L 2075 325 
+L 1575 1063 
+L 1081 378 
+Q 1081 356 1193 340 
+Q 1306 325 1381 325 
+L 1381 0 
+L 109 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#s01t35-Cmr10-6e" transform="translate(0 0.390625)"/>
+    <use xlink:href="#s01t35-Cmb10-2d" transform="translate(50 0.390625)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<rect x="150.0" y="182.0" width="250.0" height="36.0" rx="3" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="410.0" y="207.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">1.00</text>
+<text x="40.0" y="276.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">the factor of 3 is gone</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="510.0" y="10.0" width="470.0" height="310.0" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<text x="524.0" y="38.0" font-size="22" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">…plus one channel fixed at 50</text>
+<text x="530.0" y="76.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">spread of the outputs in channels 1–6</text>
+<text x="530.0" y="140.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto" textLength="43.7" lengthAdjust="spacing">input</text>
+<svg x="578.794" y="122.677" width="12.084" height="22.8" viewBox="0 0 12.084 22.8"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="s01t36-figure_1">
+  <g id="s01t36-patch_1">
+   <path d="M 0 22.8 
+L 12.084 22.8 
+L 12.084 0 
+L 0 0 
+L 0 22.8 
+z
+" style="fill: none"/>
+  </g>
+  <g id="s01t36-text_1">
+   <!-- $\mathbf{x}$ -->
+   <g style="fill: #1f2328" transform="translate(0 17.322656) scale(0.228 -0.228)">
+    <defs>
+     <path id="s01t36-Cmb10-2d" d="M 109 0 
+L 109 325 
+Q 628 325 678 384 
+L 1381 1350 
+L 588 2516 
+L 141 2516 
+L 141 2841 
+L 1606 2841 
+L 1606 2516 
+L 1331 2516 
+L 1766 1881 
+L 2181 2463 
+Q 2181 2491 2072 2503 
+Q 1963 2516 1888 2516 
+L 1888 2841 
+L 3156 2841 
+L 3156 2516 
+Q 2638 2516 2584 2456 
+L 1959 1594 
+L 2816 325 
+L 3272 325 
+L 3272 0 
+L 1797 0 
+L 1797 325 
+L 2075 325 
+L 1575 1063 
+L 1081 378 
+Q 1081 356 1193 340 
+Q 1306 325 1381 325 
+L 1381 0 
+L 109 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#s01t36-Cmb10-2d" transform="translate(0 0.609375)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<rect x="640.0" y="116.0" width="84.1" height="36.0" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="734.1" y="141.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">0.046</text>
+<text x="530.0" y="206.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto" textLength="43.7" lengthAdjust="spacing">input</text>
+<svg x="578.794" y="188.677" width="23.484" height="22.8" viewBox="0 0 23.484 22.8"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="s01t37-figure_1">
+  <g id="s01t37-patch_1">
+   <path d="M 0 22.8 
+L 23.484 22.8 
+L 23.484 0 
+L 0 0 
+L 0 22.8 
+z
+" style="fill: none"/>
+  </g>
+  <g id="s01t37-text_1">
+   <!-- $3\mathbf{x}$ -->
+   <g style="fill: #1f2328" transform="translate(0 17.322656) scale(0.228 -0.228)">
+    <defs>
+     <path id="s01t37-Cmr10-6e" d="M 609 494 
+Q 759 275 1012 169 
+Q 1266 63 1556 63 
+Q 1928 63 2084 380 
+Q 2241 697 2241 1100 
+Q 2241 1281 2208 1462 
+Q 2175 1644 2097 1800 
+Q 2019 1956 1883 2050 
+Q 1747 2144 1550 2144 
+L 1125 2144 
+Q 1069 2144 1069 2203 
+L 1069 2259 
+Q 1069 2309 1125 2309 
+L 1478 2338 
+Q 1703 2338 1851 2506 
+Q 2000 2675 2069 2917 
+Q 2138 3159 2138 3378 
+Q 2138 3684 1994 3881 
+Q 1850 4078 1556 4078 
+Q 1313 4078 1091 3986 
+Q 869 3894 738 3706 
+Q 750 3709 759 3711 
+Q 769 3713 781 3713 
+Q 925 3713 1022 3613 
+Q 1119 3513 1119 3372 
+Q 1119 3234 1022 3134 
+Q 925 3034 781 3034 
+Q 641 3034 541 3134 
+Q 441 3234 441 3372 
+Q 441 3647 606 3850 
+Q 772 4053 1033 4158 
+Q 1294 4263 1556 4263 
+Q 1750 4263 1965 4205 
+Q 2181 4147 2356 4039 
+Q 2531 3931 2642 3762 
+Q 2753 3594 2753 3378 
+Q 2753 3109 2633 2881 
+Q 2513 2653 2303 2487 
+Q 2094 2322 1844 2241 
+Q 2122 2188 2372 2031 
+Q 2622 1875 2773 1631 
+Q 2925 1388 2925 1106 
+Q 2925 753 2731 467 
+Q 2538 181 2222 20 
+Q 1906 -141 1556 -141 
+Q 1256 -141 954 -26 
+Q 653 88 461 316 
+Q 269 544 269 863 
+Q 269 1022 375 1128 
+Q 481 1234 641 1234 
+Q 744 1234 830 1186 
+Q 916 1138 964 1050 
+Q 1013 963 1013 863 
+Q 1013 706 903 600 
+Q 794 494 641 494 
+L 609 494 
+z
+" transform="scale(0.015625)"/>
+     <path id="s01t37-Cmb10-2d" d="M 109 0 
+L 109 325 
+Q 628 325 678 384 
+L 1381 1350 
+L 588 2516 
+L 141 2516 
+L 141 2841 
+L 1606 2841 
+L 1606 2516 
+L 1331 2516 
+L 1766 1881 
+L 2181 2463 
+Q 2181 2491 2072 2503 
+Q 1963 2516 1888 2516 
+L 1888 2841 
+L 3156 2841 
+L 3156 2516 
+Q 2638 2516 2584 2456 
+L 1959 1594 
+L 2816 325 
+L 3272 325 
+L 3272 0 
+L 1797 0 
+L 1797 325 
+L 2075 325 
+L 1575 1063 
+L 1081 378 
+Q 1081 356 1193 340 
+Q 1306 325 1381 325 
+L 1381 0 
+L 109 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#s01t37-Cmr10-6e" transform="translate(0 0.390625)"/>
+    <use xlink:href="#s01t37-Cmb10-2d" transform="translate(50 0.390625)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<rect x="640.0" y="182.0" width="250.0" height="36.0" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="900.0" y="207.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">0.14</text>
+<text x="530.0" y="276.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">the factor of 3 survives (×2.97)</text>
+</g>
+<text x="964.0" y="314.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">a toy vector made for this slide — s01-data.json</text>
+</svg>
+```

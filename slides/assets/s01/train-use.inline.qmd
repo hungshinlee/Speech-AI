@@ -1,0 +1,81 @@
+<!-- 由 scripts/make_figs_s01.py 產生，勿手改；投影片用 {{< include assets/s01/train-use.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 320" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<rect x="20.0" y="10.0" width="470.0" height="300.0" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+<text x="34.0" y="38.0" font-size="22" font-weight="700" fill="#b45309" text-anchor="start" dominant-baseline="auto">training only</text>
+<text x="40.0" y="76.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">Balancer, Whitener: add a term to the gradient</text>
+<text x="40.0" y="106.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">Bypass: a whole block skipped, per utterance</text>
+<text x="40.0" y="136.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">attention, convolution: skipped at random</text>
+<text x="40.0" y="166.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">feature mask: upper channels, per utterance</text>
+<text x="40.0" y="196.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">ScheduledFloat: settings that move with time</text>
+<text x="40.0" y="240.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">loss: pruned RNN-T, optional CTC / AED heads</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="510.0" y="10.0" width="470.0" height="300.0" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="524.0" y="38.0" font-size="22" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">what remains in use</text>
+<text x="530.0" y="76.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">the weights</text>
+<text x="530.0" y="106.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">BiasNorm: its bias and its scale</text>
+<text x="530.0" y="136.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto" textLength="178.0" lengthAdjust="spacing">Bypass: the learned</text>
+<svg x="713.127" y="118.677" width="10.26" height="22.8" viewBox="0 0 10.26 22.8"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="s01t39-figure_1">
+  <g id="s01t39-patch_1">
+   <path d="M 0 22.8 
+L 10.26 22.8 
+L 10.26 0 
+L 0 0 
+L 0 22.8 
+z
+" style="fill: none"/>
+  </g>
+  <g id="s01t39-text_1">
+   <!-- $\mathbf{c}$ -->
+   <g style="fill: #1f2328" transform="translate(0 17.322656) scale(0.228 -0.228)">
+    <defs>
+     <path id="s01t39-Cmb10-7b" d="M 1594 -38 
+Q 1172 -38 858 150 
+Q 544 338 378 667 
+Q 213 997 213 1422 
+Q 213 1738 308 2008 
+Q 403 2278 579 2478 
+Q 756 2678 1017 2789 
+Q 1278 2900 1594 2900 
+Q 1969 2900 2276 2762 
+Q 2584 2625 2584 2297 
+Q 2584 2119 2468 2000 
+Q 2353 1881 2175 1881 
+Q 1997 1881 1878 2003 
+Q 1759 2125 1759 2297 
+Q 1759 2491 1881 2591 
+Q 1766 2619 1600 2619 
+Q 1406 2619 1293 2497 
+Q 1181 2375 1132 2194 
+Q 1084 2013 1070 1830 
+Q 1056 1647 1056 1428 
+Q 1056 1134 1098 876 
+Q 1141 619 1287 431 
+Q 1434 244 1716 244 
+Q 1950 244 2112 398 
+Q 2275 553 2338 788 
+Q 2363 828 2413 838 
+L 2578 838 
+Q 2656 816 2656 750 
+Q 2656 744 2650 716 
+Q 2553 363 2261 162 
+Q 1969 -38 1594 -38 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#s01t39-Cmb10-7b" transform="translate(0 0.6875)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<text x="530.0" y="166.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">streaming: six caches per block</text>
+<text x="530.0" y="210.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">nothing from the left column</text>
+<text x="530.0" y="240.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">the extra heads can be dropped</text>
+</g>
+</svg>
+```

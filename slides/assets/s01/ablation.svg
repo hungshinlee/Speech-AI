@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 414" width="100%" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<text x="20.0" y="28.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">Change to Zipformer-M</text>
+<text x="330.0" y="28.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">test-other: WER added (points)</text>
+<text x="980.0" y="28.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="end" dominant-baseline="auto">test-clean</text>
+<line x1="330.0" y1="40.0" x2="330.0" y2="372.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="330.0" y="390.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">0</text>
+<line x1="442.0" y1="40.0" x2="442.0" y2="372.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="442.0" y="390.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">0.2</text>
+<line x1="554.0" y1="40.0" x2="554.0" y2="372.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="554.0" y="390.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">0.4</text>
+<line x1="666.0" y1="40.0" x2="666.0" y2="372.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="666.0" y="390.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">0.6</text>
+<text x="20.0" y="68.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">No temporal downsampling</text>
+<text x="20.0" y="104.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">Double Conformer-style blocks</text>
+<text x="20.0" y="140.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">No NLA</text>
+<text x="20.0" y="176.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">No NLA, no weight sharing</text>
+<text x="20.0" y="212.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">No Bypass</text>
+<text x="20.0" y="248.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">LayerNorm</text>
+<text x="20.0" y="284.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">Only SwooshR</text>
+<text x="20.0" y="320.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">Swish</text>
+<text x="20.0" y="356.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">Adam</text>
+<g class="fragment" data-fragment-index="0">
+<rect x="330.0" y="50.0" width="168.0" height="24.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="508.0" y="69.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">+0.30</text>
+<text x="980.0" y="69.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">+0.02</text>
+<rect x="330.0" y="86.0" width="89.6" height="24.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="429.6" y="105.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">+0.16</text>
+<text x="980.0" y="105.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="end" dominant-baseline="auto">−0.03</text>
+<rect x="330.0" y="122.0" width="100.8" height="24.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="440.8" y="141.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">+0.18</text>
+<text x="980.0" y="141.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="end" dominant-baseline="auto">−0.05</text>
+<rect x="330.0" y="158.0" width="173.6" height="24.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="513.6" y="177.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">+0.31</text>
+<text x="980.0" y="177.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="end" dominant-baseline="auto">−0.01</text>
+<rect x="330.0" y="194.0" width="39.2" height="24.0" rx="2" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="379.2" y="213.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">+0.07</text>
+<text x="980.0" y="213.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">+0.04</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="330.0" y="230.0" width="100.8" height="24.0" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="440.8" y="249.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="auto">+0.18</text>
+<text x="980.0" y="249.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">+0.08</text>
+<rect x="330.0" y="266.0" width="235.2" height="24.0" rx="2" fill="#fff7ed" stroke="#b45309" stroke-width="1.4"/>
+<text x="575.2" y="285.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="start" dominant-baseline="auto">+0.42</text>
+<text x="980.0" y="285.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">+0.11</text>
+<rect x="330.0" y="302.0" width="324.8" height="24.0" rx="2" fill="#fff7ed" stroke="#b45309" stroke-width="1.4"/>
+<text x="664.8" y="321.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="start" dominant-baseline="auto">+0.58</text>
+<text x="980.0" y="321.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">+0.06</text>
+</g>
+<g class="fragment" data-fragment-index="2">
+<rect x="330.0" y="338.0" width="403.2" height="24.0" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="743.2" y="357.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">+0.72</text>
+<text x="980.0" y="357.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">+0.17</text>
+</g>
+<text x="984.0" y="408.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">Table 5 of the paper (base: 2.21 / 4.79) · s01-data.json</text>
+</svg>
