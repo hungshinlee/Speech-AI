@@ -1,0 +1,16 @@
+---
+title: "Special Topics"
+subtitle: "Lectures outside the fourteen weeks"
+toc: false
+tbl-colwidths: [6, 34, 12, 48]
+---
+
+<!-- 此檔由 scripts/build_weeks.py 自動產生，請勿直接編輯；來源是 supplements/Special_S*.md 與 slides/s*.qmd。 -->
+
+Special topics are lectures outside the fourteen weeks: a technique the main line does not cover, or one system read down to its code. They are not on the course map and they are not assessed.
+
+Each comes with **slides**, in English like the weekly decks, and a **companion page** in Chinese, matching how the course is taught — the topic title links to it.
+
+| | Topic | Slides | What it covers |
+|:---|:-------------------------|:-------|:------------------------------|
+| **S1** | **[The Zipformer Family — What Earned Each Piece Its Place](supplements/special-s1-zipformer.qmd)**<br>[Zipformer 家族——每個零件憑什麼留下來]{.wk-zh} | [▶ Open](slides/s01.qmd) | A lecture outside the 14 weeks that reads one ASR encoder down to its code: Zipformer (2022), the ICLR 2024 paper version (Zipformer2 in the code) and the Zapformer preview. Includes a six-step build-it-yourself ladder with acceptance tests for re-implementing the pieces with a coding agent. |

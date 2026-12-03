@@ -8,6 +8,7 @@ project:
     - slides.qmd
     - supplements.qmd
     - supplements/*.qmd
+    - special-topics.qmd
     # 2026-12-01 起 W1–W14 全部開放。開放某一週的做法（留給下一個學期）：
     # build_weeks.py 仍會產生每一週的 weeks/wNN.qmd，但只有列在這裡的才 render；
     # **要開放某一週：這裡加一行，並同步改 build_weeks.py 的 PUBLISHED_WEEKS
@@ -77,6 +78,8 @@ website:
         text: Resources
       - href: supplements.qmd
         text: Supplements
+      - href: special-topics.qmd
+        text: Special Topics
     right:
       - icon: github
         href: https://github.com/hungshinlee/Speech-AI
@@ -125,6 +128,10 @@ website:
           - href: supplements/final-paper-mvp.qmd
           - href: supplements/paper-writing-and-narrative.qmd
           - href: supplements/report-template.qmd
+      # 專題的說明頁檔案在 supplements/（網址不變），但列在這一節；索引頁由 build_weeks.py 產生
+      - section: "Special Topics"
+        href: special-topics.qmd
+        contents:
           - href: supplements/special-s1-zipformer.qmd
   page-footer:
     left: "語音處理與人機互動 · Speech Processing and Human-Machine Interaction · 14 weeks"

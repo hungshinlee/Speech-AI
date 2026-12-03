@@ -41,6 +41,7 @@
 - **Slides** 是投影片索引；每份 deck 在每個現場 demo 之前有一張說明頁，之後用 fragment 揭露實測結果。彩排結果與課堂預測相反時（W6 demo 1：Mimi 只留第一個 codebook，字與聲音都不在），投影片照實寫，不留預測。
 - **Resources** 列核心教科書、每週一篇論文、demo 跑在上面的工具鏈，以及示範硬體上做不到的事。
 - **Supplements** 共六項：兩頁的**數學前置清單**（前四週用到的數學），以及支撐兩份評量的五項——**26 張選題問題卡**（臺灣本土語言、語音對話、codec 與 SSL、評估、強健性；資源於 2026-10-16 逐一對官方頁面查過；方法留給你決定）、**期中報告**指南（從一張問題卡走到一個 proof of concept）、**期末論文**指南（從 MVP 到 conference-ready paper）、**語音論文的寫作與敘事邏輯**，以及兩份報告共用的 **LaTeX 報告範本**（INTERSPEECH 2026 long-paper kit 加上寫作與研究的提示框；下載 ZIP 匯入 Prism）。五份指南是中文，範本是英文。
+- **Special Topics** 列正式十四週之外的專題，不在課程地圖上、不進評量；每一個都有英文投影片與一頁中文說明。**S1 是 Zipformer 家族**：把一個 ASR encoder 讀到程式碼——Zipformer（2022）、ICLR 2024 的論文版（程式裡叫 Zipformer2）與 Zapformer 預覽版；說明頁有一份六階的階梯，用 coding agent 把各個零件重新實作出來。
 
 ## 給修課同學
 
@@ -62,8 +63,8 @@
 | `docs/course-map-en.md` | 英文課程地圖，保留備查；首頁上的那份是產生的 |
 | `weeks/w01.qmd` … `w14.qmd` | ⚙︎ 每週頁面，由 `scripts/build_weeks.py` 從 private 大綱過濾產生 |
 | `_includes/*.md` | ⚙︎ 產生的片段：課程地圖、週次表、閱讀表、延遲預算、教科書、工具鏈 |
-| `slides.qmd`、`supplements.qmd` | ⚙︎ 投影片索引與補充教材索引 |
-| `slides/wNN.qmd`、`slides/theme.scss`、`slides/assets/` | ⚙︎ **剝除講稿**後的投影片，從 private 正本發佈；`assets/wNN/` 放圖，以及投影片上每個數字的來源 `wNN-data.json`／`wNN-metrics.json` |
+| `slides.qmd`、`supplements.qmd`、`special-topics.qmd` | ⚙︎ 投影片索引、補充教材索引與專題索引（專題的說明頁是 `supplements/Special_SN_*.md`） |
+| `slides/wNN.qmd`、`slides/sNN.qmd`、`slides/theme.scss`、`slides/assets/` | ⚙︎ **剝除講稿**後的投影片，從 private 正本發佈；`assets/wNN/` 放圖，以及投影片上每個數字的來源 `wNN-data.json`／`wNN-metrics.json` |
 | `slides/scripts/` | ⚙︎ W1 投影片引用的分析腳本（雙聲道錄音的 energy VAD 與 overlap／response／stop latency、雙軌時間軸圖） |
 | `demos/` | ⚙︎ 課堂 demo 程式、彩排紀錄與學生版 README，白名單制發佈；入口是 `demos/README.md`，`common.py`／`dsp.py`／`selftest.py` 是共用模組，`setup.sh` 依 `versions.lock` 建共用的 `.venv` |
 | `supplements/*.md` | ⚙︎ 補充教材（中文），從 private 正本刪掉 private 區塊後發佈 |

@@ -41,6 +41,7 @@ Beyond the week pages:
 - **Slides** indexes the decks; each deck has a briefing slide before every live demo and the measured result as a fragment after it. Where a rehearsal contradicted the lecture's prediction (W6 demo 1: Mimi's first codebook alone keeps neither the words nor the voice), the slide says so rather than keeping the prediction.
 - **Resources** lists the core textbooks, one paper per week, the toolchain the demos run on, and what cannot be shown on the demo hardware.
 - **Supplements** has six items: a two-page **math prerequisites** refresher for the mathematics weeks 1–4 use, and five that back the two assessed deliverables — **26 problem cards** for an INTERSPEECH 2027 paper (Taiwan's languages, spoken dialogue, codecs and SSL, evaluation, robustness; resources checked against their official pages on 2026-10-16; the method is left to you), the **midterm report** guide (from a problem card to a proof of concept), the **final paper** guide (from MVP to a conference-ready paper), **writing and narrative logic** for speech papers, and the **LaTeX report template** used by both reports (INTERSPEECH 2026 long-paper kit with guidance boxes; download the ZIP and import it into Prism). The five guides are in Chinese; the template is in English.
+- **Special Topics** lists lectures outside the fourteen weeks; they are not on the course map and not assessed. Each has an English deck and a companion page in Chinese. **S1, the Zipformer family**, reads one ASR encoder down to its code — Zipformer (2022), the ICLR 2024 paper version (Zipformer2 in the code) and the Zapformer preview — and its companion page has a six-step ladder for re-implementing the pieces with a coding agent.
 
 ## For students
 
@@ -62,8 +63,8 @@ Most of this repository is *generated*. Files marked ⚙︎ are overwritten on t
 | `docs/course-map-en.md` | The course map in English, kept for reference; the one on the home page is generated |
 | `weeks/w01.qmd` … `w14.qmd` | ⚙︎ Week pages, filtered from the private course outline by `scripts/build_weeks.py` |
 | `_includes/*.md` | ⚙︎ Generated fragments: course map, weekly schedule, reading table, latency budget, textbooks, toolchain |
-| `slides.qmd`, `supplements.qmd` | ⚙︎ Slide index and Supplements index |
-| `slides/wNN.qmd`, `slides/theme.scss`, `slides/assets/` | ⚙︎ Slides with speaker notes **stripped**, published from the private originals; `assets/wNN/` holds the figures and the `wNN-data.json` / `wNN-metrics.json` every number on the slides is read from |
+| `slides.qmd`, `supplements.qmd`, `special-topics.qmd` | ⚙︎ Slide index, Supplements index and Special Topics index (the companion pages of special topics are `supplements/Special_SN_*.md`) |
+| `slides/wNN.qmd`, `slides/sNN.qmd`, `slides/theme.scss`, `slides/assets/` | ⚙︎ Slides with speaker notes **stripped**, published from the private originals; `assets/wNN/` holds the figures and the `wNN-data.json` / `wNN-metrics.json` every number on the slides is read from |
 | `slides/scripts/` | ⚙︎ Analysis scripts referenced on the W1 slides (energy VAD and overlap / response / stop latency on a two-channel recording, two-track timeline figure) |
 | `demos/` | ⚙︎ Classroom demo code, rehearsal records, and student-facing READMEs, published by whitelist; `demos/README.md` is the entry point, `common.py` / `dsp.py` / `selftest.py` are shared, `setup.sh` builds the shared `.venv` from `versions.lock` |
 | `supplements/*.md` | ⚙︎ Supplementary guides (Chinese), published from the private originals with their private blocks removed |

@@ -7,6 +7,7 @@
   weeks/w01.qmd … w14.qmd   每週一頁
   supplements/*.qmd         補充教材各一頁（來源是 supplements/*.md）
   supplements.qmd           補充教材索引頁
+  special-topics.qmd        專題（Special Topics）索引頁（來源是 supplements/Special_S*.md 與 slides/s*.qmd）
   _includes/*.md            首頁／課程資訊／資源頁引用的片段
 
 用法：python3 scripts/build_weeks.py
@@ -38,6 +39,13 @@ SUP_BANNER = ("<!-- 此檔由 scripts/build_weeks.py 自動產生，"
               "請勿直接編輯；請改 supplements/*.md 後重跑腳本。 -->")
 # 每份補充教材在 H1 下方用三行 HTML 註解宣告 metadata
 META_RE = re.compile(r"^<!--\s*(en|order|summary):\s*(.+?)\s*-->$")
+# 專題（Special Topics）的說明頁：Special_S1_Zipformer.md 這種檔名。頁面照樣產生在 supplements/，
+# 但不列在 Supplements 索引，改列在自己的 special-topics.qmd（navbar 的 Special Topics，2026-12-03 起）
+SPECIAL_RE = re.compile(r"^Special_S(\d+)_")
+SPECIAL_EN_PREFIX = re.compile(r"^Special Topic S\d+:\s*")
+SPECIAL_ZH_PREFIX = re.compile(r"^專題\s*S\d+[：:]\s*")
+SPECIAL_BANNER = ("<!-- 此檔由 scripts/build_weeks.py 自動產生，請勿直接編輯；"
+                  "來源是 supplements/Special_S*.md 與 slides/s*.qmd。 -->")
 
 # 網站一律英文：骨架（首頁、導覽列、每週索引）與每週頁的內文都是英文，
 # 只有 YAML 的 subtitle 留中文週次標題當對照。每週內文的英文版寫在大綱的
@@ -207,6 +215,7 @@ def build_supplements():
     """supplements/*.md → 各一頁 supplements/<slug>.qmd + 索引 supplements.qmd。"""
     written = []
     items = []
+    specials = []
     for src in sorted(glob.glob(os.path.join(SUP_DIR, "*.md"))):
         with io.open(src, encoding="utf-8") as f:
             lines = f.read().replace("\r\n", "\n").split("\n")
@@ -235,8 +244,13 @@ def build_supplements():
             "",
         ] + trim(body)) + "\n"
         written.append(write(os.path.join(SUP_DIR, slug + ".qmd"), out))
-        items.append((int(meta["order"]), meta["en"], zh, meta["summary"], slug))
+        sp = SPECIAL_RE.match(os.path.basename(src))
+        if sp:
+            specials.append((int(sp.group(1)), meta["en"], zh, meta["summary"], slug))
+        else:
+            items.append((int(meta["order"]), meta["en"], zh, meta["summary"], slug))
 
+    written += build_special_topics(specials)
     if not items:
         return written
     items.sort()
@@ -248,7 +262,7 @@ def build_supplements():
     written.append(write(os.path.join(ROOT, "supplements.qmd"), "\n".join([
         "---",
         'title: "Supplements"',
-        'subtitle: "Guides for the midterm report, the final paper, and writing them up — and special topics"',
+        'subtitle: "Guides for the midterm report, the final paper, and writing them up"',
         "toc: false",
         "---",
         "",
@@ -261,14 +275,81 @@ def build_supplements():
         "coursework. The guides are roadmaps; the details are in the guidance boxes of "
         "the template, and where the two differ, the template governs.",
         "",
-        "One entry is of a different kind: **Special Topic S1** is the companion page "
-        "of a lecture outside the fourteen weeks. It is not assessed.",
+    ] + ([
+        "Special topics — lectures outside the fourteen weeks, not assessed — have "
+        "their own page: **[Special Topics](special-topics.qmd)**.",
         "",
+    ] if specials else []) + [
         "**The guides themselves are in Chinese**, matching how the course is taught; "
         "the report template is in English, like the papers you will write.",
         "",
     ] + rows + [""])))
     return written
+
+
+def build_special_topics(specials):
+    """專題（Special Topics）索引頁 special-topics.qmd。
+
+    兩個來源都已經過 private repo 的白名單：說明頁 supplements/Special_SN_*.md
+    （sites.json 的 public_supplements）與投影片 slides/sNN.qmd（public_specials）。
+    任一存在就列一列；沒有說明頁的只列投影片標題，沒有投影片的 Slides 欄寫「—」。
+    頁面網址不變：說明頁仍在 supplements/，這裡只是換了索引的位置。
+    """
+    rows = {}
+    for n, en, zh, summary, slug in specials:
+        rows[n] = {"en": SPECIAL_EN_PREFIX.sub("", en),
+                   "zh": SPECIAL_ZH_PREFIX.sub("", zh),
+                   "summary": summary, "slug": slug, "deck": None}
+    sdir = os.path.join(ROOT, "slides")
+    for fn in sorted(os.listdir(sdir)) if os.path.isdir(sdir) else []:
+        m = re.match(r"^s(\d+)\.qmd$", fn)
+        if not m:
+            continue
+        n = int(m.group(1))
+        if n not in rows:
+            with io.open(os.path.join(sdir, fn), encoding="utf-8") as fh:
+                head = fh.read().split("\n---", 1)[0]
+            t = re.search(r'^title:\s*"?(.*?)"?\s*$', head, re.M)
+            rows[n] = {"en": t.group(1) if t else fn, "zh": None,
+                       "summary": "—", "slug": None, "deck": None}
+        rows[n]["deck"] = fn
+
+    # 欄寬由 front matter 的 tbl-colwidths 指定：Quarto 不採用分隔列破折號的比例
+    # （2026-12-03 量過：容器 1.7.32 與 Mac 1.11.9 的輸出都沒有 <col> 寬度），
+    # 不指定時題目欄被擠成四行、▶ Open 折成兩行。說明那一欄放最後：手機版 styles.scss
+    # 給最後一欄 15rem（其餘 7.5rem），長段落放在那裡才讀得下去
+    table = ["| | Topic | Slides | What it covers |",
+             "|:---|:-------------------------|:-------|:------------------------------|"]
+    for n in sorted(rows):
+        r = rows[n]
+        topic = (("**[%s](supplements/%s.qmd)**" % (r["en"], r["slug"]))
+                 if r["slug"] else "**%s**" % r["en"])
+        if r["zh"]:
+            topic += "<br>[%s]{.wk-zh}" % r["zh"]
+        deck = ("[▶\u00a0Open](slides/%s)" % r["deck"]) if r["deck"] else "—"
+        table.append("| **S%d** | %s | %s | %s |" % (n, topic, deck, r["summary"]))
+
+    out = "\n".join([
+        "---",
+        'title: "Special Topics"',
+        'subtitle: "Lectures outside the fourteen weeks"',
+        "toc: false",
+        "tbl-colwidths: [6, 34, 12, 48]",
+        "---",
+        "",
+        SPECIAL_BANNER,
+        "",
+        "Special topics are lectures outside the fourteen weeks: a technique the main "
+        "line does not cover, or one system read down to its code. They are not on the "
+        "course map and they are not assessed.",
+        "",
+        "Each comes with **slides**, in English like the weekly decks, and a "
+        "**companion page** in Chinese, matching how the course is taught — the topic "
+        "title links to it.",
+        "",
+    ] + (table if rows else ["*None yet.*"]) + [""])
+    assert_no_leak(out, "special-topics.qmd")
+    return [write(os.path.join(ROOT, "special-topics.qmd"), out)]
 
 
 def read_site_en():
