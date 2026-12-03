@@ -275,16 +275,34 @@ def build_supplements():
         "coursework. The guides are roadmaps; the details are in the guidance boxes of "
         "the template, and where the two differ, the template governs.",
         "",
-    ] + ([
-        "Special topics — lectures outside the fourteen weeks, not assessed — have "
-        "their own page: **[Special Topics](special-topics.qmd)**.",
-        "",
-    ] if specials else []) + [
         "**The guides themselves are in Chinese**, matching how the course is taught; "
         "the report template is in English, like the papers you will write.",
         "",
     ] + rows + [""])))
     return written
+
+
+def special_page(n):
+    """專題 SN 的說明頁 supplements/Special_SN_*.md → (英文標題, 中文標題, slug)，沒有就回 None。
+
+    兩個標題都去掉「Special Topic SN:」「專題 SN：」前綴（第一欄已經寫 SN）。
+    Slides 索引的 S 列用它把標題連到說明頁——與週次那幾列把標題連到每週頁同一個形式。
+    """
+    hits = sorted(glob.glob(os.path.join(SUP_DIR, "Special_S%d_*.md" % n)))
+    if not hits:
+        return None
+    with io.open(hits[0], encoding="utf-8") as f:
+        lines = f.read().replace("\r\n", "\n").split("\n")
+    zh = lines[0][2:].strip() if lines and lines[0].startswith("# ") else ""
+    en = ""
+    for ln in lines[1:]:
+        m = META_RE.match(ln.strip())
+        if m and m.group(1) == "en":
+            en = m.group(2)
+            break
+    if not en:
+        return None
+    return (SPECIAL_EN_PREFIX.sub("", en), SPECIAL_ZH_PREFIX.sub("", zh), sup_slug(hits[0]))
 
 
 def build_special_topics(specials):
@@ -326,7 +344,7 @@ def build_special_topics(specials):
                  if r["slug"] else "**%s**" % r["en"])
         if r["zh"]:
             topic += "<br>[%s]{.wk-zh}" % r["zh"]
-        deck = ("[▶\u00a0Open](slides/%s)" % r["deck"]) if r["deck"] else "—"
+        deck = ("[▶ Open](slides/%s){.nowrap}" % r["deck"]) if r["deck"] else "—"
         table.append("| **S%d** | %s | %s | %s |" % (n, topic, deck, r["summary"]))
 
     out = "\n".join([
@@ -450,7 +468,7 @@ def main():
         out = "\n".join(fm + body) + "\n"
         assert_no_leak(out, "W%d" % wnum)
         written.append(write(os.path.join(WEEKS_DIR, "w%02d.qmd" % wnum), out))
-        sl = ("[▶ Open](slides/w%02d.qmd)" % wnum) if slides_for(wnum) else "—"
+        sl = ("[▶ Open](slides/w%02d.qmd){.nowrap}" % wnum) if slides_for(wnum) else "—"
         topic = (("[%s](weeks/w%02d.qmd)" % (en_title, wnum))
                  if wnum in PUBLISHED_WEEKS else en_title)
         index_rows.append("| **W%d** | %s<br>[%s]{.wk-zh} | %s | %s |"
@@ -529,6 +547,8 @@ def main():
 
     # ── 投影片索引頁：有幾份就列幾份，不必手動維護導覽 ──────────
     # 分隔列的破折號長度決定欄寬比例（Slides 欄要放得下 "Not yet available"）
+    # ▶ Open 帶 {.nowrap}（styles.scss 的 a.nowrap）：Quarto 的 bootstrap 給所有連結 word-break: break-word，
+    # 表格自動排版時 Slides 欄被擠到約 84 px，連結折成兩行，換成不斷行空格會從字中間斷（2026-12-03 量到）
     rows = ["| Week | Topic | Slides |",
             "|:---|:--------------------------|:--------|"]
     have = 0
@@ -537,7 +557,7 @@ def main():
         if slides_for(wnum):
             have += 1
             rows.append("| **W%d** | [%s](weeks/w%02d.qmd)<br>[%s]{.wk-zh} | "
-                        "[▶ Open](slides/w%02d.qmd) |"
+                        "[▶ Open](slides/w%02d.qmd){.nowrap} |"
                         % (wnum, en_title, wnum, title, wnum))
         else:
             # 不斷行空格：避免窄欄位把 "Not yet available" 折成兩行
@@ -551,12 +571,17 @@ def main():
             continue
         with open(os.path.join(sdir, fn), encoding="utf-8") as fh:
             head = fh.read().split("\n---", 1)[0]
-        t = re.search(r'^title:\s*"?(.*?)"?\s*$', head, re.M)
-        st = re.search(r'^subtitle:\s*"?(.*?)"?\s*$', head, re.M)
-        topic = t.group(1) if t else fn
-        if st:
-            topic += "<br>[%s]{.wk-zh}" % st.group(1)
-        rows.append("| **S%d** | Special topic: %s | [▶ Open](slides/%s) |"
+        page = special_page(int(m.group(1)))
+        if page:
+            # 有說明頁：英文標題連到它，中文次行取它的 H1（2026-12-03；先前只有 deck 的標題、沒有連結）
+            topic = "[%s](supplements/%s.qmd)<br>[%s]{.wk-zh}" % (page[0], page[2], page[1])
+        else:
+            t = re.search(r'^title:\s*"?(.*?)"?\s*$', head, re.M)
+            st = re.search(r'^subtitle:\s*"?(.*?)"?\s*$', head, re.M)
+            topic = t.group(1) if t else fn
+            if st:
+                topic += "<br>[%s]{.wk-zh}" % st.group(1)
+        rows.append("| **S%d** | Special topic: %s | [▶ Open](slides/%s){.nowrap} |"
                     % (int(m.group(1)), topic, fn))
     written.append(write(os.path.join(ROOT, "slides.qmd"), "\n".join([
         "---",
