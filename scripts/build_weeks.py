@@ -343,9 +343,9 @@ def build_special_topics(specials):
         "line does not cover, or one system read down to its code. They are not on the "
         "course map and they are not assessed.",
         "",
-        "Each comes with **slides**, in English like the weekly decks, and a "
-        "**companion page** in Chinese, matching how the course is taught — the topic "
-        "title links to it.",
+        "Each comes with **slides** and a **companion page**, both in English; the "
+        "lecture itself is in Mandarin, like the weekly ones. The topic title links to "
+        "the companion page.",
         "",
     ] + (table if rows else ["*None yet.*"]) + [""])
     assert_no_leak(out, "special-topics.qmd")
