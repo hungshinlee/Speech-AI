@@ -1152,6 +1152,72 @@
     ],
     "note": "兩條直線在同一時刻 τ 相交（tauA = tauB 才是真的穿越）；邊際速度取等權重平均是示意（真的權重是 p_τ(X|X_1) p_data(X_1)/p_τ(X)）"
   },
+  "flow_toy": {
+    "data": [
+      -1,
+      1
+    ],
+    "vote": {
+      "tau": 0.5,
+      "x": 0.2,
+      "slope_to_plus": 1.6,
+      "slope_to_minus": -2.4,
+      "start_of_plus_line": -0.6,
+      "start_of_minus_line": 1.4,
+      "weight_plus": 0.69,
+      "weight_minus": 0.31,
+      "marginal_velocity": 0.3599,
+      "variance_of_votes": 3.4226
+    },
+    "starts": [
+      -1.7,
+      -1.0,
+      -0.5,
+      -0.15,
+      0.15,
+      0.5,
+      1.0,
+      1.7
+    ],
+    "training_pair_to": [
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1
+    ],
+    "flow_endpoints_tau_0.999": [
+      -1.0,
+      -0.999,
+      -0.999,
+      -0.998,
+      0.998,
+      0.999,
+      0.999,
+      1.0
+    ],
+    "euler_from": 0.5,
+    "euler_endpoints": {
+      "1": 0.0,
+      "2": 0.462,
+      "4": 1.0,
+      "8": 1.0,
+      "16": 1.0,
+      "32": 1.0
+    },
+    "mean_distance_to_nearest_reading": {
+      "1": 1.0,
+      "2": 0.444,
+      "4": 0.05,
+      "8": 0.001,
+      "16": 0.0,
+      "32": 0.0
+    },
+    "note": "邊際場是閉式，不是學到的；Euler 的點是在這個場上真的算的。玩具的膝點（4 步）不是 F5 的膝點。"
+  },
   "paper_settings": {
     "qwen3_tts": {
       "first_packet_ms": 97,

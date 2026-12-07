@@ -535,7 +535,7 @@ A slower clock leaves more time to compute each tick — a larger model, more te
 :::
 
 ::: {.footer}
-W12 p64: the stop budget · W8 p80: every chunk must finish in time
+W12 p64: the stop budget · W8 p86: every chunk must finish in time
 :::
 
 ## One sequence, four more ways
@@ -729,7 +729,7 @@ Per second: $f_r = 12.5$ large steps and $f_r N_{\text{dep}} = 100$ small steps.
 :::
 
 ::: {.footer}
-p24: the two Transformers ($N_{\text{dep}} = 8$) · W8 p80: the same constraint, per chunk
+p24: the two Transformers ($N_{\text{dep}} = 8$) · W8 p86: the same constraint, per chunk
 :::
 
 ## Before Demo 2: how long does one frame take on this laptop?
