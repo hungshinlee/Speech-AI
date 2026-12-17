@@ -1,0 +1,21 @@
+<!-- 由 scripts/make_figs_s02.py 產生，勿手改；投影片用 {{< include assets/s02/adapt-train-use.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 280" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<rect x="20.0" y="10.0" width="470.0" height="260.0" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+<text x="34.0" y="38.0" font-size="22" font-weight="700" fill="#b45309" text-anchor="start" dominant-baseline="auto">training</text>
+<text x="40.0" y="76.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">one speaker-independent model</text>
+<text x="40.0" y="106.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">hours of speech, many speakers</text>
+<text x="40.0" y="151.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="start" dominant-baseline="auto">its Gaussians become the prior</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="510.0" y="10.0" width="470.0" height="260.0" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="524.0" y="38.0" font-size="22" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">use</text>
+<text x="530.0" y="76.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">a few seconds to minutes of this speaker</text>
+<text x="530.0" y="106.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">labels: given, or from a first decoding pass</text>
+<text x="530.0" y="136.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">compute the update or the transform</text>
+<text x="530.0" y="166.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">decode again</text>
+<text x="530.0" y="211.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">the model changes at test time</text>
+</g>
+</svg>
+```

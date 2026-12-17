@@ -1,0 +1,47 @@
+<!-- 由 scripts/make_figs_s02.py 產生，勿手改；投影片用 {{< include assets/s02/gmm-hmm.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 300" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<rect x="20.0" y="14.0" width="138.3" height="76.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="89.2" y="39.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">features</text>
+<text x="89.2" y="66.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">MFCC</text>
+<line x1="161.3" y1="52.0" x2="173.3" y2="52.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="181.3,52.0 173.3,57.0 173.3,47.0" fill="#94a3b8"/>
+<rect x="184.3" y="14.0" width="138.3" height="76.0" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<text x="253.5" y="39.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">GMM</text>
+<text x="253.5" y="66.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">one per state</text>
+<line x1="325.7" y1="52.0" x2="337.7" y2="52.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="345.7,52.0 337.7,57.0 337.7,47.0" fill="#94a3b8"/>
+<rect x="348.7" y="14.0" width="138.3" height="76.0" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<text x="417.8" y="39.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">HMM</text>
+<text x="417.8" y="66.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">transitions</text>
+<line x1="490.0" y1="52.0" x2="502.0" y2="52.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="510.0,52.0 502.0,57.0 502.0,47.0" fill="#94a3b8"/>
+<rect x="513.0" y="14.0" width="138.3" height="76.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="582.2" y="39.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">lexicon</text>
+<text x="582.2" y="66.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">phones</text>
+<line x1="654.3" y1="52.0" x2="666.3" y2="52.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="674.3,52.0 666.3,57.0 666.3,47.0" fill="#94a3b8"/>
+<rect x="677.3" y="14.0" width="138.3" height="76.0" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="746.5" y="39.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">n-gram LM</text>
+<text x="746.5" y="66.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">text alone</text>
+<line x1="818.7" y1="52.0" x2="830.7" y2="52.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="838.7,52.0 830.7,57.0 830.7,47.0" fill="#94a3b8"/>
+<rect x="841.7" y="14.0" width="138.3" height="76.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="910.8" y="39.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">words</text>
+<text x="910.8" y="66.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">the output</text>
+<line x1="348.7" y1="106.0" x2="815.7" y2="106.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="348.7" y1="99.0" x2="348.7" y2="106.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="815.7" y1="99.0" x2="815.7" y2="106.0" stroke="#6b7280" stroke-width="1.6"/>
+<text x="582.2" y="130.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">compiled into one decoding graph</text>
+<g class="fragment" data-fragment-index="0">
+<rect x="179.3" y="9.0" width="148.3" height="86.0" rx="8" fill="none" stroke="#dc2626" stroke-width="3.0"/>
+<text x="193.5" y="160.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">2012: a DNN replaces this box. Only this one.</text>
+<line x1="253.5" y1="96.0" x2="253.5" y2="142.0" stroke="#dc2626" stroke-width="2.0"/>
+</g>
+<g class="fragment" data-fragment-index="1">
+<text x="20.0" y="204.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">1, 2: how the GMM and the HMM are trained   ·   5: how acoustic model and LM combine</text>
+<text x="20.0" y="234.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">6, 7: fitting the GMMs to a new speaker, and how sure   ·   8: how many components</text>
+<text x="20.0" y="264.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">3, 4: the same parts, reused for speakers and for synthesis</text>
+</g>
+</svg>
+```

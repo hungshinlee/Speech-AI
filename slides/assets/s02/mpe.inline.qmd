@@ -1,0 +1,47 @@
+<!-- 由 scripts/make_figs_s02.py 產生，勿手改；投影片用 {{< include assets/s02/mpe.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 300" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<text x="20.0" y="26.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">reference:  the cat sat</text>
+<path d="M 90.0 120.0 Q 220.0 62.0 350.0 120.0" fill="none" stroke="#94a3b8" stroke-width="2.2"/>
+<text x="220.0" y="81.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">the</text>
+<path d="M 90.0 120.0 Q 220.0 178.0 350.0 120.0" fill="none" stroke="#94a3b8" stroke-width="2.2"/>
+<text x="220.0" y="175.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">a</text>
+<path d="M 350.0 120.0 Q 495.0 62.0 640.0 120.0" fill="none" stroke="#94a3b8" stroke-width="2.2"/>
+<text x="495.0" y="81.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">cat</text>
+<path d="M 350.0 120.0 Q 495.0 178.0 640.0 120.0" fill="none" stroke="#94a3b8" stroke-width="2.2"/>
+<text x="495.0" y="175.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">cap</text>
+<path d="M 640.0 120.0 Q 775.0 62.0 910.0 120.0" fill="none" stroke="#94a3b8" stroke-width="2.2"/>
+<text x="775.0" y="81.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">sat</text>
+<path d="M 640.0 120.0 Q 775.0 178.0 910.0 120.0" fill="none" stroke="#94a3b8" stroke-width="2.2"/>
+<text x="775.0" y="175.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">sad</text>
+<circle cx="90.0" cy="120.0" r="9.0" fill="#ffffff" stroke="#1f2328" stroke-width="2.0"/>
+<circle cx="350.0" cy="120.0" r="9.0" fill="#ffffff" stroke="#1f2328" stroke-width="2.0"/>
+<circle cx="640.0" cy="120.0" r="9.0" fill="#ffffff" stroke="#1f2328" stroke-width="2.0"/>
+<circle cx="910.0" cy="120.0" r="9.0" fill="#ffffff" stroke="#1f2328" stroke-width="2.0"/>
+<g class="fragment" data-fragment-index="0">
+<text x="20.0" y="222.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">each arc: the average accuracy of the paths that pass through it,</text>
+<text x="20.0" y="250.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">compared with the average over the whole lattice</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<path d="M 90.0 120.0 Q 220.0 62.0 350.0 120.0" fill="none" stroke="#15803d" stroke-width="4.0"/>
+<text x="264.0" y="81.0" font-size="22" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="auto">↑</text>
+<path d="M 90.0 120.0 Q 220.0 178.0 350.0 120.0" fill="none" stroke="#dc2626" stroke-width="4.0"/>
+<text x="264.0" y="175.0" font-size="22" font-weight="700" fill="#dc2626" text-anchor="middle" dominant-baseline="auto">↓</text>
+<path d="M 350.0 120.0 Q 495.0 62.0 640.0 120.0" fill="none" stroke="#15803d" stroke-width="4.0"/>
+<text x="539.0" y="81.0" font-size="22" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="auto">↑</text>
+<path d="M 350.0 120.0 Q 495.0 178.0 640.0 120.0" fill="none" stroke="#dc2626" stroke-width="4.0"/>
+<text x="539.0" y="175.0" font-size="22" font-weight="700" fill="#dc2626" text-anchor="middle" dominant-baseline="auto">↓</text>
+<path d="M 640.0 120.0 Q 775.0 62.0 910.0 120.0" fill="none" stroke="#15803d" stroke-width="4.0"/>
+<text x="819.0" y="81.0" font-size="22" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="auto">↑</text>
+<path d="M 640.0 120.0 Q 775.0 178.0 910.0 120.0" fill="none" stroke="#dc2626" stroke-width="4.0"/>
+<text x="819.0" y="175.0" font-size="22" font-weight="700" fill="#dc2626" text-anchor="middle" dominant-baseline="auto">↓</text>
+<circle cx="90.0" cy="120.0" r="9.0" fill="#ffffff" stroke="#1f2328" stroke-width="2.0"/>
+<circle cx="350.0" cy="120.0" r="9.0" fill="#ffffff" stroke="#1f2328" stroke-width="2.0"/>
+<circle cx="640.0" cy="120.0" r="9.0" fill="#ffffff" stroke="#1f2328" stroke-width="2.0"/>
+<circle cx="910.0" cy="120.0" r="9.0" fill="#ffffff" stroke="#1f2328" stroke-width="2.0"/>
+<text x="20.0" y="286.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="start" dominant-baseline="auto">above the average: push up</text>
+<text x="330.0" y="286.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">below: push down</text>
+<text x="540.0" y="286.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="auto">how hard: the arc's occupancy</text>
+</g>
+</svg>
+```

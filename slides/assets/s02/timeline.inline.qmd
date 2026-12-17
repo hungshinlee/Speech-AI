@@ -1,0 +1,79 @@
+<!-- 由 scripts/make_figs_s02.py 產生，勿手改；投影片用 {{< include assets/s02/timeline.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 392" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<line x1="281.8" y1="26.0" x2="281.8" y2="380.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="281.8" y="18.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">1990</text>
+<line x1="381.3" y1="26.0" x2="381.3" y2="380.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="381.3" y="18.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">2000</text>
+<line x1="480.8" y1="26.0" x2="480.8" y2="380.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="480.8" y="18.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">2010</text>
+<line x1="580.3" y1="26.0" x2="580.3" y2="380.0" stroke="#e5e7eb" stroke-width="1.0"/>
+<text x="580.3" y="18.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">2020</text>
+<text x="20.0" y="56.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">ASR acoustic model</text>
+<text x="20.0" y="80.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">MAP, MLLR</text>
+<rect x="321.6" y="46.0" width="179.1" height="18.0" rx="4" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<circle cx="321.6" cy="55.0" r="4.5" fill="#b45309"/>
+<circle cx="331.5" cy="55.0" r="4.5" fill="#b45309"/>
+<text x="20.0" y="114.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">ASR criterion</text>
+<text x="20.0" y="138.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">MMI, MPE</text>
+<rect x="242.0" y="104.0" width="398.0" height="18.0" rx="4" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<circle cx="242.0" cy="113.0" r="4.5" fill="#b45309"/>
+<circle cx="401.2" cy="113.0" r="4.5" fill="#b45309"/>
+<text x="20.0" y="172.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">Speaker</text>
+<text x="20.0" y="196.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">UBM, JFA, i-vector</text>
+<rect x="381.3" y="162.0" width="179.1" height="18.0" rx="4" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<circle cx="381.3" cy="171.0" r="4.5" fill="#b45309"/>
+<circle cx="450.9" cy="171.0" r="4.5" fill="#b45309"/>
+<circle cx="490.7" cy="171.0" r="4.5" fill="#b45309"/>
+<text x="20.0" y="230.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">TTS</text>
+<text x="20.0" y="254.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">HMM synthesis</text>
+<rect x="371.3" y="220.0" width="139.3" height="18.0" rx="4" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<circle cx="371.3" cy="229.0" r="4.5" fill="#b45309"/>
+<circle cx="381.3" cy="229.0" r="4.5" fill="#b45309"/>
+<text x="20.0" y="288.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">Diarization</text>
+<text x="20.0" y="312.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">BIC, VB, sticky HDP</text>
+<rect x="361.4" y="278.0" width="278.6" height="18.0" rx="4" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<circle cx="361.4" cy="287.0" r="4.5" fill="#b45309"/>
+<circle cx="480.8" cy="287.0" r="4.5" fill="#b45309"/>
+<circle cx="490.7" cy="287.0" r="4.5" fill="#b45309"/>
+<circle cx="600.2" cy="287.0" r="4.5" fill="#b45309"/>
+<text x="20.0" y="346.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">Adaptation</text>
+<text x="20.0" y="370.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">MLLR, eigenvoice</text>
+<rect x="321.6" y="336.0" width="189.1" height="18.0" rx="4" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<circle cx="321.6" cy="345.0" r="4.5" fill="#b45309"/>
+<circle cx="331.5" cy="345.0" r="4.5" fill="#b45309"/>
+<circle cx="381.3" cy="345.0" r="4.5" fill="#b45309"/>
+<g class="fragment" data-fragment-index="0">
+<rect x="500.7" y="46.0" width="139.3" height="18.0" rx="4" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.2"/>
+<line x1="500.7" y1="38.0" x2="500.7" y2="72.0" stroke="#dc2626" stroke-width="2.6"/>
+<text x="660.0" y="56.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">2012: a DNN replaces the GMM</text>
+<text x="660.0" y="80.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">stays: the HMM, the alignment</text>
+<rect x="560.4" y="162.0" width="79.6" height="18.0" rx="4" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.2"/>
+<line x1="560.4" y1="154.0" x2="560.4" y2="188.0" stroke="#dc2626" stroke-width="2.6"/>
+<text x="660.0" y="172.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">2018: x-vector front-end</text>
+<text x="660.0" y="196.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">stays: the PLDA back-end</text>
+<rect x="510.6" y="220.0" width="129.4" height="18.0" rx="4" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.2"/>
+<line x1="510.6" y1="212.0" x2="510.6" y2="246.0" stroke="#dc2626" stroke-width="2.6"/>
+<text x="660.0" y="230.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">2013: a DNN replaces the trees</text>
+<text x="660.0" y="254.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">stays: over-smoothing (W8)</text>
+<rect x="510.6" y="336.0" width="129.4" height="18.0" rx="4" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.2"/>
+<line x1="510.6" y1="328.0" x2="510.6" y2="362.0" stroke="#dc2626" stroke-width="2.6"/>
+<text x="660.0" y="346.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">2013–14: i-vector input, LHUC</text>
+<text x="660.0" y="370.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">stays: the question (stop 6)</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="242.0" y="104.0" width="398.0" height="18.0" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<circle cx="242.0" cy="113.0" r="4.5" fill="#15803d"/>
+<circle cx="401.2" cy="113.0" r="4.5" fill="#15803d"/>
+<text x="660.0" y="114.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="start" dominant-baseline="auto">no hand-over: reused on DNNs</text>
+<text x="660.0" y="138.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">2009, 2013; MWER in 2018</text>
+<rect x="361.4" y="278.0" width="278.6" height="18.0" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<circle cx="361.4" cy="287.0" r="4.5" fill="#15803d"/>
+<circle cx="480.8" cy="287.0" r="4.5" fill="#15803d"/>
+<circle cx="490.7" cy="287.0" r="4.5" fill="#15803d"/>
+<circle cx="600.2" cy="287.0" r="4.5" fill="#15803d"/>
+<text x="660.0" y="288.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="start" dominant-baseline="auto">not finished: VBx, 2022</text>
+<text x="660.0" y="312.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">in pyannote's pipeline, 2025</text>
+</g>
+</svg>
+```

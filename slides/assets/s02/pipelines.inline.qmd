@@ -1,0 +1,50 @@
+<!-- 由 scripts/make_figs_s02.py 產生，勿手改；投影片用 {{< include assets/s02/pipelines.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 250" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<rect x="110.0" y="14.0" width="153.2" height="64.0" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<text x="186.6" y="46.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">MFCC</text>
+<line x1="266.2" y1="46.0" x2="278.2" y2="46.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="286.2,46.0 278.2,51.0 278.2,41.0" fill="#94a3b8"/>
+<rect x="289.2" y="14.0" width="153.2" height="64.0" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<text x="365.8" y="46.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">UBM statistics</text>
+<line x1="445.4" y1="46.0" x2="457.4" y2="46.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="465.4,46.0 457.4,51.0 457.4,41.0" fill="#94a3b8"/>
+<rect x="468.4" y="14.0" width="153.2" height="64.0" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<text x="545.0" y="46.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">i-vector</text>
+<line x1="624.6" y1="46.0" x2="636.6" y2="46.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="644.6,46.0 636.6,51.0 636.6,41.0" fill="#94a3b8"/>
+<rect x="647.6" y="14.0" width="153.2" height="64.0" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="724.2" y="46.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">LDA</text>
+<line x1="803.8" y1="46.0" x2="815.8" y2="46.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="823.8,46.0 815.8,51.0 815.8,41.0" fill="#94a3b8"/>
+<rect x="826.8" y="14.0" width="153.2" height="64.0" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="903.4" y="46.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">PLDA</text>
+<text x="20.0" y="52.0" font-size="22" font-weight="700" fill="#b45309" text-anchor="start" dominant-baseline="auto">2011</text>
+<g class="fragment" data-fragment-index="0">
+<rect x="110.0" y="122.0" width="153.2" height="64.0" rx="6" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.2"/>
+<text x="186.6" y="154.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">log-mel</text>
+<line x1="266.2" y1="154.0" x2="278.2" y2="154.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="286.2,154.0 278.2,159.0 278.2,149.0" fill="#94a3b8"/>
+<rect x="289.2" y="122.0" width="153.2" height="64.0" rx="6" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.2"/>
+<text x="365.8" y="154.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">TDNN</text>
+<line x1="445.4" y1="154.0" x2="457.4" y2="154.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="465.4,154.0 457.4,159.0 457.4,149.0" fill="#94a3b8"/>
+<rect x="468.4" y="122.0" width="153.2" height="64.0" rx="6" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.2"/>
+<text x="545.0" y="154.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">x-vector</text>
+<line x1="624.6" y1="154.0" x2="636.6" y2="154.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="644.6,154.0 636.6,159.0 636.6,149.0" fill="#94a3b8"/>
+<rect x="647.6" y="122.0" width="153.2" height="64.0" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="724.2" y="154.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">LDA</text>
+<line x1="803.8" y1="154.0" x2="815.8" y2="154.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="823.8,154.0 815.8,159.0 815.8,149.0" fill="#94a3b8"/>
+<rect x="826.8" y="122.0" width="153.2" height="64.0" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="903.4" y="154.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">PLDA</text>
+<text x="20.0" y="160.0" font-size="22" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">2018</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="639.6" y="6.0" width="346.4" height="190.0" rx="10" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="7 5"/>
+<text x="813.8" y="226.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="auto">the back-end: unchanged</text>
+<text x="363.8" y="226.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">the front-end: a generative model, then a network</text>
+</g>
+</svg>
+```

@@ -1,0 +1,64 @@
+<!-- 由 scripts/make_figs_s02.py 產生，勿手改；投影片用 {{< include assets/s02/vbx.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 320" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<text x="20.0" y="28.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">start: more speaker states than speakers</text>
+<circle cx="64.0" cy="70.0" r="20.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="64.0" y="71.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle">s1</text>
+<rect x="48.0" y="136.0" width="32.0" height="60.0" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+<circle cx="138.0" cy="70.0" r="20.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="138.0" y="71.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle">s2</text>
+<rect x="122.0" y="136.0" width="32.0" height="60.0" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+<circle cx="212.0" cy="70.0" r="20.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="212.0" y="71.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle">s3</text>
+<rect x="196.0" y="136.0" width="32.0" height="60.0" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+<circle cx="286.0" cy="70.0" r="20.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="286.0" y="71.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle">s4</text>
+<rect x="270.0" y="136.0" width="32.0" height="60.0" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+<circle cx="360.0" cy="70.0" r="20.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="360.0" y="71.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle">s5</text>
+<rect x="344.0" y="136.0" width="32.0" height="60.0" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+<circle cx="434.0" cy="70.0" r="20.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="434.0" y="71.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle">s6</text>
+<rect x="418.0" y="136.0" width="32.0" height="60.0" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+<line x1="40.0" y1="196.0" x2="480.0" y2="196.0" stroke="#1f2328" stroke-width="1.2"/>
+<text x="20.0" y="222.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">bars: each state's weight</text>
+<g class="fragment" data-fragment-index="0">
+<text x="510.0" y="28.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="start" dominant-baseline="auto">after the iterations: the spare ones are empty</text>
+<circle cx="554.0" cy="70.0" r="20.0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="554.0" y="71.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="middle">s1</text>
+<rect x="538.0" y="100.0" width="32.0" height="96.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+<circle cx="628.0" cy="70.0" r="20.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.6"/>
+<text x="628.0" y="71.0" font-size="19" font-weight="700" fill="#e5e7eb" text-anchor="middle" dominant-baseline="middle">s2</text>
+<line x1="612.0" y1="196.0" x2="644.0" y2="196.0" stroke="#dc2626" stroke-width="3.0"/>
+<circle cx="702.0" cy="70.0" r="20.0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="702.0" y="71.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="middle">s3</text>
+<rect x="686.0" y="126.0" width="32.0" height="70.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+<circle cx="776.0" cy="70.0" r="20.0" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="776.0" y="71.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="middle">s4</text>
+<rect x="760.0" y="142.0" width="32.0" height="54.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+<circle cx="850.0" cy="70.0" r="20.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.6"/>
+<text x="850.0" y="71.0" font-size="19" font-weight="700" fill="#e5e7eb" text-anchor="middle" dominant-baseline="middle">s5</text>
+<line x1="834.0" y1="196.0" x2="866.0" y2="196.0" stroke="#dc2626" stroke-width="3.0"/>
+<circle cx="924.0" cy="70.0" r="20.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.6"/>
+<text x="924.0" y="71.0" font-size="19" font-weight="700" fill="#e5e7eb" text-anchor="middle" dominant-baseline="middle">s6</text>
+<line x1="908.0" y1="196.0" x2="940.0" y2="196.0" stroke="#dc2626" stroke-width="3.0"/>
+<line x1="530.0" y1="196.0" x2="970.0" y2="196.0" stroke="#1f2328" stroke-width="1.2"/>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="20.0" y="250.0" width="219.0" height="54.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="129.5" y="277.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">local segmentation</text>
+<line x1="242.0" y1="277.0" x2="256.0" y2="277.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="264.0,277.0 256.0,282.0 256.0,272.0" fill="#94a3b8"/>
+<rect x="267.0" y="250.0" width="219.0" height="54.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="376.5" y="277.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">speaker embeddings</text>
+<line x1="489.0" y1="277.0" x2="503.0" y2="277.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="511.0,277.0 503.0,282.0 503.0,272.0" fill="#94a3b8"/>
+<rect x="514.0" y="250.0" width="219.0" height="54.0" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="623.5" y="277.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">clustering: VBx</text>
+<line x1="736.0" y1="277.0" x2="750.0" y2="277.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="758.0,277.0 750.0,282.0 750.0,272.0" fill="#94a3b8"/>
+<rect x="761.0" y="250.0" width="219.0" height="54.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="870.5" y="277.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">who spoke when</text>
+</g>
+</svg>
+```

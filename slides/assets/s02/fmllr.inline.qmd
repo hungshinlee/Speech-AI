@@ -1,0 +1,107 @@
+<!-- 由 scripts/make_figs_s02.py 產生，勿手改；投影片用 {{< include assets/s02/fmllr.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 330" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<rect x="20.0" y="6.0" width="470.0" height="258.0" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="34.0" y="34.0" font-size="22" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">MLLR: move the model</text>
+<ellipse cx="150.0" cy="96.0" rx="44.0" ry="24.0" fill="none" stroke="#94a3b8" stroke-width="1.4" transform="rotate(-18 150.0 96.0)" stroke-dasharray="5 4"/>
+<ellipse cx="180.0" cy="118.0" rx="44.0" ry="24.0" fill="#dbeafe" stroke="#0b5cad" stroke-width="2.0" transform="rotate(-18 180.0 118.0)" fill-opacity="0.5"/>
+<line x1="150.0" y1="96.0" x2="170.3" y2="110.9" stroke="#0b5cad" stroke-width="2.0"/>
+<polygon points="176.0,115.0 167.4,114.9 173.3,106.8" fill="#0b5cad"/>
+<circle cx="176.4" cy="128.3" r="3.0" fill="#1f2328"/>
+<circle cx="186.1" cy="114.4" r="3.0" fill="#1f2328"/>
+<circle cx="186.3" cy="117.3" r="3.0" fill="#1f2328"/>
+<circle cx="168.6" cy="112.2" r="3.0" fill="#1f2328"/>
+<circle cx="162.4" cy="112.2" r="3.0" fill="#1f2328"/>
+<ellipse cx="340.0" cy="82.0" rx="40.0" ry="24.0" fill="none" stroke="#94a3b8" stroke-width="1.4" transform="rotate(20 340.0 82.0)" stroke-dasharray="5 4"/>
+<ellipse cx="370.0" cy="104.0" rx="40.0" ry="24.0" fill="#dbeafe" stroke="#0b5cad" stroke-width="2.0" transform="rotate(20 370.0 104.0)" fill-opacity="0.5"/>
+<line x1="340.0" y1="82.0" x2="360.3" y2="96.9" stroke="#0b5cad" stroke-width="2.0"/>
+<polygon points="366.0,101.0 357.4,100.9 363.3,92.8" fill="#0b5cad"/>
+<circle cx="367.2" cy="109.6" r="3.0" fill="#1f2328"/>
+<circle cx="384.2" cy="112.0" r="3.0" fill="#1f2328"/>
+<circle cx="386.5" cy="103.3" r="3.0" fill="#1f2328"/>
+<circle cx="373.2" cy="105.8" r="3.0" fill="#1f2328"/>
+<circle cx="377.6" cy="106.0" r="3.0" fill="#1f2328"/>
+<ellipse cx="230.0" cy="168.0" rx="46.0" ry="24.0" fill="none" stroke="#94a3b8" stroke-width="1.4" transform="rotate(28 230.0 168.0)" stroke-dasharray="5 4"/>
+<ellipse cx="260.0" cy="190.0" rx="46.0" ry="24.0" fill="#dbeafe" stroke="#0b5cad" stroke-width="2.0" transform="rotate(28 260.0 190.0)" fill-opacity="0.5"/>
+<line x1="230.0" y1="168.0" x2="250.3" y2="182.9" stroke="#0b5cad" stroke-width="2.0"/>
+<polygon points="256.0,187.0 247.4,186.9 253.3,178.8" fill="#0b5cad"/>
+<circle cx="274.3" cy="195.6" r="3.0" fill="#1f2328"/>
+<circle cx="265.9" cy="181.7" r="3.0" fill="#1f2328"/>
+<circle cx="248.3" cy="180.2" r="3.0" fill="#1f2328"/>
+<circle cx="275.6" cy="193.9" r="3.0" fill="#1f2328"/>
+<circle cx="248.1" cy="180.6" r="3.0" fill="#1f2328"/>
+<ellipse cx="390.0" cy="172.0" rx="40.0" ry="26.0" fill="none" stroke="#94a3b8" stroke-width="1.4" transform="rotate(-24 390.0 172.0)" stroke-dasharray="5 4"/>
+<ellipse cx="420.0" cy="194.0" rx="40.0" ry="26.0" fill="#dbeafe" stroke="#0b5cad" stroke-width="2.0" transform="rotate(-24 420.0 194.0)" fill-opacity="0.5"/>
+<line x1="390.0" y1="172.0" x2="410.3" y2="186.9" stroke="#0b5cad" stroke-width="2.0"/>
+<polygon points="416.0,191.0 407.4,190.9 413.3,182.8" fill="#0b5cad"/>
+<circle cx="440.7" cy="202.1" r="3.0" fill="#1f2328"/>
+<circle cx="387.2" cy="188.3" r="3.0" fill="#1f2328"/>
+<circle cx="409.8" cy="180.2" r="3.0" fill="#1f2328"/>
+<circle cx="402.7" cy="200.5" r="3.0" fill="#1f2328"/>
+<circle cx="410.4" cy="195.5" r="3.0" fill="#1f2328"/>
+<text x="255.0" y="252.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">dots: this speaker's frames, left where they are</text>
+<g class="fragment" data-fragment-index="0">
+<rect x="510.0" y="6.0" width="470.0" height="258.0" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="524.0" y="34.0" font-size="22" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="auto">fMLLR: move the features</text>
+<ellipse cx="640.0" cy="96.0" rx="44.0" ry="24.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8" transform="rotate(-18 640.0 96.0)" fill-opacity="0.8"/>
+<circle cx="666.4" cy="128.3" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="636.4" cy="106.3" r="3.2" fill="#7c3aed"/>
+<circle cx="676.1" cy="114.4" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="646.1" cy="92.4" r="3.2" fill="#7c3aed"/>
+<circle cx="676.3" cy="117.3" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="646.3" cy="95.3" r="3.2" fill="#7c3aed"/>
+<circle cx="658.6" cy="112.2" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="628.6" cy="90.2" r="3.2" fill="#7c3aed"/>
+<circle cx="652.4" cy="112.2" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="622.4" cy="90.2" r="3.2" fill="#7c3aed"/>
+<line x1="670.0" y1="118.0" x2="651.6" y2="104.2" stroke="#7c3aed" stroke-width="2.0"/>
+<polygon points="646.0,100.0 654.6,100.2 648.6,108.2" fill="#7c3aed"/>
+<ellipse cx="830.0" cy="82.0" rx="40.0" ry="24.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8" transform="rotate(20 830.0 82.0)" fill-opacity="0.8"/>
+<circle cx="857.2" cy="109.6" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="827.2" cy="87.6" r="3.2" fill="#7c3aed"/>
+<circle cx="874.2" cy="112.0" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="844.2" cy="90.0" r="3.2" fill="#7c3aed"/>
+<circle cx="876.5" cy="103.3" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="846.5" cy="81.3" r="3.2" fill="#7c3aed"/>
+<circle cx="863.2" cy="105.8" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="833.2" cy="83.8" r="3.2" fill="#7c3aed"/>
+<circle cx="867.6" cy="106.0" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="837.6" cy="84.0" r="3.2" fill="#7c3aed"/>
+<line x1="860.0" y1="104.0" x2="841.6" y2="90.2" stroke="#7c3aed" stroke-width="2.0"/>
+<polygon points="836.0,86.0 844.6,86.2 838.6,94.2" fill="#7c3aed"/>
+<ellipse cx="720.0" cy="168.0" rx="46.0" ry="24.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8" transform="rotate(28 720.0 168.0)" fill-opacity="0.8"/>
+<circle cx="764.3" cy="195.6" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="734.3" cy="173.6" r="3.2" fill="#7c3aed"/>
+<circle cx="755.9" cy="181.7" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="725.9" cy="159.7" r="3.2" fill="#7c3aed"/>
+<circle cx="738.3" cy="180.2" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="708.3" cy="158.2" r="3.2" fill="#7c3aed"/>
+<circle cx="765.6" cy="193.9" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="735.6" cy="171.9" r="3.2" fill="#7c3aed"/>
+<circle cx="738.1" cy="180.6" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="708.1" cy="158.6" r="3.2" fill="#7c3aed"/>
+<line x1="750.0" y1="190.0" x2="731.6" y2="176.2" stroke="#7c3aed" stroke-width="2.0"/>
+<polygon points="726.0,172.0 734.6,172.2 728.6,180.2" fill="#7c3aed"/>
+<ellipse cx="880.0" cy="172.0" rx="40.0" ry="26.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8" transform="rotate(-24 880.0 172.0)" fill-opacity="0.8"/>
+<circle cx="930.7" cy="202.1" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="900.7" cy="180.1" r="3.2" fill="#7c3aed"/>
+<circle cx="877.2" cy="188.3" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="847.2" cy="166.3" r="3.2" fill="#7c3aed"/>
+<circle cx="899.8" cy="180.2" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="869.8" cy="158.2" r="3.2" fill="#7c3aed"/>
+<circle cx="892.7" cy="200.5" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="862.7" cy="178.5" r="3.2" fill="#7c3aed"/>
+<circle cx="900.4" cy="195.5" r="3.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="870.4" cy="173.5" r="3.2" fill="#7c3aed"/>
+<line x1="910.0" y1="194.0" x2="891.6" y2="180.2" stroke="#7c3aed" stroke-width="2.0"/>
+<polygon points="886.0,176.0 894.6,176.2 888.6,184.2" fill="#7c3aed"/>
+<text x="745.0" y="252.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="auto">the Gaussians stay; the frames come to them</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<text x="255.0" y="292.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="middle" dominant-baseline="auto">today: change part of the model</text>
+<text x="255.0" y="318.0" font-size="19" font-weight="400" fill="#0b5cad" text-anchor="middle" dominant-baseline="auto">LoRA, adapters</text>
+<text x="745.0" y="292.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="auto">today: change what goes in</text>
+<text x="745.0" y="318.0" font-size="19" font-weight="400" fill="#7c3aed" text-anchor="middle" dominant-baseline="auto">a prompt, a prefix, an input embedding</text>
+</g>
+</svg>
+```

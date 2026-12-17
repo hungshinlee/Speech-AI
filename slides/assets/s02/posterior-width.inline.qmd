@@ -1,0 +1,81 @@
+<!-- 由 scripts/make_figs_s02.py 產生，勿手改；投影片用 {{< include assets/s02/posterior-width.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 292" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<rect x="20.0" y="6.0" width="560.0" height="280.0" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="34.0" y="34.0" font-size="22" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="auto">i-vector: a posterior</text>
+<line x1="70.0" y1="220.0" x2="550.0" y2="220.0" stroke="#e5e7eb" stroke-width="1.2"/>
+<line x1="130.0" y1="232.0" x2="130.0" y2="60.0" stroke="#e5e7eb" stroke-width="1.2"/>
+<circle cx="130.0" cy="220.0" r="4.0" fill="#1f2328"/>
+<text x="53.2" y="252.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto" textLength="96.2" lengthAdjust="spacing">prior mean</text>
+<svg x="154.6" y="234.677" width="11.4" height="22.8" viewBox="0 0 11.4 22.8"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="s02t19-figure_1">
+  <g id="s02t19-patch_1">
+   <path d="M 0 22.8 
+L 11.4 22.8 
+L 11.4 0 
+L 0 0 
+L 0 22.8 
+z
+" style="fill: none"/>
+  </g>
+  <g id="s02t19-text_1">
+   <!-- $\mathbf{0}$ -->
+   <g style="fill: #6b7280" transform="translate(0 17.322656) scale(0.228 -0.228)">
+    <defs>
+     <path id="s02t19-Cmb10-28" d="M 1600 -72 
+Q 1175 -72 898 112 
+Q 622 297 481 609 
+Q 341 922 295 1273 
+Q 250 1625 250 2034 
+Q 250 2606 344 3078 
+Q 438 3550 736 3870 
+Q 1034 4191 1600 4191 
+Q 2409 4191 2676 3580 
+Q 2944 2969 2944 2034 
+Q 2944 1466 2851 1008 
+Q 2759 550 2461 239 
+Q 2163 -72 1600 -72 
+z
+M 1131 634 
+Q 1184 444 1306 314 
+Q 1428 184 1600 184 
+Q 1766 184 1889 317 
+Q 2013 450 2059 634 
+Q 2100 794 2100 2144 
+Q 2100 3378 2059 3525 
+Q 2006 3697 1886 3817 
+Q 1766 3938 1600 3938 
+Q 1434 3938 1312 3819 
+Q 1191 3700 1131 3525 
+Q 1094 3378 1094 2144 
+Q 1094 794 1131 634 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#s02t19-Cmb10-28" transform="translate(0 0.515625)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+<line x1="130.0" y1="220.0" x2="460.0" y2="90.0" stroke="#e5e7eb" stroke-width="1.2" stroke-dasharray="4 4"/>
+<ellipse cx="240.0" cy="176.0" rx="96.0" ry="62.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" transform="rotate(-20 240.0 176.0)" fill-opacity="0.7"/>
+<circle cx="240.0" cy="176.0" r="5.0" fill="#7c3aed"/>
+<text x="240.0" y="102.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="auto">3 s: wide, near the origin</text>
+<g class="fragment" data-fragment-index="0">
+<ellipse cx="430.0" cy="102.0" rx="26.0" ry="17.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" transform="rotate(-20 430.0 102.0)" fill-opacity="0.9"/>
+<circle cx="430.0" cy="102.0" r="5.0" fill="#7c3aed"/>
+<text x="420.0" y="70.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="auto">30 s: narrow, further out</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<rect x="600.0" y="6.0" width="380.0" height="280.0" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="614.0" y="34.0" font-size="22" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">x-vector: a point</text>
+<circle cx="720.0" cy="170.0" r="7.0" fill="#0b5cad"/>
+<text x="736.0" y="176.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">3 s</text>
+<circle cx="850.0" cy="110.0" r="7.0" fill="#0b5cad"/>
+<text x="866.0" y="116.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">30 s</text>
+<text x="790.0" y="244.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">no width comes with either</text>
+</g>
+</svg>
+```

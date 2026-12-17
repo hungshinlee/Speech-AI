@@ -1,0 +1,43 @@
+<!-- 由 scripts/make_figs_s02.py 產生，勿手改；投影片用 {{< include assets/s02/mmi.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 268" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<text x="20.0" y="22.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">each bar: the score of one sentence, likelihood × prior</text>
+<text x="980.0" y="22.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="end" dominant-baseline="auto">green: the reference</text>
+<rect x="20.0" y="34.0" width="470.0" height="226.0" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.4"/>
+<text x="34.0" y="62.0" font-size="22" font-weight="700" fill="#6b7280" text-anchor="start" dominant-baseline="auto">maximum likelihood</text>
+<text x="158.0" y="98.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="end" dominant-baseline="middle">the cat sat</text>
+<rect x="170.0" y="84.0" width="150.0" height="26.0" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<rect x="320.0" y="84.0" width="60.0" height="26.0" rx="4" fill="none" stroke="#15803d" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="326.0" y1="97.0" x2="365.0" y2="97.0" stroke="#15803d" stroke-width="2.2"/>
+<polygon points="374.0,97.0 365.0,102.0 365.0,92.0" fill="#15803d"/>
+<text x="158.0" y="134.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="end" dominant-baseline="middle">the cap sat</text>
+<rect x="170.0" y="120.0" width="122.0" height="26.0" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="158.0" y="170.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="end" dominant-baseline="middle">a cat sat</text>
+<rect x="170.0" y="156.0" width="98.0" height="26.0" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="158.0" y="206.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="end" dominant-baseline="middle">the cat sad</text>
+<rect x="170.0" y="192.0" width="74.0" height="26.0" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="255.0" y="246.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">only the reference is looked at</text>
+<g class="fragment" data-fragment-index="0">
+<rect x="510.0" y="34.0" width="470.0" height="226.0" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+<text x="524.0" y="62.0" font-size="22" font-weight="700" fill="#b45309" text-anchor="start" dominant-baseline="auto">MMI</text>
+<text x="648.0" y="98.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="end" dominant-baseline="middle">the cat sat</text>
+<rect x="660.0" y="84.0" width="150.0" height="26.0" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<rect x="810.0" y="84.0" width="60.0" height="26.0" rx="4" fill="none" stroke="#15803d" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="816.0" y1="97.0" x2="855.0" y2="97.0" stroke="#15803d" stroke-width="2.2"/>
+<polygon points="864.0,97.0 855.0,102.0 855.0,92.0" fill="#15803d"/>
+<text x="648.0" y="134.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="end" dominant-baseline="middle">the cap sat</text>
+<rect x="660.0" y="120.0" width="122.0" height="26.0" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="832.0" y1="133.0" x2="797.0" y2="133.0" stroke="#dc2626" stroke-width="2.2"/>
+<polygon points="788.0,133.0 797.0,128.0 797.0,138.0" fill="#dc2626"/>
+<text x="648.0" y="170.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="end" dominant-baseline="middle">a cat sat</text>
+<rect x="660.0" y="156.0" width="98.0" height="26.0" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="808.0" y1="169.0" x2="773.0" y2="169.0" stroke="#dc2626" stroke-width="2.2"/>
+<polygon points="764.0,169.0 773.0,164.0 773.0,174.0" fill="#dc2626"/>
+<text x="648.0" y="206.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="end" dominant-baseline="middle">the cat sad</text>
+<rect x="660.0" y="192.0" width="74.0" height="26.0" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="784.0" y1="205.0" x2="749.0" y2="205.0" stroke="#dc2626" stroke-width="2.2"/>
+<polygon points="740.0,205.0 749.0,200.0 749.0,210.0" fill="#dc2626"/>
+<text x="745.0" y="246.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="middle" dominant-baseline="auto">raise the reference, push the rest down</text>
+</g>
+</svg>
+```

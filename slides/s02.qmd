@@ -1,0 +1,1671 @@
+---
+# 此檔由 bin/publish_slides.py 從投影片正本產生（中文講稿區塊已剝除），請勿直接編輯。正本在 private repo 的 <course>/slides/。
+title: "The Probabilistic Era: What Moved House, What Was Set Down, What Is Still Worth Asking"
+subtitle: "Speech Processing & Human–Machine Interaction · Special Topic S2"
+author: "Hung-Shin Lee"
+lang: en
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    slide-number: c/t
+    show-slide-number: all
+    # 目標顯示尺寸：1280×800（16:10）。設成剛好填滿。
+    # margin 預設 0.1 會把 deck 縮到 90% 才顯示（1152×720），白白損失一成字級。
+    width: 1280
+    height: 800
+    margin: 0.04
+    center: false
+    progress: true
+    transition: none
+    # 章節標題會產生垂直堆疊；linear 讓左右鍵逐張前進，講課時才不會跳章
+    navigation-mode: linear
+    incremental: false
+    # inline SVG 的 fragment（{{< include *.inline.qmd >}}）在 ?print-pdf 裡要全部可見，不要每個 fragment 一頁
+    pdf-separate-fragments: false
+    chalkboard:
+      buttons: true
+    html-math-method:
+      method: katex
+      url: "https://cdn.jsdelivr.net/npm/katex@0.18.7/dist/"
+    # 講稿（notes 區塊）裡的數學只輸出 MathML（與每週的 deck 相同的做法）。
+    # presenter view 是另一個視窗，沒有 KaTeX 的 CSS；KaTeX 預設同時輸出 HTML 與 MathML，
+    # 沒有 CSS 時兩份都會顯示，符號就重複了（例如 ℓℓ）。MathML 由瀏覽器原生排版，不需要 CSS。
+    include-after-body:
+      - text: |
+          <script>
+          (function () {
+            var items = [];
+            document.querySelectorAll('aside.notes .math').forEach(function (el) {
+              items.push({ el: el, tex: el.textContent, display: el.classList.contains('display') });
+              el.classList.remove('math');
+              el.classList.add('notes-math');
+            });
+            document.addEventListener('DOMContentLoaded', function () {
+              items.forEach(function (it) {
+                katex.render(it.tex, it.el, { displayMode: it.display, output: 'mathml', throwOnError: false });
+              });
+            });
+          })();
+          </script>
+---
+
+# Why look back at a system nobody runs any more? {.section-title}
+
+## Where this lecture sits: after the fourteen weeks
+
+{{< include assets/s02/position.inline.qmd >}}
+
+::: {.claim}
+Not a history lecture. One question: **after neural networks took over, where did the ideas of the probabilistic era go?**
+:::
+
+::: {.footer}
+Special Topics: S2 · not assessed · best after Week 14
+:::
+
+## No single hand-over year: six lanes
+
+{{< include assets/s02/timeline.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+"2012" is the year of **one lane**, and even there only the GMM was replaced. CTC is a 2006 paper — it predates that hand-over.
+:::
+
+::: {.footer}
+each marker is one representative paper, not a measured date · every paper is in the reference list
+:::
+
+## Today's route: nine stops and a ledger, in two halves
+
+{{< include assets/s02/route.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+**First half:** what is still here, and where it hides. **Second half:** what was left behind, and whether the reason still holds.
+:::
+
+::: {.footer}
+the stops = the section pages · half-time: p61 · answered: p106
+:::
+
+## The system everyone means by "GMM-HMM"
+
+{{< include assets/s02/gmm-hmm.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+One picture for the whole route: every stop is a question about **one box**, or about **how two boxes meet**.
+:::
+
+::: {.footer}
+GMM: Gaussian mixture model (W2 p38) · HMM: W3 p18 · triphones and their tying: stop 8
+:::
+
+## One equation, and the two sums inside it
+
+$$\hat{\ell} = \arg\min_{\ell'} \sum_{\ell} L(\ell, \ell')\, P(\ell \mid \mathbf{X})$$
+
+::: {.fragment fragment-index=1}
+$$P(\ell \mid \mathbf{X}) \;\propto\; P(\ell) \int p(\mathbf{X} \mid \ell, \theta)\; p(\theta \mid \mathcal{D})\; d\theta$$
+:::
+
+::: {.fragment fragment-index=2}
+| | |
+|:---|:-----------------|
+| the sum over $\ell$ | decoding: every sentence the audio could be, weighted by its posterior |
+| the integral over $\theta$ | the parameters were estimated from finite data $\mathcal{D}$: they are **uncertain** too |
+:::
+
+::: {.claim .fragment fragment-index=3}
+With $L$ = 0–1 loss and one point for $\theta$, this is Week 7's $\arg\max_\ell P(\mathbf{X} \mid \ell)\,P(\ell)$. **Today's systems replace both sums with a point.**
+:::
+
+::: {.footer}
+the two-term form: W7 p10 · $L$: a loss between label sequences; $\mathcal{L}$ stays for training
+:::
+
+## Six treatments of that one equation
+
+{{< include assets/s02/six.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=6}
+Stops 1 · 2 · 3 use (i) · (vi) · (iv). Stop 6 uses (ii), (iii), (iv). Stop 7 is (v); stop 8 is what (v) gives for free.
+:::
+
+::: {.footer}
+stop 4 applies $\arg\max$ on the generation side · stop 5 is how $P(\ell)$ and $p(\mathbf{X} \mid \ell)$ are kept apart
+:::
+
+## How each method is introduced: one card, five rows
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Problem** | what it solves, in today's words |
+| **Generative story** | how the data are assumed to arise: which variables are hidden, which are parameters |
+| **Estimated / integrated out** | what gets a point estimate, what gets summed or integrated over |
+| **Data it assumed** | seconds, minutes or hours |
+| **Where it is today** | with one of three labels (next slide) |
+:::
+
+::: {.claim}
+Watch the fourth row. Many of these methods were set down **when that row changed** — not when they were shown to be wrong.
+:::
+
+::: {.footer}
+a variant of the "At a glance" card of the fourteen weeks
+:::
+
+## Three kinds of link — and no upgrades
+
+| label | what it claims | how it is said |
+|:---|:--------|:-------|
+| **lineage** | the new paper cites the old one, reuses its algorithm, or shares authors | "this came from there" |
+| **same equation** | the two are one formula or one estimator; no claim about influence | "these are the same thing" |
+| **our reading** | an analogy made in this course; no paper was found that claims it | "my reading is…", and where it breaks |
+
+::: {.claim .fragment fragment-index=1}
+The first half runs on **lineage** and **same equation**. The second half is mostly **our reading** — questions, not results.
+:::
+
+::: {.footer}
+a label is never upgraded to make a better story
+:::
+
+## Notation for today
+
+| Symbol | Meaning |
+|:--------|:------------------|
+| $\ell$, $\mathbf{X} = (\mathbf{x}_1, \dots, \mathbf{x}_T)$, $\theta$, $\mathcal{D}$ | label sequence, feature sequence, the set of parameters, the training data |
+| $\pi$, $\gamma_t(j)$ | a state sequence (an alignment); the **occupancy**: posterior that frame $t$ belongs to state $j$ |
+| $A(\ell)$, $\bar{A}$, $L(\ell, \ell')$ | accuracy of a hypothesis, its average under the model, a loss between two label sequences |
+| $\mathbf{M}$, $\mathbf{T}$, $\mathbf{w}$; $\mathbf{N}$, $\tilde{\mathbf{F}}$ | supervector, total-variability matrix, its latent variable; zeroth- and centred first-order statistics |
+| $\boldsymbol{\mu}_j$, $\boldsymbol{\Sigma}_j$, $\tau$ | mean and covariance of Gaussian $j$; the weight of the prior in MAP |
+| $\kappa$ | **two meanings**: the acoustic scale (stop 2), the stickiness (stop 8) |
+
+::: {.small}
+Some letters collide with the rest of the course, and are kept as the papers wrote them: $\mathbf{W}$ is a window matrix in stop 4 and a weight matrix in LoRA; $\mathbf{A}$ is a transform in MLLR and a factor in LoRA; the channel factor of JFA is written $\mathbf{u}$ here ($\mathbf{x}$ in the paper). Two more appear in stops 4 and 9: $\gamma^{\text{post}}$ is a signal-to-noise ratio, not the occupancy; the beamformer's weights $\mathbf{w}$ are not the i-vector's $\mathbf{w}$.
+:::
+
+::: {.footer}
+vectors and matrices bold, scalars italic · same conventions as the fourteen weeks
+:::
+
+## Learning objectives
+
+1. Write a method of the probabilistic era as **one way of treating a single equation**, and say what it estimates and what it integrates out.
+2. Go from the MPE / MBR objective to its gradient, and show it is **the same estimator** as minimum-word-error training and reward-based post-training.
+3. Write the generative model and the posterior of the i-vector; say which half of that line the x-vector kept and which half it dropped.
+4. Use the MAP update to explain how **the amount of data sets the weight of the prior**; compare MAP, MLLR, eigenvoices and LoRA side by side.
+5. Tell apart **lineage**, **the same equation**, and **an analogy** — and for any "the old method *is* the new one", say which it is.
+6. For a method that was dropped, name **the assumption on which it lost**, and a setting in which that assumption might hold again.
+7. In a front-end pipeline — dereverberation, beamforming, voice activity detection — point to **the one quantity a network now estimates**, and to the step that is still a closed form.
+
+::: {.footer}
+no demo today: a try-it-yourself table at the end (p110)
+:::
+
+# 1 · Alignment: nobody labelled the frames. How do you train? {.section-title}
+
+## At a glance: EM and Baum–Welch
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Problem** | Training data are audio plus a line of text. **Which frame belongs to which sound is not given.** |
+| **Generative story** | A hidden state sequence $\pi$ walks through the sentence; each state emits a frame from its own Gaussian mixture. |
+| **Estimated / integrated out** | Point estimate of the parameters $\theta$ (treatment i). **Summed over: every alignment $\pi$.** |
+| **Data it assumed** | Hours of transcribed speech; no frame-level labels at all. |
+| **Where it is today** | The sum over alignments is inside the CTC and RNN-T losses (**same equation**; W3 p44, W4 p44). |
+:::
+
+::: {.footer}
+Baum et al. 1970 · Dempster, Laird & Rubin 1977 (EM: expectation–maximisation) · Rabiner 1989
+:::
+
+## One round of EM
+
+{{< include assets/s02/em.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=3}
+Do not pick an alignment. **Compute how much each frame belongs to each state, and use that as a soft label.**
+:::
+
+::: {.footer}
+schematic: three states, ten frames · the shading is $\gamma_t(j)$, each column sums to one
+:::
+
+## The occupancy, and the update it feeds
+
+$$\gamma_t(j) = P(\pi_t = j \mid \mathbf{X}, \theta^{\text{old}}) \qquad\text{(forward–backward; W3 p20)}$$
+
+::: {.fragment fragment-index=1}
+$$\hat{\boldsymbol{\mu}}_j \;=\; \frac{\sum_t \gamma_t(j)\, \mathbf{x}_t}{\sum_t \gamma_t(j)}$$
+:::
+
+::: {.fragment fragment-index=2}
+| replace $\gamma$ by… | you get |
+|:---|:---------|
+| a one-hot (the single best path) | **Viterbi training** — "force-align first, then train": the hybrid DNN-HMM recipe (W3 p24), and W8's MAS |
+| nothing: keep it soft | Baum–Welch — and, one slide on, the CTC gradient |
+:::
+
+::: {.footer}
+$\mathcal{Q}(\theta, \theta^{\text{old}}) = \sum_{\pi} P(\pi \mid \mathbf{X}, \theta^{\text{old}}) \ln p(\mathbf{X}, \pi \mid \theta)$ is what the M step maximises · MAS: W8 p22
+:::
+
+## The same $\gamma$, two destinations
+
+{{< include assets/s02/gamma-two.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=1}
+CTC kept the E step and dropped the M step: the soft label goes straight into gradient descent. **Same equation**, not a claim about who read whom.
+:::
+
+::: {.footer}
+$\partial \mathcal{L}_{\text{CTC}} / \partial u^t_k = y^t_k - \gamma_t(k)$: W3 p44, derived on W3 p45
+:::
+
+## Where the summation lives today
+
+| what | the link | kind |
+|:---|:-----------|:---|
+| **hybrid DNN-HMM** (2012) | trains the DNN on forced alignments from a GMM-HMM | lineage |
+| **lattice-free MMI** (2016) | the authors carry practices recently used with CTC *back* into an HMM system; both maximise the conditional log-likelihood of the transcript — CTC normalises locally, MMI globally | lineage, **both ways** |
+| **CTC, RNN-T** | forward–backward inside the loss (W3, W4) | same equation |
+| **MAS** in TTS | Viterbi over a monotonic alignment (W8 p22) | same equation |
+| **CTC vs. HMM topologies** | analysed side by side by Zeyer, Schlüter & Ney (2021) | lineage |
+
+::: {.claim}
+Every speech model trained today without hand-made alignments has **a 1970 algorithm inside its loss**.
+:::
+
+::: {.footer}
+Hinton et al. 2012 · Povey et al. 2016 (LF-MMI) · Zeyer et al. 2021, arXiv:2105.14849 (a preprint)
+:::
+
+## MC 1 — "deep learning replaced the HMM"
+
+::: {.claim .warn}
+**No.** In 2012 the DNN replaced the **GMM** — the model of one frame given a state. The HMM, the alignment and the decoding graph stayed.
+:::
+
+- Then the HMM's sum over alignments **moved into the loss** of CTC and RNN-T.
+- So "HMM-free" end-to-end models are free of the HMM's *boxes*, not of its *algorithm*.
+- What did disappear: the closed-form M step, and the two-stage "align, then train".
+
+::: {.footer}
+the box picture: p6 · W3 p25, "HMMs are obsolete, skip them"
+:::
+
+# 2 · Expected risk: can the objective be the error rate itself? {.section-title}
+
+## At a glance: MMI, MPE and MBR training
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Problem** | Maximum likelihood is the right goal **if the model is right**. The HMM's independence assumptions are not. Highest likelihood $\neq$ fewest errors. |
+| **Generative story** | The same HMM. Nothing about the model changes — **only the criterion** (treatment vi). |
+| **Estimated / integrated out** | Point estimate of $\theta$. Summed over: every **competing sentence**, held in a lattice. |
+| **Data it assumed** | Hundreds of hours — enough for the competitors to be informative. |
+| **Where it is today** | Sequence training of DNNs, MWER, reward-based post-training (**lineage**, then **same equation**). |
+:::
+
+::: {.footer}
+MMI: maximum mutual information · MPE: minimum phone error · MBR: minimum Bayes risk
+:::
+
+## MMI first: make the reference beat its competitors
+
+{{< include assets/s02/mmi.inline.qmd >}}
+
+::: {.fragment fragment-index=1}
+$$\mathcal{F}_{\text{MMI}} \;=\; \ln \frac{p(\mathbf{X} \mid \ell_{\text{ref}})^{\kappa}\; P(\ell_{\text{ref}})}{\sum_{\ell}\, p(\mathbf{X} \mid \ell)^{\kappa}\; P(\ell)} \;=\; \ln P_\theta(\ell_{\text{ref}} \mid \mathbf{X})$$
+:::
+
+::: {.claim .fragment fragment-index=2}
+Maximum likelihood raises the numerator alone. MMI raises it **against the denominator** — the posterior of the right answer. $\kappa < 1$ shrinks the acoustic scores: stop 5 says why.
+:::
+
+::: {.footer}
+Bahl et al. 1986 · Gales & Young 2008, Eq. 4.5 and 4.12 · written for one utterance
+:::
+
+## LF-MMI: the denominator stops being a list
+
+{{< include assets/s02/lfmmi.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+The objective did not change. What changed is **where the competitors come from**: a list that one decoder kept, or every path there is. And CTC sits on the same grid.
+:::
+
+::: {.footer}
+LF-MMI: lattice-free MMI · Povey et al., Interspeech 2016 · the three grids are drawn
+:::
+
+## Lattice-free: two forward–backward passes, one difference
+
+$$\mathcal{F}_{\text{LF-MMI}} \;=\; \sum_u \ln \frac{p(\mathbf{X}_u \mid \mathbb{G}^{\text{num}}_u)}{p(\mathbf{X}_u \mid \mathbb{G}^{\text{den}})}$$
+
+::: {.fragment fragment-index=1}
+| | lattice MMI (p22) | **LF-MMI** | CTC |
+|:----|:------|:------|:------|
+| the denominator | the paths of a lattice, decoded by an earlier system | **every path** of one graph, built from a 4-gram over phones | none: a softmax in every frame |
+| what makes it affordable | the lattice stands in for "all sentences" | outputs at a third of the frame rate; the sum runs on a GPU | — |
+| gradient at the network output | — | $\gamma^{\text{num}}_t(s) - \gamma^{\text{den}}_t(s)$ | $\gamma_t(k) - y^t_k$ |
+:::
+
+::: {.claim .fragment fragment-index=2}
+Not two eras: **one objective, two decisions about the denominator.** CTC took the one that needs no sum, because every frame normalises itself.
+:::
+
+::: {.footer}
+Povey et al. 2016, §2 · written as in Hadian et al. 2018, Eq. 2–3 · gradients of the objective
+:::
+
+## MPE on a lattice
+
+{{< include assets/s02/mpe.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+No loss was differentiated. An **accuracy** was averaged over the model's own posterior — and *that average* is differentiable.
+:::
+
+::: {.footer}
+schematic lattice, three slots, two words each · a real lattice holds thousands of arcs
+:::
+
+## From the objective to its gradient: one line
+
+$$\mathcal{F}_{\text{MBR}}(\theta) = \sum_{\ell} P_\theta(\ell \mid \mathbf{X})\, A(\ell, \ell_{\text{ref}})$$
+
+::: {.fragment fragment-index=1}
+$$\nabla_\theta \sum_{\ell} P_\theta(\ell)\, A(\ell) \;=\; \sum_{\ell} P_\theta(\ell)\, \bigl(A(\ell) - \bar{A}\bigr)\, \nabla_\theta \ln P_\theta(\ell), \qquad \bar{A} = \sum_{\ell} P_\theta(\ell)\, A(\ell)$$
+:::
+
+::: {.fragment fragment-index=2}
+| in 2002 | in Week 9 |
+|:---|:---|
+| $A(\ell)$: accuracy against the reference | $r$: the reward |
+| $P_\theta(\ell)$: the model's posterior over sentences | $\pi_\theta$: the policy |
+| $\bar{A}$: the lattice average | $b$: the baseline |
+:::
+
+::: {.claim .fragment fragment-index=3}
+The score-function estimator with a baseline — W9 p41 — **is** the MPE gradient. Same equation.
+:::
+
+::: {.footer}
+subtracting $\bar{A}$ is free because $\sum_\ell P_\theta \nabla_\theta \ln P_\theta = \nabla_\theta \sum_\ell P_\theta = 0$
+:::
+
+## One expectation, three ways to do the sum
+
+{{< include assets/s02/three-sums.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=3}
+The reward changed — phone accuracy, then word errors, then UTMOS, SIM, timing. **The estimator did not.**
+:::
+
+::: {.footer}
+sMBR (state-level MBR) on DNNs: Veselý et al. 2013 · MWER: W7 p75 · Shannon 2017
+:::
+
+## MC 2 — "training on WER as a reward is something RL brought to speech"
+
+::: {.claim .warn}
+**No.** Optimising the expected error directly was standard practice by about 2002. Reward-based post-training uses **the same estimator** with a different way of summing.
+:::
+
+- What is new since: the **reward** can be anything a judge can score — and the sum is done by **sampling**.
+- What is not new: the judge's blind spots. A single metric gets optimised *where it cannot see*.
+- 2002 already had a guard: **I-smoothing** — interpolate with the maximum-likelihood statistics, by an amount that depends on how much data each Gaussian has.
+
+::: {.fragment fragment-index=1}
+::: {.small}
+**Our reading:** the KL "leash" of today's post-training (W9 p32) plays the role I-smoothing played — keep the new model near a trusted one. No paper was found that draws this line; the two leashes act on different objects (sufficient statistics vs. a policy).
+:::
+:::
+
+::: {.footer}
+I-smoothing: Povey & Woodland 2002, §4 · also Gales & Young 2008, §4.2.2
+:::
+
+## The mode, or the minimum risk: MBR decoding
+
+{{< include assets/s02/mbr.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=3}
+$\hat{\ell} = \arg\min_{\ell'} \sum_{\ell} P(\ell \mid \mathbf{X})\, L(\ell, \ell')$ — the first line of the opening equation, **not** collapsed to an $\arg\max$.
+:::
+
+::: {.footer}
+Goel & Byrne 2000 · consensus: Mangu et al. 2000 · in translation: Eikema & Aziz 2020
+:::
+
+## ROVER: align the hypotheses, then vote slot by slot
+
+{{< include assets/s02/rover.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=3}
+Expected risk on the **decoding** side, with several systems: a vote in every slot goes after the fewest **word** errors — not the best chance of an all-correct sentence.
+:::
+
+::: {.footer}
+ROVER: recogniser output voting error reduction, Fiscus 1997 · the three sentences are made up
+:::
+
+## One vote, three places to hold it
+
+| | what gets aligned | who votes |
+|:----|:---------|:---------|
+| **ROVER** (1997) | the single best output of **several recognisers** | one vote per system, optionally weighted by its confidence |
+| **confusion network** (2000) | the lattice of **one** system, squeezed into slots | every path, weighted by its posterior — p29's "consensus" |
+| **MBR over an N-best list** (p29) | nothing: whole sentences are compared | every hypothesis, weighted by its posterior |
+
+::: {.fragment fragment-index=1}
+::: {.small}
+**Our reading:** rescoring or merging several hypotheses with an LLM holds the vote over sentences or tokens instead of slots. No paper was found that connects the two; W7's MWER is the training-side version of the same quantity (p27).
+:::
+:::
+
+::: {.claim .fragment fragment-index=2}
+A vote helps only when the voters **err in different places**. Most of today's systems are fine-tuned from the same few pretrained models. Do their errors still differ enough? An open question.
+:::
+
+::: {.footer}
+Fiscus 1997 · Mangu, Brill & Stolcke 2000 · Goel & Byrne 2000
+:::
+
+# 3 · Factor analysis: can speaker and channel be pulled apart? {.section-title}
+
+## From a GMM-UBM to a supervector
+
+{{< include assets/s02/supervector.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+One utterance becomes **one very long vector**. The question of this stop: what, inside that vector, is the speaker?
+:::
+
+::: {.footer}
+UBM: universal background model, Reynolds et al. 2000 · the adaptation step: stop 6 (p65)
+:::
+
+## At a glance: joint factor analysis (JFA) and the i-vector
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Problem** | The same person on another phone, on another day, is not recognised: **session variability** is the main source of error. |
+| **Generative story** | The supervector is a mean plus a few hundred hidden coordinates times a fixed matrix. **JFA:** two sets — speaker, channel. **i-vector:** one set, for everything. |
+| **Estimated / integrated out** | The matrices: estimated once (treatment iv). The coordinates: **a posterior** per utterance. |
+| **Data it assumed** | Thousands of speakers to learn the subspace; **seconds to minutes** per test utterance. |
+| **Where it is today** | The front-end was replaced by a network (x-vector, 2018). **The back-end is still in service** (lineage). |
+:::
+
+::: {.footer}
+JFA: Kenny et al. 2007 · i-vector: Dehak et al. 2009; Dehak et al. 2011
+:::
+
+## Two subspaces, then one
+
+{{< include assets/s02/subspaces.inline.qmd >}}
+
+$$\text{JFA:}\;\; \mathbf{M} = \mathbf{m} + \mathbf{V}\mathbf{y} + \mathbf{U}\mathbf{u} + \mathbf{D}\mathbf{z} \qquad\qquad \text{i-vector:}\;\; \mathbf{M} = \mathbf{m} + \mathbf{T}\mathbf{w}, \quad \mathbf{w} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$$
+
+::: {.claim .fragment fragment-index=2}
+The i-vector does not claim the two were separated. It **stops trying to separate them in the front-end**.
+:::
+
+::: {.footer}
+Dehak et al. 2011, Eq. 1–2 and §III-A · the experiment is in N. Dehak's thesis, not read here
+:::
+
+## The posterior of $\mathbf{w}$: a short utterance says "I am not sure"
+
+$$\mathbb{E}[\mathbf{w} \mid \mathbf{X}] \;=\; \bigl(\mathbf{I} + \mathbf{T}^{\top} \boldsymbol{\Sigma}^{-1} \mathbf{N}\, \mathbf{T}\bigr)^{-1}\; \mathbf{T}^{\top} \boldsymbol{\Sigma}^{-1} \tilde{\mathbf{F}}$$
+
+::: {.fragment fragment-index=1}
+$$\mathrm{Cov}[\mathbf{w} \mid \mathbf{X}] \;=\; \bigl(\mathbf{I} + \mathbf{T}^{\top} \boldsymbol{\Sigma}^{-1} \mathbf{N}\, \mathbf{T}\bigr)^{-1}$$
+:::
+
+::: {.fragment fragment-index=2}
+| | short utterance: $\mathbf{N}$ small | long utterance: $\mathbf{N}$ large |
+|:---|:------|:------|
+| covariance | close to $\mathbf{I}$ — the prior | shrinks toward $\mathbf{0}$ |
+| mean | pulled toward $\mathbf{0}$ — the prior mean | set by the data |
+:::
+
+::: {.claim .fragment fragment-index=3}
+$\mathbf{N}$ counts frames. **"This was too short to be sure" is written into the formula** — and the i-vector that gets used is only the mean.
+:::
+
+::: {.footer}
+mean: Dehak et al. 2011, Eq. 6 · covariance: Kenny et al. 2005, Prop. 1 · $\mathbf{N}$: frame counts
+:::
+
+## The posterior narrows with duration
+
+{{< include assets/s02/posterior-width.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+The x-vector kept half of this line — *one vector per utterance* — and dropped the other half: **the width**.
+:::
+
+::: {.footer}
+schematic of the two formulas on p36; no numbers implied · x-vector: W9 p10
+:::
+
+## Training and use are two different pictures
+
+{{< include assets/s02/ivec-train-use.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+"Not separating speaker from channel" is one line in the training script: **every recording is its own speaker**.
+:::
+
+::: {.footer}
+Dehak et al. 2011, §III-A: the one difference from training an eigenvoice matrix
+:::
+
+## PLDA: the score is a ratio of two stories
+
+{{< include assets/s02/plda.inline.qmd >}}
+
+::: {.small}
+$\boldsymbol{\phi}_{ij} = \boldsymbol{\mu} + \mathbf{F}\mathbf{h}_i + \boldsymbol{\epsilon}_{ij}$: speaker $i$ has one hidden $\mathbf{h}_i$; $\boldsymbol{\epsilon}_{ij}$ is what changes between that speaker's recordings.
+:::
+
+::: {.claim .fragment fragment-index=2}
+The separation the front-end gave up is done here, on a few hundred dimensions. Cosine scoring is this ratio under extra assumptions.
+:::
+
+::: {.footer}
+PLDA: probabilistic linear discriminant analysis · Prince & Elder 2007 · Kenny 2010
+:::
+
+## Then and now: the front-end changed, the back-end stayed
+
+{{< include assets/s02/pipelines.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+"It cannot be separated cleanly in the front-end, so hand it to the back-end" — **that decision is still in force**.
+:::
+
+::: {.footer}
+TDNN: time-delay neural network · LDA: linear discriminant analysis · Saon et al. 2013
+:::
+
+## MC 3 — "an i-vector is a speaker embedding that was not learned well"
+
+::: {.claim .warn}
+**No.** It is the **posterior mean of a generative model**, and it comes with a covariance that shrinks as the utterance grows. The x-vector has no such thing.
+:::
+
+- Multiply $\mathbf{N}$ by ten in p36: the covariance shrinks, the mean moves out. That is the model *knowing* how much it heard.
+- "Speaker embeddings carry more than the speaker" (W9 p16) was not discovered in Week 9. **The i-vector was designed from that admission.**
+- What the network won: accuracy with enough data. What it does not report: its own uncertainty.
+
+::: {.footer}
+no error rates on this slide on purpose: an EER does not travel without its conditions (W9 p81)
+:::
+
+# 4 · The conditional mean: why does the most likely output sound muffled? {.section-title}
+
+## The first place it was heard: speech enhancement
+
+{{< include assets/s02/gain.inline.qmd >}}
+
+::: {.fragment fragment-index=0}
+$$\hat{S} \;=\; \mathbb{E}[\, S \mid Y \,] \;=\; \frac{\xi}{1+\xi}\; Y \qquad\qquad \xi = \frac{\sigma_s^2}{\sigma_v^2}$$
+:::
+
+::: {.claim .fragment fragment-index=2}
+With speech and noise Gaussian in each cell, the best estimate in the mean-square sense **is the conditional mean** — a gain that never reaches 1. It sounds dull not because the model is small: **it is a mean.**
+:::
+
+::: {.footer}
+$Y = S + V$ in one cell, and this gain as a recipe: W10 p39–p40 · Ephraim & Malah 1984
+:::
+
+## Twenty years of estimating two ratios
+
+{{< include assets/s02/enh-flow.inline.qmd >}}
+
+::: {.fragment fragment-index=1}
+$$\hat{\xi}_t \;=\; a\, \frac{\hat{A}_{t-1}^{2}}{\sigma_v^2} \;+\; (1 - a)\, \max\bigl(\gamma^{\text{post}}_t - 1,\; 0\bigr) \qquad\qquad \gamma^{\text{post}}_t = \frac{\lvert Y_t \rvert^2}{\sigma_v^2}$$
+:::
+
+::: {.claim .fragment fragment-index=3}
+The model fixes the gain; the work is in **estimating its two inputs**. A network now replaces that estimator, or the whole chain — and what comes out is still one best guess.
+:::
+
+::: {.footer}
+SNR: signal-to-noise ratio · Ephraim & Malah 1984, Eq. 51, with $a = 0.98$ · W10 p41–p42
+:::
+
+## Wiener and MMSE-STSA: one model, two things to estimate
+
+| | Wiener | MMSE-STSA (1984) |
+|:----|:--------|:--------|
+| what is estimated | the complex spectral component $S$ | its **amplitude** $A = \lvert S \rvert$ — the part the ear is taken to care about |
+| the estimate | $\dfrac{\xi}{1+\xi}\; Y$ | $G(\xi, \gamma^{\text{post}})\; \lvert Y \rvert$ — a closed form with Bessel functions |
+| the gain depends on | $\xi$ alone | $\xi$ **and** $\gamma^{\text{post}}$ |
+| is the gain always below 1? | yes | **no**: slightly above 1 when $\xi$ is high and the cell happens to be weak |
+| the phase | the heard phase: the gain is a real number | the heard phase, kept as it is |
+
+::: {.fragment fragment-index=1}
+::: {.small}
+The Gaussian model was not claimed to be true: the authors say the real distribution is unknown, and judge the model by its results. The **musical noise** came from how the SNR was estimated, cell by cell; the decision-directed rule is its patch (W10 p41).
+:::
+:::
+
+::: {.claim .fragment fragment-index=2}
+Both are conditional means under the same Gaussian model. Changing **what** is averaged changes the formula — not the fact that the output is an average.
+:::
+
+::: {.footer}
+MMSE: minimum mean-square error · STSA: short-time spectral amplitude · Ephraim & Malah 1984
+:::
+
+## At a glance: HMM-based synthesis and parameter generation
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Problem** | Concatenative synthesis needs a large recording of one voice. **Generate the acoustic parameters from a model instead**: small, and adaptable to a new voice. |
+| **Generative story** | The recognition HMM, run backwards: each state has a Gaussian over spectral features **and their frame-to-frame differences**. |
+| **Estimated / integrated out** | Training: EM, as in stop 1. Generation: **no sampling** — the single most likely trajectory. |
+| **Data it assumed** | An hour or so of one speaker; minutes when adapting an average voice. |
+| **Where it is today** | The method is gone — it is one row of W8 p15. **The problem it exposed — over-smoothing — is Week 8's opening** (W8 p10; our reading). |
+:::
+
+::: {.footer}
+MLPG: maximum-likelihood parameter generation, Tokuda et al. 2000 · Yoshimura et al. 1999
+:::
+
+## MLPG: from a staircase to a trajectory
+
+{{< include assets/s02/mlpg.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+Training is a probabilistic model. Generation takes **the single most likely output**. Hold on to that mismatch.
+:::
+
+::: {.footer}
+schematic: one feature dimension, four states · the curve is drawn, not computed
+:::
+
+## The closed form, and where the smoothness comes from
+
+$$\mathbf{o} = \mathbf{W}\mathbf{c} \qquad\qquad \hat{\mathbf{c}} \;=\; \arg\max_{\mathbf{c}}\; \mathcal{N}\bigl(\mathbf{W}\mathbf{c};\; \boldsymbol{\mu}_q, \boldsymbol{\Sigma}_q\bigr) \;=\; \bigl(\mathbf{W}^{\top} \boldsymbol{\Sigma}_q^{-1} \mathbf{W}\bigr)^{-1}\, \mathbf{W}^{\top} \boldsymbol{\Sigma}_q^{-1}\, \boldsymbol{\mu}_q$$
+
+| | |
+|:---|:-----------------|
+| $\mathbf{c}$ | the static features of the whole utterance, one after another — the thing we want |
+| $\mathbf{W}$ | a fixed matrix that stacks $\mathbf{c}$ with its first and second differences (**not** a weight matrix) |
+| $\boldsymbol{\mu}_q$, $\boldsymbol{\Sigma}_q$ | the means and covariances of the states along the path $q$ |
+
+::: {.claim .fragment fragment-index=1}
+A weighted least-squares fit to the state means. **It is a mean-type answer: what it returns is smooth by construction.**
+:::
+
+::: {.footer}
+Tokuda et al. 2000 · kept by the DNN systems: Zen, Senior & Schuster 2013
+:::
+
+## The same average, a third field: voice conversion
+
+{{< include assets/s02/joint-gmm.inline.qmd >}}
+
+::: {.fragment fragment-index=1}
+$$\hat{\mathbf{y}} \;=\; \mathbb{E}[\mathbf{y} \mid \mathbf{x}] \;=\; \sum_m P(m \mid \mathbf{x})\, \Bigl[\boldsymbol{\mu}^{y}_m + \boldsymbol{\Sigma}^{yx}_m \bigl(\boldsymbol{\Sigma}^{xx}_m\bigr)^{-1} (\mathbf{x} - \boldsymbol{\mu}^{x}_m)\Bigr]$$
+:::
+
+::: {.claim .fragment fragment-index=3}
+Each component is a line; the posterior blends them. The output **varies less than the target's own speech** — this stop's dullness, in a third field.
+:::
+
+::: {.footer}
+VC: voice conversion · $\mathbf{x}$, $\mathbf{y}$: a source frame, a target frame · Kain & Macon 1998, Eq. 5
+:::
+
+## Three papers, and the assumption that cost the most
+
+| | what it did |
+|:----|:-----------------|
+| **Stylianou, Cappé & Moulines 1998** | a GMM over the **source** alone; a conversion function shaped like the Gaussian conditional mean, its coefficients fitted by least squares — in place of a hard codebook mapping |
+| **Kain & Macon 1998** | a GMM over the **joint** vector (source, target): the conversion function *is* the conditional mean |
+| **Toda, Black & Tokuda 2007** | frame-by-frame means → the most likely **trajectory** of the whole utterance (this stop's MLPG), **plus global variance** |
+
+::: {.fragment fragment-index=1}
+::: {.small}
+**Today, and our reading:** zero-shot cloning (W9 p11) needs no parallel recordings. This is a **contrast, not lineage**: the task changed from "learn a mapping between two voices" to "generate, conditioned on a prompt".
+:::
+:::
+
+::: {.claim .fragment fragment-index=2}
+All three need **parallel data**: two people reading the same sentences. That assumption went away — not because the model grew stronger, but because **the problem was rewritten so as not to need it.**
+:::
+
+::: {.footer}
+IEEE Trans. SAP 1998 · ICASSP 1998 · IEEE TASLP 2007, which cites both
+:::
+
+## Over-smoothing, and the patch called global variance
+
+{{< include assets/s02/gv.inline.qmd >}}
+
+$$\max_{\mathbf{c}}\;\; \omega \ln \mathcal{N}\bigl(\mathbf{W}\mathbf{c};\, \boldsymbol{\mu}_q, \boldsymbol{\Sigma}_q\bigr) \;+\; \ln \mathcal{N}\bigl(\mathbf{v}(\mathbf{c});\, \boldsymbol{\mu}_v, \boldsymbol{\Sigma}_v\bigr)$$
+
+::: {.claim .fragment fragment-index=2}
+$\mathbf{v}(\mathbf{c})$: the variance of the trajectory over the utterance. GV repairs **one statistic**. The distribution is still a single bump.
+:::
+
+::: {.footer}
+the toy: W8 p46 · Toda & Tokuda 2005; Toda et al. 2007 · $\omega$ balances the two terms
+:::
+
+## MC 4 — "global variance solved over-smoothing"
+
+::: {.claim .warn}
+**No.** It moved one number — the utterance-level variance — to where it should be. Week 8's diagnosis stands: **a mean of several valid outputs is not a valid output.**
+:::
+
+| what came next | what it did | kind |
+|:---|:-----------|:---|
+| trajectory HMM (2007) | removed the mismatch between training and generation | lineage |
+| DNN acoustic models (2013) | better means; **same generation step, same problem** | lineage |
+| sampling-based generation (W8) | stops asking for the mean at all | **our reading**: its papers do not present GV as an ancestor |
+| average voice + adaptation (2009) | one model of "everyone", moved with minutes of data — a forerunner of zero-shot cloning | **our reading**; its algorithm is stop 6's (lineage) |
+
+::: {.footer}
+Zen et al. 2007 · Zen, Senior & Schuster 2013 · Yamagishi et al. 2009 (constrained SMAPLR)
+:::
+
+## Three fields, one wall
+
+| | the estimate | what was heard | the patch of its day | today's answer |
+|:----|:------|:------|:------|:------|
+| **enhancement** | $\mathbb{E}[S \mid Y]$, cell by cell | less energy than the speech had; musical noise from the SNR estimate | decision-directed smoothing — it mends the second, not the first | draw a clean signal (W10 p44) |
+| **synthesis** | the most likely trajectory (MLPG) | muffled | global variance | sample (W8 p10) |
+| **conversion** | $\mathbb{E}[\mathbf{y} \mid \mathbf{x}]$ under a joint GMM | muffled | a trajectory, plus global variance | generate from a prompt (W9 p11) |
+
+::: {.claim .fragment fragment-index=1}
+Three fields met the wall one after another, and each mended **one statistic**. Weeks 8 to 10 give one answer for all three: **do not output the mean — output a sample.** A sample can be wrong in a new way: it can invent (W10 p58).
+:::
+
+::: {.footer}
+the last column is our reading: the sampling papers do not cite these patches
+:::
+
+# 5 · Prior and evidence: what do two separate accounts buy? {.section-title}
+
+## Two accounts, then one
+
+{{< include assets/s02/two-accounts.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=1}
+Kept apart, each side trains on **its own data**, and the prior can be **swapped** for a new domain. Fused, there is one model — with a prior inside that nobody can reach directly.
+:::
+
+::: {.footer}
+noisy channel: Bahl, Jelinek & Mercer 1983 · W7 p10 · one graph: Mohri et al. 2002
+:::
+
+## Inside the prior account: what to give the words never seen
+
+{{< include assets/s02/discount.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=3}
+An $n$-gram model is a table of counts. The hard part is not the counting — it is **how much probability to hold back for what the table never saw**, and who receives it.
+:::
+
+::: {.footer}
+back-off: Katz 1987 · discount, then share out: Kneser & Ney 1995 · the $n$-gram as the prior: W7 p10
+:::
+
+## Kneser–Ney: not how often, but after how many words
+
+{{< include assets/s02/continuation.inline.qmd >}}
+
+$$P_{\text{KN}}(w \mid v) \;=\; \frac{\max\bigl(c(v\,w) - \delta,\; 0\bigr)}{c(v)} \;+\; \alpha(v)\, P_{\text{cont}}(w) \qquad\qquad P_{\text{cont}}(w) \;=\; \frac{N_{1+}(\bullet\, w)}{N_{1+}(\bullet\, \bullet)}$$
+
+::: {.claim .fragment fragment-index=0}
+Smoothing is not "put a small number where the zeros were". A word's share is set by **how many different words it has followed**. How often it occurs does not enter.
+:::
+
+::: {.footer}
+$N_{1+}(\bullet\, w)$: how many different words were seen before $w$ · Chen & Goodman 1999, §2.7, Eq. 13
+:::
+
+## Where the count-based prior is today
+
+| | the link | kind |
+|:----|:-----------|:----|
+| **shallow fusion** with an $n$-gram (W7 p47) | the same kind of model, still plugged in at decoding time | lineage |
+| **contextual biasing** as a graph (W7 p58) | a small weighted graph built from a list of names, scored like an external LM | lineage |
+| **neural language models** | "never seen" is handled by similar embeddings, not by a discount | our reading |
+| **subword units** | unseen *words* almost disappear; unseen *sequences* do not | our reading |
+
+::: {.claim .fragment fragment-index=1}
+One thing a table still does better than a network: **adding a word means editing one row.** Biasing and hot-word lists are ways of buying that back.
+:::
+
+::: {.footer}
+the large comparison, and modified Kneser–Ney: Chen & Goodman 1999 · W7 p58: Zhao et al. 2019
+:::
+
+## Take the built-in prior out, put the wanted prior in
+
+{{< include assets/s02/divide-multiply.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=1}
+The hybrid system did it **per frame, over states**; ILME, HAT and the density ratio do it **per token, over labels**. The density-ratio and HAT papers both point back to the hybrid model: **lineage**.
+:::
+
+::: {.footer}
+Bourlard & Morgan 1994 · McDermott et al. 2019 · Variani et al. 2020 · Meng et al. 2021 · W7 p48
+:::
+
+## The price of two accounts
+
+$$\hat{\ell} = \arg\max_{\ell}\;\; \ln p(\mathbf{X} \mid \ell) \;+\; \lambda \ln P(\ell) \;+\; \beta\, |\ell|$$
+
+::: {.fragment fragment-index=1}
+| knob | why it exists |
+|:---|:-----------|
+| $\lambda$, the LM scale | the acoustic model is **over-confident**: frames are treated as independent, so its likelihoods have far too large a dynamic range |
+| $\beta$, a word-insertion penalty | every word adds another $\lambda \ln P$, so a scaled-up LM favours short outputs; $\beta$ offsets that (W7 p47's $\eta$) |
+| $\kappa < 1$ in training (p22) | the same over-confidence, patched on the other side — in practice $\kappa = 1 / \lambda$: "acoustic deweighting" |
+:::
+
+::: {.claim .fragment fragment-index=2}
+Two accounts buy a swappable prior and pay with **joint calibration**: the scales are tuned on a development set. The wrong assumption is exactly today's sore point — **over-confidence**.
+:::
+
+::: {.footer}
+Gales & Young 2008, §2 (footnote 2) and §4.2.2 · compare W7 p47: "one line, four knobs"
+:::
+
+## Half-time: five things moved house. What did not?
+
+{{< include assets/s02/half-time.inline.qmd >}}
+
+::: {.claim}
+**So far:** what survived is the **algorithm**, not the assumptions. **Next:** three questions that became hyperparameters — and one stop where nothing moved.
+:::
+
+::: {.footer}
+the route: p5 · first half p14–p60 · second half p63–p104
+:::
+
+# 6 · How far to trust the prior: ten seconds of adaptation data {.section-title}
+
+## At a glance: MAP and MLLR adaptation
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Problem** | A model trained for one speaker is best — and nobody will read to it for hours. **Fit a general model to this speaker with seconds to minutes of speech.** |
+| **Generative story** | The speaker's parameters are the general model's, **moved**. MAP: each one drawn from a prior centred on the general value. MLLR: all of them passed through one shared transform. |
+| **Estimated / integrated out** | MAP: a point pulled by a prior (ii). MLLR: only the transform (iii). Eigenvoices: only coordinates (iv). |
+| **Data it assumed** | MAP: minutes. MLLR: less. Eigenvoices: a few seconds. |
+| **Where it is today** | The question is everywhere (fine-tuning, LoRA, voice cloning). **The automatic answer is not.** |
+:::
+
+::: {.footer}
+MAP: maximum a posteriori · MLLR: maximum-likelihood linear regression · Kuhn et al. 2000
+:::
+
+## MAP: each Gaussian decides for itself
+
+{{< include assets/s02/map.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=1}
+Where there is data, move toward it. Where there is none, **stay with the prior**. No Gaussian is told what its neighbours saw.
+:::
+
+::: {.footer}
+schematic: eleven Gaussians of a speaker-independent model, three with adaptation data nearby
+:::
+
+## The MAP update: the data set the weight
+
+$$\hat{\boldsymbol{\mu}}_j \;=\; \frac{\tau\, \boldsymbol{\mu}^{0}_j \;+\; \sum_t \gamma_t(j)\, \mathbf{x}_t}{\tau \;+\; \sum_t \gamma_t(j)}$$
+
+::: {.fragment fragment-index=1}
+| if the count $\sum_t \gamma_t(j)$ is… | then $\hat{\boldsymbol{\mu}}_j$ is… |
+|:---|:---------|
+| $0$ — this Gaussian saw nothing | $\boldsymbol{\mu}^{0}_j$: **the prior, untouched** |
+| equal to $\tau$ | halfway between the prior and the data |
+| much larger than $\tau$ | the maximum-likelihood estimate from the data alone |
+:::
+
+::: {.claim .fragment fragment-index=2}
+$\tau$ is "how many frames the prior is worth". After that, **how far to trust the prior is computed from the amount of data** — separately for every Gaussian.
+:::
+
+::: {.footer}
+Gauvain & Lee 1994, Eq. 38 (there: one $\tau$ per Gaussian) · stop 1's M step (p16) is $\tau = 0$
+:::
+
+## MLLR: one transform moves a whole class
+
+{{< include assets/s02/mllr.inline.qmd >}}
+
+$$\hat{\boldsymbol{\mu}}_j = \mathbf{A}_{c(j)}\, \boldsymbol{\mu}_j + \mathbf{b}_{c(j)} \qquad\qquad c(j):\ \text{the regression class of Gaussian } j$$
+
+::: {.claim .fragment fragment-index=1}
+The Gaussians that saw nothing move too. And **the number of transforms grows with the data** — set by an occupancy threshold, not by hand.
+:::
+
+::: {.footer}
+Leggetter & Woodland 1995 · regression-class trees: Gales & Young 2008, §5.2.3
+:::
+
+## Move the model, or move the features
+
+{{< include assets/s02/fmllr.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+The same kind of transform, applied **on the other side**. The model's parameters are not touched: adaptation becomes a change to the **input**. The bottom row is our reading.
+:::
+
+::: {.footer}
+fMLLR: feature-space MLLR, or constrained MLLR (CMLLR) · Digalakis et al. 1995 · Gales 1998
+:::
+
+## fMLLR in one line — and the term that keeps it honest
+
+$$\hat{\mathbf{x}}_t = \mathbf{A}\mathbf{x}_t + \mathbf{b} \qquad\qquad \max_{\mathbf{A},\, \mathbf{b}}\;\; \sum_t \Bigl[\, \ln \lvert \det \mathbf{A} \rvert \;+\; \ln p\bigl(\mathbf{A}\mathbf{x}_t + \mathbf{b} \mid \theta\bigr) \Bigr]$$
+
+::: {.fragment fragment-index=1}
+| | MLLR (p66) | fMLLR |
+|:----|:--------|:--------|
+| what moves | every mean: $\hat{\boldsymbol{\mu}}_j = \mathbf{A}\boldsymbol{\mu}_j + \mathbf{b}$ | every frame: $\hat{\mathbf{x}}_t = \mathbf{A}\mathbf{x}_t + \mathbf{b}$ |
+| the stored model | rewritten for this speaker | **untouched** |
+| the covariances | left as they were | changed together with the means — which is what lets it be done on the features |
+| an extra term | none | $\ln \lvert \det \mathbf{A} \rvert$ |
+:::
+
+::: {.claim .fragment fragment-index=2}
+Without $\ln \lvert \det \mathbf{A} \rvert$, the best "transform" would squeeze every frame onto the model's highest peak. The term **charges for changing the volume** of the feature space.
+:::
+
+::: {.footer}
+Gales 1998, Eq. 23–24, 30: there a *constrained model-space* transform; "fMLLR" came later
+:::
+
+## Speaker-adaptive training: assume adaptation from the start
+
+{{< include assets/s02/sat.inline.qmd >}}
+
+::: {.fragment fragment-index=0}
+$$\max_{\theta,\; \{\mathbf{A}_r,\, \mathbf{b}_r\}}\;\; \sum_r \ln p\bigl(\mathbf{X}_r \mid \theta,\; \mathbf{A}_r, \mathbf{b}_r\bigr) \qquad\qquad r:\ \text{a training speaker}$$
+:::
+
+::: {.claim .fragment fragment-index=1}
+SAT: speaker-adaptive training. The model no longer has to explain who is speaking — each speaker's transform does. It learns only **what is left once the speaker is taken out**.
+:::
+
+::: {.footer}
+Anastasakos et al. 1996 · the constrained version: Gales 1998, §4 · the $\max$ is our summary
+:::
+
+## Ten seconds: change the model, or change the input?
+
+| then | now | kind |
+|:-------|:-----------|:----|
+| **MLLR**: move part of the model | LoRA, adapters | our reading (p74) |
+| **fMLLR**: move the features; the model stays | a prompt, a prefix, a speaker embedding at the input | our reading |
+| **SAT**: train with every speaker's transform in place | train with the condition in place; swap the condition at test time | our reading |
+| **an i-vector as an extra input** (2013) | the same move, already on the network side | lineage (p75) |
+
+::: {.claim .fragment fragment-index=1}
+The feature-side transform had one practical edge: **the model is not rewritten** — one small matrix per speaker, and nothing to retrain. Does that reason still hold when the model is a frozen foundation model?
+:::
+
+::: {.footer}
+Saon et al. 2013 · our reading: no prompt-tuning paper was found that cites these methods
+:::
+
+## Eigenvoices: estimate only a few coordinates
+
+{{< include assets/s02/eigenvoice.inline.qmd >}}
+
+$$\boldsymbol{\mu}^{(s)} = \bar{\boldsymbol{\mu}} + \sum_{k=1}^{K} w_k\, \mathbf{e}_k$$
+
+::: {.claim .fragment fragment-index=1}
+Stop 3's subspace, used for adaptation — treatment (iv). The i-vector's $\mathbf{T}$ is trained the same way, **with one change** (p38).
+:::
+
+::: {.footer}
+Kuhn et al. 2000 · cluster adaptive training: Gales 2000 · SMAP: Shinoda & Lee 2001
+:::
+
+## Training and use: the model still changes at test time
+
+{{< include assets/s02/adapt-train-use.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+A recogniser that **adapts itself to you while you talk** was ordinary then. Most ASR systems today ship frozen.
+:::
+
+::: {.footer}
+supervised adaptation: the transcript is given · unsupervised: a first pass supplies it
+:::
+
+## Four shapes of a restricted update
+
+{{< include assets/s02/four-shapes.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=1}
+All four **restrict what may change**. In two of them, the amount of data decides how much.
+:::
+
+::: {.footer}
+LoRA (low-rank adaptation): Hu et al. 2021 — it cites no speech-adaptation paper
+:::
+
+## Who sets the knob?
+
+| | degrees of freedom moved | do unseen units move? | with unlimited data | "how far to trust" is set by |
+|:---|:------|:------|:------|:------|
+| **MAP** | every mean, one by one | no | the ML estimate | **the data**: counts vs. $\tau$ |
+| **MLLR** | one transform per class | yes, with their class | the ML estimate too — **if** the classes shrink to one per Gaussian | **the data**: counts decide the tree depth |
+| **eigenvoice** | $K$ coordinates | yes | the best point in the subspace | fixed: $K$ |
+| **LoRA** | rank $\leq r$ per matrix | yes | the best rank-$r$ update | **a person**: $r$ |
+| **EWC** | all, with a quadratic penalty | yes | — | a person: $\lambda$ |
+
+::: {.claim .fragment fragment-index=1}
+"LoRA is like MLLR" is **our reading**, not lineage. It breaks here: one MLLR transform moves **acoustic neighbours**; a low-rank update to a weight matrix has no such geometry.
+:::
+
+::: {.footer}
+EWC: elastic weight consolidation, Kirkpatrick et al. 2017 · LHUC: next slide
+:::
+
+## What the network side already has — and three open questions
+
+| already there | what it does | kind |
+|:---|:-----------|:---|
+| **LHUC** (2014) | one amplitude per hidden unit, per speaker | lineage: written as speaker adaptation |
+| **i-vector as input** (2013) | tell the acoustic model who is speaking (stop 3's vector) | lineage |
+| **EWC** (2017) | a quadratic pull toward the old solution | same equation: MAP |
+| **LoRA** (2021) | a low-rank add-on | our reading |
+
+::: {.fragment fragment-index=1}
+1. Adaptation data go from 5 seconds to 5 minutes. **Should LoRA's $r$ change with it?** The old answer: yes, and there was a formula.
+2. MLLR shares a transform among units that are *acoustically close*. **For a Transformer, what is "close"?**
+3. Structural MAP used the coarse level as the prior for the fine one: adjust the whole, then the parts. **Can LoRA's layers be ordered that way?**
+:::
+
+::: {.footer}
+LHUC: learning hidden unit contributions, Swietojanski & Renals 2014 · Saon et al. 2013
+:::
+
+# 7 · Not a point estimate: how uncertain is it, and does the next module know? {.section-title}
+
+## Plug in, or integrate
+
+{{< include assets/s02/plug-integrate.inline.qmd >}}
+
+$$p(\mathbf{X} \mid \ell, \mathcal{D}) = \int p(\mathbf{X} \mid \ell, \theta)\; p(\theta \mid \mathcal{D})\; d\theta \qquad\text{instead of}\qquad p(\mathbf{X} \mid \ell, \hat{\theta})$$
+
+::: {.claim .fragment fragment-index=1}
+Plugging in a point **pretends the estimate is exact**. Integrating makes the prediction wider exactly when the data were few.
+:::
+
+::: {.footer}
+BPC: Bayesian predictive classification, Huo & Lee 2000 · the second sum of p7, kept
+:::
+
+## EM is variational Bayes with a needle
+
+{{< include assets/s02/em-vb.inline.qmd >}}
+
+$$\ln p(\mathcal{D}) \;\geq\; \mathcal{F}[q] \;=\; \mathbb{E}_q\bigl[\ln p(\mathcal{D}, Z, \theta)\bigr] - \mathbb{E}_q\bigl[\ln q(Z, \theta)\bigr], \qquad q(Z, \theta) = q(Z)\, q(\theta)$$
+
+::: {.claim .fragment fragment-index=2}
+$\mathcal{F}$ is the **ELBO** (evidence lower bound) that a VAE maximises, with $q(Z)$ computed by an encoder: **lineage** — the paper is titled "Auto-Encoding Variational Bayes". Its $\theta$ is a point again.
+:::
+
+::: {.footer}
+Watanabe et al. 2004 · Watanabe & Chien 2015 · Kingma & Welling 2014 · W6 p11, W8 p24
+:::
+
+## Passing a point, or passing a distribution
+
+{{< include assets/s02/uncertainty.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=1}
+The front-end says **how sure it is**, per frame. The back-end listens less to the frames it is told not to trust.
+:::
+
+::: {.footer}
+"the uncertainty of features is propagated to the recogniser": Liao & Gales 2005
+:::
+
+## Uncertainty decoding: one line
+
+$$p(\hat{\mathbf{x}}_t \mid s) \;=\; \int \mathcal{N}(\mathbf{x};\, \boldsymbol{\mu}_s, \boldsymbol{\Sigma}_s)\; \mathcal{N}(\hat{\mathbf{x}}_t;\, \mathbf{x}, \boldsymbol{\Sigma}_{\hat{x},t})\; d\mathbf{x} \;=\; \mathcal{N}\bigl(\hat{\mathbf{x}}_t;\; \boldsymbol{\mu}_s,\; \boldsymbol{\Sigma}_s + \boldsymbol{\Sigma}_{\hat{x},t}\bigr)$$
+
+::: {.fragment fragment-index=1}
+| then: what crossed a module boundary | today: what crosses it |
+|:---|:---|
+| a feature **with a variance** (uncertainty decoding) | an enhanced waveform |
+| a latent **with a covariance** (the i-vector posterior) | an embedding |
+| a lattice **with word posteriors** (used as confidence) | one line of transcript |
+:::
+
+::: {.claim .fragment fragment-index=2}
+Week 10's "enhancement can make WER worse" is, in part, what happens when the front-end may only pass a point.
+:::
+
+::: {.footer}
+Droppo, Acero & Deng 2002, Eq. 1 · Liao & Gales 2005, Eq. 8 · word posteriors: Wessel et al. 2001
+:::
+
+## Open questions from stop 7
+
+1. Could an enhancement model output **"how unsure I am about this frame"**, so that the recogniser trusts that frame less? (Week 10's artifact problem, asked differently.)
+2. Should a speaker embedding of a **three-second** utterance come with a covariance? The i-vector had one (p36).
+3. An audio LM "answers from its prior when it cannot hear" (W11 p44). **Is there anywhere to measure how much acoustic evidence went into this answer?**
+
+::: {.claim .fragment fragment-index=1}
+**Our reading** throughout: these are questions. Calibration and MC dropout grew on the neural side on their own — not from this line.
+:::
+
+::: {.footer}
+calibration: W14 p12 · Gal & Ghahramani 2016 · "it answered, so it listened": W11 p45
+:::
+
+# 8 · How large a model: how many speakers, units, Gaussians — and who decides? {.section-title}
+
+## The oldest answer in speech: a tree that grows with the data
+
+{{< include assets/s02/tree.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=3}
+Not just a way to save parameters. The tree decides **how finely to cut**, from the data — and it has a place ready for a triphone that **never occurred** in training.
+:::
+
+::: {.footer}
+triphones and tying: W3 p23 · Young, Odell & Woodland 1994 · the two questions are examples
+:::
+
+## When to stop: the gain of one more question
+
+{{< include assets/s02/tree-stop.inline.qmd >}}
+
+$$\mathcal{L}(S) = -\tfrac{1}{2}\Bigl(\ln\bigl[(2\pi)^{n}\, \lvert \boldsymbol{\Sigma}(S) \rvert\bigr] + n\Bigr)\, N(S) \qquad\qquad \Delta = \mathcal{L}(S_{\text{yes}}) + \mathcal{L}(S_{\text{no}}) - \mathcal{L}(S)$$
+
+::: {.claim .fragment fragment-index=1}
+$N(S)$, the occupancy of node $S$, is a sum of stop 1's $\gamma$: the gain needs no second pass over the data, and it grows with the data. **More data, deeper tree.** A person still sets the threshold.
+:::
+
+::: {.footer}
+$S$: states pooled in a node · $\boldsymbol{\Sigma}(S)$: pooled covariance · $n$: dimension · Young et al. 1994, Eq. 2–3
+:::
+
+## From leaves to subwords: who chooses the size now?
+
+| | the unit | its number is set by |
+|:----|:--------|:--------|
+| GMM-HMM (1994) | a leaf of the tree | **the data**, through a threshold on the gain |
+| hybrid DNN-HMM (2012) | the same leaves, now the network's output classes | the data, through the same tree |
+| lattice-free MMI (2016) | leaves of a tree built for it | the data |
+| flat-start LF-MMI (2018) | full biphones — **no tree** | — |
+| CTC, RNN-T, attention models | characters or subwords | **a person**: the vocabulary size |
+| self-supervised units, codecs | k-means clusters; codebook entries | a person: $K$ (W5 p36), the codebook size (W6 p18) |
+
+::: {.claim .fragment fragment-index=1}
+**Our reading:** every row answers "how finely should speech be cut?" The tree became coarser by itself where data were thin. Should Taiwanese or Hakka get the same subword vocabulary size as English — and who decides?
+:::
+
+::: {.footer}
+Dahl et al. 2012 · Povey et al. 2016, §2.1 · Hadian et al. 2018 · the right-hand column is our summary
+:::
+
+## BIC: is one Gaussian enough for these two segments?
+
+{{< include assets/s02/bic.inline.qmd >}}
+
+$$\mathrm{BIC} = \ln p(\mathcal{D} \mid \hat{\theta}) \;-\; \frac{1}{2}\; \#(\theta)\, \ln N \qquad\quad \#(\theta):\ \text{free parameters}, \quad N:\ \text{frames}$$
+
+::: {.claim .fragment fragment-index=2}
+The number of clusters is chosen **by the criterion, not by a threshold tuned on a training set** — in the paper's words, "fully automatic".
+:::
+
+::: {.footer}
+BIC: Bayesian information criterion, Schwarz 1978 · Chen & Gopalakrishnan 1998, Eq. 1
+:::
+
+## Stick-breaking: the number is not given
+
+{{< include assets/s02/stick.inline.qmd >}}
+
+$$\beta_k = v_k \prod_{j<k} (1 - v_j), \qquad v_k \sim \mathrm{Beta}(1, \gamma)$$
+
+::: {.claim .fragment fragment-index=4}
+There is always another piece — but the pieces **shrink on their own**. How fast is set by $\gamma$: the count is free, the concentration is not.
+:::
+
+::: {.footer}
+the Dirichlet process, stick-breaking form · Teh et al. 2006 · this $\gamma$ is not stop 1's
+:::
+
+## Sticky, and not sticky
+
+{{< include assets/s02/sticky.inline.qmd >}}
+
+$$\boldsymbol{\pi}_j \sim \mathrm{DP}\!\left(\alpha + \kappa,\; \frac{\alpha \boldsymbol{\beta} + \kappa\, \delta_j}{\alpha + \kappa}\right)$$
+
+::: {.claim .fragment fragment-index=1}
+$\kappa$ adds weight to "stay where you are". Without it the model explains one speaker with **several states that keep trading places**.
+:::
+
+::: {.footer}
+HDP: hierarchical Dirichlet process · Fox et al. 2011, §5, Fig. 1 · schematic, not that figure
+:::
+
+## VBx: a Bayesian HMM still in service
+
+{{< include assets/s02/vbx.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+Of the first eight stops, this is the one where **a probabilistic model is still the deployed component**: VBx, 2022 — and since 2025 the clustering step of pyannote's open pipeline.
+:::
+
+::: {.footer}
+Kenny et al. 2010 → Diez et al. 2018 → Landini et al. 2022 · pyannote 4.0: its model card
+:::
+
+## MC 5 — "Bayesian methods need no hyperparameters"
+
+::: {.claim .warn}
+**No.** They trade "how many" for "how strong is the prior". Fewer knobs, and different ones — not none.
+:::
+
+| what you no longer set | what you set instead |
+|:---|:---|
+| a distance threshold for merging (BIC) | in practice, the **penalty term** — "difficult to estimate" so that it holds across recordings |
+| the number of components | the concentration $\gamma$ of the stick |
+| the number of speakers | the stickiness $\kappa$; the initial over-estimate |
+| which Gaussians adapt (stop 6) | MAP's $\tau$ |
+
+::: {.fragment fragment-index=1}
+::: {.small}
+**Open, and our reading:** is codebook usage — W6's dead codes — the same phenomenon as "spare components empty themselves"? Should a low-resource language (Taiwanese, Hakka) get **fewer units** than English — and who decides? Today: $K$ for k-means (W5), the codebook size (W6), a cap on speakers — all set by hand.
+:::
+:::
+
+::: {.footer}
+Anguera et al. 2012, §III-C · W6 p18 · W5 p36 · Lee & Glass 2012; Ondel et al. 2016
+:::
+
+# 9 · Still in place: is there a model the network did not replace? {.section-title}
+
+## Reverberation is your own past, added back
+
+{{< include assets/s02/reverb.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+WPE: predict the reverberant tail of this frame **from the microphone's own past**, and subtract it. The gap of $D$ frames protects the speech itself.
+:::
+
+::: {.footer}
+WPE: weighted prediction error · Nakatani et al., IEEE/ACM TASLP 2010 · the bar heights are drawn
+:::
+
+## WPE: a linear prediction, weighted by the power of the speech
+
+$$\hat{d}(t,k) \;=\; Y_1(t,k) \;-\; \mathbf{g}^{H}(k)\; \tilde{\mathbf{y}}(t-D,k)$$
+
+| | in words |
+|:----|:-----------|
+| $Y_1(t,k)$, $\hat{d}(t,k)$ | microphone 1 at frame $t$, bin $k$; the output, with the tail removed |
+| $\tilde{\mathbf{y}}(t-D,k)$ | the $K$ frames ending at $t - D$, from every microphone, stacked into one vector |
+| $\mathbf{g}(k)$, $\sigma^2(t,k)$ | the prediction filter for bin $k$; the power of the speech in this one cell |
+
+::: {.fragment fragment-index=1}
+$$\sigma^2(t,k) \leftarrow \lvert \hat{d}(t,k) \rvert^2$$
+
+$$\mathbf{g}(k) \;\leftarrow\; \Bigl(\sum_t \frac{\tilde{\mathbf{y}}(t-D,k)\; \tilde{\mathbf{y}}^{H}(t-D,k)}{\sigma^2(t,k)}\Bigr)^{-1} \sum_t \frac{\tilde{\mathbf{y}}(t-D,k)\;\, Y_1^{*}(t,k)}{\sigma^2(t,k)}$$
+:::
+
+::: {.claim .fragment fragment-index=2}
+Model the output as Gaussian with **its own variance in every cell**: maximum likelihood then divides each frame's error by that frame's power.
+:::
+
+::: {.footer}
+Nakatani et al. 2010, §IV (there $\rho^2_{n,f}$, with a floor) · $^{H}$: conjugate transpose (W10 p63)
+:::
+
+## The loop, and the one box a network took
+
+{{< include assets/s02/wpe-loop.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=1}
+The network supplies **one quantity**: the power in each cell. The filter is still the closed form of 2010, and it is still **linear**. Lineage — the paper keeps WPE's framework and says so.
+:::
+
+::: {.footer}
+Kinoshita et al., Interspeech 2017 · PSD: power spectral density, the paper's name for $\sigma^2(t,k)$
+:::
+
+## MVDR: keep one direction, let the least through from the rest
+
+{{< include assets/s02/beam.inline.qmd >}}
+
+::: {.fragment fragment-index=1}
+$$\min_{\mathbf{w}}\; \mathbf{w}^{H}\mathbf{R}_{vv}\,\mathbf{w} \quad \text{s.t.} \quad \mathbf{w}^{H}\mathbf{d} = 1 \qquad\Longrightarrow\qquad \mathbf{w} \;=\; \frac{\mathbf{R}_{vv}^{-1}\,\mathbf{d}}{\mathbf{d}^{H}\mathbf{R}_{vv}^{-1}\,\mathbf{d}}$$
+:::
+
+::: {.claim .fragment fragment-index=2}
+Derived in W10 p63. The point today: the formula needs **two things from outside** — the talker's direction $\mathbf{d}$, and the noise's spatial covariance $\mathbf{R}_{vv}$.
+:::
+
+::: {.footer}
+MVDR: minimum-variance distortionless response, Capon 1969 · derivation: W10 p62–p63
+:::
+
+## Mask-based MVDR: the network enters through one average
+
+{{< include assets/s02/mask-mvdr.inline.qmd >}}
+
+::: {.fragment fragment-index=0}
+$$\hat{\mathbf{R}}_{vv}(k) \;=\; \frac{\sum_t G_v(t,k)\; \mathbf{y}(t,k)\,\mathbf{y}^{H}(t,k)}{\sum_t G_v(t,k)} \qquad\qquad \mathbf{w} \;=\; \frac{\mathbf{R}_{vv}^{-1}\mathbf{R}_{ss}}{\mathrm{tr}\bigl(\mathbf{R}_{vv}^{-1}\mathbf{R}_{ss}\bigr)}\; \mathbf{u}_{\text{ref}}$$
+:::
+
+::: {.claim .fragment fragment-index=2}
+The masks are used **only as weights in an average**. A mask that is a little wrong moves a matrix a little: its errors are "averaged out" (Kinoshita et al. 2017). And the filter, being linear, draws nothing in (W10 p64).
+:::
+
+::: {.footer}
+as on W10 p65 · Heymann et al. 2016 · Souden et al. 2010, Eq. 24 · $\mathbf{u}_{\text{ref}}$: a reference mic
+:::
+
+## A VAD was a likelihood ratio from the start
+
+{{< include assets/s02/vad-lr.inline.qmd >}}
+
+::: {.fragment fragment-index=0}
+$$\Lambda_k \;=\; \frac{p(Y_k \mid H_1)}{p(Y_k \mid H_0)} \;=\; \frac{1}{1 + \xi_k}\, \exp\Bigl(\frac{\gamma^{\text{post}}_k\; \xi_k}{1 + \xi_k}\Bigr) \qquad\quad \frac{1}{K} \sum_k \ln \Lambda_k \;\gtrless\; \vartheta$$
+:::
+
+::: {.claim .fragment fragment-index=2}
+The two SNRs are stop 4's. The hangover is a **two-state Markov chain** run with a forward recursion: stop 1's algorithm, inside a 1999 detector.
+:::
+
+::: {.footer}
+Sohn, Kim & Sung 1999, Eq. 3–4, 11 · W10 p12–p14 · the curves are drawn
+:::
+
+## Only one box changed
+
+{{< include assets/s02/one-box.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=1}
+"Signal processing at the front end was replaced by neural networks" — count the boxes. **The network estimates one quantity.** The filters are still closed-form and linear (W10 p67); the VAD keeps its threshold and its hangover.
+:::
+
+::: {.footer}
+Kinoshita et al. 2017 · Heymann et al. 2016; Erdogan et al. 2016 · neural VADs: W10 p15
+:::
+
+## Why these stayed: assumptions that physics supplies
+
+| | the assumption it rests on | where the assumption comes from |
+|:----|:-----------|:--------|
+| **WPE's filter** | the tail in this frame is a linear function of the microphone's past | the room: sound adds up linearly |
+| **MVDR's filter** | every microphone hears the same source, each through its own linear path | the room again |
+| **the statistical VAD's score** | each frequency bin is Gaussian; speech and noise are independent | chosen so that the ratio has a closed form — **and this is the box a network took** |
+
+::: {.claim .fragment fragment-index=1}
+**Our reading:** what stayed rests on assumptions **given by physics**. What was replaced rested on assumptions made **so that the mathematics would close**. The ledger is about the second kind.
+:::
+
+::: {.fragment fragment-index=1}
+::: {.small}
+Where this reading is weakest: WPE's weighting also comes from a Gaussian model. What the network took over there is that model's variance estimate — not the linear filter.
+:::
+:::
+
+::: {.footer}
+our reading throughout · a linear filter adds no artifact of its own: W10 p64 (Iwamoto et al. 2022)
+:::
+
+# The ledger: what lost to data — and does the reason still hold? {.section-title}
+
+## VTS: write down how the noise gets in
+
+{{< include assets/s02/vts.inline.qmd >}}
+
+$$\mathbf{y} = \mathbf{x} + \mathbf{h} + \mathbf{C} \ln\!\bigl(\mathbf{1} + \exp(\mathbf{C}^{-1}(\mathbf{n} - \mathbf{x} - \mathbf{h}))\bigr)$$
+
+::: {.small}
+$\mathbf{y}$ noisy, $\mathbf{x}$ clean, $\mathbf{h}$ channel, $\mathbf{n}$ noise — all cepstra, written as in the paper.
+:::
+
+::: {.claim .fragment fragment-index=2}
+The noisy model is **computed** from the clean one — and is exactly as good as the equation is complete.
+:::
+
+::: {.footer}
+VTS: vector Taylor series, Moreno et al. 1996 · Acero et al. 2000, Eq. 6–7 · $\mathbf{C}$: the DCT
+:::
+
+## SGMM: every state is a point in a small space
+
+{{< include assets/s02/sgmm.inline.qmd >}}
+
+$$\boldsymbol{\mu}_{ji} = \mathbf{M}_i\, \mathbf{v}_j$$
+
+::: {.claim .fragment fragment-index=1}
+Treatment (iv), applied to the **states** — by the paper's own account inspired by stop 3's speaker models (lineage). **Our reading:** it did not lose; it was absorbed.
+:::
+
+::: {.footer}
+SGMM: subspace Gaussian mixture model, Povey et al. 2011, Eq. 3 · $j$: state, $i$: Gaussian index
+:::
+
+## The ledger: on which assumption did each one lose?
+
+| method | what it bought | the assumption it lost on | where it might come back |
+|:---|:------|:--------|:--------|
+| **VTS, PMC** | noise robustness with **no noisy data** | the distortion model lists two distortions: additive noise, a linear channel | a **known forward model** and no paired data: inverse problems solved with a generative prior |
+| **SGMM** | thousands of states from little data | — absorbed: a network's layers do this | — |
+| **the GMM itself** | closed-form updates, cheap adaptation | frames independent given the state; Gaussian shapes | wherever the **count** must come from the data (stop 8) |
+
+::: {.fragment fragment-index=1}
+::: {.small}
+The counter-example that closed the first row: a DNN acoustic model trained on multi-condition data "can match state-of-the-art performance on the Aurora 4 task **without any explicit noise compensation**" (Seltzer, Yu & Wang 2013). The right-hand column, the word "absorbed", and the whole third row are **our reading**.
+:::
+:::
+
+::: {.footer}
+Seltzer, Yu & Wang 2013, abstract · PMC: parallel model combination · Chung et al. 2023
+:::
+
+## MC 6 — "they were dropped because they were wrong"
+
+::: {.claim .warn}
+**Mostly no.** They were dropped because what their assumptions bought — **getting by with little data** — stopped being worth much once data were plentiful. Where data are scarce, the sum must be redone.
+:::
+
+- Sutton's *The Bitter Lesson* (a 2019 essay, not a paper) uses speech recognition as an example — and there **the HMM is on the winning side**: statistics beat hand-built knowledge.
+- Deep learning is the next step **in the same direction**, not the reversal of it.
+- So what lost was never "probability". It was **assumptions fixed by hand**; what kept winning was whatever could use more data and more computation.
+
+::: {.footer}
+R. Sutton, "The Bitter Lesson", 13 March 2019 — a short essay on the author's own website
+:::
+
+# Back to the opening question {.section-title}
+
+## The opening question, answered
+
+| | what happened | the stops |
+|:---|:-----------|:---|
+| **The algorithms moved house** | summing over what is hidden; taking an expectation of the error; computing a posterior — now inside losses, back-ends and decoders | 1 – 5 |
+| **The questions became hyperparameters** | how far to trust a prior; how uncertain an estimate is; how large a model should be | 6 – 8 |
+| **The model stayed; its estimator changed** | a closed-form, linear filter, fed by one quantity that a network now estimates | 9 |
+| **The assumptions were set down** | Gaussian shapes; independent frames; a two-term distortion model | the ledger |
+
+::: {.claim .fragment fragment-index=1}
+Standing on shoulders: the first row. Still worth asking: the second. Still running: the third. And the fourth is why nobody should want the old systems back.
+:::
+
+::: {.footer}
+the question: p3 · the route: p5 · half-time: p61
+:::
+
+## Nine stops, one table: the first half
+
+| stop | then | where it is today | kind of link |
+|:---|:------|:--------|:-----|
+| 1 Alignment | Baum–Welch: $\gamma$, then a closed-form update | forward–backward in CTC / RNN-T; LF-MMI | same equation; lineage |
+| 2 Risk | MMI, MPE / MBR on a lattice; ROVER | LF-MMI; sequence training → MWER → reward post-training | lineage, then same equation |
+| 3 Factors | JFA → i-vector + PLDA | x-vector + PLDA / cosine; PLDA inside VBx | lineage |
+| 4 The mean | Wiener gain; MLPG, GMM conversion; global variance | a sample, not a mean (W8, W10) | same equation; our reading |
+| 5 Prior | Kneser–Ney; scaled likelihood, LM scale | shallow fusion, biasing; density ratio, HAT, ILME | lineage |
+
+::: {.footer}
+the three labels: p10 · stop 5's evidence — both papers point back to the hybrid model: p59
+:::
+
+## Nine stops, one table: the second half
+
+| stop | then | where it is today | kind of link |
+|:---|:------|:--------|:-----|
+| 6 Trust | MAP, MLLR, fMLLR, SAT, eigenvoices | LHUC, i-vector input; EWC; LoRA, prompts | lineage; same equation; our reading |
+| 7 Uncertainty | BPC, VB, uncertainty decoding | the VAE; points between modules | lineage; our reading |
+| 8 Size | tying trees; BIC, the Dirichlet process, VB | leaves as DNN outputs; **VBx, in service** | lineage |
+| 9 In place | WPE, MVDR, a likelihood-ratio VAD | **the same filters**, fed by a network | lineage |
+
+::: {.claim}
+Next time someone says "the new method *is* the old one", ask **which of the three links** is meant.
+:::
+
+::: {.footer}
+the three labels: p10 · stop 9 is the one row where "today" is the same component, still running
+:::
+
+## MC 7 — "the old methods hold forgotten wisdom: port them and things improve"
+
+::: {.claim .warn}
+**No such result was shown today.** Every item in the second half is a question. Until someone runs the experiment, it is a reading.
+:::
+
+- The first half had evidence: a citation, or one equation written twice.
+- The second half had **question marks**. They were written as questions on purpose.
+- A method coming back needs a reason: **little data**, or **a known structure that is going unused**.
+
+::: {.footer}
+and the mirror error — "it is old, so it is wrong" — was MC 6 (p104)
+:::
+
+## Try it yourself
+
+| | stop | what to do | what to expect — **a guess, nobody has run it** | material |
+|:---|:---|:--------|:--------|:-----|
+| **A** | 6 | MAP-adapt a GMM-UBM; sweep $\tau$ and the adaptation length (5 s → 5 min) | small $\tau$ over-adapts on little data; the best $\tau$ moves little with length | any recordings of one speaker; scikit-learn's GMM |
+| **B** | 2 | on one N-best list, compare $\arg\max$ and MBR decoding | mostly the same sentence; where they differ, MBR's is "in the middle" | W7 Demo 2 / 3's prefix beam search: `n_best` returns $N$ hypotheses with log-probabilities |
+| **C** | 4 | MLPG on the one-dimensional toy, with and without GV | without: hugs $0$; with: pushed away — where it lands depends on the start | W8's toy ($\pm 1$) |
+| **D** | 8 | one multi-speaker recording: agglomerative clustering vs. VBx; change the speaker cap | VBx's count barely reacts to the cap | pyannote's two pipelines |
+
+::: {.footer}
+all four run on a laptop CPU · not demos: none was run for this lecture, on any machine
+:::
+
+## Reading
+
+| if you read one thing for… | read |
+|:---|:-----------------|
+| the whole era of ASR, in one sitting | Gales & Young, *The Application of Hidden Markov Models in Speech Recognition*, Foundations and Trends in Signal Processing, 2008 |
+| the Bayesian side (stops 6 – 8) | Watanabe & Chien, *Bayesian Speech and Language Processing*, Cambridge University Press, 2015 |
+| the hand-over in acoustic modelling | Hinton et al., *Deep Neural Networks for Acoustic Modeling in Speech Recognition*, IEEE Signal Processing Magazine, 2012 |
+| stop 3, from its source | Dehak et al., *Front-End Factor Analysis for Speaker Verification*, IEEE TASLP, 2011 |
+| stop 8, still in service | Landini et al., *Bayesian HMM Clustering of x-Vector Sequences (VBx) in Speaker Diarization*, Computer Speech & Language, 2022 |
+| stop 9, the division of labour | Heymann, Drude & Haeb-Umbach, *Neural Network Based Spectral Mask Estimation for Acoustic Beamforming*, ICASSP 2016 |
+| the ledger | Sutton, *The Bitter Lesson*, 2019 — an essay on the author's website, not a paper |
+
+::: {.footer}
+the full list, stop by stop, with DOIs: the Special Topics page for S2
+:::
+
+## Acronyms in this deck, B–H
+
+| | |
+|:----|:----------------|
+| BIC | Bayesian information criterion (p86) |
+| BPC | Bayesian predictive classification (p77) |
+| CMLLR, fMLLR | constrained MLLR; feature-space MLLR: the transform acts on the features (p67) |
+| CTC | connectionist temporal classification (Week 3) |
+| DCT, MFCC | discrete cosine transform; mel-frequency cepstral coefficients (Week 2) |
+| DP, HDP | Dirichlet process (p87); hierarchical DP (p88) |
+| EER | equal error rate (Week 9) |
+| ELBO | evidence lower bound (p78) |
+| EM | expectation–maximisation (p14) |
+| EWC | elastic weight consolidation (p74) |
+| GMM | Gaussian mixture model (Week 2; p6) |
+| GV | global variance (p51) |
+| HAT, ILME | hybrid autoregressive transducer; internal-LM estimation (Week 7) |
+
+## Acronyms in this deck, H–M
+
+| | |
+|:----|:----------------|
+| HMM | hidden Markov model (Week 3) |
+| JFA | joint factor analysis (p34) |
+| KL, RL | Kullback–Leibler divergence; reinforcement learning (Week 9) |
+| KN | Kneser–Ney smoothing (p57) |
+| LDA | linear discriminant analysis (p40) |
+| LF-MMI | lattice-free MMI (p18; p23) |
+| LHUC | learning hidden unit contributions (p75) |
+| LM, LLM | language model; large language model (Week 7) |
+| LoRA | low-rank adaptation (p73) |
+| MAP | maximum a posteriori (p8) |
+| MAS | monotonic alignment search (Week 8) |
+| MBR | minimum Bayes risk (p21) |
+| ML | maximum likelihood (p8) |
+
+## Acronyms in this deck, M–S
+
+| | |
+|:----|:----------------|
+| MLLR | maximum-likelihood linear regression (p63) |
+| MLPG | maximum-likelihood parameter generation (p46) |
+| MMI, MPE | maximum mutual information; minimum phone error (p21) |
+| MMSE, STSA | minimum mean-square error; short-time spectral amplitude (p45) |
+| MVDR | minimum-variance distortionless response (Week 10; p95) |
+| MWER | minimum word error rate (Week 7) |
+| PLDA | probabilistic linear discriminant analysis (p39) |
+| PMC | parallel model combination (p103) |
+| PSD | power spectral density (p94) |
+| RNN-T | recurrent neural network transducer (Week 4) |
+| ROVER | recogniser output voting error reduction (p30) |
+| SAT | speaker-adaptive training (p69) |
+| SGMM | subspace Gaussian mixture model (p102) |
+
+## Acronyms in this deck, S–W
+
+| | |
+|:----|:----------------|
+| SMAP, SMAPLR | structural MAP (p75); structural MAP linear regression (named on p52) |
+| sMBR | state-level minimum Bayes risk (Week 7) |
+| SNR | signal-to-noise ratio (Week 10; p44) |
+| STFT | short-time Fourier transform (Week 2) |
+| TDNN | time-delay neural network (p40) |
+| UBM | universal background model (p33) |
+| VAD | voice activity detection (Week 10) |
+| VAE | variational autoencoder (Week 8) |
+| VB, VTS | variational Bayes (p78); vector Taylor series (p101) |
+| VC | voice conversion (p49) |
+| WFST | weighted finite-state transducer (Week 7) |
+| WPE | weighted prediction error (p92) |
+
+::: {.footer}
+i-vector, x-vector, VBx and pyannote are names, not acronyms
+:::
