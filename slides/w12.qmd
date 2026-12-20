@@ -30,12 +30,6 @@ format:
     # 講稿（notes 區塊）裡的數學只輸出 MathML（與 w02.qmd～w11.qmd 相同的做法）。
     # presenter view 是另一個視窗，沒有 KaTeX 的 CSS；KaTeX 預設同時輸出 HTML 與 MathML，
     # 沒有 CSS 時兩份都會顯示，符號就重複了（例如 ℓℓ）。MathML 由瀏覽器原生排版，不需要 CSS。
-    # 本 deck 自用：表格首欄允許換行（theme 的 .reveal table 首欄是 nowrap，首欄是句子的表要包在 ::: {.wrap1} 裡）。
-    include-in-header:
-      - text: |
-          <style>
-          .reveal .wrap1 table td:first-child, .reveal .wrap1 table th:first-child { white-space: normal; }
-          </style>
     include-after-body:
       - text: |
           <script>
@@ -174,7 +168,7 @@ Most TRPs pass **without** a change of speaker — rule 3. A TRP is an offer, no
 Sacks, Schegloff & Jefferson 1974 · JM3 Ch 26 · cues at TRPs: Duncan 1972
 :::
 
-## Transition times: a peak near zero
+## Transition times: a peak just after zero
 
 {{< include assets/w12/g-line.inline.qmd >}}
 
@@ -189,12 +183,12 @@ Stivers et al. 2009 · Heldner & Edlund 2010 · Heldner 2011 · Roberts & Franci
 ## Two numbers that cannot both be true
 
 ::: {.ask}
-The most common gap between speakers is near **zero**. Planning even one word takes about **600 ms**. How can both hold?
+The most common gap between speakers is about **200 ms**. Planning even one word takes about **600 ms**. How can both hold?
 :::
 
 ::: {.fragment}
 $$
-\text{start of planning} \;=\; \underbrace{g}_{\approx\, 0} \;-\; \underbrace{600\ \text{ms}}_{\text{planning}} \;<\; 0
+\text{start of planning} \;=\; \underbrace{g}_{\approx\, 200\ \text{ms}} \;-\; \underbrace{600\ \text{ms}}_{\text{planning}} \;<\; 0
 $$
 :::
 
