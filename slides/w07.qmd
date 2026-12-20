@@ -126,6 +126,13 @@ $$P(\ell \mid \mathbf{X}) = \frac{P(\mathbf{X} \mid \ell)\,P(\ell)}{P(\mathbf{X}
 
 ::: {.fragment fragment-index=1}
 $$\text{hybrid (W3):}\quad \underbrace{\ln P(\mathbf{X} \mid \ell)}_{\text{HMM + DNN acoustic model}} \;+\; \underbrace{\ln P(\ell)}_{n\text{-gram, trained on text alone}}$$
+
+::: {.prose}
+| homophones (made-up numbers) | $\ln P(\mathbf{X} \mid \ell)$ | $\ln P(\ell)$ | sum |
+|:---------|----:|----:|----:|
+| "… the *principle* …" | $-10$ | $-4$ | $\mathbf{-14}$ |
+| "… the *principal* …" | $-10$ | $-9$ | $-19$ |
+:::
 :::
 
 ::: {.claim .fragment fragment-index=2}
@@ -133,7 +140,7 @@ An end-to-end model learns $P(\ell \mid \mathbf{X})$ **directly, with the two te
 :::
 
 ::: {.footer}
-W3 p24 the hybrid recipe · the question is ours, not the survey's (§II)
+W3 p24 the hybrid recipe · the question is ours, not the survey's (§II) · numbers made up
 :::
 
 ## Four paradigms: what on the output side reads $\ell_{<u}$?
@@ -326,10 +333,14 @@ Whisper §2.3 (the loss), §2.4 (the recipe) · teacher forcing: W4 p35 · "six 
 
 ## Effective robustness: how to read Whisper's table
 
-| | on LibriSpeech test-clean | on the other datasets |
-|:---|:-----|:-----|
-| a model **trained on** LibriSpeech, same clean WER | $\approx$ the same | much worse: it learned the dataset |
-| **Whisper, zero-shot** | $\approx$ the same | **55.2% fewer errors on average** (§3.3) |
+| WER % | LibriSpeech test-clean | 13 other datasets, average |
+|:--------|:-----|:---------|
+| wav2vec 2.0 Large, **fine-tuned on** LibriSpeech, no LM | 2.7 | 29.3 — it learned the dataset |
+| **Whisper** Large V2, **zero-shot** | 2.7 | **12.8** — **55.2% fewer errors**, dataset by dataset (§3.3) |
+
+::: {.small}
+After Whisper's own normaliser (p78). The far end — CHiME-6, dinner-party recordings: 65.8 vs 25.5 · the near end — LibriSpeech test-other: 6.2 vs 5.2.
+:::
 
 ::: {.claim}
 Whisper's claim is not "lowest WER" — on LibriSpeech the specialised models win. It is **the smallest drop when the test set changes**: a prior trained on everything is hard to surprise. Judge any ASR on the *gap* between its home benchmark and the rest.
@@ -726,8 +737,15 @@ $$\hat{\ell} = \arg\max_{\ell}\ \ \ln P_{\text{ASR}}(\ell \mid \mathbf{X}) \;+\;
 | $-\,\mu \ln P_{\text{ILM}}(\ell)$ | the model's **internal** LM, estimated and subtracted (p48–p49) | the first file was already in the verdict — count it once |
 | $+\,\eta\,\lvert \ell \rvert$ | a reward per token (p50) | every term is a log-probability, so short verdicts come cheap |
 
+::: {style="margin-top: 0.7em;"}
+| p10's pair, on a bank's phone line (made-up) | the model's own $\ln P_{\text{ASR}}$ | a bank-text LM, $\ln P_{\text{LM}}$ | $\lambda = 1,\ \mu = 0$ |
+|:-----------|----:|----:|----:|
+| "… the *principle* …" | $-14$ | $-8$ | $\mathbf{-22}$ |
+| "… the *principal* …" — what the callers mean | $-19$ | $-5$ | $-24$ |
+:::
+
 ::: {.footer}
-Gulcehre 2015 §4.1 · Hannun 2014 Eq. 8 · Kannan 2018 · the courtroom is ours
+Gulcehre 2015 §4.1 · Hannun 2014 Eq. 8 · Kannan 2018 · the courtroom and the pair are ours
 :::
 
 ## Density ratio: why subtract — Bayes, three steps
@@ -744,11 +762,11 @@ $$P_{\text{T}}(\ell \mid \mathbf{X}) \;\propto\; P(\mathbf{X} \mid \ell)\,P_{\te
 
 ::: {.fragment fragment-index=2}
 **3 · Divide: $P(\mathbf{X} \mid \ell)$ cancels**
-$$P_{\text{T}}(\ell \mid \mathbf{X}) \;\propto\; P_{\text{S}}(\ell \mid \mathbf{X}) \cdot \frac{P_{\text{T}}(\ell)}{P_{\text{S}}(\ell)} \quad\Longrightarrow\quad \ln P_{\text{ASR}} + \lambda \ln P_{\text{LM}} - \mu \ln P_{\text{ILM}}$$
+$$\begin{gathered} P_{\text{T}}(\ell \mid \mathbf{X}) \;\propto\; P_{\text{S}}(\ell \mid \mathbf{X}) \cdot \frac{P_{\text{T}}(\ell)}{P_{\text{S}}(\ell)} \quad\Longrightarrow\quad \ln P_{\text{ASR}} + \lambda \ln P_{\text{LM}} - \mu \ln P_{\text{ILM}} \\ \text{p47's pair:}\quad (-14,\,-19) + (-8,\,-5) - (-4,\,-9) = (-18,\ \mathbf{-15}) = (-10 - 8,\ -10 - 5) \end{gathered}$$
 :::
 
 ::: {.claim .fragment fragment-index=3}
-The denominator is **the prior the model already carries** — its internal LM; with $\mu = 0$ the source prior is counted twice. **The courtroom fails here**: $P_{\text{S}}(\ell \mid \mathbf{X})$ cannot be taken apart, so $P_{\text{S}}(\ell)$ must be *estimated*.
+The denominator is **the prior the model already carries** — its internal LM; with $\mu = 0$ two priors are counted, the old one and the new. **The courtroom fails here**: $P_{\text{S}}(\ell \mid \mathbf{X})$ cannot be taken apart, so $P_{\text{S}}(\ell)$ must be *estimated*.
 :::
 
 ::: {.footer}
@@ -789,6 +807,10 @@ McDermott 2019 · Meng et al., SLT 2021 §4 · Variani et al. 2020 §3 · survey
 | $\eta\,\lvert\ell\rvert$ | every term is $\ln P \leq 0$, so it pays a hypothesis back for its length | fix *why* the model prefers short |
 | **coverage** | penalises a hypothesis whose attention never covered part of the audio | the same: a patch on the model |
 
+::: {.small}
+By hand (made-up): a sentence of 20 tokens at 0.9 each scores $20 \ln 0.9 = -2.1$; the empty string is one end-of-text token at 0.15, $\ln 0.15 = -1.9$ — **the empty string wins**. With $\eta = 0.1$ the sentence gets $+2.0$ back.
+:::
+
 ::: {.claim}
 **Hallucination and the empty string are one miscalibration, seen from two sides**: with flat evidence the model says too much; with a wide beam on strong evidence, too little.
 :::
@@ -801,7 +823,7 @@ Stahlberg & Byrne 2019 (translation) · Hannun 2014 · Chorowski & Jaitly 2017 �
 
 | belief | what breaks it | mechanism |
 |:---|:--------|:--------|
-| **bigger $\lambda$** | words the LM likes and the audio lacks | the internal LM is counted twice (p48) |
+| **bigger $\lambda$** | words the LM likes and the audio lacks | two priors are counted (p48) |
 | **any LM helps** | rare words flattened; wrong-domain text hurts | only a target-domain LM is the target prior |
 | **wider beam** | on AED, shorter outputs, down to $\varnothing$ (p50) | a model error, exposed by better search |
 | **greedy is enough** | the $\arg\max$ path $\neq$ the $\arg\max$ label (p44) | it ignores the $\sum$ in $P(\ell \mid \mathbf{X})$ |
@@ -917,8 +939,15 @@ $$a^{\text{bias}}_{u,i} = \mathrm{softmax}_i\big(\mathrm{score}(\mathbf{s}_u, \m
 | **run time** | re-encode the list per turn; one attention per step | the same, **while streaming** |
 | **off-list names** | nothing helps — that is the LLM's job (p67) | the same |
 
+::: {style="margin-top: 0.7em;"}
+| one step, attention $a^{\text{bias}}_{u,i}$ (made-up) | no-bias | Tainan | Taipei |
+|:-----------|----:|----:|----:|
+| the decoder has written "a ticket to Tai" | $0.1$ | $0.5$ | $0.4$ |
+| the decoder has written "what is the wea" | $0.9$ | $0.05$ | $0.05$ |
+:::
+
 ::: {.footer}
-Pundak et al. 2018 §3.1–3.2, Eq. 6–7 · Le et al., Interspeech 2021
+Pundak et al. 2018 §3.1–3.2, Eq. 6–7 · Le et al., Interspeech 2021 · the weights are made up
 :::
 
 ## Prompt-based: the list goes into $\mathbf{p}$
@@ -1145,6 +1174,10 @@ W3 p54 · W3 p57 · W4 p53 · W4 p65 · W4 p67 · Qwen3-ASR TR
 | **MWER** (2018) | minimum word error rate: the expected errors over an AED's $N$-best | the end-to-end model, after cross-entropy |
 | **GRPO** (2026) | group relative policy optimisation: sample transcripts, reward $1 - \text{WER}$, move toward the better ones | a LoRA on an LLM-based ASR |
 
+::: {.small}
+One group (made-up): four sampled transcripts with WER $0,\ 0.25,\ 0.25,\ 0.5$ → rewards $1,\ 0.75,\ 0.75,\ 0.5$; minus the group's mean $0.75$: $+0.25,\ 0,\ 0,\ -0.25$. The last one wrote two words nobody said — it is the one pushed down.
+:::
+
 ::: {.claim}
 Same idea three times: **train on the metric, not the next token.** New in 2026: GRPO cut mostly **insertions**, by calibrating when to stop — supervision's fourth answer, **a reward**.
 :::
@@ -1171,6 +1204,10 @@ YD Ch 7–8 · Prabhavalkar 2018 · Kumar 2026 §II-D, §V-B · HyPoradise 2023
 | **equal weights** | a dropped "the" counts as much as "don't" heard as "do" | no semantic term; semantic distance (SemDist) measures meaning (W14) |
 | **the unit** | Mandarin: **CER** (character error rate); code-switching: **MER** (mixed error rate) | rankings change across WER, CER and MER (p79) |
 | **significance** | 0.1 point on $N \approx 5 \times 10^4$ words is 50 words | Gillick & Cox 1989: matched pairs; or bootstrap |
+
+::: {.small}
+Hole 1 by hand (made-up): the reference reads "doctor smith paid twenty five dollars", the model wrote "Dr. Smith paid \$25" — 5 errors against 6 words, **WER 83%**; normalise both sides and it is **0%**. Same audio, same output.
+:::
 
 ::: {.claim}
 A WER without its normaliser, test-set version and significance test has **no unit** — and "low WER = good dialogue ASR" is a fifth hole, kept for W14.

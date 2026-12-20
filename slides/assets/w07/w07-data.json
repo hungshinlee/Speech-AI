@@ -236,5 +236,289 @@
       "condition_on_previous_text_below_temperature": 0.5
     },
     "src": "Radford et al. 2023 §1, §2.3, §3.3, §4.5 (verification/2026-10-31-w7.md)"
+  },
+  "worked": {
+    "_note": "Worked numbers shown next to the formulas or said in the notes. made_up = invented for the example; arithmetic = numbers put into a formula; paper = from the paper's table, recomputed; measured = from another week's or this week's metrics.",
+    "p10": {
+      "kind": "made_up",
+      "candidates": [
+        "principle",
+        "principal"
+      ],
+      "ln_evidence": [
+        -10.0,
+        -10.0
+      ],
+      "ln_prior_source": [
+        -4.0,
+        -9.0
+      ],
+      "sum": [
+        -14.0,
+        -19.0
+      ],
+      "winner": "principle",
+      "src": "homophones: the evidence ties, the prior decides; the pair returns on p47–p48"
+    },
+    "p21": {
+      "kind": "arithmetic",
+      "cross_entropy_at_p_0.9": 0.105361,
+      "cross_entropy_at_p_0.01": 4.60517,
+      "src": "−ln p of the reference token"
+    },
+    "p22": {
+      "kind": "paper",
+      "librispeech_clean": {
+        "wav2vec2_large_no_lm": 2.7,
+        "whisper_large_v2": 2.7
+      },
+      "other_13_mean_wer": {
+        "wav2vec2_large_no_lm": 29.261538,
+        "whisper_large_v2": 12.8
+      },
+      "mean_of_per_dataset_rer_pct": 55.223077,
+      "one_minus_ratio_of_means_pct": 56.256572,
+      "chime6": [
+        65.8,
+        25.5
+      ],
+      "librispeech_other": [
+        6.2,
+        5.2
+      ],
+      "rows": [
+        [
+          "Artie",
+          24.5,
+          6.2,
+          74.7
+        ],
+        [
+          "Common Voice",
+          29.9,
+          9.0,
+          69.9
+        ],
+        [
+          "Fleurs En",
+          14.6,
+          4.4,
+          69.9
+        ],
+        [
+          "Tedlium",
+          10.5,
+          4.0,
+          61.9
+        ],
+        [
+          "CHiME6",
+          65.8,
+          25.5,
+          61.2
+        ],
+        [
+          "VoxPopuli En",
+          17.9,
+          7.3,
+          59.2
+        ],
+        [
+          "CORAAL",
+          35.6,
+          16.2,
+          54.5
+        ],
+        [
+          "AMI IHM",
+          37.0,
+          16.9,
+          54.3
+        ],
+        [
+          "Switchboard",
+          28.3,
+          13.8,
+          51.2
+        ],
+        [
+          "CallHome",
+          34.8,
+          17.6,
+          49.4
+        ],
+        [
+          "WSJ",
+          7.7,
+          3.9,
+          49.4
+        ],
+        [
+          "AMI SDM1",
+          67.6,
+          36.4,
+          46.2
+        ],
+        [
+          "LibriSpeech Other",
+          6.2,
+          5.2,
+          16.1
+        ]
+      ],
+      "src": "Radford et al. 2023 Table 2 (arXiv:2212.04356 PDF read 2026-12-20): WER % after Whisper's normaliser; 55.2 is the mean of the 13 per-dataset relative reductions, not 1 − 12.8/29.3"
+    },
+    "p37": {
+      "kind": "arithmetic",
+      "per_token_prob_at_avg_logprob": {
+        "-1": 0.367879,
+        "-0.53": 0.588605,
+        "-4.76": 0.008566
+      },
+      "src": "exp(average log-probability) = geometric mean of the per-token probabilities; −0.53 and −4.76 are Demo 1's (p40)"
+    },
+    "p47": {
+      "kind": "made_up",
+      "candidates": [
+        "principle",
+        "principal"
+      ],
+      "ln_P_ASR": [
+        -14.0,
+        -19.0
+      ],
+      "ln_P_LM_target": [
+        -8.0,
+        -5.0
+      ],
+      "lambda": 1,
+      "mu": 0,
+      "score": [
+        -22.0,
+        -24.0
+      ],
+      "winner": "principle",
+      "lambda_needed_without_subtraction_gt": 1.666667,
+      "src": "p10's pair on a bank's calls; score = evidence + source prior + target prior: two priors counted"
+    },
+    "p48": {
+      "kind": "made_up",
+      "ln_P_ILM": [
+        -4.0,
+        -9.0
+      ],
+      "lambda": 1,
+      "mu": 1,
+      "score": [
+        -18.0,
+        -15.0
+      ],
+      "evidence_plus_target_prior": [
+        -18.0,
+        -15.0
+      ],
+      "winner": "principal",
+      "src": "(−14, −19) + (−8, −5) − (−4, −9); with μ = 1 any λ > 0 picks 'principal'"
+    },
+    "p50": {
+      "kind": "made_up",
+      "tokens": 20,
+      "p_each": 0.9,
+      "sentence_logp": -2.10721,
+      "p_eos_first": 0.15,
+      "empty_logp": -1.89712,
+      "eta": 0.1,
+      "sentence_with_reward": -0.10721,
+      "src": "every term is ln P ≤ 0; η|ℓ| with |ℓ| = 20 against |ℓ| = 0"
+    },
+    "p58": {
+      "kind": "made_up",
+      "delta": 2.0,
+      "prob_factor_per_piece": 7.389056,
+      "tainan_total_bonus": 4.0,
+      "tiger_net": 0.0,
+      "src": "+δ in the log domain multiplies the probability by e^δ"
+    },
+    "p59": {
+      "kind": "made_up",
+      "order": [
+        "no-bias",
+        "Tainan",
+        "Taipei"
+      ],
+      "after_a_ticket_to_Tai": [
+        0.1,
+        0.5,
+        0.4
+      ],
+      "after_what_is_the_wea": [
+        0.9,
+        0.05,
+        0.05
+      ],
+      "src": "attention weights sum to 1; illustrates what the learned no-bias vector is for"
+    },
+    "p68": {
+      "kind": "arithmetic",
+      "s_a": 5,
+      "T_w3_sentence": 292,
+      "J": 59,
+      "T_6s": 300,
+      "J_6s": 60,
+      "src": "J = ceil(T / s_a); 292 frames is W3's 5.86 s sentence at 50 Hz (w04-metrics.json → demo3.n_audio_frames)"
+    },
+    "p75": {
+      "kind": "made_up",
+      "wer": [
+        0.0,
+        0.25,
+        0.25,
+        0.5
+      ],
+      "reward": [
+        1.0,
+        0.75,
+        0.75,
+        0.5
+      ],
+      "group_mean": 0.75,
+      "minus_mean": [
+        0.25,
+        0.0,
+        0.0,
+        -0.25
+      ],
+      "group_std": 0.176777,
+      "divided_by_std": [
+        1.414214,
+        0.0,
+        0.0,
+        -1.414214
+      ],
+      "src": "reward = 1 − WER; GRPO's advantage is the reward minus the group mean, divided by the group's standard deviation"
+    },
+    "p78": {
+      "kind": "made_up",
+      "ref": [
+        "doctor",
+        "smith",
+        "paid",
+        "twenty",
+        "five",
+        "dollars"
+      ],
+      "hyp": [
+        "Dr.",
+        "Smith",
+        "paid",
+        "$25"
+      ],
+      "ops": "SSCDDS",
+      "errors": 5,
+      "N": 6,
+      "wer_raw": 0.8333,
+      "wer_after_normalising_both": 0.0,
+      "src": "the DP of p77 on the raw strings, then on both sides normalised"
+    }
   }
 }
