@@ -392,6 +392,10 @@ $$
 P(\mathbf{k} \mid \ell, \mathbf{k}^{\text{p}}) = \underbrace{\prod_t P_{\text{AR}}(k_{t,1} \mid \mathbf{k}_{<t,1}, \ell, \mathbf{k}^{\text{p}})}_{\text{level 1: one frame at a time}} \cdot \underbrace{\prod_{i=2}^{N_q} P_{\text{NAR}}(\mathbf{k}_{:,i} \mid \mathbf{k}_{:,<i}, \ell, \mathbf{k}^{\text{p}})}_{\text{levels } 2 \ldots 8\text{: a whole level per pass}}
 $$
 
+::: {.small}
+3 s of speech at 75 Hz: $225 \times 8 = 1{,}800$ tokens. The AR model writes 225 of them, one per step; seven NAR passes write the other 1,575.
+:::
+
 ::: {.footer}
 AR = autoregressive, NAR = non-autoregressive · Wang et al. 2023 §4.2 · W6 p26
 :::
@@ -437,7 +441,7 @@ P\big(\langle\text{eos}\rangle \mid \mathbf{k}_{<t,1}, \ell, \mathbf{k}^{\text{p
 $$
 
 ::: {.small}
-W7's AED again: weak evidence stops early, a loop never stops.
+W7's AED again: weak evidence stops early, a loop never stops. And many steps magnify a small risk: a 0.1 % chance of $\langle\text{eos}\rangle$ per step (a made-up rate) is a 31 % chance of having stopped within 5 s — $1 - 0.999^{375}$.
 :::
 
 | failure | what the model is doing | VALL-E 2's patch (Chen et al. 2024) |
@@ -806,6 +810,10 @@ $$
 $$
 \boxed{\ \mathcal{L}_{\text{CFM}} = \mathbb{E}_{\tau,\ \mathbf{X}_0,\ \mathbf{X}_1}\ \big\lVert \mathbf{v}_\theta(\mathbf{X}_\tau, \tau, \mathbf{c}) - (\mathbf{X}_1 - \mathbf{X}_0) \big\rVert^2\ }
 $$
+
+::: {.small}
+One draw on the toy: $\tau = 0.5$, $X_0 = -0.6$, $X_1 = +1$ mix to $X_\tau = 0.2$; the target is $1 - (-0.6) = 1.6$ — p50's blue line.
+:::
 :::
 
 ::: {.fragment fragment-index=2}
@@ -871,6 +879,10 @@ Liu, Gong & Liu, ICLR 2023 §2.1, Thm 3.3, §5.2 · the crossing is computed; th
 | training target | $\hat{\mathbf{X}}_1 - \mathbf{X}_0$ | the MeanFlow identity (Eq. 6): $\bar{\mathbf{u}}(\mathbf{X}_\tau, r, \tau) = \mathbf{u}_\tau(\mathbf{X}_\tau) - (\tau - r)\dfrac{d}{d\tau}\bar{\mathbf{u}}$ — the total derivative by a JVP (Jacobian–vector product) |
 | one step | still a few (straighter each round, Thm 3.7) | $\mathbf{X}_1 = \mathbf{X}_0 + \bar{\mathbf{u}}(\mathbf{X}_0, 0, 1)$ |
 | in TTS | — | FlashTTS: 2-NFE token → mel (X-pred MeanFlow); Dai et al. 2026: 1-NFE token → waveform latent, RTF 0.0046 on an H20 vs 0.0775 for CosyVoice 2's 10-step token2wav |
+
+::: {.small}
+On the toy from $x_0 = 0.5$ (p57): the instantaneous velocity at the start is $-0.5$, so one Euler step lands on $0$; the **average** velocity over the whole trip is $1 - 0.5 = +0.5$, so one step lands on $+1$.
+:::
 
 ::: {.footer}
 Liu et al. 2023 Thm 3.7 · Geng et al. 2025 Eq. 3, Eq. 6 · Xie et al. 2026 · Dai et al. 2026 Table 1
@@ -941,6 +953,10 @@ $$
 | what it costs | **two forward passes per step** — $N_{\text{FE}}$ counts double in the latency formulas of §6 |
 | F5's sway sampling (Eq. 7) | $\tau \leftarrow \tau + s\big(\cos\tfrac{\pi}{2}\tau - 1 + \tau\big)$, $s \in [-1, \tfrac{2}{\pi - 2}]$, F5 takes $s = -1$: more steps spent at small $\tau$, where the large structure is decided — inference only |
 
+::: {.small}
+On the toy at $(0.5,\ 0.2)$: with no condition the arrow is $0.36$ (p50's vote); told "the high reading", it is $1.6$. With $w = 3$: $0.36 + 3 \times (1.6 - 0.36) = 4.08$ — steeper than any real line through that point. That is the exaggeration.
+:::
+
 ::: {.footer}
 Ho & Salimans Eq. 6: $(1 + w)\boldsymbol{\epsilon}_{\mathbf{c}} - w\boldsymbol{\epsilon}$, their $w$ is ours $- 1$ · Voicebox Eq. 8 · F5 §5, Eq. 7
 :::
@@ -985,6 +1001,10 @@ $$
 T = T^{\text{p}}\,\Big(1 + \frac{|\ell|}{|\ell^{\text{p}}|}\Big)
 \qquad \text{F5: character counts, per script (in the code); E2: } T \text{ given by the user}
 $$
+
+::: {.small}
+Demo 1: $T^{\text{p}} = 460$, $|\ell^{\text{p}}| = 84$, $|\ell| = 91$: $460 \times 91 / 84 = 498$ new frames, 5.31 s — for every seed.
+:::
 :::
 
 ::: {.claim .warn}
@@ -1023,7 +1043,7 @@ A flow-matching TTS needs the length **more**, not less: $T$ fixes how much nois
 | what goes wrong when $T$ is off | why you cannot see it |
 |:---------|:---------|
 | stretched or squeezed speech (rate drifts across the utterance) | no $d_u$ to read; the attention that did the alignment is not exposed |
-| mixed scripts, digits, abbreviations: the character count is a poor proxy for speaking time | the same count can be twenty characters of English or four of Chinese — F5's per-script weighting is in the code, not the paper |
+| mixed scripts, digits, abbreviations: the character count is a poor proxy for speaking time | a similar stretch of speech can be twenty characters of English or four of Chinese — F5's per-script weighting (a Chinese character counts 3, a Latin letter 1) is in the code, not the paper |
 | long inputs: dropped or garbled words with no diagnostic | E2 §3.6.3 scaled $T$ by 0.7–1.3 to measure exactly this |
 :::
 
@@ -1104,6 +1124,10 @@ W2 p56 MC 5 · W2 p47–p49, p53 · W6 p30, p32 · Demo 3 (p80–p83) plays all 
 Two discriminator families because speech has two kinds of structure the generator must get right: **what repeats** (MPD) and **what continues** (MSD).
 :::
 
+::: {.small}
+In numbers (V1, LJSpeech): 22.05 kHz, hop 256 — 86 mel frames a second in, 22,050 samples a second out. $G$ stretches every frame $\times 256 = 8 \times 8 \times 2 \times 2$: four transposed convolutions, an MRF block after each.
+:::
+
 ::: {.footer}
 Kong, Kim & Bae, NeurIPS 2020 §2.1–2.3 · coprime periods "to avoid overlaps" · MSD: MelGAN's
 :::
@@ -1114,7 +1138,7 @@ Kong, Kim & Bae, NeurIPS 2020 §2.1–2.3 · coprime periods "to avoid overlaps"
 
 ::: {.fragment fragment-index=2}
 ::: {.small}
-Harmonics are periodicity — W2's source. Five MPDs, $p = 2, 3, 5, 7, 11$: coprime, so they tile different fundamental frequencies without overlap. The MSD is the other family: 1-D, at $\times 1$, $\times 2$, $\times 4$ downsampling — long-range continuity. In a tone language the period is lexical: **this discriminator is checking our words.**
+Harmonics are periodicity — W2's source. The drawing is not to scale: a real pitch period is far longer than $p$ (120 Hz at 22.05 kHz: 184 samples). Each MPD reads the samples $p$ apart, one row at a time, and its stacked strided layers reach across many periods. Five of them, $p = 2, 3, 5, 7, 11$: coprime, so they look at different sets of samples. The MSD is the other family: 1-D, at $\times 1$, $\times 2$, $\times 4$ downsampling — long-range continuity. In a tone language the period is lexical: **this discriminator is checking our words.**
 :::
 :::
 
@@ -1171,7 +1195,7 @@ Vocos never leaves the frame rate: it predicts a full STFT and lets the **invers
 
 ::: {.fragment fragment-index=1}
 ::: {.small}
-HiFi-GAN's $G$ upsamples in the time domain, sample by sample; Vocos does all of it with one inverse FFT: $\approx$ 13$\times$ faster than HiFi-GAN on an A100, $\approx$ 29$\times$ on CPU (§4.3, Table 6). The price: a predicted STFT need not be consistent (W2 p49).
+HiFi-GAN's $G$ ends at the sample rate; Vocos's network stays at the frame rate — at 24 kHz with hop 256, about 94 positions a second, not 24,000 — and one inverse FFT per frame does the rest: $\approx$ 13$\times$ faster than HiFi-GAN on an A100, $\approx$ 29$\times$ on CPU (§4.3, Table 6). The price: a predicted STFT need not be consistent (W2 p49).
 :::
 :::
 

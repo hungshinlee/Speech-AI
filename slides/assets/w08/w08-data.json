@@ -1352,5 +1352,160 @@
         "src": "W1 Demo 2 (mlx-audio Kokoro, 2026-09-21), demos/w01_d2_pipeline/runs/rehearsal/utterance/result.json"
       }
     }
+  },
+  "worked": {
+    "_note": "2026-12-20 教師角度重讀（4.237）：式子旁邊的算例。toy = 一維玩具上精確的場；made_up = 編的",
+    "p29": {
+      "kind": "arithmetic",
+      "seconds": 3,
+      "frames": 225,
+      "tokens": 1800,
+      "ar_steps": 225,
+      "nar_passes": 7,
+      "nar_tokens": 1575,
+      "flattened_steps_per_s": 600,
+      "src": "75 Hz × 8 levels (Wang et al. 2023 §3, §4.2)"
+    },
+    "p32": {
+      "kind": "made_up",
+      "p_eos_per_step": 0.001,
+      "steps": 375,
+      "p_stopped_within": 0.31284,
+      "note": "真的模型每步的 <eos> 機率不是常數；只說明步數多、小機率會累積"
+    },
+    "p55": {
+      "kind": "toy",
+      "tau": 0.5,
+      "x0": -0.6,
+      "x1": 1.0,
+      "x_tau": 0.2,
+      "target": 1.6,
+      "other_draw": {
+        "x0": 1.4,
+        "x1": -1.0,
+        "x_tau": 0.2,
+        "target": -2.4
+      }
+    },
+    "p57": {
+      "kind": "toy",
+      "start": 0.5,
+      "u_at_start": -0.5,
+      "one_step": 0.0,
+      "after_half_step": 0.25,
+      "weight_plus_at_half": 0.731059,
+      "u_at_half": 0.424234,
+      "two_steps": 0.462117
+    },
+    "p59": {
+      "kind": "toy",
+      "start": 0.5,
+      "instantaneous_at_start": -0.5,
+      "endpoint_of_exact_flow": 1.0,
+      "average_velocity_0_to_1": 0.5,
+      "one_step_with_average": 1.0
+    },
+    "p62": {
+      "kind": "toy",
+      "tau": 0.5,
+      "x": 0.2,
+      "unconditional": 0.359898,
+      "conditional_on_plus": 1.6,
+      "difference": 1.240102,
+      "w": 3.0,
+      "guided": 4.080204,
+      "guided_rounded_inputs": 4.08,
+      "if_held_for_remaining_half": 2.24,
+      "note": "條件當成『指定念法』：有條件的場是單一資料點的條件場；真的 TTS 的條件不會把資料縮成一筆"
+    },
+    "p65": {
+      "kind": "measured",
+      "prompt_frames": 460,
+      "prompt_bytes": 84,
+      "target_bytes": 91,
+      "new_frames": 498,
+      "total_frames": 958,
+      "new_seconds": 5.312,
+      "prompt_seconds": 4.906667,
+      "src": "demos/w08_d1_mean_vs_sample/runs/rehearsal/rehearsal.txt: T = ⌊460 · 91 / 84⌋ = 498 frames = 5.31 s"
+    },
+    "p67": {
+      "kind": "arithmetic",
+      "english_letters": 20,
+      "chinese_characters": 4,
+      "ratio_plain_count": 5.0,
+      "f5_bytes": [
+        20,
+        12
+      ],
+      "src": "f5-tts 1.1.22 infer_batch_process: UTF-8 bytes（中文字 3、英文字母 1）；『差不多長』是量級印象"
+    },
+    "p73": {
+      "kind": "paper",
+      "sample_rate": 22050,
+      "hop": 256,
+      "frames_per_s": 86.132812,
+      "upsample_rates": [
+        8,
+        8,
+        2,
+        2
+      ],
+      "product": 256,
+      "src": "Kong et al. 2020 §4.1（22 kHz；FFT／window／hop 1024／1024／256）；jik876/hifi-gan config_v1.json: upsample_rates"
+    },
+    "p74": {
+      "kind": "arithmetic",
+      "f0_hz": 120,
+      "sample_rate": 22050,
+      "samples_per_period": 183.75,
+      "mpd_periods": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ]
+    },
+    "p75": {
+      "kind": "arithmetic",
+      "phi_of_fake": [
+        0.3,
+        0.9
+      ],
+      "generator_term": [
+        0.49,
+        0.01
+      ]
+    },
+    "p77": {
+      "kind": "arithmetic",
+      "sample_rate": 24000,
+      "hop": 256,
+      "frames_per_s": 93.75,
+      "ratio": 256,
+      "src": "charactr/vocos-mel-24khz（Demo 1 的 F5 前端：498 frames = 5.31 s）"
+    },
+    "p86": {
+      "kind": "made_up",
+      "C": 15,
+      "f_r": 25,
+      "deadline_ms": 600,
+      "D_token_ms": 20,
+      "D_fwd_ms": 10,
+      "D_voc_ms": 30,
+      "nfe_10": {
+        "lm": 300,
+        "flow": 200,
+        "voc": 30,
+        "total": 530
+      },
+      "nfe_16": {
+        "lm": 300,
+        "flow": 320,
+        "voc": 30,
+        "total": 650
+      }
+    }
   }
 }
