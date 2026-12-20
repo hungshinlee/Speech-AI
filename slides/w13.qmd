@@ -359,6 +359,8 @@ Moshi §3.4.2, Table 1: $n_{\text{dly}} = 2$ in pre-training, 1 afterwards · W1
 | `EPAD` | the frame just before the next word |
 | forcing `EPAD` | the model starts speaking at once: the text stream is also a **handle** |
 
+[W11's sentence, twelve frames: `Hi` `PAD` `PAD` `EPAD` `how` `EPAD` `are` `EPAD` `you` `PAD` `PAD` `PAD` — four words; 8 of 12 are padding.]{.small}
+
 ::: {.fragment}
 | loss weight | value | why |
 |:------|:---|:-----------|
@@ -728,6 +730,10 @@ $$
 Per second: $f_r = 12.5$ large steps and $f_r N_{\text{dep}} = 100$ small steps.
 :::
 
+::: {.small .fragment fragment-index=2}
+The sketch as numbers (made up; measured: Demo 2): $30 + 8 \times 4 = 62$ ms fits · $52 + 8 \times 5 = 92$ ms does not.
+:::
+
 ::: {.footer}
 p24: the two Transformers ($N_{\text{dep}} = 8$) · W8 p86: the same constraint, per chunk
 :::
@@ -851,6 +857,10 @@ $$
 | stopping: $D_{\text{det}} + D_{\text{dec}}$ | merged into one or a few frames of the model; $D_{\text{buf}}$ stays | the data again: there is no knob |
 | the front end, $D_{\text{alg}}^{\text{fe}}$ | still added first, whatever follows (W10) | the front end |
 
+::: {.small}
+**With numbers.** Half duplex, W1's cascade as measured: $1000 + 388 = 1388$ ms. Full duplex: to answer after people's usual 200 ms, $g_\theta = 200 - 160 = 40$ ms — half a frame. And "a distribution", as a toy: a 0.2 chance in each frame of the first non-silent token gives a geometric wait, $1/0.2 = 5$ frames $= 400$ ms on average (p45's formula).
+:::
+
 ::: {.footer}
 W12 p81, W12 p64: the two budgets · W10 p93 · comparing $g_\theta$ with $g$: W14
 :::
@@ -877,11 +887,12 @@ Zhu et al. 2026: two PersonaPlex-7B instances; Switchboard as reference · a pre
 A lower frame rate saves steps and context. It **costs** reaction granularity — and each frame must carry more.
 :::
 
-| halve $f_r$ | effect |
+| halve $f_r$: 12.5 → 6.25 Hz | effect |
 |:-----------|:-----------------|
-| large-model steps per second: $f_r$ | halved — cheaper |
-| $T_{\text{fill}} = L_{\text{ctx}} / (f_r N_{\text{pos}})$ | doubled — a longer memory |
-| the reaction granularity, $1/f_r$ | **doubled** — every decision, an interruption included, waits longer |
+| large-model steps per second: $f_r$ | halved, 12.5 → 6.25 — cheaper |
+| $T_{\text{fill}} = L_{\text{ctx}} / (f_r N_{\text{pos}})$ | doubled, 240 → 480 s — a longer memory |
+| the reaction granularity, $1/f_r$ | **doubled, 80 → 160 ms** — every decision, an interruption included, waits longer |
+| the latency floor, $(1 + n_{\text{dly}})/f_r$ | **doubled, 160 → 320 ms** — past people's usual 200 ms before the model has chosen anything |
 | information per frame | doubled — a harder job for each token (W6) |
 
 ::: {.footer}

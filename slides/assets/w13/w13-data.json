@@ -1,5 +1,125 @@
 {
   "_note": "make_figs_w13.py 算的。三個 demo 的量測另進 w13-metrics.json（demo 建置後）。",
+  "worked": {
+    "_note": "2026-12-20 (speech_ai/CLAUDE.md 4.232): numbers substituted next to the formulas. 'toy' / 'made_up' entries are illustrations, not measurements.",
+    "p11_p60_toy": {
+      "toy": true,
+      "p_speak_per_frame": 0.2,
+      "first_three_frames": [
+        0.2,
+        0.16,
+        0.128
+      ],
+      "mean_wait_frames": 5.0,
+      "mean_wait_ms": 400.0
+    },
+    "p26": {
+      "w11_example": [
+        "Hi",
+        "PAD",
+        "PAD",
+        "EPAD",
+        "how",
+        "EPAD",
+        "are",
+        "EPAD",
+        "you",
+        "PAD",
+        "PAD",
+        "PAD"
+      ],
+      "padding_of_12": 8,
+      "padding_share": 0.667,
+      "source": "W11 p56 (inner-monologue figure): drawn, not measured",
+      "semantic_share_of_audio_term": 0.935
+    },
+    "p37": {
+      "units_per_chunk_before_dedup": [
+        4.0,
+        6.0
+      ]
+    },
+    "p38": {
+      "stop_budget_ms_w12_p64": [
+        100,
+        300,
+        100
+      ],
+      "with_one_240ms_chunk_ms": 640,
+      "note": "100 (detect) and 300 (decide) are W12 p64's assumptions; 100 (buffer) is W1's measurement"
+    },
+    "p45": {
+      "T_min_ticks": 4,
+      "tick_ms": 120,
+      "blind_ms": 480
+    },
+    "p52": {
+      "made_up": true,
+      "fits_ms": [
+        30,
+        4,
+        62
+      ],
+      "does_not_fit_ms": [
+        52,
+        5,
+        92
+      ],
+      "note": "the lengths fig_frame_clock() draws: D_tmp, D_dep, D_frame"
+    },
+    "p56": {
+      "toy": true,
+      "positions_per_s_two_25hz_streams": 50,
+      "N_pos_per_80ms": 4,
+      "T_fill_s_if_ctx_3000": 60.0
+    },
+    "p60": {
+      "w1_cascade_ms": [
+        1000,
+        388,
+        1388
+      ],
+      "g_theta_for_200ms_ms": 40,
+      "source": "w12-data.json → w1_demo2.budget_ms; 200 ms: the modal gap, an order of magnitude (W12 p13)"
+    },
+    "p61": {
+      "g_theta_backed_out_ms": [
+        240,
+        400
+      ],
+      "note": "course arithmetic; assumes PersonaPlex's frame floor equals Moshi's"
+    },
+    "p62": {
+      "halved_f_r_hz": 6.25,
+      "T_fill_s": 480.0,
+      "granularity_ms": 160.0,
+      "latency_floor_ms": 320.0
+    },
+    "p64": {
+      "pretrain_years_continuous": 799,
+      "fisher_days_continuous": 83
+    },
+    "p74": {
+      "demo1": {
+        "frames": 135,
+        "word_frames": 19,
+        "pad_frames": 116
+      },
+      "padding_share_unweighted": 0.859,
+      "padding_share_of_weight_at_half": 0.753,
+      "note": "share of the weight, not of the loss; EPAD counted as padding"
+    },
+    "p76": {
+      "fisher_share_of_hours": 0.00028
+    },
+    "p80": {
+      "gain_0p2_db": -14.0,
+      "delay_frames": [
+        1.25,
+        6.25
+      ]
+    }
+  },
   "moshi": {
     "source": "Défossez et al. 2024 (arXiv:2410.00037): Table 1, Eq. 6–7, abstract; read 2026-11-29 (verification/2026-11-29-w13.md §3)",
     "frame_rate_hz": 12.5,
