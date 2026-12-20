@@ -275,6 +275,10 @@ $$
 \mathrm{SIM} \;=\; \cos\!\big(E_{\text{spk}}(\hat{\mathbf{x}}),\; E_{\text{spk}}(\mathbf{x}^{\text{p}})\big)
 $$
 
+::: {.small}
+Demo 1, F5-TTS given the noisy prompt (p16): $0.874$ against the clean prompt — an angle of $29^\circ$ between the two vectors; $0.932$ against the noisy one — $21^\circ$.
+:::
+
 | the number depends on | because |
 |:---|:---------|
 | **which** $E_{\text{spk}}$ | a different encoder, a different number — Seed-TTS: a WavLM-large fine-tuned for speaker verification (W8 p98) |
@@ -392,6 +396,10 @@ $$
 | a judge | the first one today — and it already has today's illness: at large $w$ the output drifts to an extreme of the condition (heard in W8 Demo 2) |
 | a bill | two forward passes at every step |
 
+::: {.small}
+On W8 p62's toy point: unconditional $0.36$, conditional $1.6$, $w = 3$ — $\tilde{v} = 0.36 + 3 \times 1.24 = 4.08$. Read the other way: the conditional $1.6$, plus $(w - 1) = 2$ more steps of $1.24$ in the direction the implicit classifier points.
+:::
+
 ::: {.footer}
 W8 p62 · W8 p70: the $w$ sweep · FlowTTS-GRPO: RL converges faster with CFG off
 :::
@@ -499,6 +507,10 @@ $$
 \mathrm{KL}\big(\pi \,\Vert\, \pi_{\text{ref}}\big) \;=\; \mathbb{E}_{\mathbf{k} \sim \pi}\Big[\ln \frac{\pi(\mathbf{k} \mid \mathbf{c})}{\pi_{\text{ref}}(\mathbf{k} \mid \mathbf{c})}\Big] \;\geq\; 0, \qquad = 0 \ \text{only when}\ \pi = \pi_{\text{ref}}
 $$
 
+::: {.small}
+Two outputs, $\pi_{\text{ref}} = (0.5,\ 0.5)$. Move to $\pi = (0.9,\ 0.1)$: $\mathrm{KL} = 0.9 \ln \tfrac{0.9}{0.5} + 0.1 \ln \tfrac{0.1}{0.5} = 0.53 - 0.16 = 0.37$. Stay where it was: $0$.
+:::
+
 | | |
 |:---|:---------|
 | $\pi_{\text{ref}}$ | the model as it was before post-training — frozen |
@@ -556,6 +568,10 @@ $$
 | the first term | **a reward written with policies**: how much more the optimal model likes $\mathbf{k}$ than the reference did |
 | the second term | $Z(\mathbf{c}) = \sum_{\mathbf{k}} \pi_{\text{ref}}\, e^{r/\beta}$ — a sum over **every possible token sequence**. It cannot be computed. |
 
+::: {.small}
+p34's toy, $\beta = 0.5$, $Z = 3.26$. Output 5: $0.5 \ln \tfrac{0.182}{0.08} + 0.5 \ln 3.26 = 0.41 + 0.59 = 1.0$. Output 1: $0.5 \ln \tfrac{0.137}{0.30} + 0.59 = -0.39 + 0.59 = 0.2$. Both rewards come back — and the second term is the same $0.59$ for both.
+:::
+
 ::: {.claim}
 The third time such a sum appears: W3's "all paths" (a dynamic programme summed it), W8's CNF likelihood (a different loss avoided it). This time the way out is to **make it cancel**.
 :::
@@ -582,6 +598,12 @@ $\beta \ln Z(\mathbf{c})$ appears in both rewards — **the same $\mathbf{c}$** 
 :::
 :::
 
+::: {.fragment fragment-index=1}
+::: {.small}
+The toy again, outputs 5 and 1: $\mathrm{sigm}(1.0 - 0.2) = \mathrm{sigm}(0.8) = 0.69$. With policies only: $0.41 - (-0.39) = 0.8$ — the two $0.59$'s never enter.
+:::
+:::
+
 ::: {.footer}
 Bradley & Terry, Biometrika 1952 · DPO Eq. 6 · $\mathbf{k}^{+}$, $\mathbf{k}^{-}$ are the paper's $y_w$, $y_l$
 :::
@@ -604,6 +626,13 @@ with the implicit reward $\hat{r}_\theta(\mathbf{k}) = \beta \ln \dfrac{\pi_\the
 
 ::: {.claim}
 Raise the likelihood of $\mathbf{k}^{+}$, lower that of $\mathbf{k}^{-}$ — **harder, the more wrongly the current model ranks them.**
+:::
+
+::: {.fragment fragment-index=1}
+| one pair | untrained: $\pi_\theta = \pi_{\text{ref}}$ | at the toy's $\pi^{*}$ (5 vs 1) | ranked in reverse |
+|:----------|:--------|:--------|:------|
+| $d = \hat{r}_\theta(\mathbf{k}^{+}) - \hat{r}_\theta(\mathbf{k}^{-})$ | $0$ | $+0.8$ | $-0.8$ |
+| its loss $-\ln \mathrm{sigm}(d)$ · the push $\mathrm{sigm}(-d)$ | $0.69$ · $0.50$ | $0.37$ · $0.31$ | $1.17$ · $0.69$ |
 :::
 
 ::: {.footer}
@@ -680,6 +709,12 @@ because $\;\nabla_\theta \sum_{\mathbf{k}} \pi_\theta(\mathbf{k} \mid \mathbf{c}
 | a baseline | replace $r$ by $r - b(\mathbf{c})$: the expectation is unchanged, the variance is smaller. $r - b$ is the **advantage** |
 :::
 
+::: {.fragment fragment-index=2}
+::: {.small}
+Two outputs at 50 / 50, rewards $1.0$ and $0.8$. One sample moves the first output's logit by $+0.50$, or by $-0.40$: on average $+0.05$. With $b = 0.9$: $+0.05$ either way — the same average, and no noise.
+:::
+:::
+
 ::: {.footer}
 REINFORCE: Williams, Machine Learning 1992 · Seed-TTS §4.2 uses it, with SIM and WER
 :::
@@ -711,6 +746,10 @@ $$
 | $\rho_{n,t}\,\hat{A}_n$ | the samples were drawn by last round's model $\pi_{\theta_{\text{old}}}$; the ratio corrects for that. Raise a token's probability if its draw did better than the group |
 | $\mathrm{clip}(\cdot,\, 1 - \varepsilon,\, 1 + \varepsilon)$ | **PPO**: no credit for moving a probability by more than a factor $1 \pm \varepsilon$ in one round |
 | $\beta\,\mathrm{KL}(\pi_\theta \,\Vert\, \pi_{\text{ref}})$ | step 1's leash (p32), unchanged |
+
+::: {.small}
+With $\varepsilon = 0.2$ and p42's draws. A good one, $\hat{A} = +0.86$: at $\rho = 1.1$ the term is $0.95$; at $\rho = 1.5$ it is capped at $1.2 \times 0.86 = 1.03$. The worst one, $\hat{A} = -1.72$: at $\rho = 0.5$ it is capped at $0.8 \times (-1.72) = -1.38$; at $\rho = 1.5$ it is $-2.58$ — **a move the wrong way is charged in full.**
+:::
 
 ::: {.footer}
 DeepSeekMath §4.1, Eq. 3 · PPO: Schulman et al. 2017 · $\rho_{n,t}$ is our symbol for the ratio
@@ -816,6 +855,10 @@ $$
 | $\ln \pi_\theta$ | closed form: a squared distance to the mean |
 | KL to $\pi_{\text{ref}}$ | closed form too: two Gaussians of the same variance differ only by the squared distance between their means |
 | what follows | **GRPO applies unchanged** — the "token" is now one solver step |
+
+::: {.small}
+p47's toy: $g = 0.9$, $h = 0.02$ — each step lands with a standard deviation of $0.9 \times \sqrt{0.02} = 0.13$. Landing one standard deviation from the mean costs $0.5$ in $\ln \pi_\theta$; two, $2$.
+:::
 
 ::: {.claim}
 An action is no longer a token: it is **where the solver lands next**.
@@ -1090,6 +1133,10 @@ $$
 | CMOS, A / B preference | yes, in one trial | $b_j$ and $u_m$ **cancel** in the difference |
 | MUSHRA | yes — all systems on one screen | they cancel; the hidden reference and the anchor pin the two ends of the scale |
 
+::: {.small}
+p65's assumed $\sigma$'s, $J = M = 20$, two systems. Two separate tests: the difference of the two means has s.e. $\sqrt{2} \times 0.136 = 0.19$. Paired — every rater hears both systems on every sentence: $\sqrt{2 \times 0.8^2 / 400} = 0.057$, **more than three times finer.**
+:::
+
 ::: {.claim}
 A paired test asks an easier question — **which of these two** — and removes the two largest sources of noise from the answer.
 :::
@@ -1285,13 +1332,19 @@ AASIST, ICASSP 2022 · Tak et al., Odyssey 2022 · ASVspoof 2019, 2021, 5
 
 ::: {.fragment fragment-index=2}
 ::: {.small}
-**Equal error rate (EER)**: the $\vartheta$ where the two areas match — here $6.7\%$. Move $\vartheta$ to $0.8$: real rejected $24.2\%$, fake accepted $1.1\%$ — the right trade depends on the costs, and on how rare fakes are.
+**Equal error rate (EER)**: where the two areas match — here $6.7\%$. At $\vartheta = 0.8$: real rejected $24.2\%$, fake accepted $1.1\%$.
 :::
 :::
 
 $$
 \mathrm{DCF}(\vartheta) \;=\; C_{\text{miss}}\,(1 - P_{\text{spoof}})\,P_{\text{miss}}(\vartheta) \;+\; C_{\text{fa}}\,P_{\text{spoof}}\,P_{\text{fa}}(\vartheta)
 $$
+
+::: {.fragment fragment-index=2}
+::: {.small}
+Assume $C_{\text{miss}} = 1$, $C_{\text{fa}} = 10$. Half fake: DCF $0.37$ at the EER threshold, $0.17$ at $0.8$; 1% fake: $0.07$, $0.24$ — **it flips.**
+:::
+:::
 
 ::: {.footer}
 EER: equal error rate · DCF: detection cost function, ASVspoof 5 §III-A · w09-data.json → eer

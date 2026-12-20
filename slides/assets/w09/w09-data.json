@@ -679,7 +679,7 @@
           0.00022,
           0.0016
         ],
-        "var": 0.25183,
+        "var": 0.25182,
         "se": 0.502,
         "naive_se": 0.049
       }
@@ -1738,5 +1738,197 @@
     "missed_spoof": 1,
     "precision": 0.0902,
     "note": "EER 1% 與 P_spoof = 10^-3 是為了算而設的數字（verification/2026-11-14-w9.md 第五節第 11 條：0.0902）"
+  },
+  "worked": {
+    "p18": {
+      "kind": "measured",
+      "sim_vs_clean": 0.874,
+      "sim_vs_noisy": 0.932,
+      "angle_deg": [
+        29.1,
+        21.3
+      ],
+      "src": "w09-metrics.json → demo1（F5-TTS，+ noise 那一列）；角度 = arccos"
+    },
+    "p25": {
+      "kind": "toy",
+      "v_uncond": 0.36,
+      "v_cond": 1.6,
+      "w": 3.0,
+      "v_tilde": 4.08,
+      "extra_steps": 2.0,
+      "src": "w08-data.json → worked.p62；同一個數的兩種拆法"
+    },
+    "p30": {
+      "kind": "made_up",
+      "tokens": 225,
+      "ce_per_token": 2.0,
+      "ln_pi": -450.0,
+      "src": "225 格是 W8 p29（3 s × 75 Hz）；每格的 cross-entropy = 2 是編的"
+    },
+    "p32": {
+      "kind": "made_up",
+      "pi_ref": [
+        0.5,
+        0.5
+      ],
+      "pi": [
+        0.9,
+        0.1
+      ],
+      "terms": [
+        0.529,
+        -0.1609
+      ],
+      "KL": 0.3681
+    },
+    "p34": {
+      "kind": "toy",
+      "E_r_ref": 0.498,
+      "betas": [
+        {
+          "beta": 0.5,
+          "E_r": 0.6825,
+          "KL_to_ref": 0.1843,
+          "objective": 0.5903,
+          "beta_lnZ": 0.5903
+        },
+        {
+          "beta": 0.1,
+          "E_r": 0.9456,
+          "KL_to_ref": 1.3163,
+          "objective": 0.814,
+          "beta_lnZ": 0.814
+        }
+      ],
+      "src": "pi_star_example()；目標 = E[r] − β KL，在 π* 上等於 β ln Z"
+    },
+    "p35": {
+      "kind": "toy",
+      "beta": 0.5,
+      "Z": 3.2563,
+      "beta_lnZ": 0.5903,
+      "output5": {
+        "pi_star": 0.1815,
+        "pi_ref": 0.08,
+        "first_term": 0.4097,
+        "r": 1.0
+      },
+      "output1": {
+        "pi_star": 0.1374,
+        "pi_ref": 0.3,
+        "first_term": -0.3903,
+        "r": 0.2
+      }
+    },
+    "p36": {
+      "kind": "toy",
+      "pair": "output 5 (k+) vs output 1 (k−)",
+      "r_diff": 0.8,
+      "P_prefer": 0.69,
+      "from_policies": [
+        0.4097,
+        -0.3903
+      ]
+    },
+    "p37": {
+      "kind": "toy",
+      "cases": [
+        {
+          "d": 0.0,
+          "loss": 0.6931,
+          "push": 0.5
+        },
+        {
+          "d": 0.8,
+          "loss": 0.3711,
+          "push": 0.31
+        },
+        {
+          "d": -0.8,
+          "loss": 1.1711,
+          "push": 0.69
+        }
+      ],
+      "expected_push_at_optimum": 0.0,
+      "src": "d = r̂(k+) − r̂(k−)；loss = −ln sigm(d)；push = sigm(−d)"
+    },
+    "p41": {
+      "kind": "made_up",
+      "pi": [
+        0.5,
+        0.5
+      ],
+      "r": [
+        1.0,
+        0.8
+      ],
+      "b": 0.9,
+      "single_sample": [
+        0.5,
+        -0.4
+      ],
+      "with_baseline": [
+        0.05,
+        0.05
+      ],
+      "mean": 0.05
+    },
+    "p43": {
+      "kind": "toy",
+      "eps": 0.2,
+      "A_good": 0.86,
+      "A_worst": -1.72,
+      "terms": {
+        "rho1.1_good": 0.946,
+        "rho1.5_good": 1.032,
+        "rho0.5_worst": -1.376,
+        "rho1.5_worst": -2.58
+      },
+      "src": "group_adv_example() 的 Â（+0.862、−1.723）取兩位；ρ 是為了算而挑的"
+    },
+    "p49": {
+      "kind": "toy",
+      "g": 0.9,
+      "h": 0.02,
+      "step_std": 0.1273,
+      "ln_pi_drop": {
+        "1_sigma": 0.5,
+        "2_sigma": 2.0
+      }
+    },
+    "p54": {
+      "kind": "made_up",
+      "one_minus_wer": 0.95,
+      "sim": 0.9,
+      "mos_hat": 4.2,
+      "sum": 6.05,
+      "mos_share": 0.694
+    },
+    "p66": {
+      "kind": "made_up",
+      "J": 20,
+      "M": 20,
+      "se_two_separate_tests": 0.1929,
+      "se_paired": 0.0566,
+      "ratio": 3.41,
+      "src": "mos_var_example() 的三個 σ；加性模型；成對＝每位評分者每一句兩個系統都聽"
+    },
+    "p79": {
+      "kind": "made_up",
+      "C_miss": 1.0,
+      "C_fa": 10.0,
+      "DCF": {
+        "P_spoof=0.5": {
+          "at_EER_threshold": 0.3674,
+          "at_0.8": 0.1745
+        },
+        "P_spoof=0.01": {
+          "at_EER_threshold": 0.0728,
+          "at_0.8": 0.2406
+        }
+      },
+      "src": "eer_example() 的兩個門檻；成本與 P_spoof 是為了算而設的，不是 ASVspoof 5 的設定"
+    }
   }
 }
