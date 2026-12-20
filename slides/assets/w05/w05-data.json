@@ -277,5 +277,170 @@
       ],
       "single_layer_vs_weighted_sum": "best single layer beats learned weighted sum by 4–9% relative on ASR"
     }
+  },
+  "worked": {
+    "p11": {
+      "kind": "arithmetic",
+      "what": "一格沒被遮＝十個位置都沒被挑成起點（各自獨立、p = 0.065 的近似）",
+      "not_masked": 0.510642,
+      "masked": 0.489358,
+      "paper": 0.49
+    },
+    "p13": {
+      "kind": "made_up",
+      "N": 4,
+      "sim_pos": 0.8,
+      "sim_neg": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "kappa_0.1": {
+        "e8": 2980.957987,
+        "e2": 7.389056,
+        "P": 0.992619,
+        "loss": 0.007409
+      },
+      "kappa_1": {
+        "P": 0.377867,
+        "loss": 0.973213
+      },
+      "all_equal": {
+        "P": 0.25,
+        "loss": 1.386294
+      }
+    },
+    "p14": {
+      "kind": "made_up",
+      "p_z": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "p_z_given_c": [
+        0.7,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "ratio": [
+        2.8,
+        0.4,
+        0.4,
+        0.4
+      ],
+      "mean_ratio_under_p_z": 1.0,
+      "mean_log_ratio_under_p_z_given_c_nat": 0.445846,
+      "note": "第二個數是這一個 c 的 KL(p(z|c) || p(z))；互資訊是它對 c 的平均"
+    },
+    "p19": {
+      "kind": "arithmetic",
+      "N_now": 101,
+      "N_for_one_more_nat": 274.546465,
+      "ceiling_now": 4.615121,
+      "ceiling_then": 5.615121
+    },
+    "p24": {
+      "kind": "made_up",
+      "logits": [
+        2.0,
+        1.0,
+        0.0
+      ],
+      "softmax": [
+        0.665241,
+        0.244728,
+        0.090031
+      ],
+      "noise": [
+        -0.3,
+        1.4,
+        0.2
+      ],
+      "u": [
+        0.259277,
+        0.781456,
+        0.440991
+      ],
+      "logits_plus_noise": [
+        1.7,
+        2.4,
+        0.2
+      ],
+      "winner_1based": 2,
+      "p_hat_tau_2": [
+        0.345849,
+        0.490783,
+        0.163368
+      ],
+      "p_hat_tau_0.5": [
+        0.195887,
+        0.79436,
+        0.009753
+      ],
+      "slide": "講述裡才有，本體沒有"
+    },
+    "p26": {
+      "kind": "arithmetic",
+      "H_uniform_320": 5.768321,
+      "H_three_even": 1.098612,
+      "note": "兩個理想情況，不是圖上那張直方圖的熵"
+    },
+    "p33": {
+      "kind": "arithmetic",
+      "K": 100,
+      "loss_uniform_nat": 4.60517
+    },
+    "p35": {
+      "kind": "toy",
+      "H_y": 1.585311,
+      "H_y_given_z": 0.659027,
+      "I": 0.926284,
+      "PNMI": 0.584292,
+      "ln_5": 1.609438
+    },
+    "p39": {
+      "kind": "arithmetic",
+      "ema_window_steps": {
+        "0.999": 1000.0,
+        "0.9999": 10000.0
+      },
+      "half_life_steps": {
+        "0.999": 692.800549,
+        "0.9999": 6931.125226
+      }
+    },
+    "p50": {
+      "kind": "measured",
+      "src": "w05-metrics.json → demo1（上一張表格的兩列）"
+    },
+    "p52": {
+      "kind": "arithmetic",
+      "n_layers": 13,
+      "uniform_weight": 0.076923
+    },
+    "p58": {
+      "kind": "measured",
+      "src": "w05-metrics.json → demo2.sentence",
+      "T": 292,
+      "n_phone_segments": 63,
+      "frames_per_segment": 4.634921
+    },
+    "p64": {
+      "kind": "made_up",
+      "wer_out_of_domain": 20,
+      "wer_in_domain": 10,
+      "gap_closed": 0.7,
+      "wer_after": 13.0
+    },
+    "p67": {
+      "kind": "arithmetic",
+      "seconds": 10,
+      "frames_40ms": 250,
+      "frames_20ms": 500,
+      "pairs_40ms": 62500,
+      "pairs_20ms": 250000
+    }
   }
 }

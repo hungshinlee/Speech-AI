@@ -193,6 +193,10 @@ CPC §2.3: "a loss based on NCE, which we will call InfoNCE" · the mechanism: p
 
 $$\mathcal{L}_N = -\mathbb{E}\!\left[\ln \frac{\exp(\mathrm{sim}(\mathbf{c}_t, \mathbf{z}_{t+k})/\kappa)}{\sum_{\tilde{\mathbf{z}} \in \mathcal{Z}} \exp(\mathrm{sim}(\mathbf{c}_t, \tilde{\mathbf{z}})/\kappa)}\right], \qquad \lvert\mathcal{Z}\rvert = N:\ \text{one positive, } N - 1 \text{ negatives}$$
 
+::: {.small}
+**By hand** — $N = 4$, $\kappa = 0.1$, made-up similarities. Positive $0.8$, three negatives $0.2$: $P = e^{8}/(e^{8} + 3e^{2}) = 0.993$, loss $-\ln P = 0.007$. All four equal: $P = \tfrac14$, loss $\ln 4 = 1.39$ — a critic that knows nothing starts at $\ln N$.
+:::
+
 ::: {.footer}
 Oord, Li & Vinyals 2018, eq. 4 · Table 1: phone probe 64.6% vs MFCC 39.7%
 :::
@@ -200,6 +204,18 @@ Oord, Li & Vinyals 2018, eq. 4 · Table 1: phone probe 64.6% vs MFCC 39.7%
 ## InfoNCE, step 1: the best critic is a density ratio
 
 {{< include assets/w05/infonce-steps.inline.qmd >}}
+
+::: {.fragment fragment-index=2 style="margin-top: 14px;"}
+| by hand: four sounds | sound 1 | sound 2 | sound 3 | sound 4 |
+|:--|--:|--:|--:|--:|
+| usually, $p(\mathbf{z})$ | 0.25 | 0.25 | 0.25 | 0.25 |
+| given this context, $p(\mathbf{z} \mid \mathbf{c})$ | 0.7 | 0.1 | 0.1 | 0.1 |
+| **density ratio** — what $f^{*}$ has to learn | **2.8** | 0.4 | 0.4 | 0.4 |
+
+::: {.small}
+Under $p(\mathbf{z})$ the ratios average to $\tfrac14(2.8 + 3 \times 0.4) = 1$; under $p(\mathbf{z} \mid \mathbf{c})$ their logs average to $0.45$ nat. Both return on p15.
+:::
+:::
 
 ::: {.footer}
 CPC §2.3, eq. 4 (the loss) and eq. 5 (its optimum)
@@ -368,7 +384,7 @@ Jang, Gu & Poole 2017: §3.1 path derivative, §3.2 score function · Kingma & W
 {{< include assets/w05/codebook-usage.inline.qmd >}}
 
 ::: {.small}
-[Collapse: the contrastive task is easy, and $\mathbf{q}$ carries little.]{.fragment fragment-index=0} [$-H(\bar{p}_g)$ is what $\mathcal{L}_d$ minimises — smallest when $\bar{p}_g$ is uniform.]{.fragment fragment-index=1}
+[Collapse: the contrastive task is easy, and $\mathbf{q}$ carries little.]{.fragment fragment-index=0} [$-H(\bar{p}_g)$ is what $\mathcal{L}_d$ minimises — smallest when $\bar{p}_g$ is uniform. All $V = 320$ entries used evenly: $H = \ln 320 \approx 5.8$ nat; only three, evenly: $\ln 3 \approx 1.1$.]{.fragment fragment-index=1}
 :::
 
 $$\mathcal{L}_d = \frac{1}{GV}\sum_{g=1}^{G}\big(-H(\bar{p}_g)\big) = \frac{1}{GV}\sum_{g=1}^{G}\sum_{v=1}^{V}\bar{p}_{g,v}\ln\bar{p}_{g,v}$$
@@ -501,6 +517,10 @@ Teacher 1 is consistent, not correct — MFCC k-means, 100 clusters: phone purit
 
 $$\mathcal{L}_m = -\sum_{t \in M}\ln p(k_t \mid \tilde{\mathbf{X}}, t), \qquad p(k \mid \tilde{\mathbf{X}}, t) = \frac{\exp(\mathrm{sim}(\mathbf{A}\mathbf{c}_t, \mathbf{e}_k)/\kappa)}{\sum_{k'=1}^{K}\exp(\mathrm{sim}(\mathbf{A}\mathbf{c}_t, \mathbf{e}_{k'})/\kappa)}$$
 
+::: {.small}
+Before any learning every id gets $1/K$: with $K = 100$, a loss of $\ln 100 \approx 4.6$ nat per masked frame — the know-nothing end of p13, with all the other ids as the wrong choices.
+:::
+
 ::: {.footer}
 Hsu et al., TASLP 2021, eq. 3 ($\kappa = 0.1$; $\tau$ there) · iteration 2 and LARGE: next slide
 :::
@@ -560,6 +580,10 @@ $z^{*}(i) = \arg\max_j\, p_{z \mid y}(j \mid i)$, the favourite cluster of phone
 **PNMI** · share of phone entropy the clusters explain
 
 $$\mathrm{PNMI} = \frac{I(y; z)}{H(y)} = 1 - \frac{H(y \mid z)}{H(y)}$$
+
+::: {.small}
+Here $H(y) = 1.59$ nat, $H(y \mid z) = 0.66$: PNMI $= 0.58$.
+:::
 :::
 :::
 ::::
@@ -848,7 +872,7 @@ Pasad et al. 2023: the best single layer often matches or beats the weighted sum
 $$\mathbf{h}_t = \sum_{l=0}^{n_{\text{layer}}} w_l\,\mathbf{h}^{(l)}_t, \qquad \mathbf{w} = \mathrm{softmax}(\boldsymbol{\theta})$$
 
 ::: {.small}
-SUPERB = Speech processing Universal PERformance Benchmark. $\boldsymbol{\theta}$ is learned with the downstream head; the upstream stays frozen.
+SUPERB = Speech processing Universal PERformance Benchmark. $\boldsymbol{\theta}$ is learned with the downstream head; the upstream stays frozen. At $\boldsymbol{\theta} = \mathbf{0}$ each of the thirteen layers gets $1/13 \approx 0.08$.
 :::
 
 ::: {.fragment fragment-index=2}
