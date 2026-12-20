@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W14 · Demo 1 — The same recordings, three rulers (slides p23–p26, and p64)
+# W14 · Demo 1 — The same recordings, three rulers (slides p23–p26, and p65)
 
 How do you put a number on turn-taking? This demo lays three different rulers on the same two-channel recordings — a pre-recorded input on the left channel, a full-duplex model's output on the right — and asks whether they agree. It runs no model. The recordings and the speech detector are those of [W12 Demo 3](../w12_d3_four_moments/); this folder adds the rulers (`rulers.py`, numpy only).
 

@@ -641,5 +641,166 @@
       "skew": 0.35,
       "skew_scale_ms": 300.0
     }
+  },
+  "worked": {
+    "_note": "worked examples added 2026-12-20 (4.233); keys are slide numbers after the insertion of p59 (96 slides). made_up / assumed = not measurements",
+    "p12": {
+      "made_up": true,
+      "bins": [
+        {
+          "n": 80,
+          "conf": 0.9,
+          "right": 68
+        },
+        {
+          "n": 20,
+          "conf": 0.6,
+          "right": 6
+        }
+      ],
+      "ece": 0.1,
+      "share_of_second_bin": 0.6
+    },
+    "p14": {
+      "made_up": true,
+      "alpha": 0.5,
+      "lambda_turns": 0.3,
+      "A": {
+        "z_success": 1,
+        "z_turns": 2,
+        "performance": -0.1
+      },
+      "B": {
+        "z_success": 0,
+        "z_turns": -1,
+        "performance": 0.3
+      }
+    },
+    "p19": {
+      "made_up": true,
+      "samples": {
+        "silence": 6,
+        "mm_hm": 2,
+        "full_reply": 2
+      },
+      "tor": 0.2,
+      "tor_if_one_mm_hm_is_cut_at_1_1_s": 0.3
+    },
+    "p28": {
+      "arithmetic": true,
+      "P_ms": 300,
+      "Q_ms": [
+        400,
+        2000
+      ],
+      "jsd": [
+        0.693,
+        0.693
+      ],
+      "w1_s": [
+        0.1,
+        1.7
+      ]
+    },
+    "p55": {
+      "made_up": true,
+      "waits_s": [
+        0.2,
+        0.5,
+        0.8,
+        2.5
+      ],
+      "rewards": [
+        -0.2,
+        -0.5,
+        -0.8,
+        -2.5
+      ],
+      "group_mean": -1.0,
+      "advantage_signs": "+ + + -"
+    },
+    "p56": {
+      "made_up": true,
+      "human_backchannels": 3,
+      "model_short_sounds": 4,
+      "hits": 2,
+      "precision": 0.5,
+      "recall": 0.667,
+      "f1": 0.571
+    },
+    "p59": {
+      "made_up": true,
+      "g_s": [
+        0.1,
+        0.3,
+        0.7
+      ],
+      "P_hum": [
+        0.2,
+        0.5,
+        0.3
+      ],
+      "speed": {
+        "always_0.1": -0.1,
+        "always_0.3": -0.3,
+        "P_hum": -0.38
+      },
+      "log_lik": {
+        "always_0.1": -1.609,
+        "always_0.3": -0.693,
+        "P_hum": -1.03
+      },
+      "log_lik_plus_entropy": {
+        "always_0.1": -1.609,
+        "always_0.3": -0.693,
+        "P_hum": 0.0
+      },
+      "entropy_P_hum_nat": 1.03,
+      "without_log": {
+        "always_0.3": 0.5,
+        "P_hum": 0.38
+      }
+    },
+    "p62": {
+      "made_up": true,
+      "K": 5,
+      "p_stop_0.2": {
+        "never": 0.328,
+        "at_least_once": 0.672
+      },
+      "p_stop_0.05": {
+        "never": 0.774,
+        "at_least_once": 0.226,
+        "all_4_rollouts_never": 0.358,
+        "all_16_rollouts_never": 0.017
+      }
+    },
+    "p63": {
+      "source": "Hu et al. 2026 Table 2, PersonaPlex base: I 93.8, B 54.0",
+      "z_I": 1.54,
+      "z_B": 0.1,
+      "d_prime": 1.44,
+      "c": -0.82
+    },
+    "p73": {
+      "assumed": true,
+      "D_ms": 3000,
+      "tool_ms": 1000,
+      "gamma": 2,
+      "D_after_ms": 2500,
+      "architecture_ms": 171,
+      "D_after_architecture_inf_ms": 2829
+    },
+    "p79": {
+      "source": "tau-Voice abstract; divisions by the course",
+      "realistic_over_text": [
+        0.31,
+        0.45
+      ],
+      "clean_over_text": [
+        0.36,
+        0.6
+      ]
+    }
   }
 }

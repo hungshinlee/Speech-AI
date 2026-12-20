@@ -88,7 +88,7 @@ outline 〈positioning〉 · this figure returns at p36, p42 and p50
 :::
 
 ::: {.footer}
-six stops = the six section pages · half-time: p47 · answered: p90
+six stops = the six section pages · half-time: p47 · answered: p91
 :::
 
 ## Notation for today
@@ -174,7 +174,7 @@ $$
 | 8 · the sentence on noise | $-4.76$; no-speech probability $0.84$: **it was warning us** | nothing |
 
 ::: {.small}
-$\mathrm{ECE}$: the **expected calibration error** — sort predictions into $M$ bins by stated confidence; in each, compare accuracy with confidence.
+$\mathrm{ECE}$, the **expected calibration error**: sort predictions into $M$ bins by stated confidence; compare accuracy with confidence in each. A made-up toy: 80 answers at $0.9$, 68 right; 20 at $0.6$, 6 right: $0.8 \times 0.05 + 0.2 \times 0.30 = 0.10$.
 :::
 
 ::: {.claim .fragment}
@@ -268,7 +268,7 @@ o_n = \begin{cases} 0 & \text{the model's response is silence, or a backchannel}
 $$
 
 ::: {.small}
-$\mathrm{TOR}$: the **take-over rate**. A **backchannel**, operationally: shorter than **1 s** and fewer than **two words**. Segments come from a **VAD**; words from an **ASR**.
+$\mathrm{TOR}$: the **take-over rate**. Ten samples — six silences, two "mm-hm", two full replies: $\mathrm{TOR} = 2/10$. A **backchannel**, operationally: shorter than **1 s** and fewer than **two words**. Segments come from a **VAD**; words from an **ASR**.
 :::
 
 ::: {.ask}
@@ -422,6 +422,10 @@ $$
 \mathrm{JSD}(P \,\|\, Q) = \tfrac{1}{2}\sum_i P(i)\ln\frac{P(i)}{M(i)} + \tfrac{1}{2}\sum_i Q(i)\ln\frac{Q(i)}{M(i)}, \qquad M = \tfrac{1}{2}(P + Q)
 $$
 
+::: {.small}
+A toy: all of $P$ at 300 ms. All of $Q$ at 400 ms: $\mathrm{JSD} = \ln 2 \approx 0.69$, its ceiling. $Q$ at 2 s: $\ln 2$ again. $W_1$: $0.1$ s against $1.7$ s.
+:::
+
 ::: {.footer}
 W13 p18 · W12 p79 · our addition: $W_1 = \int |F_P(g) - F_Q(g)|\,dg$ knows the axis
 :::
@@ -487,7 +491,7 @@ Scored with the same metrics, people are **not** the best on every one. Past a p
 | an intent-conditioned score | ↑ | 0.86 |
 
 ::: {.footer}
-numbers: p31, p22 · stop 4 turns this into a derivation: p59
+numbers: p31, p22 · stop 4 turns this into a derivation: p60
 :::
 
 ## MC 5 — "two papers' take-over rates can be compared directly"
@@ -694,7 +698,7 @@ The system's own settings make a fifth line: which checkpoint, which voice promp
 :::
 
 ::: {.footer}
-outline 〈positioning〉: the four questions · your final paper's evaluation section: p92
+outline 〈positioning〉: the four questions · your final paper's evaluation section: p93
 :::
 
 ## Half-time: numbers have authors. Next — the ruler moves
@@ -706,7 +710,7 @@ outline 〈positioning〉: the four questions · your final paper's evaluation s
 :::
 
 ::: {.footer}
-the route: p6 · first half: p10–p46 · second half: p49–p84 · answered: p90
+the route: p6 · first half: p10–p46 · second half: p49–p85 · answered: p91
 :::
 
 # A ruler that can be counted can be put inside training. Then what? {.section-title}
@@ -768,7 +772,7 @@ Wu et al. 2025 §4.1 · W9 p37's loss, length-normalised, on text tokens · user
 | **The question** | The four behaviours of p18 can be counted. Can they be **trained on** directly? |
 | **The idea** | Cut short segments from human two-channel talk, one behaviour each; sample several responses; score the decoded sound with **one rule per behaviour**; run W9's GRPO. |
 | **What it added** | Five rewards (p56) — and an ablation that shows what each one is holding back (p57). |
-| **What it leaves open** | Segments are seconds long; the partner is a recording; the judges are rules and an LLM on text (p63). Discrimination, or only a threshold? (p62) |
+| **What it leaves open** | Segments are seconds long; the partner is a recording; the judges are rules and an LLM on text (p64). Discrimination, or only a threshold? (p63) |
 :::
 
 ::: {.footer}
@@ -853,7 +857,32 @@ Reward speed → the **earliest** reachable moment. Reward human likelihood → 
 :::
 
 ::: {.footer}
-this course's derivation, not a result from a paper · next slide: the algebra
+this course's derivation, not a result from a paper · next: three numbers, then the algebra
+:::
+
+## Three moments, three objectives: work it out by hand
+
+::: {.ask}
+A toy. After some context, people start to speak at $0.1$ s, $0.3$ s or $0.7$ s — with probability $0.2$, $0.5$, $0.3$. Three candidate models. **Which one wins each row?**
+:::
+
+<table>
+<thead>
+<tr><th style="text-align:left">the objective, to be maximised</th><th>always $0.1$ s</th><th>always $0.3$ s</th><th>$P_\theta = P_{\text{hum}}$</th></tr>
+</thead>
+<tbody>
+<tr class="fragment" data-fragment-index="1"><td>speed: $\mathbb{E}_{P_\theta}[-g]$, in s</td><td>**−0.10**</td><td>−0.30</td><td>−0.38</td></tr>
+<tr class="fragment" data-fragment-index="2"><td>human likelihood: $\mathbb{E}_{P_\theta}[\ln P_{\text{hum}}(g)]$</td><td>−1.61</td><td>**−0.69**</td><td>−1.03</td></tr>
+<tr class="fragment" data-fragment-index="3"><td>the same, plus how spread out $P_\theta$ is</td><td>−1.61</td><td>−0.69</td><td>**0**</td></tr>
+</tbody>
+</table>
+
+::: {.claim .fragment fragment-index=3}
+Row 2 is the surprise: the model that **is** people's distribution scores $-1.03$ and loses to a metronome at $-0.69$. Only row 3 has people's own distribution as its best answer.
+:::
+
+::: {.footer}
+a toy of ours: three moments, made-up probabilities · why it must come out this way: next slide
 :::
 
 ## The missing term is entropy
@@ -970,9 +999,9 @@ A model moves in the direction of its reward. What the reward cannot see is spen
 | the reward | what was observed |
 |:-----------|:-----------|
 | delay only | speaks at every opening; the latency cell improves (p57) |
-| GRPO on all tokens | repetition loops; meaning collapses (p60) |
-| a two-valued reward, a group that all fail | no gradient where it is needed most (p61) |
-| any of these, scored on one metric | the threshold moved; the discrimination did not (p62) |
+| GRPO on all tokens | repetition loops; meaning collapses (p61) |
+| a two-valued reward, a group that all fail | no gradient where it is needed most (p62) |
+| any of these, scored on one metric | the threshold moved; the discrimination did not (p63) |
 
 ::: {.small}
 So: several rulers that hold each other back — and an acceptance test that is **not** the training reward.
@@ -1256,7 +1285,7 @@ outline 〈Learning objectives〉 7 · W7, W11: the orthography and the recognis
 {{< include assets/w14/budget-final.inline.qmd >}}
 
 ::: {.footer}
-W1 p38: the sheet · W13 p86: the template stops applying · this week: p68, p71
+W1 p38: the sheet · W13 p86: the template stops applying · this week: p69, p72
 :::
 
 ## The three axes, this week
@@ -1300,7 +1329,7 @@ Timing first, content second: the timing ruler needs no text; the content ruler 
 :::
 
 ::: {.footer}
-τ-Multilingual, DuplexAct-Bench, ECHO · Soltani & Boulianne; IndicFDB · p79, p83, p84
+τ-Multilingual, DuplexAct-Bench, ECHO · Soltani & Boulianne; IndicFDB · p80, p84, p85
 :::
 
 ## The opening questions, answered
@@ -1321,7 +1350,7 @@ p5: the system exists. How do you know it is good — what do you adjust it with
 :::
 
 ::: {.footer}
-1: p13 · 2: p20, p29, p31 · 3: p41, p42 · 4: p57, p62 · 5: p68, p70 · 6: p84
+1: p13 · 2: p20, p29, p31 · 3: p41, p42 · 4: p57, p63 · 5: p69, p71 · 6: p85
 :::
 
 ## The course, in one sentence
