@@ -160,6 +160,10 @@ definitions: Heldner & Edlund 2010 · IPU = inter-pausal unit · $g$: also "floo
 | **TRP** — transition-relevance place | the end of a TCU: a point where a change of speaker **may** happen |
 | the rules, at each TRP | (1) the current speaker may select the next; (2) if not, anyone may start — first to start has the turn; (3) if no one does, the current speaker may go on |
 
+::: {.small}
+One turn, three TRPs: "我想訂一張票 ▸ 下週三的 ▸ 去台南的 ▸". At the first two nobody came in, and the speaker went on (rule 3); the speaker changed at the third.
+:::
+
 ::: {.claim .fragment}
 Most TRPs pass **without** a change of speaker — rule 3. A TRP is an offer, not a hand-over.
 :::
@@ -268,6 +272,10 @@ outline 〈concept path: formal〉 · the front end and the reference channel: W
 $$
 D_{\text{ep}} \;=\; T_{\text{sil}}\,\Delta \;+\; D_{\text{alg}}^{\text{fe}}
 $$
+
+::: {.small}
+With numbers — the VAD of Demo 1 has $\Delta = 32$ ms: a "700 ms" setting is $T_{\text{sil}} = 22$ frames, $22 \times 32 = 704$ ms of waiting, plus the front end's own delay.
+:::
 :::
 
 ::: {.footer}
@@ -334,6 +342,7 @@ Demo 1 · 17 sentences, 30 pauses · rehearsed 2026-11-29 → w12-metrics.json �
 ::: {.fragment fragment-index=1}
 $$
 P_{\text{cut}}(T_{\text{sil}}) \;=\; P\bigl(d^{\text{pause}} > T_{\text{sil}}\,\Delta\bigr) \;=\; S_{\text{pause}}(T_{\text{sil}}\,\Delta)
+\qquad\quad \text{Demo 1, at 1 s:}\;\; 7/30 \approx 0.23
 $$
 :::
 
@@ -436,6 +445,10 @@ $$
 $$
 \mathrm{LR}_{\text{sil}}(d) \;=\; \frac{P(\text{still silent after } d \mid \text{end})}{P(\text{still silent after } d \mid \text{not yet})} \;=\; \frac{1}{S_{\text{pause}}(d)}
 $$
+
+::: {.small}
+Demo 1's 30 pauses: 7 outlast 1 s, so $\mathrm{LR}_{\text{sil}}(1\ \text{s}) = 30/7 \approx 4.3$; one outlasts 1.5 s, so $\mathrm{LR}_{\text{sil}}(1.5\ \text{s}) = 30$.
+:::
 :::
 
 ::: {.claim .fragment}
@@ -720,6 +733,10 @@ $$
 $$
 :::
 
+::: {.small .fragment}
+**With p52's numbers** — $h_{\text{pause}} = 2\ \text{s}^{-1}$ (assumed). One cut-in worth 2 s of waiting: the line is $2 \times 2 = 4$ — wait while the odds are below 4, that is $\pi(d) < 0.8$. Worth only 0.5 s: $0.5 \times 2 = 1$ — wait while $\pi(d) < 0.5$.
+:::
+
 ::: {.claim .fragment}
 The threshold on the odds is a **price ratio** times a **hazard**. The model supplies $\pi$; the speaker supplies $h_{\text{pause}}$; **a person supplies the price**.
 :::
@@ -959,15 +976,10 @@ W3 p69: latency and supervision · W9 p80: the base rate · outline 〈key mathe
 
 ## Four levels — and how many decisions per second
 
-| level | where the decision is made | how often | a knob to turn? |
-|:---|:-----------|:-----------|:------|
-| **L0** | an external module: a VAD and a threshold; Smart Turn, Easy Turn, FastTurn | on an event: once or twice a turn | yes — a threshold |
-| **L1** | a predictor reading the LLM's hidden states | once per chunk | yes — on the predictor |
-| **L2** | the token sequence: control tokens, or a speech token in every frame | up to every frame: 12.5 per second in Moshi | **no** |
-| **L3** | one latent shared by both streams | — | no published system yet, says the survey |
+{{< include assets/w12/four-levels.inline.qmd >}}
 
-::: {.claim .fragment}
-Going down the table, decisions get **denser**, knobs **disappear**, and everything depends on the timing in the **training data**.
+::: {.claim .fragment fragment-index=4}
+Going down, decisions get **denser**, knobs **disappear**, and everything depends on the timing in the **training data**.
 :::
 
 ::: {.footer}

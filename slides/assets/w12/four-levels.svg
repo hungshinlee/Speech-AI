@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 384" width="100%" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="0">
+<text x="84.0" y="24.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">where the decision is made (in red)</text>
+<text x="600.0" y="24.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">how often · a knob to turn?</text>
+<text x="46.0" y="76.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">L0</text>
+<rect x="84.0" y="44.0" width="230.0" height="64.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="199.0" y="63.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">an external module</text>
+<text x="199.0" y="90.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">a VAD and a threshold</text>
+<line x1="318.0" y1="76.0" x2="380.0" y2="76.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="388.0,76.0 380.0,81.0 380.0,71.0" fill="#94a3b8"/>
+<text x="353.0" y="66.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">'go'</text>
+<rect x="392.0" y="44.0" width="178.0" height="64.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="481.0" y="63.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">the model</text>
+<text x="481.0" y="90.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">starts when told</text>
+<text x="600.0" y="58.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">on an event: once or twice a turn</text>
+<text x="600.0" y="82.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="start" dominant-baseline="auto">knob: yes — a threshold</text>
+<text x="600.0" y="106.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">Smart Turn, Easy Turn, FastTurn</text>
+</g>
+<g class="fragment" data-fragment-index="1">
+<line x1="20.0" y1="122.0" x2="980.0" y2="122.0" stroke="#e5e7eb" stroke-width="1.2"/>
+<text x="46.0" y="162.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">L1</text>
+<rect x="84.0" y="130.0" width="250.0" height="64.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="209.0" y="149.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">the LLM</text>
+<text x="209.0" y="176.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">its hidden states</text>
+<line x1="338.0" y1="162.0" x2="380.0" y2="162.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="388.0,162.0 380.0,167.0 380.0,157.0" fill="#94a3b8"/>
+<rect x="392.0" y="130.0" width="178.0" height="64.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="481.0" y="149.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">a predictor</text>
+<text x="481.0" y="176.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">listen or speak</text>
+<text x="600.0" y="144.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">once per chunk</text>
+<text x="600.0" y="168.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="start" dominant-baseline="auto">knob: yes — on the predictor</text>
+</g>
+<g class="fragment" data-fragment-index="2">
+<line x1="20.0" y1="208.0" x2="980.0" y2="208.0" stroke="#e5e7eb" stroke-width="1.2"/>
+<text x="46.0" y="248.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">L2</text>
+<rect x="84.0" y="216.0" width="130.0" height="64.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="149.0" y="248.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">the LLM</text>
+<line x1="218.0" y1="236.0" x2="250.0" y2="236.0" stroke="#94a3b8" stroke-width="1.6"/>
+<polygon points="258.0,236.0 250.0,241.0 250.0,231.0" fill="#94a3b8"/>
+<rect x="262.0" y="218.0" width="30.0" height="34.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="296.0" y="218.0" width="30.0" height="34.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="330.0" y="218.0" width="30.0" height="34.0" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="364.0" y="218.0" width="30.0" height="34.0" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.1"/>
+<rect x="398.0" y="218.0" width="30.0" height="34.0" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.1"/>
+<rect x="432.0" y="218.0" width="30.0" height="34.0" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.1"/>
+<rect x="466.0" y="218.0" width="30.0" height="34.0" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="500.0" y="218.0" width="30.0" height="34.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="534.0" y="218.0" width="30.0" height="34.0" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<text x="415.0" y="276.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">its own output: the token sequence</text>
+<text x="600.0" y="230.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">up to every frame: 12.5 per second</text>
+<text x="600.0" y="254.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">knob: no</text>
+<text x="600.0" y="278.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">control tokens, or a token per frame</text>
+</g>
+<g class="fragment" data-fragment-index="3">
+<line x1="20.0" y1="294.0" x2="980.0" y2="294.0" stroke="#e5e7eb" stroke-width="1.2"/>
+<text x="46.0" y="334.0" font-size="22" font-weight="700" fill="#1f2328" text-anchor="middle" dominant-baseline="middle">L3</text>
+<rect x="84.0" y="302.0" width="486.0" height="64.0" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="327.0" y="334.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="middle">one latent shared by both streams</text>
+<text x="600.0" y="316.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">—</text>
+<text x="600.0" y="340.0" font-size="19" font-weight="700" fill="#6b7280" text-anchor="start" dominant-baseline="auto">no published system yet,</text>
+<text x="600.0" y="364.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">says the survey</text>
+</g>
+</svg>
