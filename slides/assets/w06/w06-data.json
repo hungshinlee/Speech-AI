@@ -18681,5 +18681,152 @@
       },
       "text_estimate": "≈2.5 characters/s, 1–2 BPE tokens per character → 30 min ≈ 5–10 k tokens; the measured count comes from Demo 2 (Gemma 4 tokenizer) and goes to w06-metrics.json"
     }
+  },
+  "worked": {
+    "_note": "Worked numbers shown next to the formulas. made_up = invented for the example; arithmetic = paper settings put into a formula; measured = from w06-metrics.json.",
+    "p10": {
+      "kind": "measured",
+      "seconds": 5.855,
+      "T": {
+        "encodec": 440,
+        "mimi": 74
+      },
+      "src": "w06-metrics.json → demo2.sentence.T (LibriSpeech 1272-128104-0000); 5.855 × 75 = 439.1, 5.855 × 12.5 = 73.2, rounded up"
+    },
+    "p12": {
+      "kind": "made_up",
+      "z": 3.0,
+      "e": 1.0,
+      "beta": 0.25,
+      "term2": 4.0,
+      "term3": 1.0,
+      "src": "one dimension; term 2's gradient goes to e only (−4), term 3's to z only (+1)"
+    },
+    "p13": {
+      "kind": "made_up",
+      "z": 3.0,
+      "e": 1.0,
+      "beta": 0.25,
+      "copied_gradient": -3.0,
+      "step": 0.1,
+      "commitment_gradient": 1.0,
+      "sum_on_z": -2.0,
+      "z_after": 3.2,
+      "codebook_gradient": -4.0,
+      "e_after": 1.4,
+      "beta_1": {
+        "commitment_gradient": 4.0,
+        "sum_on_z": 1.0,
+        "z_after": 2.9
+      },
+      "src": "∂L/∂z := ∂L_rec/∂q + 2β(z − e); z treated as a free parameter, one step size for both — simplifications"
+    },
+    "p14": {
+      "kind": "made_up",
+      "forward_q": 1.0,
+      "backward_dq_dz": 1.0,
+      "read_at": 1.0,
+      "used_at": 3.0,
+      "gap": 2.0,
+      "src": "q = z + sg[e − z] with p13's numbers"
+    },
+    "p15": {
+      "kind": "made_up",
+      "a_no_straight_through_z_after": 2.9,
+      "b_beta_0_z_after": 3.3,
+      "c_both_z_after": 3.2,
+      "src": "p13's toy, one step each; it does not show the runaway of (b)"
+    },
+    "p16": {
+      "kind": "made_up",
+      "mu": 0.99,
+      "c_before": 4.0,
+      "m_before": 8.0,
+      "e_before": 2.0,
+      "n": 4,
+      "batch_sum": 12.0,
+      "batch_mean": 3.0,
+      "c_after": 4.0,
+      "m_after": 8.04,
+      "e_after": 2.01,
+      "mu_0_e_after": 3.0,
+      "src": "EMA eqs. on p16; 'moves 1 − μ of the way' holds because c equals this step's n"
+    },
+    "p22": {
+      "kind": "arithmetic",
+      "levels": 5,
+      "half": 2,
+      "z_0.8": {
+        "tanh": 0.664037,
+        "scaled": 1.328074,
+        "rounded": 1
+      },
+      "z_3": {
+        "tanh": 0.995055,
+        "scaled": 1.99011,
+        "rounded": 2
+      },
+      "src": "round(floor(Λ/2) · tanh z), Λ = 5"
+    },
+    "p30": {
+      "kind": "made_up",
+      "hinge": {
+        "score_0.2": 0.8,
+        "score_1.5": 0.0
+      },
+      "src": "max(0, 1 − Φ)"
+    },
+    "p36": {
+      "kind": "arithmetic",
+      "f_r": 12.5,
+      "N_q": 8,
+      "bits": 11.0,
+      "bitrate_bps": 1100.0,
+      "src": "B = f_r N_q log2 V; Moshi §3.3.1: 1.1 kbps"
+    },
+    "p25": {
+      "kind": "made_up",
+      "z": 0.873,
+      "grids": [
+        0.5,
+        0.1,
+        0.02
+      ],
+      "picks": [
+        1.0,
+        -0.1,
+        -0.02
+      ],
+      "residuals": [
+        -0.127,
+        -0.027,
+        -0.007
+      ],
+      "sum": 0.88,
+      "bill_encodec_6kbps_bps": 6000.0,
+      "src": "the recursion on p25 with uniform grids as stage codebooks (real stages are learned); B = f_r N_q log2 V"
+    },
+    "p26": {
+      "kind": "arithmetic",
+      "D_over_sigma2": {
+        "1_bit": 0.25,
+        "2_bits": 0.0625
+      },
+      "dB_per_bit": 6.0206,
+      "encodec": {
+        "bits_per_stage": 10,
+        "d": 128,
+        "bits_per_dim": 0.078125,
+        "white_gaussian_factor": 0.897355
+      },
+      "src": "D = σ² 2^(−2R) (Cover & Thomas Ch. 10); d = 128 from w06-metrics.json → demo2.definitions; a lower bound for a white Gaussian residual of the same energy — this course's arithmetic",
+      "measured_stage_factor": {
+        "kind": "measured",
+        "stage_2": 0.769,
+        "stage_8": 0.867,
+        "stage_32": 0.903,
+        "src": "w06-metrics.json → demo2.codecs.encodec.residual.rvq.ratios, each stage ÷ the one before"
+      }
+    }
   }
 }
