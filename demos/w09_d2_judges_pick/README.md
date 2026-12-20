@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W9 · Demo 2 — One sentence, twelve draws, three judges (slides p56–p59)
+# W9 · Demo 2 — One sentence, twelve draws, three judges (slides p57–p60)
 
 Post-training with a reward pushes a model towards whatever its judge prefers. This demo shows the judges' preferences without training anything: one sentence is drawn twelve times from the same model with the same prompt, every draw is scored by three judges, and each judge names its favourite. It is **not** reinforcement learning. It is best-of-12 — the judge kept in inference (slide p34).
 
@@ -40,12 +40,12 @@ There are no digit strings: Whisper's normaliser treats "five five five" and "55
 
 | Key | What happens | Slide |
 |---|---|---|
-| `g` | the table: twelve draws × (WER, SIM, predicted MOS \| syllables / s, F0 spread) | p58 |
-| `l` | marks the long tail and plays its worst draw | p58 |
-| `a` | adds one advantage column per judge | p58 |
-| `w` `s` `m` | plays the first choice of the WER / SIM / MOS judge | p59 |
-| `h` | plays the draw the lecturer picked by ear (blind: `./present.sh listen`) | p59 |
-| `p` | scatter plots: a judge's rank against the two descriptors; press again for the next judge | p59 |
+| `g` | the table: twelve draws × (WER, SIM, predicted MOS \| syllables / s, F0 spread) | p59 |
+| `l` | marks the long tail and plays its worst draw | p59 |
+| `a` | adds one advantage column per judge | p59 |
+| `w` `s` `m` | plays the first choice of the WER / SIM / MOS judge | p60 |
+| `h` | plays the draw the lecturer picked by ear (blind: `./present.sh listen`) | p60 |
+| `p` | scatter plots: a judge's rank against the two descriptors; press again for the next judge | p60 |
 | `z` | the other sentence | |
 | `f` | the F5-TTS control group ↔ Qwen3-TTS | |
 | `n` | draws a fresh group now, with the next twelve seeds (`show` only) | |
