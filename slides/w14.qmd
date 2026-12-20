@@ -148,17 +148,17 @@ $$
 
 | segment | WER / CER, as scored | after normalisation | $\mathrm{SemDist}$ |
 |:--------|:------|:------|:------|
-| 1 · `Mr.` / `MISTER` | | | |
-| 6 · 周／週, 臺／台 (and 定, 山) | | | |
-| 7 · simplified against traditional | | | |
-| 8, 10 · the reference is "no speech" | | | **undefined** |
+| 1 · `Mr.` / `MISTER` | an error | fewer, or none | near 0 |
+| 6 · 周／週, 臺／台 (and 定, 山) | errors | fewer, or none | near 0 |
+| 7 · simplified against traditional | errors | fewer, or none | near 0 |
+| 8, 10 · the reference is "no speech" | no reference words | — | **undefined** |
 
 ::: {.claim .fragment}
 WER counts **strings**. A semantic distance asks whether the **meaning** arrived — W7's fifth hole. It needs a reference sentence: a hallucination on silence has none.
 :::
 
 ::: {.footer}
-Kim et al., Interspeech 2021, Eq. 1 · table: computed before class (not yet run)
+Kim et al., Interspeech 2021, Eq. 1 · table: the expected pattern, not computed values
 :::
 
 ## Confidence that does not match correctness: calibration

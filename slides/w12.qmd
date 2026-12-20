@@ -122,14 +122,14 @@ outline 〈Learning objectives〉 1–7 · probability and decision: no new loss
 
 # How do people take turns? {.section-title}
 
-## Before any definition, listen
+## Before any definition, count
 
 ::: {.ask}
-One minute of two people talking, one voice in each ear. **Count three things:** how often the speaker changes — how long the silence is when it does — and how often both are speaking at once.
+Recall a minute of two people chatting — the last conversation you overheard. **Estimate three things:** how often the speaker changes — how long the silence is when it does — and how often both are speaking at once.
 :::
 
 ::: {.fragment}
-| what you probably counted | |
+| what you probably estimated | |
 |:-----------|:-----------------|
 | changes of speaker | many — every few seconds |
 | silence at a change | usually too short to notice |
@@ -137,7 +137,7 @@ One minute of two people talking, one voice in each ear. **Count three things:**
 :::
 
 ::: {.footer}
-recording: to be chosen (two real speakers, two channels) · definitions on p11
+no recording here: an exercise in recall · the measured versions: p13 · definitions on p11
 :::
 
 ## Two channels, four kinds of segment
@@ -634,16 +634,16 @@ Demo 2 · demos/w12_d2_three_cues · Smart Turn, MaAI: model cards, not papers
 :::
 
 ::: {.fragment fragment-index=1}
-| | what we observed |
+| | predicted — not yet measured |
 |:-----------|:-----------|
-| at the "嗯……" pause: (a) · (b) · (c, hand transcript) | |
-| (c) on the recogniser's partials: how late, and any words that were not said? | |
-| each method's operating point against Demo 1's curve | |
-| pitch flattened: the Mandarin sentences, the English ones | |
+| at the "嗯……" pause: (a) · (b) · (c, hand transcript) | (c) lowest — the words are plainly unfinished; (a), (b) higher |
+| (c) on the recogniser's partials: how late, and any words that were not said? | late by one re-decode; a pause is where unsaid words can appear (W7) |
+| each method's operating point against Demo 1's curve | both ends on the curve; any gain lies in between |
+| pitch flattened: the Mandarin sentences, the English ones | Mandarin drops a little, English does not (Inoue et al. 2024) |
 :::
 
 ::: {.footer}
-Demo 2 · demos/w12_d2_three_cues · filled after rehearsal · Inoue et al. 2024: p41
+Demo 2 · demos/w12_d2_three_cues · predictions from the outline, not yet rehearsed · Inoue et al. 2024: p41
 :::
 
 ## What each one cannot see
