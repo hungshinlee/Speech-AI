@@ -456,5 +456,336 @@
         "DER_percent": 15.9
       }
     }
+  },
+  "worked": {
+    "note": "worked numbers placed next to formulas (2026-12-21); keys are slide numbers of the 100-slide deck",
+    "p23_p25_p26_p28_p29": {
+      "kind": "toy",
+      "h": [
+        0.6,
+        0.2
+      ],
+      "played": [
+        1.0,
+        2.0,
+        -1.0
+      ],
+      "x_n": [
+        2.0,
+        1.0
+      ],
+      "y_n": 1.4,
+      "p23": {
+        "echo": "0.6*2 + 0.2*1 = 1.4"
+      },
+      "p25": {
+        "h_hat": [
+          0.2,
+          0.6
+        ],
+        "predicted": 1.0,
+        "e": 0.4,
+        "step": [
+          0.16,
+          0.08
+        ],
+        "h_hat_new": [
+          0.36,
+          0.68
+        ],
+        "distance_before": 0.566,
+        "distance_after": 0.537,
+        "next_sample": {
+          "x": [
+            -1.0,
+            2.0
+          ],
+          "y": -0.2,
+          "predicted": 1.0,
+          "e": -1.2,
+          "h_hat_new": [
+            0.6,
+            0.2
+          ],
+          "note": "x(n) and x(n+1) are orthogonal: two full steps reach h"
+        }
+      },
+      "p26": {
+        "0.5": {
+          "h_new": [
+            0.28,
+            0.64
+          ],
+          "e_plus": 0.2
+        },
+        "1": {
+          "h_new": [
+            0.36,
+            0.68
+          ],
+          "e_plus": 0.0
+        },
+        "2": {
+          "h_new": [
+            0.52,
+            0.76
+          ],
+          "e_plus": -0.4
+        },
+        "3": {
+          "h_new": [
+            0.68,
+            0.84
+          ],
+          "e_plus": -0.8
+        }
+      },
+      "p28": {
+        "h_hat": [
+          0.6,
+          0.2
+        ],
+        "e_u": 0.0,
+        "s": 1.0,
+        "e": 1.0,
+        "mu": 0.5,
+        "h_hat_new": [
+          0.8,
+          0.3
+        ],
+        "echo_left_after": -0.5
+      },
+      "p29": {
+        "before_convergence_no_user": {
+          "e_u": 0.4,
+          "e": 0.4,
+          "share": 1.0
+        },
+        "converged_user_speaks": {
+          "e_u": 0.0,
+          "e": 1.0,
+          "share": 0.0
+        },
+        "powers_1_and_99": {
+          "share": 0.01
+        }
+      }
+    },
+    "p12": {
+      "kind": "assumed",
+      "p_frame_H1": 0.3,
+      "p_frame_H0": 0.05,
+      "Lambda": 6.0,
+      "threshold": 3.0,
+      "decision": "speech"
+    },
+    "p13": {
+      "kind": "assumed",
+      "speech_share_of_frames": 0.1,
+      "P_miss": 0.05,
+      "P_fa": 0.05,
+      "of_1000_frames": {
+        "speech_flagged": 95,
+        "non_speech_flagged": 45
+      },
+      "precision": 0.679,
+      "at_speech_share_0.5": 0.95
+    },
+    "p31": {
+      "kind": "assumed",
+      "nonlinear_share_of_echo_power": 0.01,
+      "erle_ceiling_db": 20.0
+    },
+    "p40": {
+      "kind": "arithmetic",
+      "xi_db": [
+        -20,
+        0,
+        10,
+        20
+      ],
+      "G": [
+        0.0099,
+        0.5,
+        0.9091,
+        0.9901
+      ]
+    },
+    "p42": {
+      "kind": "toy",
+      "S": [
+        4.0,
+        0.0
+      ],
+      "V": [
+        0.0,
+        3.0
+      ],
+      "Y": [
+        4.0,
+        3.0
+      ],
+      "angle_Y_deg": 36.9,
+      "IRM": {
+        "mask": 0.8,
+        "out": [
+          3.2,
+          2.4
+        ],
+        "error": 2.53
+      },
+      "PSM": {
+        "mask": 0.64,
+        "out": [
+          2.56,
+          1.92
+        ],
+        "error": 2.4
+      },
+      "cIRM": {
+        "mask": [
+          0.64,
+          -0.48
+        ],
+        "out": [
+          4.0,
+          0.0
+        ],
+        "error": 0.0
+      }
+    },
+    "p43": {
+      "kind": "arithmetic",
+      "fs": 16000,
+      "window": 400,
+      "hop": 160,
+      "samples_per_s": 16000,
+      "frames_per_s": 100,
+      "bins": 201,
+      "real_numbers_per_s": 40200,
+      "ratio": 2.51
+    },
+    "p53": {
+      "kind": "toy",
+      "input": {
+        "snr_db": 0.0,
+        "sar_db": "inf",
+        "sdr_db": 0.0
+      },
+      "0.9s+0.2v+0.3a": {
+        "snr_db": 13.06,
+        "sar_db": 9.75,
+        "sdr_db": 7.95
+      },
+      "0.9s+0.3v+0.2a": {
+        "snr_db": 9.54,
+        "sar_db": 13.52,
+        "sdr_db": 7.95
+      }
+    },
+    "p61": {
+      "kind": "assumed",
+      "spacing_m": 0.05,
+      "angle_deg": 30.0,
+      "speed_of_sound_m_s": 343.0,
+      "extra_path_cm": 2.5,
+      "delay_us": 72.9,
+      "delay_samples_at_16k": 1.17,
+      "phase_deg_at_1kHz": 26.2,
+      "phase_deg_at_4kHz": 105.0
+    },
+    "p63": {
+      "kind": "toy",
+      "d_target": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "d_noise": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "R_vv": "d_noise d_noise^H + 0.01 I",
+      "delay_and_sum": {
+        "w": [
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.5
+          ]
+        ],
+        "target_gain": 1.0,
+        "noise_power_out": 0.505,
+        "directional_noise_gain_sq": 0.5
+      },
+      "mvdr": {
+        "w": [
+          [
+            0.5,
+            -0.5
+          ],
+          [
+            -0.5,
+            0.5
+          ]
+        ],
+        "target_gain": 1.0,
+        "noise_power_out": 0.01,
+        "directional_noise_gain_sq": 5e-05
+      },
+      "noise_power_in_per_mic": 1.01,
+      "ratio_db": 17.05
+    },
+    "p71": {
+      "kind": "made_up",
+      "si_sdr_db": {
+        "straight": [
+          2.0,
+          1.0
+        ],
+        "crossed": [
+          12.0,
+          14.0
+        ]
+      },
+      "loss": {
+        "straight": -3.0,
+        "crossed": -26.0
+      },
+      "L_PIT": -26.0,
+      "chosen": "crossed"
+    },
+    "p86": {
+      "kind": "computed",
+      "from": "der",
+      "collar_0.25_no_overlap": "(0.15 + 0.05 + 0.35) / 13.8 = 4.0%",
+      "collar_0.25_with_overlap": "(0.15 + 0.35 + 0.35) / 14.4 = 5.9%",
+      "no_collar_with_overlap": "(0.7 + 1.6 + 0.6) / 18.2 = 15.9%"
+    },
+    "p93": {
+      "kind": "arithmetic",
+      "window_samples": 400,
+      "fs": 16000,
+      "L_over_fs_ms": 25.0,
+      "lookahead_ms": 0,
+      "anchors_ms": {
+        "DNS 2020 real-time track": 40,
+        "AEC Challenge 2023": 20
+      }
+    }
   }
 }

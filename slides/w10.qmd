@@ -312,6 +312,10 @@ textbook: Hänsler & Schmidt (2004) · AEC, acoustic echo cancellation: the task
 Each number in $\mathbf{h}$ says how much of the sample played $i$ steps ago arrives **now**. The echo is their weighted sum — W2's convolution, once more.
 :::
 
+::: {.small .fragment fragment-index=2}
+**With numbers:** a two-sample path, $\mathbf{h} = (0.6,\ 0.2)$. We played $1$, then $2$; the echo now is $0.6 \times 2 + 0.2 \times 1 = 1.4$.
+:::
+
 ::: {.footer}
 W2 p12: the source–filter model · here the "filter" is the room, the "source" our loudspeaker
 :::
@@ -353,6 +357,10 @@ $$
 \hat{\mathbf{h}}(n{+}1) = \hat{\mathbf{h}}(n) + \frac{e(n)\,\mathbf{x}(n)}{\lVert \mathbf{x}(n) \rVert^2}
 $$
 
+::: {.small}
+**p23's numbers, one step.** Our guess: $\hat{\mathbf{h}} = (0.2,\ 0.6)$. With $\mathbf{x} = (2,\ 1)$ it predicts $1.0$; the microphone hears $1.4$, so $e = 0.4$. The step: $0.4 \times (2,\ 1)/5 = (0.16,\ 0.08)$. The new guess $(0.36,\ 0.68)$ gives $1.4$ exactly — and is still not $(0.6,\ 0.2)$.
+:::
+
 ::: {.footer}
 "minimal disturbance": the textbook derivation of NLMS · one Lagrange multiplier
 :::
@@ -374,6 +382,7 @@ $$
 | | $\mu = 0.5$ | $\mu = 1$ | $\mu = 2$ | $\mu > 2$ |
 |:---|:---|:---|:---|:---|
 | the same sample, recomputed | half the error | zero | the same size, sign flipped | **larger** — diverges |
+| p25's sample: $e = 0.4$ becomes | $0.2$ | $0$ | $-0.4$ | $\mu = 3$: $-0.8$ |
 
 ::: {.small}
 **Why divide by $\lVert\mathbf{x}\rVert^2$:** speech power moves by tens of dB within tens of milliseconds. Without the division, one step size is too large in the loud parts and too small in the quiet ones.
@@ -414,6 +423,10 @@ What each part does to the update:
 ::: {.fragment}
 ::: {.claim .warn}
 **Double-talk**: user and system speak at once. The filter takes the user's voice for echo it has not yet cancelled — and "corrects" a path that was not wrong.
+:::
+
+::: {.small}
+**p25's numbers.** The filter is already right: $\hat{\mathbf{h}} = \mathbf{h} = (0.6,\ 0.2)$, so $e_u = 0$. The user speaks, $s = 1$: now $e = 1$, and with $\mu = 0.5$ the update moves the filter to $(0.8,\ 0.3)$. The same $\mathbf{x}$ then leaves $-0.5$ of echo where there was none.
 :::
 :::
 
@@ -630,14 +643,16 @@ Ephraim & Malah, IEEE TASSP 1984 · Cappé, IEEE TSAP 1994 · spectral subtracti
 | **phase-sensitive mask (PSM)** | $\dfrac{\lvert S\rvert}{\lvert Y\rvert}\cos(\angle S - \angle Y)$ | still real — but shrinks cells whose phase is far off |
 | **complex ideal ratio mask (cIRM)** | $S / Y \in \mathbb{C}$ | estimates real and imaginary parts: corrects the phase too |
 
-::: {.fragment}
+{{< include assets/w10/three-masks.inline.qmd >}}
+
+::: {.fragment fragment-index=3}
 ::: {.small}
 **"Ideal"**: computed from the clean speech — available only in training, where we made the mixture ourselves (p45). The network learns to predict the mask from $Y$ alone.
 :::
 :::
 
 ::: {.footer}
-PSM: Erdogan et al. 2015 · cIRM: Williamson, Wang & Wang 2016 · Wang & Chen (2018), Eq. 2, 4, 5
+Erdogan et al. 2015 · Williamson et al. 2016 · Wang & Chen (2018), Eq. 2, 4, 5 · the cell: made up
 :::
 
 ## Consistency returns: a masked STFT is not an STFT
@@ -650,6 +665,10 @@ $$
 
 ::: {.claim}
 Neighbouring frames overlap, so their cells must agree with one another. Scale each cell on its own and they no longer do: **what you hear is not the spectrogram you built.**
+:::
+
+::: {.small}
+**Count it.** One second at 16 kHz is 16,000 numbers. Its STFT — W2's 25 ms window, 10 ms hop — has $100 \times 201$ complex cells: 40,200 real numbers, all fixed by those 16,000. Fill in 40,200 numbers freely, and almost surely no sound has them as its STFT.
 :::
 
 ::: {.fragment}
@@ -791,6 +810,10 @@ $$
 ::: {.fragment}
 - the microphone, untouched, $\mathbf{y} = \mathbf{s} + \mathbf{v}$: SNR low; SAR **infinite**, because $\mathbf{e}_{\text{artif}} = \mathbf{0}$
 - after single-channel enhancement: SNR **higher**; SAR finite
+
+::: {.small}
+**In numbers** — a made-up output, $0.9\,\mathbf{s} + 0.2\,\mathbf{v} + 0.3\,\mathbf{a}$, with $\mathbf{a}$ off the plane (p56 uses it again): SNR $0 \to 13.1$ dB · SAR $\infty \to 9.8$ dB · SDR $0 \to 7.9$ dB. Swap the two errors, $0.3\,\mathbf{v} + 0.2\,\mathbf{a}$: SDR is still $7.9$ dB.
+:::
 :::
 
 ::: {.fragment}
@@ -956,6 +979,11 @@ $$
 | $\mathbf{w}^{H}\mathbf{d} = 1$ | **the constraint** — sound from the target's direction passes with gain exactly 1: *distortionless* |
 | $\mathbf{w}^{H}\mathbf{R}_{vv}\,\mathbf{w}$ | **the objective** — the power the noise leaves in the output: *minimum variance* |
 | $\mathbf{R}_{vv} = \mathbb{E}[\mathbf{v}\mathbf{v}^{H}]$ | the noise's **spatial covariance**: how the noise at one microphone relates to the noise at another |
+
+::: {.small}
+**Two microphones, one bin.** The user's direction: $\mathbf{d} = (1,\ j)$ — a quarter of a period late at mic 2. A noise source straight ahead: $(1,\ 1)$.\
+Delay-and-sum, $\mathbf{w} = \mathbf{d}/2$: gain 1 for the user; that noise keeps half its power. MVDR, $\mathbf{w} = \tfrac{1 - j}{2}\,(1,\ -1)$: gain 1 for the user; the noise meets $1 - 1 = 0$.
+:::
 :::
 
 ::: {.footer}
@@ -1058,6 +1086,10 @@ an earlier answer, by clustering: Hershey et al., ICASSP 2016 · $\mathcal{S}_J$
 $$
 \mathcal{L}_{\text{PIT}} \;=\; \min_{\varphi \in \mathcal{S}_J}\; \sum_{j=1}^{J} -\,\mathrm{SI\text{-}SDR}\big(s_{\varphi(j)},\; \hat{s}_j\big)
 $$
+
+::: {.small}
+**One training example, two outputs** (made-up SI-SDRs, in dB). Paired straight: $2 + 1$. Paired crossed: $12 + 14$. The loss is $-26$, from the crossed pairing — and the gradient flows through that pairing only.
+:::
 
 ::: {.fragment}
 1. **$J!$ pairings — and $J$ must be known in advance.** Two talkers: 2. Five: 120. And the network has a fixed number of outputs.
