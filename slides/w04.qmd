@@ -94,7 +94,7 @@ three protagonists, one question · the route: next slide
 :::
 
 ::: {.footer}
-five stops = the five section pages · half-time: p29 · answered: p77
+five stops = the five section pages · half-time: p30 · answered: p81
 :::
 
 ## Notation for today
@@ -129,7 +129,7 @@ Logs are $\ln$ · no $L$ (W2's window): left context is $H$ · lookahead is $m$,
 {{< include assets/w04/attention-dims.inline.qmd >}}
 
 ::: {.small}
-Every streaming trick this week is a way of not computing, or not waiting for, part of the $T \times T$ block.
+Ten seconds at $s = 4$ is $T = 250$ frames: $250^2 = 62{,}500$ scores — per head, per layer. Every streaming trick this week is a way of not computing, or not waiting for, part of that $T \times T$ block.
 :::
 
 $$\operatorname{Attn}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) \;=\; \operatorname{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^{\top}}{\sqrt{d_k}} + \mathbf{M}\right)\mathbf{V}, \qquad \mathbf{Q} = \mathbf{X}\mathbf{W}_Q,\ \mathbf{K} = \mathbf{X}\mathbf{W}_K,\ \mathbf{V} = \mathbf{X}\mathbf{W}_V$$
@@ -154,6 +154,22 @@ $$M_{ij} = 0 \;\text{(frame } i \text{ may read frame } j), \qquad M_{ij} = -\in
 
 ::: {.footer}
 Chunk mask after Chen et al., ICASSP 2021 · $R$ = right context past the chunk edge
+:::
+
+## One row by hand: three scores, then the mask
+
+{{< include assets/w04/attn-row.inline.qmd >}}
+
+::: {.small}
+Made-up numbers; the query is frame 2. Frame 3 has not been spoken yet — and it scores highest.
+:::
+
+::: {.claim .fragment fragment-index=3}
+**The mask is added because the softmax comes after it.** Only $-\infty$ in the score gives the future a weight of exactly zero *and* leaves a row that still sums to one.
+:::
+
+::: {.footer}
+one row of p10's formula · weights: $e^{2}, e^{1}, e^{3}$ over their sum · made-up scores
 :::
 
 ## At a glance: the Conformer
@@ -270,13 +286,13 @@ Left: W1 p41 in encoder frames · right: W1 p42's chunk wait, seen through the l
 
 ## The two derivations, one line each
 
-**(a) Right context stacks.** Layer $k$'s output at $t$ needs layer $k-1$'s output up to $t + r_k$. Apply it $n_{\text{layer}}$ times:
+**(a) Right context stacks.** Layer $k$'s output at $t$ needs layer $k-1$'s output up to $t + r_k$. Apply it $n_{\text{layer}}$ times — four layers of $r_k = 1$ reach $t + 4$, the left panel of the last slide:
 
 $$t^{(k)} = t^{(k-1)} + r_k \quad\Longrightarrow\quad t^{(n_{\text{layer}})} = t + \sum_{k=1}^{n_{\text{layer}}} r_k = t + m \qquad\text{(W1 p41, now in encoder frames)}$$
 
 **(b) The chunk wait does not.** *Claim:* if every layer reads only up to the end of the current chunk, then layer $n_{\text{layer}}$'s output anywhere in chunk $c$ depends on the input only up to the end of chunk $c$. *Induction:* true for layer 1 by the mask; if true for layer $k-1$, then layer $k$ reads layer $k-1$ only within chunk $c$, whose values depend on input only up to the end of chunk $c$. $\square$
 
-The last frame of the user's speech lands at position $j$ in its chunk and waits $(C - 1 - j)$ frames: mean $\tfrac{C-1}{2}$, worst $C - 1$ — W1's $\alpha \in [\tfrac12, 1]$, with $C - 1$ rounded to $C$.
+The last frame of the user's speech lands at position $j$ in its chunk and waits $(C - 1 - j)$ frames: mean $\tfrac{C-1}{2}$, worst $C - 1$ — W1's $\alpha \in [\tfrac12, 1]$, with $C - 1$ rounded to $C$. For $C = 4$: waits of $3, 2, 1, 0$ frames — mean $1.5$, worst $3$.
 
 ::: {.claim}
 Two mechanisms, two shapes: a **sum over layers** and a **single shared boundary.**
@@ -306,7 +322,7 @@ $$\text{per layer: } 2 \times 40 = 80 \text{ ms} \;\longrightarrow\; 8 \times 40
 
 - **One layer** at $r_k = 8$ already spends a whole human-scale budget (a few hundred ms, W1).
 - Lookahead's benefit saturates quickly; its cost is linear, **per layer**, and in $s\Delta$ units.
-- The budget is spent at the *sum*, so the only cheap right context is the kind that does not stack: put it in the chunk, or copy it per segment (Emformer, p26).
+- The budget is spent at the *sum*, so the only cheap right context is the kind that does not stack: put it in the chunk, or copy it per segment (Emformer, p27).
 
 ::: {.claim}
 Before adding one frame of right context, ask three questions: **which layer, times how many layers, times what frame size.**
@@ -317,16 +333,16 @@ Before adding one frame of right context, ask three questions: **which layer, ti
 | Setting | $m$ | $C$ | $D_{\text{alg}}$ | What you pay |
 |:--|--:|--:|:--|:--|
 | purely causal | 0 | 1 | $\approx 0$ | the largest quality loss; every frame answers with no future |
-| chunk only | 0 | $C$ | $\alpha C\,s\Delta$ | a bounded wait, flat in depth |
-| chunk + per-layer $R$ | $n_{\text{layer}} R$ | $C$ | $(n_{\text{layer}} R + \alpha C)\,s\Delta$ | quality back; latency summed over depth |
-| chunk + copied $R$ (Emformer) | $R$ | $C$ | $(R + \alpha C)\,s\Delta$ | right context once, not per layer |
+| chunk only | 0 | $C$ | $\alpha C\,s\Delta$<br>160 ms | a bounded wait, flat in depth |
+| chunk + per-layer $R$ | $n_{\text{layer}} R$ | $C$ | $(n_{\text{layer}} R + \alpha C)\,s\Delta$<br>1120 ms | quality back; latency summed over depth |
+| chunk + copied $R$ (Emformer) | $R$ | $C$ | $(R + \alpha C)\,s\Delta$<br>**240 ms** | right context once, not per layer |
 
 ::: {.claim}
 Streaming is a **three-number trade-off** — $m$, $C$, $H$ — not a switch. The causal mask is one corner of that space, and the corner nobody ships.
 :::
 
 ::: {.footer}
-W1's budget takes $D_{\text{alg}}$ with both terms · "nobody ships" is a field judgement
+ms: the p23 example ($n_{\text{layer}} = 12$, $R = 2$, $C = 8$, $s = 4$) · "nobody ships": a field judgement
 :::
 
 ## Right context reread at every layer: it leaks
@@ -385,7 +401,7 @@ Chen et al. 2021 · Shi et al. 2021 · $C = 4$, $R = 1$, $H = 4$ as on the mask 
 | …and a term W1 did not have | + emission delay (next section) | measured, not computed |
 
 ::: {.footer}
-Master: W1 p38 · 1120 ms is the p22 example, not a measurement · Demo 2 measures
+Master: W1 p38 · 1120 ms is the p23 example, not a measurement · Demo 2 measures
 :::
 
 ## Half-time: the box is open, and causal
@@ -397,7 +413,7 @@ Master: W1 p38 · 1120 ms is the p22 example, not a measurement · Demo 2 measur
 :::
 
 ::: {.footer}
-the route: p6 · first half: p9–p28 · second half: p30–p72 · answered: p77
+the route: p6 · first half: p9–p29 · second half: p31–p76 · answered: p81
 :::
 
 # RNN-T: how does the output get a memory without losing the lattice? {.section-title}
@@ -411,7 +427,7 @@ the route: p6 · first half: p9–p28 · second half: p30–p72 · answered: p77
 | **The question** | CTC trains from audio and text alone and streams, but its outputs never see each other. Can the output side remember what it has written — without giving up the monotonic lattice? |
 | **The idea** | Keep the encoder. Add a network that reads only the labels emitted so far, and a joint that combines the two at every pair $(t, u)$. A path is a walk on a $T \times (U + 1)$ grid — right consumes a frame, up emits a label — and the loss sums every walk. |
 | **What it added** | An output-side language model inside a streamable model; no floor on $T$ (a frame may emit several labels); a gradient that is W3's $y - \gamma$ with one factor in front. The on-device streaming workhorse of 2019–2023. |
-| **What it leaves open** | How two sequences of different length meet, and who runs when (next five slides); the lattice, its paths, the sum (the twelve after); the bill — a memory wall when training, a learned delay when decoding (the rest). |
+| **What it leaves open** | How two sequences of different length meet, and who runs when (next five slides); the lattice, its paths, the sum (the sixteen after); the bill — a memory wall when training, a learned delay when decoding (the rest). |
 :::
 
 ::: {.footer}
@@ -462,7 +478,7 @@ $\ell = \text{ab}$ and $T = 3$ give $T(U+1) = 9$ pairs and 6 paths · $\pi_1$, $
 :::
 
 ::: {.fragment .small}
-**Adding logits multiplies distributions.** $\operatorname{softmax}(\mathbf{a} + \mathbf{b}) \propto \operatorname{softmax}(\mathbf{a}) \odot \operatorname{softmax}(\mathbf{b})$: the 2012 joint is an acoustic distribution times a linguistic one, renormalised.
+**Adding logits multiplies distributions.** $\operatorname{softmax}(\mathbf{a} + \mathbf{b}) \propto \operatorname{softmax}(\mathbf{a}) \odot \operatorname{softmax}(\mathbf{b})$: the 2012 joint is an acoustic distribution times a linguistic one, renormalised. A tie in the audio, $(0.5, 0.5)$, times a text preference, $(0.8, 0.2)$, gives $(0.8, 0.2)$.
 :::
 
 ::: {.claim .fragment}
@@ -621,6 +637,22 @@ $$P(\ell \mid \mathbf{X}) \;=\; \alpha(T,U)\,\varnothing(T,U)$$
 Graves 2012 eq. 16–17 · $\alpha(t,u)$: emitted $\ell_{1:u}$ while consuming frames $1 \dots t{-}1$ · $O(TU)$
 :::
 
+## Fill the table by hand: the forward pass counts paths
+
+{{< include assets/w04/rnnt-count-table.inline.qmd >}}
+
+::: {.small}
+Last slide's recursion with every edge $\tfrac13$: the powers of 3 factor out, and each node keeps an integer.
+:::
+
+::: {.claim .fragment fragment-index=4}
+With uniform softmaxes the forward table **is Pascal's triangle**: every node is its left neighbour plus the one below, and the corner holds the number of paths.
+:::
+
+::: {.footer}
+$\ell = \text{ab}$, $T = 3$: the lattice of p39 · uniform $\mathbf{y}^{t,u}$ is for counting, not a model
+:::
+
 ## Check the recursion against brute force
 
 ::: {.ask}
@@ -652,6 +684,18 @@ In CTC the cut was a column $t$; here it is a diagonal, because a step may move 
 :::
 :::
 
+## Backward by hand: in × out, and every diagonal is 6
+
+{{< include assets/w04/rnnt-in-out.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=3}
+Ways in times ways out counts the paths that use a node. Divided by all 6, it is the **occupancy** $\alpha\beta / P$ — the factor the gradient is about to need.
+:::
+
+::: {.footer}
+same toy, every edge $\tfrac13$ · $\alpha\beta = (\text{in} \times \text{out}) \cdot 3^{-5}$, $P = 6 \cdot 3^{-5}$
+:::
+
 ## The gradient: occupancy $\times$ softmax $-$ edge posterior
 
 With $\mathcal{L} = -\ln P(\ell \mid \mathbf{X})$, at node $(t,u)$ — $\alpha$ and $\beta$ without arguments mean $\alpha(t,u)$, $\beta(t,u)$:
@@ -664,6 +708,26 @@ $$\frac{\partial \mathcal{L}}{\partial z^{t,u}_k} \;=\; \underbrace{\frac{\alpha
 | $\alpha\,y(t,u)\,\beta(t,u+1)/P$ | posterior that a path leaves $(t,u)$ by the **emit** edge |
 | $\alpha\,\varnothing(t,u)\,\beta(t+1,u)/P$ | posterior that it leaves by the **blank** edge |
 | everything else ($k$ not the next label, not blank) | occupancy $\times$ $y^{t,u}_k$ — pushed down, nothing pulls it up |
+
+## The gradient at one node, counted: 2, 2 and 2 of 6
+
+{{< include assets/w04/rnnt-grad-counted.inline.qmd >}}
+
+::: {.fragment fragment-index=3}
+| logit $k$ at node $(2,1)$ | occupancy $\times\ y_k$ | $-$ edge posterior | $=\ \partial\mathcal{L} / \partial z^{2,1}_k$ |
+|:-------------------|:-----------|:---------|:---------|
+| a — not the next label, not blank | $\tfrac46 \cdot \tfrac13 = \tfrac29$ | $0$ | $+\tfrac29$ |
+| b — the next label, $\ell_2$ | $\tfrac29$ | $\tfrac26$ | $-\tfrac19$ |
+| $\varnothing$ | $\tfrac29$ | $\tfrac26$ | $-\tfrac19$ |
+:::
+
+::: {.claim .fragment fragment-index=4}
+The three add to zero: the symbol with no edge is pushed down, the two legal moves are pulled up — all of it scaled by the 4 of 6 paths that come here.
+:::
+
+::: {.footer}
+E = emit, R = blank · same toy, every $y^{2,1}_k = \tfrac13$ · last slide's formula, term by term
+:::
 
 ## Where it comes from: two lines
 
@@ -689,6 +753,10 @@ $$\frac{\partial \mathcal{L}}{\partial z^{t,u}_k} = \sum_j \frac{\partial \mathc
 | "node occupancy" | $1$ — every path crosses every column | $\alpha(t,u)\beta(t,u)/P$ — a path may miss $(t,u)$ |
 | the soft target | $\gamma_t(k)$, sums to 1 over $k$ | edge posteriors, sum to the occupancy over $k$ |
 | reading | per-frame cross-entropy, soft target | per-**node** cross-entropy, soft target, **weighted by how much the node matters** |
+
+::: {.small}
+Node $(2,1)$ of the toy: $(+\tfrac29, -\tfrac19, -\tfrac19) \div \tfrac23 = (\tfrac13, \tfrac13, \tfrac13) - (0, \tfrac12, \tfrac12)$ — the softmax minus how its paths left.
+:::
 
 ::: {.claim}
 Divide today's gradient by the occupancy and it is W3's line again: $y^{t,u}_k - \text{(posterior of leaving by edge } k\text{)}$. The transducer did not change the learning signal — it changed **where the nodes are.**
@@ -732,7 +800,7 @@ W3 said the vocabulary is decided before the loss. Here is its bill: $|\mathcal{
 
 ::: {.fragment fragment-index=2}
 ::: {.small}
-**1.** A *linear* joiner on $(\mathbf{f}_t, \mathbf{g}_u)$: cheap, $O(TU)$ — run forward–backward, read off the band. **2.** The full nonlinear joiner, only inside the band — memory falls by $U / S$.
+**1.** A *linear* joiner on $(\mathbf{f}_t, \mathbf{g}_u)$: cheap, $O(TU)$ — run forward–backward, read off the band. **2.** The full nonlinear joiner, only inside the band — memory falls by $U / S$: with $U = 50$ and, say, $S = 5$, the 16 GB of the last slide become 1.6 GB.
 :::
 :::
 
@@ -822,7 +890,7 @@ Demo 2 · code: `demos/w04_d2_stream_chunks` · the spacing of the three marks i
 | 320 ms ($=$ model chunk) | 480 ms | $+220$ ms | $+742$ ms | MIDDLE $+922$ |
 
 ::: {.small}
-$D_{\text{alg}}$ here is $c + F/2$, $c = 320$ ms the model's own chunk, $F$ the feed: the 130 ms lookahead past the chunk edge waits for the **next feed to arrive whole**, so it is paid in feed chunks, not in milliseconds (p21's $\alpha$, exact).
+$D_{\text{alg}}$ here is $c + F/2$, $c = 320$ ms the model's own chunk, $F$ the feed: the 130 ms lookahead past the chunk edge waits for the **next feed to arrive whole**, so it is paid in feed chunks, not in milliseconds (p22's $\alpha$, exact).
 :::
 ::::
 
@@ -999,7 +1067,7 @@ W3 p69 had three columns; this is the fourth, and the row W3 could not fill
 | Claim (two of them) | What is actually true |
 |:--|:--|
 | "a Transformer always beats an RNN" | on quality with full context, usually; under strict streaming and on-device, a **constant-memory state** (RNN; state-space model, SSM) is a structural advantage |
-| "the cache is an engineering detail" | the cache *is* the model's state; its linear growth decides whether a full-duplex model survives twenty minutes |
+| "the cache is an engineering detail" | the cache *is* the model's state; its linear growth decides whether a full-duplex model survives twenty minutes — at p75's rate, 37 MB a minute is 0.74 GB by minute twenty, per stream |
 | "Zipformer solves this" | no — Zipformer is an *encoder-efficiency* design (U-Net-style downsampling); it does not bound the decoder's state |
 
 Three ways to bound the state: **truncate** (sliding window), **compress** (memory bank), or **replace** (recurrent / state-space, constant $O(d)$ — W11, keywords only).
@@ -1058,14 +1126,14 @@ p5: open the box, give the output a memory, meet the third alignment. Through al
 | | |
 |:----|:-----------------|
 | **1 · The box** | Attention lets every frame read the whole utterance — a $T \times T$ score — so it has to wait for all of it. (p10) |
-| **2 · Making it causal** | Per-layer right context adds up; a chunk boundary is shared by every layer. Streaming is a trade-off in $m$, $C$, $H$ — not a switch. (p21, p24) |
-| **3 · RNN-T** | A prediction network that sees only the labels emitted so far, and a blank that means *time*: one more axis on the lattice. The bills: a memory wall, and an emission delay no formula contains. (p32, p37, p51, p53) |
-| **4 · Attention** | No. What the decoder learns is a weighting — weights of an average, not a seating chart; the timestamps are manufactured on top. (p61, p65, p67) |
-| **5 · The state** | The KV cache. The encoder's is bounded by $H$; the decoder's is not — so ask of every architecture how the state is kept bounded. (p71–p72) |
+| **2 · Making it causal** | Per-layer right context adds up; a chunk boundary is shared by every layer. Streaming is a trade-off in $m$, $C$, $H$ — not a switch. (p22, p25) |
+| **3 · RNN-T** | A prediction network that sees only the labels emitted so far, and a blank that means *time*: one more axis on the lattice. The bills: a memory wall, and an emission delay no formula contains. (p33, p38, p55, p57) |
+| **4 · Attention** | No. What the decoder learns is a weighting — weights of an average, not a seating chart; the timestamps are manufactured on top. (p65, p69, p71) |
+| **5 · The state** | The KV cache. The encoder's is bounded by $H$; the decoder's is not — so ask of every architecture how the state is kept bounded. (p75–p76) |
 :::
 
 ::: {.footer}
-the route: p6 · half-time: p29 · the week in one sentence: p76
+the route: p6 · half-time: p30 · the week in one sentence: p80
 :::
 
 ## Reading, and next week
@@ -1088,15 +1156,15 @@ The box is open; now where does its ability come from? Masked prediction over au
 
 | | |
 |:----|:----------------|
-| AED | attention-based encoder–decoder (p60) |
+| AED | attention-based encoder–decoder (p64) |
 | ASR | automatic speech recognition (W1) |
-| BLSTM, LC-BLSTM | bidirectional LSTM; latency-controlled BLSTM (p18) |
+| BLSTM, LC-BLSTM | bidirectional LSTM; latency-controlled BLSTM (p19) |
 | CTC | connectionist temporal classification (W3) |
-| DTW | dynamic time warping (p62) |
-| FFN | feed-forward network: the Conformer block's two half-steps (p13) |
-| GLU | gated linear unit (p13) |
-| KV | key–value: the cache a Transformer keeps (p71) |
-| LAS | Listen, Attend and Spell (p60) |
+| DTW | dynamic time warping (p66) |
+| FFN | feed-forward network: the Conformer block's two half-steps (p14) |
+| GLU | gated linear unit (p14) |
+| KV | key–value: the cache a Transformer keeps (p75) |
+| LAS | Listen, Attend and Spell (p64) |
 | LM | language model (W3) |
 | LSTM | long short-term memory network (W3) |
 
@@ -1104,12 +1172,12 @@ The box is open; now where does its ability come from? Masked prediction over au
 
 | | |
 |:----|:----------------|
-| MC | misconception: a belief that sounds right, and what breaks it (p14) |
-| MHA, MHSA | multi-head attention (p11); multi-head self-attention (p13) |
-| RNN | recurrent neural network (p31) |
-| RNN-T | recurrent neural network transducer (W1; the card is p31) |
-| SG | stop-gradient (p26) |
+| MC | misconception: a belief that sounds right, and what breaks it (p15) |
+| MHA, MHSA | multi-head attention (p11); multi-head self-attention (p14) |
+| RNN | recurrent neural network (p32) |
+| RNN-T | recurrent neural network transducer (W1; the card is p32) |
+| SG | stop-gradient (p27) |
 | SSL | self-supervised learning (W1) |
-| SSM | state-space model (p72) |
-| TDT | token-and-duration transducer (p42) |
+| SSM | state-space model (p76) |
+| TDT | token-and-duration transducer (p43) |
 | WER | word error rate (W1) |

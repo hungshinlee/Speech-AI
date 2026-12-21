@@ -117,8 +117,8 @@
         },
         "random_seed_20261004": {
           "forward": 0.008173862970686905,
-          "enumeration": 0.008173862970686905,
-          "abs_diff": 0.0,
+          "enumeration": 0.008173862970686906,
+          "abs_diff": 1.734723475976807e-18,
           "diagonal_sums_all_equal_P": true
         }
       },
@@ -129,9 +129,9 @@
           "match": true
         },
         "random_seed_20261004": {
-          "forward": 0.005690276788526073,
-          "enumeration": 0.005690276788526073,
-          "abs_diff": 0.0,
+          "forward": 0.0056902767885260745,
+          "enumeration": 0.005690276788526074,
+          "abs_diff": 8.673617379884035e-19,
           "diagonal_sums_all_equal_P": true
         }
       }
@@ -144,8 +144,8 @@
           "match": true
         },
         "random_seed_20261004": {
-          "forward": 0.07053060229679549,
-          "enumeration": 0.07053060229679549,
+          "forward": 0.0705306022967955,
+          "enumeration": 0.0705306022967955,
           "abs_diff": 0.0,
           "diagonal_sums_all_equal_P": true
         }
@@ -171,8 +171,8 @@
         },
         "random_seed_20261004": {
           "forward": 0.006148287329908196,
-          "enumeration": 0.006148287329908195,
-          "abs_diff": 8.673617379884035e-19,
+          "enumeration": 0.006148287329908196,
+          "abs_diff": 0.0,
           "diagonal_sums_all_equal_P": true
         }
       }
@@ -186,7 +186,15 @@
     "fp32_bytes_per_utterance": 500000000,
     "fp32_GB_per_utterance": 0.5,
     "batch_32_fp32_GB": 16.0,
-    "_inputs_are": "order-of-magnitude assumptions for character-level Mandarin, not a measurement"
+    "_inputs_are": "order-of-magnitude assumptions for character-level Mandarin, not a measurement",
+    "pruned_example": {
+      "S": 5,
+      "U": 50,
+      "factor": 10,
+      "fp32_GB_per_utterance": 0.05,
+      "batch_32_fp32_GB": 1.6,
+      "_S_is": "an example value, not read from the paper"
+    }
   },
   "latency": {
     "delta_ms": 10,
@@ -221,7 +229,25 @@
         320
       ]
     },
-    "_note": "worked examples, not the setting of any particular system"
+    "_note": "worked examples, not the setting of any particular system",
+    "chunk_wait_C4": {
+      "C": 4,
+      "waits_by_position": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "mean": 1.5,
+      "worst": 3
+    },
+    "mc3_ms": {
+      "_uses": "p23's example: n_layer 12, R 2, C 8, s 4, alpha 1/2",
+      "purely_causal": 0,
+      "chunk_only": 160,
+      "chunk_plus_per_layer_R": 1120,
+      "chunk_plus_copied_R": 240
+    }
   },
   "kv_cache": {
     "formula_numbers": "2 * n_layer * d * T",
@@ -232,6 +258,163 @@
       "numbers": 18432000,
       "fp16_MB": 36.864,
       "_T_is": "about 60 s of 40 ms frames; an example"
+    },
+    "twenty_minutes": {
+      "T": 30000,
+      "numbers": 368640000,
+      "fp16_MB": 737.28,
+      "_same_example_as": "kv_cache.example, twenty times longer"
     }
+  },
+  "attention_row": {
+    "_note": "made-up scores and one-number values for one query frame (i = 2); frame 3 is the future",
+    "scores": [
+      2.0,
+      1.0,
+      3.0
+    ],
+    "values": [
+      10.0,
+      20.0,
+      30.0
+    ],
+    "no_mask": {
+      "weights": [
+        0.24472847105479764,
+        0.09003057317038046,
+        0.6652409557748218
+      ],
+      "output": 24.20512484720024
+    },
+    "add_minus_inf": {
+      "weights": [
+        0.7310585786300049,
+        0.2689414213699951,
+        0.0
+      ],
+      "output": 12.689414213699951,
+      "sum": 1.0
+    },
+    "score_times_zero": {
+      "weights": [
+        0.6652409557748218,
+        0.24472847105479764,
+        0.09003057317038046
+      ],
+      "output": 14.247896173955583
+    },
+    "weight_times_zero": {
+      "weights": [
+        0.24472847105479764,
+        0.09003057317038046,
+        0.0
+      ],
+      "output": 4.247896173955585,
+      "sum": 0.3347590442251781
+    }
+  },
+  "count_table": {
+    "_note": "ℓ = ab, T = 3, every y = 1/3: n_in = α·3^((t−1)+u), n_out = β·3^((T−t)+(U−u)+1) are path counts (Pascal's triangle); occupancy = n_in·n_out / 6. Checked against rnnt_forward / rnnt_backward and the enumeration.",
+    "T": 3,
+    "U": 2,
+    "label": "ab",
+    "n_in": {
+      "1,0": 1,
+      "1,1": 1,
+      "1,2": 1,
+      "2,0": 1,
+      "2,1": 2,
+      "2,2": 3,
+      "3,0": 1,
+      "3,1": 3,
+      "3,2": 6
+    },
+    "n_out": {
+      "1,0": 6,
+      "1,1": 3,
+      "1,2": 1,
+      "2,0": 3,
+      "2,1": 2,
+      "2,2": 1,
+      "3,0": 1,
+      "3,1": 1,
+      "3,2": 1
+    },
+    "paths": 6,
+    "P": 0.024691358024691357,
+    "P_as": "6 * 3**-5",
+    "diagonal_products": {
+      "1": [
+        6
+      ],
+      "2": [
+        3,
+        3
+      ],
+      "3": [
+        1,
+        4,
+        1
+      ],
+      "4": [
+        3,
+        3
+      ],
+      "5": [
+        6
+      ]
+    },
+    "node_2_1": {
+      "piles": {
+        "emit": [
+          "ERERR",
+          "REERR"
+        ],
+        "blank": [
+          "ERRER",
+          "RERER"
+        ],
+        "miss": [
+          "EERRR",
+          "RREER"
+        ]
+      },
+      "occupancy": "2/3",
+      "emit_edge_posterior": "1/3",
+      "blank_edge_posterior": "1/3",
+      "gradient": {
+        "a": "2/9",
+        "b": "-1/9",
+        "blank": "-1/9"
+      },
+      "gradient_over_occupancy": {
+        "a": "1/3",
+        "b": "-1/6",
+        "blank": "-1/6"
+      }
+    },
+    "node_1_2": {
+      "occupancy": "1/6",
+      "gradient": {
+        "a": "1/18",
+        "b": "1/18",
+        "blank": "-1/9"
+      }
+    }
+  },
+  "joint_product_example": {
+    "_note": "softmax(a + b) ∝ softmax(a) ⊙ softmax(b): a made-up two-symbol example",
+    "acoustic": [
+      0.5,
+      0.5
+    ],
+    "text": [
+      0.8,
+      0.2
+    ],
+    "product_renormalised": [
+      0.8,
+      0.2
+    ]
   }
 }

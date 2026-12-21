@@ -214,7 +214,7 @@ no demo today: a try-it-yourself table at the end (p110)
 | **Generative story** | A hidden state sequence $\pi$ walks through the sentence; each state emits a frame from its own Gaussian mixture. |
 | **Estimated / integrated out** | Point estimate of the parameters $\theta$ (treatment i). **Summed over: every alignment $\pi$.** |
 | **Data it assumed** | Hours of transcribed speech; no frame-level labels at all. |
-| **Where it is today** | The sum over alignments is inside the CTC and RNN-T losses (**same equation**; W3 p47, W4 p44). |
+| **Where it is today** | The sum over alignments is inside the CTC and RNN-T losses (**same equation**; W3 p47, W4 p45). |
 :::
 
 ::: {.footer}
