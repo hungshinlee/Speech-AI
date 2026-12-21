@@ -19,6 +19,64 @@
   "kind": "schematic",
   "note": "two-dimensional cartoon of alternating projections; the real sets live in C^(F×T). The line is deliberately drawn off-centre: with C through the origin and A centred on it, 2-D alternating projection reaches an intersection in one step, so the multi-step bouncing only exists in high dimension (A is a torus)."
  },
+ "consistency_toy": {
+  "edited": [
+   [
+    3,
+    1
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    4,
+    1
+   ]
+  ],
+  "frames": [
+   [
+    3,
+    1
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    4,
+    1
+   ]
+  ],
+  "inverse": [
+   3,
+   3,
+   4,
+   1
+  ],
+  "kind": "arithmetic",
+  "note": "frames of 2 samples, hop 1, rectangular window, no DFT; the least-squares inverse averages the copies",
+  "reanalysed": [
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    1
+   ]
+  ],
+  "signal": [
+   3,
+   1,
+   4,
+   1
+  ]
+ },
  "demo2": {
   "caveat": "one 5-second utterance, one speaker, one microphone. Orders of magnitude, not benchmarks.",
   "inconsistency": {
@@ -128,6 +186,18 @@
    }
   ]
  },
+ "frame_to_column": {
+  "H_samples": 160,
+  "L_samples": 400,
+  "N": 512,
+  "bin_spacing_hz": 31.25,
+  "bins": 257,
+  "frames_per_second": 100,
+  "kind": "computed",
+  "magnitudes_per_second": 25700,
+  "note": "the highlighted window starts 15 ms into the strip; five frames, 10 ms apart, make the five columns",
+  "signal": "synthetic /a/, F0 = 120 Hz (dsp.synth_vowel; F4 and F5 added at nominal 3.5 and 4.5 kHz), 70 ms shown"
+ },
  "frontend_pipeline": {
   "kind": "schematic",
   "note": "settings are the deck's: 16 kHz, 25/10 ms, N = 512 (257 bins), 80 mel bands, 13 MFCC; the 'drops' and 'differs by toolkit' rows restate the outline's 什麼情況下會壞掉 / 前端定義不一致"
@@ -135,6 +205,35 @@
  "hann_lobes": {
   "kind": "computed",
   "note": "D(f) drawn in its large-L limit sin(πu)/(πu), u = fL/fs; the zero positions k·fs/L are exact for any L. Hann centred at n = 0 is ½ + ½cos(2πn/L), so its spectrum is ½D(f) + ¼D(f − fs/L) + ¼D(f + fs/L): at ±fs/L the sum is +¼ (D's zero is filled in), so the first zero moves from fs/L to 2fs/L. The causal form ½ − ½cos carries the same magnitude; its minus signs are absorbed by the shifted kernels' linear phase."
+ },
+ "inner_product": {
+  "N": 16,
+  "X14_mirror": 8.0,
+  "X2": [
+   8.0,
+   0.0
+  ],
+  "X2_late": [
+   0.0,
+   -8.0
+  ],
+  "kind": "computed",
+  "magnitude": [
+   8.0,
+   8.0
+  ],
+  "note": "rows of the figure: (x, cos k=2), (x, cos k=3), (late x, cos k=2), (late x, sin k=2); X(k) uses e^{-j...}, so the sine sum enters with a minus sign",
+  "phase_deg": [
+   0.0,
+   -90.0
+  ],
+  "signal": "cos(2*pi*2n/16); the late one is the same tone a quarter cycle (2 samples) later",
+  "sums": [
+   8.0,
+   0.0,
+   0.0,
+   8.0
+  ]
  },
  "latency_window": {
   "hop_ms": 10,
@@ -197,6 +296,10 @@
   "kind": "schematic",
   "note": "Chao tone numerals for Mandarin citation tones are standard. The right panel is a cartoon of declination and a final rise superimposed on lexical tones — shapes are illustrative, not measured."
  },
+ "tube_buzzer": {
+  "kind": "schematic",
+  "note": "two-tube textbook sketch (/a/: narrow back, wide front; /i/: the reverse); pulse spacing only says slow or fast"
+ },
  "vowel_space": {
   "F1_F2_F3_hz": {
    "a": [
@@ -245,6 +348,63 @@
   },
   "theory": "rectangular 2·fs/L, Hann 4·fs/L (null to null)",
   "window_ms": 25
+ },
+ "worked": {
+  "half_volume": {
+   "si_sdr": "infinite (alpha = 0.5, the residual is exactly zero)",
+   "snr_db": 6.02
+  },
+  "kind": "arithmetic",
+  "log_channel": {
+   "channel_gain": 0.5,
+   "frames": [
+    2.0,
+    8.0
+   ],
+   "linear_after": [
+    1.0,
+    4.0
+   ],
+   "log2_after": [
+    0.0,
+    2.0
+   ],
+   "log2_before": [
+    1.0,
+    3.0
+   ],
+   "minus_mean_after": [
+    -1.0,
+    1.0
+   ],
+   "minus_mean_before": [
+    -1.0,
+    1.0
+   ]
+  },
+  "lpc_pure_tone": {
+   "f_hz": 1000,
+   "fs_hz": 16000,
+   "note": "cos(wn) = 2cos(w) cos(w(n-1)) - cos(w(n-2)): one resonance costs two coefficients; dsp.formants uses order 12 at 10 kHz",
+   "two_cos_omega": 1.8478
+  },
+  "mel_htk": {
+   "mel_of_hz": {
+    "1000": 1000.0,
+    "4000": 2146.1,
+    "8000": 2840.0
+   },
+   "of_80_centres_below_1khz": 28,
+   "of_80_centres_below_4khz": 61,
+   "spacing_hz_first_two": 22.8,
+   "spacing_hz_last_two": 258.3
+  },
+  "sampling": {
+   "Ts_microseconds": 62.5,
+   "fs_hz": 16000,
+   "samples_in_10ms": 160,
+   "samples_in_25ms": 400
+  }
  },
  "zero_padding": {
   "bin_spacing_hz": {

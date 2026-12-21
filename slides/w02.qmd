@@ -96,7 +96,7 @@ one pipeline, three axes · the route: next slide
 :::
 
 ::: {.footer}
-six stops = the six sections (the first opened at p2) · half-time: p21 · answered: p75
+six stops = the six sections (the first opened at p2) · half-time: p21 · answered: p78
 :::
 
 ## Sampling: a waveform becomes a list of numbers
@@ -143,16 +143,18 @@ None of these raises an exception. Sample-rate mismatch is the most common **sil
 
 ## A tube and a buzzer
 
-The vocal tract is a **tube whose shape you can change**, driven by a **periodic source** — the vocal folds.
+The vocal tract is a **tube whose shape you can change**, driven by a **periodic source** — the vocal folds. The source sets the fundamental frequency, $F_0$; the tube's resonances are the **formants**.
 
-- The buzzer sets how fast the pulses come: the fundamental frequency, $F_0$
-- The tube decides which frequencies get through: its resonances are the **formants**
-- Move your tongue and lips, and you reshape the tube. The buzzer does not care
+{{< include assets/w02/tube-buzzer.inline.qmd >}}
 
 We will stretch this picture all semester: a vocoder models the two parts separately (W8); voice cloning has to copy both (W9).
 
 ::: {.ask}
 Every metaphor breaks somewhere. Keep a list of where this one does — we collect it in ten minutes.
+:::
+
+::: {.footer}
+Schematic · a two-tube sketch of the vocal tract, not anatomy
 :::
 
 ## The source–filter model in one line
@@ -279,6 +281,12 @@ Points 2 and 3 matter more than point 1, and they come back in W6, W9 and W12.
 
 $$H(z) = \frac{1}{1 - \sum_{i=1}^{p} a_i z^{-i}} \qquad\qquad \hat{s}(n) = \sum_{i=1}^{p} a_i\, s(n-i)$$
 
+Why can the past predict the present? A pure tone at frequency $f$ obeys, exactly,
+
+$$s(n) = 2\cos(2\pi f/f_s)\, s(n-1) - s(n-2)$$
+
+— two coefficients for one resonance.
+
 - The coefficients $a_i$ describe the **envelope** — the filter
 - Whatever cannot be predicted, $s(n) - \hat{s}(n)$, is the **excitation** — the source
 - The red dot in Demo 1 came from exactly this: solve for $a_i$, find the poles, read off the formants
@@ -294,7 +302,7 @@ It is the core of classical speech codecs (CELP — code-excited linear predicti
 :::
 
 ::: {.footer}
-the route: p6 · first half: p7–p20 · second half: p22–p66 · answered: p75
+the route: p6 · first half: p7–p20 · second half: p22–p69 · answered: p78
 :::
 
 # Seeing speech: what does cutting into frames cost? {.section-title}
@@ -312,6 +320,18 @@ The patterns are orthogonal, $\langle \mathbf{b}_k, \mathbf{b}_l \rangle = N\del
 - $|X(k)|$ — the **magnitude**: how long the projection is
 - $\angle X(k)$ — the **phase**: how far that pattern must be shifted to line up with the signal
 
+## One inner product, sample by sample
+
+{{< include assets/w02/inner-product.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+**Match, and the products pile up; mismatch, and they cancel.** A late tone moves its 8 from cosine to sine: $\sqrt{0^2 + 8^2} = 8$ stays, the phase turns.
+:::
+
+::: {.footer}
+Computed: $N = 16$, the tone is $\cos(2\pi \cdot 2n/16)$ · w02-data.json → inner_product
+:::
+
 ## At a glance: the short-time Fourier transform (STFT)
 
 ::: {.prose}
@@ -321,11 +341,23 @@ The patterns are orthogonal, $\langle \mathbf{b}_k, \mathbf{b}_l \rangle = N\del
 | **The question** | Speech changes every few tens of milliseconds. One spectrum of a whole utterance says *which* frequencies occurred, not *when*. How do you get a spectrum as a function of time? |
 | **The idea** | Multiply the signal by a short window, take a DFT, slide the window by a hop, repeat. Three knobs: window length $L$, hop $H$, FFT size $N$. |
 | **What it added** | A picture of speech — the spectrogram — and, with enough overlap, an inverse: the frames can be added back into the signal. |
-| **What it leaves open** | Every knob costs something: the window trades time against frequency and buys lookahead (p26–p30); the hop sets the clock everything downstream ticks on (p31–p32); and the overlap makes the frames redundant — which is exactly what the phase section will exploit (p45–p52). |
+| **What it leaves open** | Every knob costs something: the window trades time against frequency and buys lookahead (p28–p32); the hop sets the clock everything downstream ticks on (p33–p34); and the overlap makes the frames redundant — which is exactly what the phase section will exploit (p47–p55). |
 :::
 
 ::: {.footer}
 Allen & Rabiner, Proc. IEEE 65(11):1558–1564, 1977
+:::
+
+## One frame becomes one column
+
+{{< include assets/w02/frame-to-column.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=3}
+**400 samples in, 257 numbers out, every 10 ms.** Stand the columns side by side, and that picture is the spectrogram.
+:::
+
+::: {.footer}
+Computed: synthetic /a/, $F_0 = 120$ Hz · 25 ms Hann, $N = 512$ · w02-data.json
 :::
 
 ## To analyse a moving signal, cut it into pieces
@@ -469,8 +501,8 @@ Translation invariance holds along time and **fails** along frequency. An archit
 | **Name** | Log mel-filterbank energies — "log-mel", "fbank". The mel scale is Stevens, Volkmann & Newman, *JASA* 1937; the mel-filterbank-plus-cepstrum recipe for recognition is Davis & Mermelstein, *IEEE Trans. ASSP* 1980. |
 | **The question** | A frame has 257 magnitudes. What distinguishes words is mostly the spectral envelope, read the way the ear reads frequency. How do you keep that and drop the rest? |
 | **The idea** | Sum the power spectrum into about 80 overlapping triangles, spaced evenly on the mel scale, then take the log: $\mathbf{y}_m = \log(\mathbf{M}\,|\mathbf{X}_m|^2 + \epsilon)$. |
-| **What it added** | 80 numbers per 10 ms that carry nearly everything recognition needs; a log domain in which a microphone or a room becomes an additive constant (p36); and, one DCT later, MFCC (p38). |
-| **What it leaves open** | $\mathbf{M}$ is wide and not invertible — the fine harmonic structure is gone (p53); every step is a human choice, and the choices differ between toolkits (p68); and the ear's other trick, masking, is not in it at all (p40). |
+| **What it added** | 80 numbers per 10 ms that carry nearly everything recognition needs; a log domain in which a microphone or a room becomes an additive constant (p38); and, one DCT later, MFCC (p40). |
+| **What it leaves open** | $\mathbf{M}$ is wide and not invertible — the fine harmonic structure is gone (p56); every step is a human choice, and the choices differ between toolkits (p71); and the ear's other trick, masking, is not in it at all (p42). |
 :::
 
 ::: {.footer}
@@ -485,6 +517,10 @@ $$\log|S| = \log|E| + \log|H|$$
 2. **Products become sums.** A microphone or a room multiplies the spectrum by some response $C(\omega)$. After the log, that is a **constant vector added to every frame**
 
 Subtract each dimension's mean over the utterance, and most of the channel is gone. That is why cepstral mean and variance normalisation (CMVN) works at all — it would be meaningless on a linear scale.
+
+::: {.small}
+In numbers: two frames at 2 and 8; a microphone that halves everything gives 1 and 4. In $\log_2$, $(1, 3)$ becomes $(0, 2)$ — the same $-1$ on both. Subtract the mean: $(-1, +1)$ either way.
+:::
 
 ::: {.ask}
 A product has turned into a sum again — and it will not be the last time today.
@@ -569,7 +605,7 @@ Demo 2 · code: `demos/w02_d2_phase_mel` · numpy and scipy, no librosa
 {{< include assets/w02/demo2-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 2 · code: `demos/w02_d2_phase_mel` · Griffin–Lim itself: p46–p49
+Demo 2 · code: `demos/w02_d2_phase_mel` · Griffin–Lim itself: p49–p52
 :::
 
 ## Listen first
@@ -581,6 +617,18 @@ One sentence, five seconds. I will play it three ways.
 :::
 
 We kept $|X(m,k)|$ — the picture. We have not yet asked what happened to the other half of every complex number.
+
+## Two frames that overlap must agree
+
+{{< include assets/w02/consistency-toy.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=3}
+**Redundant means constrained.** Frames that disagree are the analysis of no signal. The inverse still returns one — by averaging the disagreement — and analysing that again does not give your frames back.
+:::
+
+::: {.footer}
+A toy: frames of 2 samples, hop 1, no window, no Fourier step · the real thing: next slide
+:::
 
 ## Not every matrix is a spectrogram
 
@@ -607,7 +655,7 @@ A real magnitude with a made-up phase is, in general, **not** in $\mathcal{C}$. 
 | **The question** | You hold a magnitude $\mathbf{A}$ — a spectrogram — and no phase. Which signal has it? Often none does exactly: a spectrogram that has been modified, or had its phase replaced, is usually inconsistent. |
 | **The idea** | Alternate between the two constraints. Make the matrix the STFT of a real signal (ISTFT, then STFT); then put the given magnitude back and keep only the new phase. Repeat. |
 | **What it added** | A proof that the inconsistency never increases, so the iteration converges — and a least-squares inverse STFT that works for any window and hop. |
-| **What it leaves open** | Convergence is not to a *consistent* spectrogram — the magnitude constraint is not convex — so a metallic residue stays (p48–p51). And it knows nothing about speech, so it cannot invent what mel threw away (p53–p56). |
+| **What it leaves open** | Convergence is not to a *consistent* spectrogram — the magnitude constraint is not convex — so a metallic residue stays (p51–p54). And it knows nothing about speech, so it cannot invent what mel threw away (p56–p59). |
 :::
 
 ::: {.footer}
@@ -947,7 +995,7 @@ Demo 3 · code: `demos/w02_d3_frontend_mismatch` · Whisper small via `transform
 {{< include assets/w02/demo3-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 3 · code: `demos/w02_d3_frontend_mismatch` · the seven knobs are the seven places on p68
+Demo 3 · code: `demos/w02_d3_frontend_mismatch` · the seven knobs are the seven places on p71
 :::
 
 ## Demo 3 — same name, different features
@@ -1030,14 +1078,14 @@ p5: the front end decides what every later layer is allowed to know. What does i
 |:----|:-----------------|
 | **1 · Sampling** | Everything below half the sampling rate survives. What lies above does not vanish — it folds back. (p7–p8) |
 | **2 · Production** | In three places: the tube's shape (formants), the folds' period (harmonics), the few milliseconds of a stop. (p11–p19) |
-| **3 · Frames** | The window sets the frequency resolution and the lookahead; the hop sets the clock for everything downstream. (p26, p31–p32) |
-| **4 · Mel** | A log, then a filterbank sketched from the ear: 257 numbers become 80, and **not one number in the chain is learned**. (p36–p37, p39) |
-| **5 · Losses** | Two kinds of loss: the phase is still in the magnitude — an algorithm's problem; what mel drops is gone. (p52–p54) |
-| **6 · Prosody** | Three acoustic handles; tone and intonation share one $F_0$ curve. Source and filter are mechanisms, not kinds of information. (p59, p64–p65) |
+| **3 · Frames** | The window sets the frequency resolution and the lookahead; the hop sets the clock for everything downstream. (p28, p33–p34) |
+| **4 · Mel** | A log, then a filterbank sketched from the ear: 257 numbers become 80, and **not one number in the chain is learned**. (p38–p39, p41) |
+| **5 · Losses** | Two kinds of loss: the phase is still in the magnitude — an algorithm's problem; what mel drops is gone. (p55–p57) |
+| **6 · Prosody** | Three acoustic handles; tone and intonation share one $F_0$ curve. Source and filter are mechanisms, not kinds of information. (p62, p67–p68) |
 :::
 
 ::: {.footer}
-the route: p6 · half-time: p21 · the week in one sentence: p74
+the route: p6 · half-time: p21 · the week in one sentence: p77
 :::
 
 ## Reading, and next week
@@ -1061,29 +1109,29 @@ We have 100 frames per second. A sentence has perhaps a dozen phonemes per secon
 |:----|:----------------|
 | ASR | automatic speech recognition (W1) |
 | CELP | code-excited linear prediction (p20) |
-| CMVN | cepstral mean and variance normalisation (p36) |
-| COLA | constant overlap-add (p45) |
-| DCT | discrete cosine transform (p38) |
+| CMVN | cepstral mean and variance normalisation (p38) |
+| COLA | constant overlap-add (p48) |
+| DCT | discrete cosine transform (p40) |
 | DFT | discrete Fourier transform (p23) |
-| FFT | fast Fourier transform (p25) |
-| GMM | Gaussian mixture model (p38) |
-| HTK | the Hidden Markov Model Toolkit — here, its mel formula (p68) |
-| ISTFT | inverse short-time Fourier transform (p45) |
+| FFT | fast Fourier transform (p27) |
+| GMM | Gaussian mixture model (p40) |
+| HTK | the Hidden Markov Model Toolkit — here, its mel formula (p71) |
+| ISTFT | inverse short-time Fourier transform (p48) |
 | LLM | large language model (W1) |
 | LPC | linear predictive coding (p20) |
-| LSD | log-spectral distance (p54) |
+| LSD | log-spectral distance (p57) |
 
 ## Acronyms in this deck, M–W
 
 | | |
 |:----|:----------------|
-| MFCC | mel-frequency cepstral coefficients (p38) |
+| MFCC | mel-frequency cepstral coefficients (p40) |
 | RTF | real-time factor (W1) |
-| SI-SDR | scale-invariant signal-to-distortion ratio (p72) |
-| SNR | signal-to-noise ratio (p55) |
-| SPL | sound pressure level — the dB SPL axis (p40) |
+| SI-SDR | scale-invariant signal-to-distortion ratio (p75) |
+| SNR | signal-to-noise ratio (p58) |
+| SPL | sound pressure level — the dB SPL axis (p42) |
 | SSL | self-supervised learning (W1) |
-| STFT | short-time Fourier transform (p24) |
+| STFT | short-time Fourier transform (p25) |
 | TTS | text-to-speech (W1) |
 | VOT | voice onset time (p18) |
 | WER | word error rate (W1) |
