@@ -1,0 +1,31 @@
+<!-- 由 scripts/make_figs_w01.py 產生，勿手改；投影片用 {{< include assets/w01/gap-axis.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 190" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<rect x="60.0" y="16.0" width="330.0" height="30.0" rx="3" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="225.0" y="32.0" font-size="19" font-weight="400" fill="#0b5cad" text-anchor="middle" dominant-baseline="middle">the previous speaker</text>
+<rect x="500.0" y="16.0" width="440.0" height="30.0" rx="3" fill="#fff7ed" stroke="#b45309" stroke-width="1.4"/>
+<text x="720.0" y="32.0" font-size="19" font-weight="400" fill="#b45309" text-anchor="middle" dominant-baseline="middle">the next speaker</text>
+<line x1="390.0" y1="8.0" x2="390.0" y2="122.0" stroke="#1f2328" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="393.0" y1="62.0" x2="490.0" y2="62.0" stroke="#1f2328" stroke-width="1.6"/>
+<polygon points="498.0,62.0 490.0,67.0 490.0,57.0" fill="#1f2328"/>
+<line x1="497.0" y1="62.0" x2="400.0" y2="62.0" stroke="#1f2328" stroke-width="1.6"/>
+<polygon points="392.0,62.0 400.0,57.0 400.0,67.0" fill="#1f2328"/>
+<text x="512.0" y="68.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">the transition time</text>
+<line x1="60.0" y1="122.0" x2="946.0" y2="122.0" stroke="#6b7280" stroke-width="1.4"/>
+<polygon points="956.0,122.0 946.0,127.0 946.0,117.0" fill="#6b7280"/>
+<line x1="206.7" y1="117.0" x2="206.7" y2="127.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="206.7" y="145.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">-500 ms</text>
+<line x1="390.0" y1="117.0" x2="390.0" y2="127.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="390.0" y="145.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">0</text>
+<line x1="573.3" y1="117.0" x2="573.3" y2="127.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="573.3" y="145.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">+500 ms</text>
+<line x1="756.7" y1="117.0" x2="756.7" y2="127.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="756.7" y="145.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">+1000 ms</text>
+<text x="376.0" y="108.0" font-size="19" font-weight="600" fill="#dc2626" text-anchor="end" dominant-baseline="auto">starts early: overlap (negative)</text>
+<text x="940.0" y="108.0" font-size="19" font-weight="600" fill="#6b7280" text-anchor="end" dominant-baseline="auto">gap (positive)</text>
+<circle cx="412.0" cy="122.0" r="6.0" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+<text x="376.0" y="176.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="end" dominant-baseline="auto">most human transitions: near 0</text>
+<text x="398.0" y="176.0" font-size="19" font-weight="600" fill="#15803d" text-anchor="start" dominant-baseline="auto">Recording 2: +60 ms</text>
+<text x="956.0" y="176.0" font-size="19" font-weight="600" fill="#dc2626" text-anchor="end" dominant-baseline="auto">Recording 1: ≈ +10 s →</text>
+</svg>
+```
