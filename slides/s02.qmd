@@ -214,7 +214,7 @@ no demo today: a try-it-yourself table at the end (p110)
 | **Generative story** | A hidden state sequence $\pi$ walks through the sentence; each state emits a frame from its own Gaussian mixture. |
 | **Estimated / integrated out** | Point estimate of the parameters $\theta$ (treatment i). **Summed over: every alignment $\pi$.** |
 | **Data it assumed** | Hours of transcribed speech; no frame-level labels at all. |
-| **Where it is today** | The sum over alignments is inside the CTC and RNN-T losses (**same equation**; W3 p44, W4 p44). |
+| **Where it is today** | The sum over alignments is inside the CTC and RNN-T losses (**same equation**; W3 p47, W4 p44). |
 :::
 
 ::: {.footer}
@@ -235,7 +235,7 @@ schematic: three states, ten frames · the shading is $\gamma_t(j)$, each column
 
 ## The occupancy, and the update it feeds
 
-$$\gamma_t(j) = P(\pi_t = j \mid \mathbf{X}, \theta^{\text{old}}) \qquad\text{(forward–backward; W3 p20)}$$
+$$\gamma_t(j) = P(\pi_t = j \mid \mathbf{X}, \theta^{\text{old}}) \qquad\text{(forward–backward; W3 p21)}$$
 
 ::: {.fragment fragment-index=1}
 $$\hat{\boldsymbol{\mu}}_j \;=\; \frac{\sum_t \gamma_t(j)\, \mathbf{x}_t}{\sum_t \gamma_t(j)}$$
@@ -244,7 +244,7 @@ $$\hat{\boldsymbol{\mu}}_j \;=\; \frac{\sum_t \gamma_t(j)\, \mathbf{x}_t}{\sum_t
 ::: {.fragment fragment-index=2}
 | replace $\gamma$ by… | you get |
 |:---|:---------|
-| a one-hot (the single best path) | **Viterbi training** — "force-align first, then train": the hybrid DNN-HMM recipe (W3 p24), and W8's MAS |
+| a one-hot (the single best path) | **Viterbi training** — "force-align first, then train": the hybrid DNN-HMM recipe (W3 p26), and W8's MAS |
 | nothing: keep it soft | Baum–Welch — and, one slide on, the CTC gradient |
 :::
 
@@ -261,7 +261,7 @@ CTC kept the E step and dropped the M step: the soft label goes straight into gr
 :::
 
 ::: {.footer}
-$\partial \mathcal{L}_{\text{CTC}} / \partial u^t_k = y^t_k - \gamma_t(k)$: W3 p44, derived on W3 p45
+$\partial \mathcal{L}_{\text{CTC}} / \partial u^t_k = y^t_k - \gamma_t(k)$: W3 p47, derived on W3 p49
 :::
 
 ## Where the summation lives today
@@ -293,7 +293,7 @@ Hinton et al. 2012 · Povey et al. 2016 (LF-MMI) · Zeyer et al. 2021, arXiv:210
 - What did disappear: the closed-form M step, and the two-stage "align, then train".
 
 ::: {.footer}
-the box picture: p6 · W3 p25, "HMMs are obsolete, skip them"
+the box picture: p6 · W3 p27, "HMMs are obsolete, skip them"
 :::
 
 # 2 · Expected risk: can the objective be the error rate itself? {.section-title}
@@ -1191,7 +1191,7 @@ Not just a way to save parameters. The tree decides **how finely to cut**, from 
 :::
 
 ::: {.footer}
-triphones and tying: W3 p23 · Young, Odell & Woodland 1994 · the two questions are examples
+triphones and tying: W3 p25 · Young, Odell & Woodland 1994 · the two questions are examples
 :::
 
 ## When to stop: the gain of one more question

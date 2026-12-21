@@ -144,7 +144,7 @@ roads 1 and 2 are today · road 3 (attention) is W4 · the route: next slide
 :::
 
 ::: {.footer}
-six stops = the next six section pages · half-time: p26 · answered: p72
+six stops = the next six section pages · half-time: p28 · answered: p76
 :::
 
 ## Five things to leave with today
@@ -170,6 +170,10 @@ Every equation today has this shape: a probability we want, written as a **sum o
 - A hidden variable is not a nuisance to be guessed away; it is a dimension to be summed.
 - The sum has exponentially many terms. Dynamic programming is what makes today possible.
 
+::: {.small}
+**Example** (the toy on p20). Only three alignments are possible, with joint probabilities $0.0108$, $0.0864$ and $0.1152$. The marginal is their sum, $0.2124$ — and we never had to say which one happened.
+:::
+
 ## Chain rule, then conditional independence
 
 $$P(\pi \mid \mathbf{X}) \;=\; \prod_{t=1}^{T} P(\pi_t \mid \pi_{1:t-1}, \mathbf{X}) \;\;\xrightarrow{\;\text{assume}\;}\;\; \prod_{t=1}^{T} P(\pi_t \mid \mathbf{X}) \;=\; \prod_{t=1}^{T} y^t_{\pi_t}$$
@@ -181,6 +185,10 @@ The chain rule is exact. The arrow is an **assumption**: given $\mathbf{X}$, the
 :::
 
 $y^t_k$ is the network's softmax output for symbol $k$ at frame $t$. The network sees all of $\mathbf{X}$; the outputs see nothing of each other.
+
+::: {.small}
+**Example.** The path a a b b over four frames, with outputs $0.8$, $0.6$, $0.8$, $0.9$ for those four symbols, has probability $0.8 \times 0.6 \times 0.8 \times 0.9 = 0.3456$: four numbers, one product.
+:::
 
 ## Log domain: products become sums, sums become log-sum-exp
 
@@ -223,7 +231,7 @@ Logs are $\ln$ throughout · $L$ is not used today: W2 gave it to the window len
 | **The question** | Given the words $W$, how likely is this audio $\mathbf{X}$ — when nobody says which frames belong to which sound? |
 | **The idea** | A chain of hidden states, left to right, a short chain per phone. Each frame is emitted by whichever state the chain is in; moving and emitting are both probabilities. The state sequence $q$ *is* the alignment, summed over — or maximised over — on a lattice. |
 | **What it added** | The alignment as a **variable** instead of an annotation, and one lattice on which three questions are answered by three recursions: forward (sum), Viterbi (max), Baum–Welch (learn). |
-| **What it leaves open** | A state sees one frame and frames are independent given the state, so context must be pushed into the unit (p23). Emissions are generative densities, so a network enters only through a bootstrap (p24). The transitions are a crude duration model — remember that when CTC drops them (p54). |
+| **What it leaves open** | A state sees one frame and frames are independent given the state, so context must be pushed into the unit (p25). Emissions are generative densities, so a network enters only through a bootstrap (p26). The transitions are a crude duration model — remember that when CTC drops them (p58). |
 :::
 
 ::: {.footer}
@@ -244,6 +252,18 @@ $q = (q_1, \dots, q_T)$ is the hidden state sequence — **it is the alignment**
 
 ::: {.footer}
 Rabiner, *Proc. IEEE* 1989 · generative: the model explains the audio, given the words
+:::
+
+## A toy HMM, small enough to finish by hand
+
+{{< include assets/w03/hmm-toy.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+**The sum over $q$, done by listing.** Emissions alone pick a a b b; the transitions tip it to a b b b — they are a crude **duration model**.
+:::
+
+::: {.footer}
+every number is made up · every alignment must end in b · w03-data.json → hmm_toy
 :::
 
 ## Forward: add every way of arriving
@@ -267,6 +287,18 @@ $$\delta_t(j) = b_j(\mathbf{x}_t)\, \max_{i}\, \delta_{t-1}(i)\, a_{ij}, \qquad 
 
 ::: {.claim}
 **Same lattice, same recursion, different semiring.** This week: HMM and CTC. W4: the RNN-T lattice. W7: prefix beam search. You will see this table three more times.
+:::
+
+## The toy's table: sum 0.2124, max 0.1152
+
+{{< include assets/w03/hmm-toy-table.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=3}
+**Sum: 0.2124** — every alignment at once. **Max: 0.1152** — one alignment, 54 % of the sum. Not an estimate of it: the answer to a different question.
+:::
+
+::: {.footer}
+the chain: p20 · grey: cannot start in b, cannot end in a · w03-data.json → hmm_toy
 :::
 
 ## MC 1 — "forward gives the probability of the best alignment"
@@ -333,7 +365,7 @@ The HMM is not a system you will deploy. It is the **grammar of every alignment 
 :::
 
 ::: {.footer}
-the route: p10 · first half: p12–p25 · second half: p27–p65 · answered: p72
+the route: p10 · first half: p12–p27 · second half: p29–p69 · answered: p76
 :::
 
 # CTC, part 1: can the network's own output be summed over the alignment? {.section-title}
@@ -347,7 +379,7 @@ the route: p10 · first half: p12–p25 · second half: p27–p65 · answered: p
 | **The question** | A network emits one output per frame; the data gives one transcript per clip. How do you train it on that — with no alignment, and no earlier model to guess one? |
 | **The idea** | Add one symbol, the blank $\varnothing$. Let the network emit a symbol at every frame; define a map $\mathcal{B}$ that collapses any such path to a transcript; maximise the total probability of every path that collapses to the right one — a sum on an HMM-shaped lattice with no transition probabilities. |
 | **What it added** | Training from audio plus text alone — the bootstrap is gone; a gradient that is a per-frame cross-entropy against the model's own soft alignment; and an output that streams, one frame at a time. |
-| **What it leaves open** | The sum without listing the paths (p29–p40); one number into a gradient at every frame (p42–p48); what a model trained this way does — blanks, spikes, independence (p50–p61); what it is, next to the HMM (p63–p65). |
+| **What it leaves open** | The sum without listing the paths (p31–p43); one number into a gradient at every frame (p45–p52); what a model trained this way does — blanks, spikes, independence (p54–p65); what it is, next to the HMM (p67–p69). |
 :::
 
 ::: {.footer}
@@ -463,6 +495,18 @@ Exponentially many paths, **$O(TS)$ cells**. The same idea as the HMM forward, $
 "ab", $T = 4$: 15 legal paths of 81, one $4 \times 5$ table · w03-data.json → paths
 :::
 
+## Fill the table by hand: forward counts paths
+
+{{< include assets/w03/ctc-count-table.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=4}
+The table reaches **15** without listing a single path — the 15 in the last row of p34. With unequal $y$ every "+1" becomes a weighted term; the recursion is the same.
+:::
+
+::: {.footer}
+"ab", $T = 4$, every $y^t_k = 1/3$ · the lit cell $(3, 4)$ is the one on p37 · w03-data.json → count_table
+:::
+
 ## MC 3 — "you need $T \geq 2U + 1$ frames"
 
 {{< include assets/w03/min-path.inline.qmd >}}
@@ -557,6 +601,10 @@ Paths through a cell: ways **in** $\times$ ways **out**. The ways in, $\alpha_t(
 
 $$\beta_t(s) = \beta_{t+1}(s)\, y^{t+1}_{\ell'_s} + \beta_{t+1}(s+1)\, y^{t+1}_{\ell'_{s+1}} + [\,\cdot\,]\; \beta_{t+1}(s+2)\, y^{t+1}_{\ell'_{s+2}}, \qquad \beta_T(S) = \beta_T(S-1) = 1$$
 
+::: {.small}
+p45's cell, every $y = 1/3$: $\alpha_2(2)\,\beta_2(2) = (2 \cdot 3^{-2})(4 \cdot 3^{-2}) = 8 \cdot 3^{-4}$ — eight paths, each frame counted once.
+:::
+
 ::: {.footer}
 $\beta_t(s)$ covers frames $t+1 \dots T$, so it excludes $y^t$ · same $[\,\cdot\,]$ condition, read at $s+2$
 :::
@@ -577,6 +625,18 @@ Cross-entropy's $y_k - e_k$, with the one-hot $\mathbf{e}$ replaced by the poste
 
 ::: {.footer}
 Graves (2012) convention · positions of $\ell'$ with the same symbol pool into one $\gamma_t(k)$
+:::
+
+## The gradient at one frame, counted: 8, 4, 3 of 15
+
+{{< include assets/w03/gamma-counted.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=3}
+With equal $y$ the posterior is a head-count: $\gamma_2 = (8, 4, 3)/15$. The gradient $y - \gamma$ lifts a, lowers $\varnothing$ and b, and **sums to zero**.
+:::
+
+::: {.footer}
+p45's cell: "ab", $T = 4$, $y = 1/3$ · unequal $y$: each path votes with its probability
 :::
 
 ## Where $y^t_k - \gamma_t(k)$ comes from: three lines
@@ -636,11 +696,11 @@ W7: sequence-discriminative training softens the hybrid target the same way
 {{< include assets/w03/three-uses.inline.qmd >}}
 
 ::: {.claim}
-Only training needs the gradient; only decoding runs without $\ell$ — and without $\ell$ there is no lattice and no $\gamma$. **What you deploy is the per-frame $\mathbf{y}^t$ alone.** Greedy decoding reads its argmax: the best *path*, which need not be the best *labelling* (p22).
+Only training needs the gradient; only decoding runs without $\ell$ — and without $\ell$ there is no lattice and no $\gamma$. **What you deploy is the per-frame $\mathbf{y}^t$ alone.** Greedy decoding reads its argmax: the best *path*, which need not be the best *labelling* (p24).
 :::
 
 ::: {.footer}
-Graves et al., ICML 2006, §3.2: best path decoding · prefix beam search: W7 · word-level forced alignment: p57
+Graves et al., ICML 2006, §3.2: best path decoding · prefix beam search: W7 · word-level forced alignment: p61
 :::
 
 # When CTC goes wrong: what did summing it out cost? {.section-title}
@@ -825,7 +885,7 @@ The assumption is about **the output layer**, not about the network. Whatever th
 
 Both overshoot; the previous slide has the precise version. Here is why it matters more for this room:
 
-- In Mandarin, the acoustic form of a syllable underdetermines the character far more often than in English: **homophones are dense**, and a **tone error is a different character**, not a mispronunciation.
+- In Mandarin, the acoustic form of a syllable underdetermines the character far more often than in English: **homophones are dense** (他, 她 and 它 are all *tā*), and a **tone error is a different character** (買 *mǎi* "buy", 賣 *mài* "sell"), not a mispronunciation.
 - With outputs conditionally independent, a greedy CTC decode picks each character on acoustics alone. The context that would disambiguate is *textual* — exactly what the output layer cannot see.
 
 ::: {.claim}
@@ -970,15 +1030,15 @@ p9: nobody says which frames belong to which symbol. Guess the alignment, or sum
 | | |
 |:----|:-----------------|
 | **1 · Remedial** | A hidden variable is summed, not guessed. (p13–p15) |
-| **2 · The HMM** | Forward sums over alignments; Viterbi takes the max. (p20–p21) |
-| **3 · The sum** | Yes: one extra symbol and a collapsing map make it a sum over paths — exponentially many, in $O(TS)$ cells. (p29, p36) |
-| **4 · The gradient** | Ways in $\times$ ways out give the posterior $\gamma_t$; the gradient is $y^t_k - \gamma_t(k)$ — cross-entropy against a soft alignment. (p42, p44, p47) |
-| **5 · The cost** | Two refusals. No durations: peaky spikes. No output dependency: nothing that needs the previous symbol. (p54, p60) |
-| **6 · What it is** | An HMM with a fixed topology, no transition probabilities and a softmax emission, trained full-sum. (p63–p64) |
+| **2 · The HMM** | Forward sums over alignments; Viterbi takes the max. (p21–p22) |
+| **3 · The sum** | Yes: one extra symbol and a collapsing map make it a sum over paths — exponentially many, in $O(TS)$ cells. (p31, p38) |
+| **4 · The gradient** | Ways in $\times$ ways out give the posterior $\gamma_t$; the gradient is $y^t_k - \gamma_t(k)$ — cross-entropy against a soft alignment. (p45, p47, p51) |
+| **5 · The cost** | Two refusals. No durations: peaky spikes. No output dependency: nothing that needs the previous symbol. (p58, p64) |
+| **6 · What it is** | An HMM with a fixed topology, no transition probabilities and a softmax emission, trained full-sum. (p67–p68) |
 :::
 
 ::: {.footer}
-the route: p10 · half-time: p26 · the week in one sentence: p71
+the route: p10 · half-time: p28 · the week in one sentence: p75
 :::
 
 ## Reading, and next week
@@ -1000,14 +1060,14 @@ The blank changes meaning, the lattice gains a second axis, and the encoder lear
 
 | | |
 |:----|:----------------|
-| BiLSTM | bidirectional long short-term memory network — one encoder among others (p59) |
-| BPE | byte-pair encoding (p67) |
-| CTC | connectionist temporal classification (p28) |
-| DNN | deep neural network (p24) |
+| BiLSTM | bidirectional long short-term memory network — one encoder among others (p63) |
+| BPE | byte-pair encoding (p71) |
+| CTC | connectionist temporal classification (p30) |
+| DNN | deep neural network (p26) |
 | GMM | Gaussian mixture model (W2) |
 | HMM | hidden Markov model (p18) |
-| LM | language model (p60) |
-| MMS | Massively Multilingual Speech — the project, and its CTC forced aligner (p57) |
-| MPS | Metal Performance Shaders: PyTorch's Apple-GPU backend (p58) |
+| LM | language model (p64) |
+| MMS | Massively Multilingual Speech — the project, and its CTC forced aligner (p61) |
+| MPS | Metal Performance Shaders: PyTorch's Apple-GPU backend (p62) |
 | RNN-T | recurrent neural network transducer (W1) |
 | STFT | short-time Fourier transform (W2) |
