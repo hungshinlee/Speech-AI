@@ -90,5 +90,171 @@
       "LlaMA Questions",
       "Audio Trivia QA"
     ]
+  },
+  "worked": {
+    "note": "worked numbers placed next to formulas (2026-12-21); keys are slide numbers of the 90-slide deck",
+    "p20": {
+      "kind": "arithmetic",
+      "mimi_factors_per_second": 100.0,
+      "ten_seconds": 1000.0
+    },
+    "p25": {
+      "kind": "arithmetic",
+      "mimi_terms_per_second": 100.0,
+      "first_level": 12.5,
+      "other_levels": 87.5,
+      "share_first_level_equal_weights": 0.125,
+      "llama_mimi_Q4_share": 0.25,
+      "moshi_weight_100_to_1": {
+        "share_first_level": 0.935,
+        "src": "Moshi (Défossez et al. 2024): loss weight 100 on the semantic token, 1 on each acoustic level"
+      }
+    },
+    "p29": {
+      "kind": "arithmetic",
+      "single_level_12p5_to_text_mandarin": 4.4,
+      "to_text_english": 3.7,
+      "mimi8_to_text_mandarin": 35.2
+    },
+    "p36": {
+      "kind": "made_up",
+      "a": 80,
+      "b": 60,
+      "c": 36,
+      "a_minus_c": 44,
+      "forgetting_a_minus_b": 20,
+      "misalignment_b_minus_c": 24,
+      "note": "chosen to match the schematic bars; not a measurement (Demo 2's own numbers are on p35)"
+    },
+    "p41": {
+      "kind": "made_up",
+      "teacher_reading": [
+        0.9,
+        0.1
+      ],
+      "student_hearing": [
+        0.6,
+        0.4
+      ],
+      "KL_nat": 0.23,
+      "KL_when_equal": 0.0
+    },
+    "p51": {
+      "kind": "assumed",
+      "D_token_s": 0.05,
+      "U": 60,
+      "chain_of_modality_s": 3.0,
+      "interleaving_13_s": 0.65,
+      "frame_aligned_s": 0.05,
+      "measured_here_p65": {
+        "all_text_first_s": 0.85,
+        "interleaved_6_12_s": 0.15
+      }
+    },
+    "p56": {
+      "kind": "arithmetic",
+      "figure": {
+        "frames": 12,
+        "words": 4,
+        "padding": 8,
+        "padding_share": 0.67,
+        "made_up_example": true
+      },
+      "per_second": {
+        "frames": 12.5,
+        "text_tokens_english_W6": 3.42,
+        "padding_share_if_one_token_per_frame": 0.73
+      },
+      "moshi_reported": 0.65
+    },
+    "p57": {
+      "kind": "arithmetic",
+      "src": "moshi_table8",
+      "with_over_without": [
+        2.9,
+        3.0,
+        3.1
+      ],
+      "helium_minus_moshi_points": [
+        5.7,
+        12.7,
+        33.6
+      ],
+      "moshi_minus_no_text_batches_points": [
+        3.4,
+        1.0,
+        4.5
+      ],
+      "tokens_per_timestep": {
+        "without": 16,
+        "with": 17,
+        "16_is": "8 levels of Moshi's own audio + 8 of the user's (the multi-stream model, W13)",
+        "extra": 0.06
+      }
+    },
+    "p62": {
+      "kind": "arithmetic",
+      "f_r": 12.5,
+      "N_q": 8,
+      "flatten_steps_per_s": 100.0,
+      "others_steps_per_s": 12.5,
+      "delay_pattern_last_level_ms": 560.0,
+      "moshi_counts_one_more_frame_ms": 640.0,
+      "p54_ii_13_26": {
+        "N_step_1_ms": 53.3,
+        "N_step_8_ms": 9.4
+      },
+      "demo1": {
+        "flattened_levels": 4,
+        "steps_needed_per_s": 50.0,
+        "steps_measured_per_s": 105.5,
+        "src": "w11-metrics.json → demo1 (p23)"
+      }
+    },
+    "p69": {
+      "kind": "assumed + measured",
+      "ten_seconds": {
+        "at_50_ms_assumed_tokens": 200,
+        "at_measured_text_step_tokens": 1650
+      },
+      "D_text_ms_measured": 6.0,
+      "example_500_tokens_s": 3.0
+    },
+    "p71": {
+      "kind": "assumed + measured",
+      "speaking_13_26": {
+        "round_plays_s": 2.08,
+        "passes_per_round": 39,
+        "at_53.3_ms": 0,
+        "at_20_ms_assumed": 65
+      },
+      "speaking_demo3_6_12": {
+        "slack_s": 0.77,
+        "text_tokens_at_measured_step": 128
+      },
+      "listening": {
+        "chunk_s_assumed": 2.0,
+        "tokens_at_20_ms_assumed": 100,
+        "tokens_at_measured_text_step": 330
+      }
+    },
+    "p76": {
+      "kind": "measured",
+      "src": "w11-metrics.json → demo3 (6 : 12, three questions, medians)",
+      "U_lead": 6,
+      "n_first": 6,
+      "N_step": 1,
+      "D_text_ms": 6.0,
+      "D_frame_ms": 12.9,
+      "stamps_ms": {
+        "first_text_token": 33,
+        "first_speech_frame": 81,
+        "first_sound": 151
+      },
+      "middle_term_ms": 113,
+      "left_for_prefill_and_decoding_ms": 38,
+      "with_W1_endpoint_and_buffer_ms": 1251,
+      "endpoint_share": 0.8
+    }
   }
 }

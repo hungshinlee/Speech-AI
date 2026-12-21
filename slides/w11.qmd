@@ -333,6 +333,10 @@ W6 p51: the bill · W6 p57: MC 9 · Demo 1's model: 50 tokens/s, about 15$\times
 
 $$\ln P(\text{one frame}) \;=\; \underbrace{\ln P(\text{content})}_{\text{one token}} \;+\; \underbrace{\ln P(\text{acoustic detail} \mid \text{content})}_{N_q - 1 \text{ tokens, or more}}$$
 
+::: {.small}
+One second of Mimi ($N_q = 8$) is 100 terms in the loss: 12.5 for the first level, 87.5 for the other seven. With equal weights, content is one term in eight.
+:::
+
 ::: {.fragment}
 | three measurements that fit this reading | what was observed |
 |:-----------|:-----------------|
@@ -490,10 +494,14 @@ Demo 2 · rehearsed 2026-11-28 → w11-metrics.json · [ ]: 95% bootstrap interv
 
 ::: {.fragment fragment-index=1}
 $$\underbrace{a - c}_{\text{text–speech understanding gap}} \;=\; \underbrace{a - b}_{\text{forgetting}} \;+\; \underbrace{b - c}_{\text{misalignment: the modality gap}}$$
+
+::: {.small}
+Made-up numbers, in the proportions of the bars: $a = 80$, $b = 60$, $c = 36$ gives $44 = 20 + 24$ points.
+:::
 :::
 
 ::: {.footer}
-schematic, as papers report it — on p35 no term exceeds a few questions · Cuervo et al. 2025: $a - c$; Xiang et al. 2025: $b - c$
+schematic; our own numbers: p35 · Cuervo et al. 2025: $a - c$ · Xiang et al. 2025: $b - c$
 :::
 
 ## MC 5 — "the modality gap is a recognition error"
@@ -570,6 +578,10 @@ Speech-IFEval · SALMONN · Moshi §5 · outline misconception table
 {{< include assets/w11/self-teacher.inline.qmd >}}
 
 $$\min_\theta \; \mathrm{KL}\big(P_{\theta_0}(\cdot \mid \ell^{\text{usr}}, \mathbf{p}) \,\big\|\, P_\theta(\cdot \mid \mathbf{e}_{1:J}, \mathbf{p})\big)$$
+
+::: {.small}
+Made up, one next token: reading, $\theta_0$ gives yes $0.9$, no $0.1$; hearing, $\theta$ gives $0.6$, $0.4$. Then $\mathrm{KL} = 0.9 \ln 1.5 + 0.1 \ln 0.25 = 0.23$ nat — zero only when hearing gives the same distribution.
+:::
 
 ::: {.footer}
 BLSP (Wang et al. 2023) · DiVA (Held et al. 2025) · DeSTA2.5-Audio (Lu et al. 2026) · KL: W9
@@ -801,9 +813,15 @@ Moshi §3.4.4 · PAD: nothing starts here · EPAD: a word comes next · $\tilde{
 | Moshi, no text-only batches in pre-training | 23.2 | 61.3 | 18.3 |
 | Helium — Moshi's text LLM, reading the questions as text | 32.3 | 75.0 | 56.4 |
 
-::: {.claim .fragment}
+:::: {.fragment}
+::: {.claim}
 Each frame costs 17 tokens instead of 16 — and accuracy is "almost tripling". The last row is today's first half, in one line: **the text model, reading, is still ahead.**
 :::
+
+::: {.small}
+Row 2 over row 1: $2.9\times$, $3.0\times$, $3.1\times$ · 16 = Moshi's own eight levels plus the user's eight (W13) · row 4 minus row 2: 5.7, 12.7, 33.6 points — p36's $a - c$.
+:::
+::::
 
 ::: {.footer}
 Défossez et al. 2024, Table 8; questions read by a TTS engine · row 3: p39 · row 4: p36
@@ -871,7 +889,7 @@ outline 〈training and use〉 (iv) · the analogy's second failure point
 | **do not ask the LM** | the LM emits one semantic level; a flow-matching detokeniser adds the detail | $f_r$ | the first packet waits for a chunk (W8) |
 
 ::: {.claim}
-More levels: better sound, worse language (p25). Today only the bill: $N_{\text{step}} = N_q$ when flattened, $1$ otherwise.
+More levels: better sound, worse language (p25). Today only the bill: $N_{\text{step}} = N_q$ when flattened, $1$ otherwise — for Mimi, 100 steps a second against 12.5.
 :::
 
 ::: {.footer}
@@ -965,6 +983,10 @@ $$\text{silence before the first sound} \;=\; U_{\text{th}} \, D_{\text{token}} 
 | $U_{\text{th}}$ | how many tokens of it — **not known in advance**, and with no upper bound |
 | $D_{\text{token}}$ | the time one token takes on this machine (measured in Demo 3) |
 
+::: {.small}
+Ten seconds of silence is 200 tokens of reasoning at 50 ms a token (p54's ceiling) — or about 1,650 at this laptop's 6 ms (Demo 3, p65).
+:::
+
 ::: {.ask}
 The reasoning will take ten seconds. What should the system do for those ten seconds?
 :::
@@ -989,6 +1011,10 @@ speaking: STITCH, Mini-Omni-Reasoner · listening: SHANKS, chronological thinkin
 | **into speaking time** | none | per round, at most $\dfrac{n_{\text{aud}} / f_r}{D_{\text{token}}} - (n_{\text{txt}} + n_{\text{aud}} N_{\text{step}})$ tokens; the first words leave before the thinking is done |
 | **into listening time** | none | strictly causal; a chunk of length $c$ seconds buys $c / D_{\text{token}}$ tokens; cut off when the user stops |
 | **into latent states** | none | no tokens, no context used — and nothing to read |
+
+::: {.small}
+Row 2 with $13 : 26$: at $D_{\text{token}} = 53$ ms (p54's ceiling), $39 - 39 = 0$ tokens to think with; at an assumed 20 ms, $104 - 39 = 65$. Row 3: a 2 s chunk at 20 ms buys 100.
+:::
 
 ::: {.claim .fragment}
 "Thinking improves quality" and "thinking slows the reply" are **each half true**: report quality and latency together — and say **where in time** the thinking was put.
@@ -1066,6 +1092,10 @@ $$D_{\text{resp}} \;=\; D_{\text{ep}} \;+\; D_{\text{prefill}}(J) \;+\; \big(U_{
 | $U_{\text{lead}}$ | text tokens before the first speech token | which of the four ways (p51) — plus $U_{\text{th}}$ if it thinks first |
 | $n_{\text{first}} N_{\text{step}}$ | speech frames needed before any sound can be decoded, times passes per frame | the codec and its decoder; flattening or not (p62) |
 | $D_{\text{voc}}$, $D_{\text{buf}}$ | decoding that first chunk; the playout buffer | W8 |
+
+::: {.small}
+Demo 3, $6 : 12$ ($U_{\text{lead}} = 6$, $n_{\text{first}} = 6$, $N_{\text{step}} = 1$): the middle term is $6 \times 6.0 + 6 \times 12.9 = 113$ ms of the 151 ms measured; prefill and decoding share the other 38. Add W1's $D_{\text{ep}} = 1000$ and $D_{\text{buf}} = 100$: 1.25 s, four-fifths of it the endpoint.
+:::
 
 ::: {.footer}
 outline 〈key maths 6〉 · GLM-4-Voice itemises the same sum: prefill, $13 + 10$ tokens, decode 10
