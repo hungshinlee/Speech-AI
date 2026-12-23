@@ -2,11 +2,13 @@
 
 **語音處理與人機互動** · 中文版說明：[README.zh-TW.md](README.zh-TW.md)
 
-A graduate course (Master's / PhD): 14 weeks × 3 hours, lectures throughout, in Mandarin; slides and the course site are in English. Assessment is a midterm report (40%) and a final paper (60%), both written in the INTERSPEECH long-paper format and done in teams of 2–4.
+A graduate course (Master's / PhD): 14 weeks × 3 hours, lectures throughout, in Mandarin; slides and the course site are in English. Assessment is a midterm report (40%) and a final paper (60%), both written in the INTERSPEECH long-paper format and done in teams of 1–4.
 
 **Course site:** <https://hungshinlee.github.io/Speech-AI/>
 
 **Lecturer:** [Hung-Shin Lee (李鴻欣)](https://web.ntnu.edu.tw/~hslee/)
+
+**Semester:** Fall 2026 (115 學年度第 1 學期) · last updated December 23, 2026
 
 This repository holds the *public* side of the course — the website source, the slides, the classroom demo code, the supplementary guides and the report template. The teaching materials it is generated from (the full course outline, speaker notes, exam questions and rubrics) live in a private repository and are not here; see [What is deliberately not here](#what-is-deliberately-not-here).
 
@@ -29,9 +31,9 @@ Three threads run through all fourteen weeks and are asked of every layer: **Rep
 
 **W6 is the hinge of the course.** Everything in Part III rests on three things decided there — frame rate, token budget, and the separation of semantic from acoustic information — so that is the week not to miss. W3, W6 and W8 are the three mathematical peaks.
 
-## What is published so far
+## What is published
 
-As of 2026-12-01, **all fourteen weeks** are open: for every week, the week page (positioning, learning objectives, demos, references), the slides (`slides/wNN.qmd`, reveal.js), and the demo code (`demos/wNN_dK_*/`) — Parts I, II and III.
+The Fall 2026 lectures are over and **all fourteen weeks** are open: for every week, the week page (positioning, learning objectives, demos, references), the slides (`slides/wNN.qmd`, reveal.js), and the demo code (`demos/wNN_dK_*/`) — Parts I, II and III.
 
 A few demos are not finished, and their week pages and READMEs say so: W12 demo 2 has not been rehearsed yet, W12 demo 1's hand-marked boundaries are still to be corrected, and W13 demo 2's frame-by-frame record will come from a second run. Some recordings are not published — the lecturer's own voice, and audio from the CANDOR corpus, whose terms do not allow redistribution; the READMEs say how to run those demos on recordings of your own.
 

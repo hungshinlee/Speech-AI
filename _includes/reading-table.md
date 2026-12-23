@@ -10,7 +10,7 @@
 | [W4](weeks/w04.qmd) | Sequence models and streaming | Graves, *Sequence Transduction with RNNs*, arXiv:1211.3711 |
 | [W5](weeks/w05.qmd) | SSL | Hsu et al., *HuBERT*, TASLP 2021 |
 | [W6](weeks/w06.qmd) | Codec / tokenization | Défossez et al., *Moshi* (the Mimi codec section) |
-| [W7](weeks/w07.qmd) | ASR | Radford et al., *Whisper*, ICML 2023 |
+| [W7](weeks/w07.qmd) | ASR | Prabhavalkar et al., *End-to-End Speech Recognition: A Survey*, IEEE/ACM TASLP 2024 |
 | [W8](weeks/w08.qmd) | TTS I | Lipman et al., *Flow Matching for Generative Modeling*, ICLR 2023 |
 | [W9](weeks/w09.qmd) | TTS II | Rafailov et al., *DPO*, NeurIPS 2023 + ITU-T P.808 |
 | [W10](weeks/w10.qmd) | Acoustic front end | Iwamoto et al., *How Bad Are Artifacts?*, Interspeech 2022 + Haeb-Umbach et al., *Far-Field Automatic Speech Recognition*, Proc. IEEE 2021 |

@@ -112,7 +112,7 @@ Limitations 寫具體、會限制你主張的地方。Ethical considerations 在
 
 ## 篇幅與格式
 
-- **長度是硬限制**：期末一律是 long paper（依 INTERSPEECH 2026 的 paper kit；2027 年的規定以它的 call for papers 為準）。最多 10 頁；正文、圖表、Limitations、Ethical considerations 與任何附錄都要放在**前 8 頁**，第 9–10 頁只能放致謝、生成式 AI 使用聲明與參考文獻（可以提前開始）。**超出的部分不列入評分**：第 8 頁之後的正文與圖表，以及第 10 頁之後的任何內容。長度以關掉導引框（`\showguidesfalse`）編譯出來的 PDF 為準。
+- **長度是硬限制**：期末一律是 long paper（依 INTERSPEECH 2026 的 paper kit；2027 年的頁數規則相同，2026-12-23 查過）。最多 10 頁；正文、圖表、Limitations、Ethical considerations 與任何附錄都要放在**前 8 頁**，第 9–10 頁只能放致謝、生成式 AI 使用聲明與參考文獻（可以提前開始）。**超出的部分不列入評分**：第 8 頁之後的正文與圖表，以及第 10 頁之後的任何內容。長度以關掉導引框（`\showguidesfalse`）編譯出來的 PDF 為準。
 - **補充材料**：`final/supplementary.tex` 是另一份文件，要單獨編譯，沒有頁數限制，只有在論文指到它的時候才會被讀，所以**判斷主張所需要的東西都要在論文本體裡**。第一節 Changes Since the Midterm Report 在有改動時必寫（那是課程的要求，真正投稿時沒有這一節）；Prompts and Judge Details 那一節有用 prompt 就必寫（見下面〈程式、示範頁與資料〉）；其餘各節（Reproducibility Details、Data Statement and Annotation Guidelines、Listening Test Details、Additional Results and Examples）用得到才留。它如果沒有引用任何文獻，刪掉檔尾那兩行 bibliography，否則 BibTeX 會報錯。
 - **摘要**：最多 1000 字元、只用 ASCII 字元、不能有引用；數字取自你自己的結果表。
 - **語言**：全文英文。需要在 PDF 裡放中文、台語或客語的例子（錯誤分析常常需要）時，照範本 README 的〈Chinese or Taiwanese text in the PDF〉改用 XeLaTeX，每段都包在 `\zh{...}` 裡（摘要除外），並查編譯紀錄裡有沒有 `Missing character`。
@@ -174,3 +174,4 @@ Limitations 寫具體、會限制你主張的地方。Ethical considerations 在
 - 2026-11-28：改寫成路線圖，對齊 INTERSPEECH long paper 的 Prism 範本、〈期中報告〉與〈論文寫作與敘事〉。前一版寫的 4 頁正文＋1 頁參考文獻、套 ICASSP 或 INTERSPEECH 雙欄模板、200 字的摘要、從 Google Scholar 匯出 BibTeX、另交程式庫與模型權重都已不適用。範本的 `final/` 同日改成方法、資源、分析三型都有導引；交件是分享 Prism 專案，期限當下老師編譯 `final/main.tex` 打分數；8＋2 頁是硬限制；程式庫不是必交，但建議放在 GitHub 並把連結寫進論文，有 demo 更好；期中之後的改動寫在補充材料第一節；負面結果照實報告。
 - 2026-11-29：新增「用 prompt 必附」：模型實際看到的文字 prompt（自己的系統、baseline、LLM 評審、生成或標註資料用的）逐字放在補充材料新的一節 Prompts and Judge Details；聲音的 prompt 寫明是哪一段；問 AI 助理的不算。範本的 `final/supplementary.tex` 同日加了這一節（在 Reproducibility Details 之後）；11-29 之前匯入專案的組，重新下載 zip、把這一節連同導引框複製到自己的 `final/supplementary.tex`。
 - 2026-12-21：交件改寫，照老師給學生的期末公告：期限 2027 年 1 月 10 日 23:59；兩種方式選一種（ZIP 或 PDF 寄給老師，或用範本的 ZIP 在 Overleaf 建專案、分享給老師）；Prism 要關閉，期中報告從 Prism 複製進範本的 `midterm/`；期限過後以 `final/main.tex` 打分數。新增〈交件〉一節。
+- 2026-12-23：INTERSPEECH 2027 的規定已公布，long paper 的頁數規則不變，所以**課程的範本不換**，手上的專案照原樣寫完就好。寫完想投稿的組，見〈[選題問題卡](topics-for-interspeech27.qmd)〉文末的〈投稿格式備忘〉：範本要換成 2027 年版。

@@ -275,7 +275,7 @@
  },
  "stop_structure": {
   "durations_ms": {
-   "VOT": 45,
+   "VOT": 51,
    "burst": 6,
    "closure": 70
   },
@@ -411,11 +411,27 @@
    "N=400": 40.0,
    "N=4096": 3.91
   },
+  "dip_db_100hz_apart_25ms_in_phase": -3.7,
+  "dip_db_by_phase": {
+   "0 (the figure)": {
+    "25ms": null,
+    "50ms": -9.4
+   },
+   "3pi/4": {
+    "25ms": -4.9,
+    "50ms": -17.7
+   },
+   "pi/2": {
+    "25ms": -0.4,
+    "50ms": -12.4
+   }
+  },
   "hann_mainlobe_hz": {
    "25ms": 160.0,
    "50ms": 80.0
   },
   "kind": "computed",
+  "phase": "the two tones are in phase at the centre of both windows",
   "spacing_hz": 60.0,
   "tones_hz": [
    1000.0,

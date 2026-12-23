@@ -12,8 +12,10 @@
 | Signal processing and metrics | `librosa`, `torchaudio`, `jiwer`, `pesq`, `pystoi` | Hardware-independent. Note that `torchaudio` is in maintenance mode: `load()` and `save()` are now TorchCodec, and `sox_effects` is gone |
 | Speech modules (VAD, separation, speaker) | SpeechBrain, pyannote.audio, Silero VAD | Silero is fast enough on CPU that the question does not arise. pyannote 4 needs `ffmpeg` installed |
 | Codec | Mimi | EnCodec (2022) and Descript Audio Codec (2023) are both frozen; Mimi is the one still moving, and it is what the full-duplex models in W13 use |
-| TTS | `F5-TTS`, or the TTS models in `mlx-audio` | Weight download is the real delay — warm it up before class |
-| **Full duplex** | **`moshi-mlx`** | This is the reason W12 and W13 can be shown live rather than played from a recording. The PyTorch build of the same model needs a 24 GB GPU and has no quantization, so on this machine MLX is not the fallback — it is the only path |
+| TTS | `F5-TTS`, or the TTS models in `mlx-audio` | The slow part is the first run, which downloads the weights |
+| Audio-native LMs | The speech-to-speech models in `mlx-audio`; Llama-Mimi through `transformers` | What W11's three demos run on this laptop: LFM2.5-Audio, Ming-3.0-audio-tiny, and the speech-only Llama-Mimi |
+| End-of-turn detection | Smart Turn v3.2 (ONNX), voice activity projection (`maai`) | The two sound-based readers in W12 Demo 2, set against a plain silence threshold |
+| **Full duplex** | **`moshi-mlx`** | This is what lets W13 run a full-duplex model live on a laptop instead of only playing recordings. The PyTorch build of the same model needs a 24 GB GPU and has no quantization, so on this machine MLX is not the fallback — it is the only path |
 
 ### What cannot be shown on this hardware
 
@@ -24,4 +26,4 @@
 | GPU inference in `faster-whisper` | It is built on CTranslate2, whose GPU backends are CUDA and ROCm only. It runs here, but on the CPU — the "Apple Accelerate" it advertises is a CPU math library, not GPU acceleration. That distinction is worth holding on to: **"Apple silicon acceleration" means at least four different things** — Metal, the Neural Engine through Core ML, PyTorch's MPS backend, and Accelerate — and a tool that supports one of them supports none of the others by default |
 | CosyVoice | No macOS or Apple-silicon support in its documentation |
 
-> **The limitation is part of the material.** Saying in class that a demo cannot run here, and naming which kernel is missing, makes the point better than a slide can: in speech, what a system can do is bound to what it runs on. That is the latency axis, stated concretely.
+> **The limitation is part of the material.** When something cannot run on this laptop, there is usually one missing kernel to name. In speech, what a system can do is bound to what it runs on — that is the latency axis, stated concretely.

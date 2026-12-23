@@ -53,7 +53,7 @@ format:
 
 ## Where we are: week 4 of 14
 
-![](assets/w04/course-map.svg){width="100%"}
+![](assets/w04/course-map.svg){.nostretch width="100%"}
 
 ## Last week, in one picture
 
@@ -331,10 +331,10 @@ Before adding one frame of right context, ask three questions: **which layer, ti
 ## MC 3 — "streaming is just a causal mask"
 
 | Setting | $m$ | $C$ | $D_{\text{alg}}$ | What you pay |
-|:--|--:|--:|:--|:--|
+|:------------|-------:|---:|:--------------|:----------------|
 | purely causal | 0 | 1 | $\approx 0$ | the largest quality loss; every frame answers with no future |
 | chunk only | 0 | $C$ | $\alpha C\,s\Delta$<br>160 ms | a bounded wait, flat in depth |
-| chunk + per-layer $R$ | $n_{\text{layer}} R$ | $C$ | $(n_{\text{layer}} R + \alpha C)\,s\Delta$<br>1120 ms | quality back; latency summed over depth |
+| chunk + per-layer $R$ | $\geq n_{\text{layer}} R$ | $C$ | $\geq (n_{\text{layer}} R + \alpha C)\,s\Delta$<br>at least 1120 ms | quality back; latency grows with depth |
 | chunk + copied $R$ (Emformer) | $R$ | $C$ | $(R + \alpha C)\,s\Delta$<br>**240 ms** | right context once, not per layer |
 
 ::: {.claim}
@@ -342,7 +342,7 @@ Streaming is a **three-number trade-off** — $m$, $C$, $H$ — not a switch. Th
 :::
 
 ::: {.footer}
-ms: the p23 example ($n_{\text{layer}} = 12$, $R = 2$, $C = 8$, $s = 4$) · "nobody ships": a field judgement
+ms: p23's example ($R = 2$, $C = 8$) · "at least": see p26 · "nobody ships": a field judgement
 :::
 
 ## Right context reread at every layer: it leaks
@@ -351,12 +351,18 @@ ms: the p23 example ($n_{\text{layer}} = 12$, $R = 2$, $C = 8$, $s = 4$) · "nob
 
 ::: {.fragment fragment-index=0}
 ::: {.small}
-Frame 8 belongs to chunk 3: layer 1 computed it with chunk 3's window, one more frame to the right.
+In the cells: frame numbers, counted from 0. **Frame 8 belongs to chunk 3**, so layer 2 computed it with chunk 3's window, up to frame 12. Frame 12 belongs to chunk 4, so layer 1 went on to frame 16.
+:::
+:::
+
+::: {.fragment fragment-index=1}
+::: {.claim .warn}
+p23's numbers under a chunk mask: $11 \times 8 + 2 = 90$ frames, **3.6\ s, not 960\ ms**. There, $n_{\text{layer}} R$ is only a lower bound.
 :::
 :::
 
 ::: {.footer}
-$C = 4$, $R = 1$, three layers · green dashes: chunk boundaries · the fix: next slide
+$C = 4$, $R = 1$, three layers · green dashes: chunk boundaries · p23: $n_{\text{layer}} = 12$, $C = 8$, $R = 2$
 :::
 
 ## Right context that does not leak; history that costs memory
@@ -393,7 +399,7 @@ Chen et al. 2021 · Shi et al. 2021 · $C = 4$, $R = 1$, $H = 4$ as on the mask 
 
 ## Refill W1's budget: the encoder row
 
-![](assets/w04/latency-budget-blank.svg){width="100%"}
+![](assets/w04/latency-budget-blank.svg){.nostretch width="100%"}
 
 | Cell | Fill with | Today's example |
 |:--|:--|--:|

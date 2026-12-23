@@ -2,7 +2,7 @@
 
 ## The Latency Budget: The Course's Shared Coordinate System
 
-Hand this diagram out in week 1, then fill in each module's contribution as the course goes.
+Week 1 introduces the diagram below; each later week fills in what its module contributes.
 
 Human turn transitions are a distribution, not a single mean. Across ten languages on five continents, informal conversation follows one norm — *minimal gap, minimal overlap* — with transitions clustering near zero and cross-language means differing by at most about ±250 ms. Responses that do not answer the question, or that run against its bias, are delayed by up to a second, and listeners read that delay as meaning (Stivers et al., *PNAS* 106(26): 10587–10592, 2009). The engineering target for "natural" comes from that distribution, not from the single figure that usually circulates second-hand.
 

@@ -247,6 +247,16 @@
       "chunk_only": 160,
       "chunk_plus_per_layer_R": 1120,
       "chunk_plus_copied_R": 240
+    },
+    "leak": {
+      "_note": "chunk mask with R reread at every layer: how far past its chunk the last frame reaches, layer by layer (recursion on the mask); equals (n_layer - 1) C + R for 1 <= R <= C, so n_layer R is a lower bound",
+      "figure_C4_R1_n3": [
+        1,
+        5,
+        9
+      ],
+      "p23_example_frames": 90,
+      "p23_example_ms": 3600
     }
   },
   "kv_cache": {

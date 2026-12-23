@@ -54,7 +54,7 @@ format:
 
 ## Where we are: week 9 of 14
 
-![](assets/w09/course-map.svg){width="100%"}
+![](assets/w09/course-map.svg){.nostretch width="100%"}
 
 ## Last week, in one picture
 
@@ -114,7 +114,7 @@ six stops = the six section pages · half-time: p53 · answered: p97
 | $s(\mathbf{x})$, $\vartheta$; $P_{\text{miss}}$, $P_{\text{fa}}$, $P_{\text{spoof}}$, $C_{\cdot}$; $\mathrm{Emb}$, $\mathrm{Det}$, $\mathbf{x}^{\text{wm}}$ | detector score, threshold (**not** $\theta$); real rejected, fake accepted, prior, costs; watermark embedder, detector, marked audio |
 
 ::: {.footer}
-$\ln$ throughout · vectors bold, scalars italic, functions upright · the outline's notation
+$\ln$ throughout · vectors bold, scalars italic, functions upright
 :::
 
 ## Six things to leave with today
@@ -127,7 +127,7 @@ $\ln$ throughout · vectors bold, scalars italic, functions upright · the outli
 6. **Two threat models**: anti-spoofing and watermarking — EER, DCF, the precision of one alarm at a realistic base rate, and where each defence is known to fail.
 
 ::: {.footer}
-outline 〈Learning objectives〉 1–6 · derivations stay on the slides, revealed step by step
+derivations stay on the slides, revealed step by step
 :::
 
 # Whose voice: where the reference goes in {.section-title}
@@ -202,7 +202,7 @@ The prompt has an air conditioner humming in it. Which of the three schemes prod
 :::
 
 ::: {.footer}
-outline 〈關鍵數學 1〉 · Demo 1 measures (a) and (b)
+Demo 1 measures (a) and (b)
 :::
 
 ## Before Demo 1: which outputs carry the prompt's noise?
@@ -980,7 +980,7 @@ Seed-TTS §4.2 · Shin et al. and RRPO, ICASSP 2026 · FlowTTS-GRPO, Interspeech
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p56's evidence took weeks of training. The same signal is visible without training: **draw the same sentence twelve times and let each judge pick its favourite.** If the judges disagree with each other — and with our ears — that disagreement is what a reward would be optimising. |
+| **Why** | p56's evidence came from actually training models. The same signal is visible without training: **draw the same sentence twelve times and let each judge pick its favourite.** If the judges disagree with each other — and with our ears — that disagreement is what a reward would be optimising. |
 | **What runs** | A tongue-twister — the same few words, repeated in a new order: hard for an AR model (one English, one Mandarin). Qwen3-TTS, the same prompt, $N_{\text{grp}} = 12$ draws. Five numbers per draw: three judges — WER (Whisper), SIM, a MOS predictor — and two descriptors that are **not** judges, syllables per second and the standard deviation of log-$F_0$. Then $\hat{A}_n$ per judge. The next slide draws it. |
 | **Watch for** | Is there a long tail — a draw that drops words, repeats, or does not stop? Which column of $\hat{A}_n$ carries no signal? And the draw the WER judge ranks first: is it **faster or slower**, **flatter or livelier** than the rest? |
 :::
@@ -1086,7 +1086,7 @@ Behind every cell of the "ask a model" column is **a frozen model**. Change the 
 :::
 
 ::: {.footer}
-outline 〈關鍵數學 9〉 · a review: Cooper et al., Acoust. Sci. & Tech. 45, 2024
+a review: Cooper et al., Acoust. Sci. & Tech. 45, 2024
 :::
 
 ## MOS: a mean over raters and sentences
@@ -1152,7 +1152,7 @@ A paired test asks an easier question — **which of these two** — and removes
 :::
 
 ::: {.footer}
-outline 〈關鍵數學 8〉 · Bradley–Terry (p36) is the model of exactly this kind of data
+Bradley–Terry (p36) is the model of exactly this kind of data
 :::
 
 ## MC 9 — "enough ratings, and the interval is narrow enough"
@@ -1315,7 +1315,7 @@ They defend against **different people**. And synthetic speech is not counterfei
 :::
 
 ::: {.footer}
-outline 〈直覺比喻〉 (c) · the full comparison closes this part (p92)
+the full comparison closes this part (p92)
 :::
 
 ## A countermeasure: trained on yesterday's generators
@@ -1594,7 +1594,7 @@ p86 · p92 · AudioSeal §6 · AudioMarkBench: removal at every access level; fo
 :::
 
 ::: {.footer}
-outline 〈定位〉 three axes · W5 p72 · W6 p60 · W7 p85 · W8 p95
+the three axes: W5 p72 · W6 p60 · W7 p85 · W8 p95
 :::
 
 ## Local languages: four things this week
@@ -1680,7 +1680,7 @@ Every judge today heard **a finished recording**. In a conversation the micropho
 | KL | Kullback–Leibler divergence (p7, p32) |
 | LA | logical access: ASVspoof's synthesised-and-converted-speech condition (p79) |
 | LFCC | linear-frequency cepstral coefficients (p79) |
-| LM, LLM | language model; large language model (W1) |
+| LM, LLM | language model (W3); large language model (W1) |
 | MOS | mean opinion score (p65) |
 | MUSHRA | multiple stimuli with hidden reference and anchor (p65) |
 | NLL | negative log-likelihood (p56) |

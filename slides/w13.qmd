@@ -53,7 +53,7 @@ format:
 
 ## Where we are: week 13 of 14
 
-![](assets/w13/course-map.svg){width="100%"}
+![](assets/w13/course-map.svg){.nostretch width="100%"}
 
 ## Last week, in one picture
 
@@ -76,7 +76,7 @@ A model that fills **every frame** of its own row while reading the other row. *
 :::
 
 ::: {.footer}
-outline 〈positioning〉 · W1 p24: silence is a token · W11: half duplex
+W1 p24: silence is a token · W11: half duplex
 :::
 
 ## Today's route: six stops, in two halves
@@ -98,9 +98,9 @@ six stops = the six section pages · half-time: p50 · answered: p89
 | $t$, $f_r$, $N_q$, $k_{t,i}$; $\tilde{\ell}_t$; $g$, $D_{\text{ep}}$, $D_{\text{det}}$, $D_{\text{dec}}$, $D_{\text{buf}}$; $q_t$, $a_{ij}$, $b_j$ | W3–W12: frame index, frame rate, codec levels, a codec token; the frame-aligned text stream; transition time and the budget cells; an HMM's state, transitions, emissions |
 | $\mathbf{k}_t = (\tilde{\ell}_t, \mathbf{k}^{\text{sys}}_t, \mathbf{k}^{\text{usr}}_t)$; $N_{\text{str}}$ | **everything in frame $t$**: the text symbol, the system's tokens, the user's tokens; streams per frame |
 | $\mathbf{h}_t$; $n_{\text{dly}}$; $N_{\text{dep}}$ | the backbone's output at frame $t$; the acoustic delay (frames); small-model steps per frame |
-| $D_{\text{tmp}}$, $D_{\text{dep}}$, $D_{\text{frame}}$; $n_{\text{chk}}$ | time of one backbone step, of one small step, of a whole frame; chunk length (frames) |
+| $D_{\text{tmp}}$, $D_{\text{dep}}$, $D_{\text{frame}}$; $n_{\text{chk}}$ | time to **compute** one backbone step, one small step, a whole frame; chunk length (frames) |
 | $L_{\text{ctx}}$, $N_{\text{pos}}$, $T_{\text{fill}}$; $p_{\text{sil}}$ | context length, positions used per frame, time until it is full; share of frames in which the system is silent |
-| $g_\theta$; $T_{\min}$; $\lambda_{\text{pad}}$, $\lambda_{\text{sem}}$, $\lambda_{\text{ac}}$ | the wait the **model** chooses; a minimum stay (ticks); loss weights |
+| $g_\theta$, $D_{\text{floor}}$; $T_{\min}$; $\lambda_{\text{pad}}$, $\lambda_{\text{sem}}$, $\lambda_{\text{ac}}$ | the wait the **model** chooses, the least delay of any sound; a minimum stay (ticks); loss weights |
 
 ::: {.footer}
 vectors bold, scalars italic · in the Moshi paper: $N_{\text{str}}$ is $K$, $\mathbf{h}_t$ is $z_s$, $n_{\text{dly}}$ is $\tau$
@@ -117,7 +117,7 @@ vectors bold, scalars italic · in the Moshi paper: $N_{\text{str}}$ is $K$, $\m
 7. **Choosing a design** under constraints — and the gap between clean two-track data and a real device.
 
 ::: {.footer}
-outline 〈Learning objectives〉 1–7 · no new loss this week: arrangements, and bills
+no new loss this week: arrangements, and bills
 :::
 
 # If every frame must be filled — with what? {.section-title}
@@ -497,7 +497,7 @@ The "routes" in the literature are common **combinations** of these answers. W7:
 :::
 
 ::: {.footer}
-outline 〈positioning〉 · W6 p53: the frame rate is the granularity of reaction
+W6 p53: the frame rate is the granularity of reaction
 :::
 
 ## At a glance: SyncLLM — a synchronous LLM
@@ -842,17 +842,17 @@ The table **cannot be filled in** — and that failure is the definition of full
 W1 p38: the budget we refill every week · W11 p77 · W12 p81
 :::
 
-## The response time: a wait the model chooses, plus one frame
+## The response time: a wait the model chooses, plus a floor
 
 $$
 \text{half duplex:}\quad D_{\text{resp}} = D_{\text{ep}} + D_{\text{rest}}
 \qquad\qquad
-\text{full duplex:}\quad D_{\text{resp}} = g_\theta + D_{\text{frame}}
+\text{full duplex:}\quad D_{\text{resp}} = g_\theta + D_{\text{floor}}
 $$
 
 | | what it is | who sets it |
 |:------|:-----------|:-----------|
-| $D_{\text{frame}}$ | hard: a codec frame plus the acoustic delay, $(1 + n_{\text{dly}})/f_r$; one more chunk if interleaved | the architecture, and the machine |
+| $D_{\text{floor}}$ | hard: a codec frame plus the acoustic delay, $(1 + n_{\text{dly}})/f_r$; one more chunk if interleaved | the architecture — if the machine keeps up (p52) |
 | $g_\theta$ | soft: a learned **distribution** — to be compared with people's $g$ | the training data |
 | stopping: $D_{\text{det}} + D_{\text{dec}}$ | merged into one or a few frames of the model; $D_{\text{buf}}$ stays | the data again: there is no knob |
 | the front end, $D_{\text{alg}}^{\text{fe}}$ | still added first, whatever follows (W10) | the front end |
@@ -868,7 +868,7 @@ W12 p81, W12 p64: the two budgets · W10 p93 · comparing $g_\theta$ with $g$: W
 ## MC 10 — "160 ms of latency, so it answers faster than people"
 
 ::: {.claim .warn}
-160 ms is the price of **one frame**. The response time is $g_\theta$ plus a frame — and $g_\theta$ is whatever the data taught. Low latency means it **can** be fast; not that it is fast **at the right moment**.
+160 ms is a **floor**: one frame and its delay. The response time is $g_\theta$ plus that floor — and $g_\theta$ is whatever the data taught. Low latency means it **can** be fast; not that it is fast **at the right moment**.
 :::
 
 | measured | the number | against |
@@ -1217,7 +1217,7 @@ filled columns follow from p52, p38, p45 · empty cells: yours, in class
 
 | | cascade, half duplex (W1–W12) | full duplex, frame by frame |
 |:------|:-----------|:-----------|
-| **to respond** | $D_{\text{ep}} + D_{\text{rest}}$: an event, then cells in a row | $g_\theta + D_{\text{frame}}$: a learned wait, then one frame |
+| **to respond** | $D_{\text{ep}} + D_{\text{rest}}$: an event, then cells in a row | $g_\theta + D_{\text{floor}}$: a learned wait, then a hard floor |
 | **to stop** | $D_{\text{det}} + D_{\text{dec}} + D_{\text{buf}}$ | one or a few frames, then $D_{\text{buf}}$ |
 | **what a faster machine buys** | shorter cells after the endpoint | a frame that fits — nothing more |
 | **what changes the behaviour** | a threshold | the data, or post-training |
@@ -1235,7 +1235,7 @@ W1 p38, W1 p57 · W12 p81, W12 p64 · p59, p60
 | axis | this week's question | answers seen today |
 |:-----|:----------|:------------------|
 | **Representation** | what is each of the two streams made of — and where is the text? | the same codec tokens on both sides · continuous to listen, discrete to speak · a frame-aligned text stream, or interleaved text. **The frame rate is the clock** |
-| **Latency** | what replaces the budget? | $g_\theta + D_{\text{frame}}$: a learned distribution plus one hard frame; the stop budget's first two cells merge into the model |
+| **Latency** | what replaces the budget? | $g_\theta + D_{\text{floor}}$: a learned distribution plus a hard floor; the stop budget's first two cells merge into the model |
 | **Supervision** | who teaches what? | **timing**: real two-channel conversation · **meaning**: text and synthetic data · **behaviour**: post-training (W14) |
 
 ::: {.claim}
@@ -1243,7 +1243,7 @@ W7: where the prior lives. W8: length and variation. W11: the text. W12: the dec
 :::
 
 ::: {.footer}
-outline 〈positioning〉: the three axes · the same knob, a fifth time
+W12 p82: last week's table · the same knob, a fifth time
 :::
 
 ## Local languages: three things, three strengths of evidence
@@ -1272,7 +1272,7 @@ p5: a model that fills every frame of its own row. What must it look like — wh
 | **1 · Silence is a token** | Require an output at every frame and "when to speak" becomes next-token prediction. |
 | **2 · Moshi** | Seventeen streams a frame: one large step across time, eight small ones inside it. |
 | **3 · Other wirings** | Sum, interleave, cross-attend, or keep a state machine outside: trade-offs, not generations. |
-| **4 · The bill** | Every frame has a deadline; silence fills the context; latency is a learned wait plus one frame. |
+| **4 · The bill** | Every frame has a deadline; silence fills the context; latency is a learned wait plus a hard floor. |
 | **5 · Who teaches timing** | Real two-channel talk — two thousand hours of it. Every constructed source trades timing for quantity. |
 | **6 · The real world** | No echo in the data, no knowledge outside the model; the architecture gives "can", the data give "does". |
 :::
@@ -1320,7 +1320,7 @@ Architecture, bill and data are in place, and the behaviour is still not right. 
 
 | | |
 |:----|:----------------|
-| MC | misconception (the numbered slides) |
+| MC | misconception (p13) |
 | QA | question answering |
 | RQ | residual quantization; an RQ-Transformer models residual-quantized tokens (p20; W6) |
 | SNR, WER | signal-to-noise ratio; word error rate (W10, W7) |

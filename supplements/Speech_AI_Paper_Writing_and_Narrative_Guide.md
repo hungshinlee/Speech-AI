@@ -142,10 +142,11 @@ AI 在寫作裡的角色是**結構審計與英文編修**，不是代筆。本�
 
 ### 真正投稿時（課程報告不用做）
 
-- [ ] 版面改成匿名審稿版（`\documentclass{Interspeech}`），刪掉 `\AtBeginDocument{\linenumbers}`，把 `\showsourcestrue` 改成 `\showsourcesfalse`，拿掉致謝（範本 README 有步驟）。
+- [ ] 換成當年的 paper kit，用匿名審稿版：INTERSPEECH 2027 是 `\documentclass{Interspeech27}`，沒有用當年的範本會直接退稿。把 `\showsourcestrue` 改成 `\showsourcesfalse`，拿掉致謝（範本 README 的 Page layout 一節有步驟）。
 - [ ] 移除實驗室名稱、計畫編號、個人 GitHub 等可識別的資訊，PDF 的 metadata 也要清掉；示範頁與補充材料也要匿名。
 - [ ] 引用自己以前的論文時用第三人稱（「Lee et al. [23] showed …」，不寫「In our previous work [23] …」）。
-- [ ] 頁數以當年的 call for papers 為準（2027 年的規定可能與 2026 kit 不同）。
+- [ ] 頁數以當年的 call for papers 為準（INTERSPEECH 2027 與 2026 年相同；其餘的新規定見〈[選題問題卡](topics-for-interspeech27.qmd)〉文末的〈投稿格式備忘〉）。
+- [ ] PDF 之外交一個 `.bib` 檔；每一筆文獻都真的存在、作者與出處都對。INTERSPEECH 2027 對引到不存在的文獻直接退稿。
 
 ## 版本
 
@@ -154,3 +155,4 @@ AI 在寫作裡的角色是**結構審計與英文編修**，不是代筆。本�
 - 2026-11-28：〈期末論文〉頁與範本的 `final/` 改寫完成；拿掉「期末頁是舊版」與「期末範本只有方法型」的說明，摘要、introduction、貢獻的期末寫法與交件清單同步。
 - 2026-11-29：期末的交件清單加上「有用 prompt 就必附」，與〈期末論文〉頁同步。
 - 2026-12-21：交件清單的最後一項改成期末公告的方式（期限 2027 年 1 月 10 日 23:59；ZIP 或 PDF 寄給老師，或 Overleaf 專案分享給老師，二選一）；編輯器內建 AI 那一句不再只講 Prism。
+- 2026-12-23：〈真正投稿時〉照 INTERSPEECH 2027 已公布的規定更新：換成當年的 paper kit、交 `.bib` 檔、引到不存在的文獻會退稿。

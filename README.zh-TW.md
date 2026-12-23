@@ -2,11 +2,13 @@
 
 **Speech Processing and Human-Machine Interaction** · English version: [README.md](README.md)
 
-碩士班／博士班課程：14 週 × 3 小時，全為 lectures，中文授課；投影片與課程網站為英文。評量是期中報告（40%）與期末論文（60%），兩份都用 INTERSPEECH long paper 的格式寫，2–4 人一組。
+碩士班／博士班課程：14 週 × 3 小時，全為 lectures，中文授課；投影片與課程網站為英文。評量是期中報告（40%）與期末論文（60%），兩份都用 INTERSPEECH long paper 的格式寫，1–4 人一組。
 
 **課程網站：**<https://hungshinlee.github.io/Speech-AI/>
 
 **授課教師：**[李鴻欣 Hung-Shin Lee](https://web.ntnu.edu.tw/~hslee/)
+
+**開課學期：**115 學年度第 1 學期（Fall 2026）· 最後更新：2026 年 12 月 23 日
 
 這個 repo 放的是課程**對外公開**的部分——網站原始碼、投影片、課堂 demo 程式、補充教材與報告範本。產生這些內容的教學材料（完整課程大綱、講稿、題目與 rubric）在另一個 private repo，不在這裡；見〈[刻意不放在這裡的東西](#刻意不放在這裡的東西)〉。
 
@@ -29,9 +31,9 @@
 
 **W6 是全課樞紐。** Part III 的一切都建立在那一週定下的三件事上——frame rate、token budget、語意與聲學資訊的分離——所以這一週不能缺席。W3、W6、W8 是三個數學高峰。
 
-## 目前已公開的內容
+## 已公開的內容
 
-截至 2026-12-01，**十四週全部開放**：每一週的頁面（定位、learning objectives、demos、參考資料）、投影片（`slides/wNN.qmd`，reveal.js）與 demo 程式（`demos/wNN_dK_*/`）——Part I、II、III 全部。
+115 學年度第 1 學期的課已經上完，**十四週全部開放**：每一週的頁面（定位、learning objectives、demos、參考資料）、投影片（`slides/wNN.qmd`，reveal.js）與 demo 程式（`demos/wNN_dK_*/`）——Part I、II、III 全部。
 
 有幾個 demo 還沒做完，每週頁面與各自的 README 都照實寫：W12 demo 2 還沒有彩排、W12 demo 1 的手標邊界還要修正、W13 demo 2 的逐格紀錄要等第二次長跑。有些錄音不公開——授課者自己的聲音，以及 CANDOR 語料的聲音（條款不允許再散布）；README 寫了怎麼用自己的錄音跑那幾個 demo。
 

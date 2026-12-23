@@ -53,7 +53,7 @@ format:
 
 ## Where we are: week 14 of 14
 
-![](assets/w14/course-map.svg){width="100%"}
+![](assets/w14/course-map.svg){.nostretch width="100%"}
 
 ## Last week, in one picture
 
@@ -76,7 +76,7 @@ Conversation has **no reference answer**. So every number is a product: **who ju
 :::
 
 ::: {.footer}
-outline 〈positioning〉 · this figure returns at p36, p42 and p50
+this figure returns at p36, p42 and p50
 :::
 
 ## Today's route: six stops, in two halves
@@ -95,7 +95,7 @@ six stops = the six section pages · half-time: p47 · answered: p91
 
 | Symbol | Meaning |
 |:--------|:------------------|
-| $g$, $P_{\text{cut}}$, $\vartheta$; $g_\theta$, $D_{\text{frame}}$; $D_{\text{net}}$, $D_{\text{buf}}$; $\pi_\theta$, $\pi_{\text{ref}}$, $N_{\text{grp}}$, $r_n$, $\rho_{n,t}$, $\beta$, $\mathbf{k}^{\pm}$ | W1–W13: transition time, cut-in probability, a threshold; the model's chosen wait, one frame; network and buffer delays; W9's policy, reference, group, reward, ratio, leash, preference pair |
+| $g$, $P_{\text{cut}}$, $\vartheta$; $g_\theta$, $D_{\text{floor}}$; $D_{\text{net}}$, $D_{\text{buf}}$; $\pi_\theta$, $\pi_{\text{ref}}$, $N_{\text{grp}}$, $r_n$, $\rho_{n,t}$, $\beta$, $\mathbf{k}^{\pm}$ | W1–W13: transition time, cut-in probability, a threshold; the model's chosen wait, the floor below it; network and buffer delays; W9's policy, reference, group, reward, ratio, leash, preference pair |
 | $J(\cdot)$; $o_n$, $N_{\text{smp}}$, $\mathrm{TOR}$ | **a judge**; the take-over indicator of sample $n$, the number of samples, the take-over rate |
 | $P_{\text{hum}}(g)$, $P_\theta(g)$; $\mathbf{e}(\cdot)$, $\mathrm{SemDist}$; $\mathrm{ECE}$ | people's and the model's distributions of $g$; a sentence embedding and the semantic distance; the calibration error |
 | $r^{\text{pause}}$, $r^{\text{turn}}$, $r^{\text{bc}}$, $r^{\text{int}}$, $r^{\text{llm}}$; $p^{\text{stop}}_k$; $d'$, $c$ | five rewards; the stop probability at decision $k$; discrimination and criterion |
@@ -117,7 +117,7 @@ vectors bold, scalars italic · $d'$ is signal detection's — **not** W12's ela
 7. **Three research questions of your own**: the data, the ruler, the partner — and the ruler's known holes.
 
 ::: {.footer}
-outline 〈Learning objectives〉 1–7 · no new model this week: rulers, and where they are put
+no new model this week: rulers, and where they are put
 :::
 
 # WER and MOS are the rulers we know. Are they enough? {.section-title}
@@ -194,7 +194,7 @@ A system with **WER 0%** and **MOS 4.5**. Where could it still make you want to 
 {{< include assets/w14/three-layers.inline.qmd >}}
 
 ::: {.footer}
-outline 〈concept path〉: the driving test · W7 p78, W9 p65 · robustness: W10
+the written tests: W7 p78, W9 p65 · robustness: W10
 :::
 
 ## 1997: satisfaction is success minus cost
@@ -455,7 +455,7 @@ Equal means hide a metronome and a system that cuts in half the time. And the th
 | a likelihood in context | **yes** | **yes** |
 
 ::: {.footer}
-outline 〈misconceptions〉 row 5 · Demo 1, key 4
+p27, p29 · Demo 1, key 4
 :::
 
 ## People do not get full marks
@@ -617,7 +617,7 @@ A judge that reads only the transcript has turned a **spoken** dialogue into a *
 | the audio | content, time, tone — judged less reliably than people do |
 
 ::: {.footer}
-outline 〈misconceptions〉 row 6 · Demo 2, keys a–c · W1 p17: what a transcript throws away
+Demo 2, keys a–c · W1 p17: what a transcript throws away
 :::
 
 ## Five partners: from a cone on the test ground to another car
@@ -663,7 +663,7 @@ A recording does not react. That is the closed course: it shows whether the mode
 | real users | no scores — and privacy |
 
 ::: {.footer}
-outline 〈misconceptions〉 row 7 · p42, p43
+p42, p43
 :::
 
 ## Every number in this course has its switches
@@ -698,7 +698,7 @@ The system's own settings make a fifth line: which checkpoint, which voice promp
 :::
 
 ::: {.footer}
-outline 〈positioning〉: the four questions · your final paper's evaluation section: p93
+your final paper's evaluation section: p93
 :::
 
 ## Half-time: numbers have authors. Next — the ruler moves
@@ -1008,7 +1008,7 @@ So: several rulers that hold each other back — and an acceptance test that is 
 :::
 
 ::: {.footer}
-outline 〈misconceptions〉 row 8 · W9 p39, W9 p55–p56, W9 p61: the same lesson, for TTS
+W9 p39, W9 p55–p56, W9 p61: the same lesson, for TTS
 :::
 
 # On the bench the numbers hold. Then the conditions change {.section-title}
@@ -1033,7 +1033,7 @@ A system's own timestamps cannot see the network round trip, the playback buffer
 
 | a latency figure | ask |
 |:------|:-----------|
-| "160 ms" | on paper, or measured? (W13: one frame's processing, not a response time) |
+| "160 ms" | on paper, or measured? (W13: a floor — one frame and its delay — not a response time) |
 | "800 ms" | by whose clock — the system's, or the listener's? |
 | "under a second" | the mean, the median, or $Q_{0.95}$? cold or warm? |
 | "real time" | with the network and the tools, or without? on which machine? |
@@ -1067,7 +1067,7 @@ Users remember the slowest few calls, and they call once. Report $Q_{0.95}$, not
 | a mean over quiet rooms | the day with a television on (W10) |
 
 ::: {.footer}
-outline 〈misconceptions〉 row 10 · Dean & Barroso, *The Tail at Scale*, CACM 2013 · W1 p47
+Dean & Barroso, *The Tail at Scale*, CACM 2013 · W1 p47
 :::
 
 ## Which cell first? Measure, then change the largest
@@ -1275,7 +1275,7 @@ Look at the eight. For which one is the **data** something that only people in t
 :::
 
 ::: {.footer}
-outline 〈Learning objectives〉 7 · W7, W11: the orthography and the recogniser
+the orthography: W7 · the recogniser: W11
 :::
 
 # Fourteen weeks, one sheet {.section-title}
@@ -1313,7 +1313,7 @@ One ruler can sit in all three places. Once it sits **inside training**, it is n
 :::
 
 ::: {.footer}
-W7 p86 · W8 · W11 · W12 p71 · W13 p35 · outline 〈positioning〉: the same knob, the sixth time
+W7 p86 · W8 · W11 · W12 p71 · W13 p35
 :::
 
 ## Local languages: three things, three strengths of evidence
@@ -1362,8 +1362,8 @@ A spoken dialogue system is a set of decisions about **where things live** — t
 | | the question it left you with |
 |:------|:-----------------|
 | **Part I** · W1–W6: signals to tokens | what did this representation keep, and at what rate? |
-| **Part II** · W7–W11: recognition, synthesis, audio LMs | where does the prior sit — and who is the judge? |
-| **Part III** · W12–W14: full duplex | where does the decision sit — and how would you know it is right? |
+| **Part II** · W7–W10: recognition, synthesis, the front end | where does the prior sit — and who is the judge? |
+| **Part III** · W11–W14: audio LMs, full duplex | where do the text and the decision sit — and how would you know it is right? |
 
 ::: {.footer}
 W1 p7: "… to build one of these, and to argue about it" · W1 p62: four questions for every paper
@@ -1386,7 +1386,7 @@ If a judge or a simulator was prompted, the prompt goes in the supplementary mat
 :::
 
 ::: {.footer}
-outline 〈key mathematics 1〉: four columns · line five: objective 7 (p8) · Supplements: Final paper
+the four questions of p46, and one line more · Supplements: Final paper
 :::
 
 ## Reading — and after the course
@@ -1430,9 +1430,9 @@ Two preprints to argue with: Hu et al. (did $d'$ move, or $c$?) and Moran et al.
 | | |
 |:----|:----------------|
 | JSD | Jensen–Shannon divergence (p28) |
-| KL | Kullback–Leibler divergence (W5) |
-| LLM, LM | large language model; language model (W1) |
-| MC | misconception (the numbered slides) |
+| KL | Kullback–Leibler divergence (W9) |
+| LLM, LM | large language model (W1); language model (W3) |
+| MC | misconception (p15) |
 | MOS | mean opinion score (W9) |
 | QA | question answering |
 | SemDist | semantic distance (p11) |

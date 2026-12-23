@@ -54,7 +54,7 @@ format:
 
 ## Where we are: week 11 of 14
 
-![](assets/w11/course-map.svg){width="100%"}
+![](assets/w11/course-map.svg){.nostretch width="100%"}
 
 ## Last week, in one picture
 
@@ -77,7 +77,7 @@ Join them into **one model**. Where does the text go — **what do we lose by re
 :::
 
 ::: {.footer}
-outline 〈positioning〉 · W1 p27: where each architecture narrows the channel
+W1 p27: where each architecture narrows the channel
 :::
 
 ## Today's route: six stops, in two halves
@@ -104,7 +104,7 @@ six stops = the six section pages · half-time: p47 · answered: p87
 | $\mathbf{h}_u$, $P_{\text{thk}}$, $P_{\text{tlk}}$; $D_{\text{ep}}$, $D_{\text{resp}}$ | a Thinker's hidden state, the Thinker, the Talker; the endpoint cell, the response latency |
 
 ::: {.footer}
-vectors and matrices bold, scalars italic, functions upright · the outline's notation
+vectors and matrices bold, scalars italic, functions upright
 :::
 
 ## Seven things to leave with today
@@ -118,7 +118,7 @@ vectors and matrices bold, scalars italic, functions upright · the outline's no
 7. **What "think before speaking" costs**, three places to move the thinking, a 30-minute context — and three limits of half duplex.
 
 ::: {.footer}
-outline 〈Learning objectives〉 1–7 · every sum this week is bookkeeping: no new loss
+every sum this week is bookkeeping: no new loss
 :::
 
 # Text is the only interface {.section-title}
@@ -150,7 +150,7 @@ These two substitutions **are** the text bottleneck — everything W1 said a cas
 :::
 
 ::: {.footer}
-outline 〈key maths 1〉 · the first line holds for every system this week
+the first line holds for every system this week
 :::
 
 ## What the two substitutions buy
@@ -198,7 +198,7 @@ W1 p38: the budget · W1 p48–p50: Demo 2 · OpenAI, *Hello GPT-4o*, May 2024 (
 {{< include assets/w11/five-places.inline.qmd >}}
 
 ::: {.footer}
-outline 〈key maths 1〉 · not five generations: most public systems of 2026 sit in place 3
+not five generations: most public systems of 2026 sit in place 3
 :::
 
 ## The parts — and two places where speech meets text
@@ -210,7 +210,7 @@ The **first** meeting is the first half of today; the **second** is the second h
 :::
 
 ::: {.footer}
-outline 〈formalisation〉 · parts from W5–W8 · the Transformer starts from a text LLM
+parts from W5–W8 · the Transformer starts from a text LLM
 :::
 
 ## Half duplex: one turn at a time
@@ -350,7 +350,7 @@ Most of the gradient teaches the model to predict **how it sounds** — which is
 :::
 
 ::: {.footer}
-outline 〈key maths 2〉 · this split is the course's reading, not any one paper's equation
+this split is the course's reading, not any one paper's equation
 :::
 
 ## Scaling: a slope, not a wall
@@ -378,7 +378,7 @@ Speech-only modelling is slow at meaning, **not a dead end**: it is the only roa
 :::
 
 ::: {.footer}
-outline 〈where it breaks〉 · W4 p75: a state that does not grow returns on p81
+W4 p75: a state that does not grow returns on p81
 :::
 
 ## MC 2 — "a bigger model will fix the loss of meaning"
@@ -424,7 +424,7 @@ A child learns to speak without text. So "no text, no meaning" is **not a limit 
 | anyone who wants tone of voice modelled, not appended | the only row of p14 with no $\ell$ in its equation: nothing has to pass through text |
 
 ::: {.footer}
-outline, analogy (c) and where it fails · break here · the route returns at p47
+break here · the route returns at p47
 :::
 
 # Bring the text back: listening {.section-title}
@@ -554,7 +554,7 @@ W1 p16, p21 · VoiceBench (Chen et al. 2024) · Cuervo et al. 2025
 :::
 
 ::: {.footer}
-outline 〈training and use〉 (ii) · SALMONN: Tang et al. 2024 · the format column of p35
+SALMONN: Tang et al. 2024 · the format column of p35
 :::
 
 ## MC 7 — "fine-tune a little; the abilities carry over"
@@ -570,7 +570,7 @@ Fine-tuning to hear **erodes** what the model could do with text. Keeping it tak
 | knowledge drops when text is left out of training | — or do not touch the LLM at all: a cascade (p12) |
 
 ::: {.footer}
-Speech-IFEval · SALMONN · Moshi §5 · outline misconception table
+Speech-IFEval · SALMONN · Moshi §5
 :::
 
 ## The remedy: let the LLM be its own teacher
@@ -615,7 +615,7 @@ Why: the teacher of p41 only ever read text. The information comes in; nothing i
 :::
 
 ::: {.footer}
-outline 〈where it breaks〉: "heard, not used" · Demo 2's tone probe (p46)
+"heard, not used" · Demo 2's tone probe: p46
 :::
 
 ## When the evidence is weak, the prior answers
@@ -693,7 +693,7 @@ The asymmetry is not laziness: **listening need not sample; speaking must.** Sid
 :::
 
 ::: {.footer}
-outline 〈key maths 4〉 · a majority, not a law: the exceptions are on p82
+a majority, not a law: the exceptions are on p82
 :::
 
 ## Four ways for speech to follow text
@@ -718,7 +718,7 @@ Lead more: the first sound waits. Lead less: the speech runs out of text to stan
 :::
 
 ::: {.footer}
-outline 〈key maths 6〉 · W7 asked where the prior goes; W8, where length and variation go
+W7 asked where the prior goes; W8, where length and variation go
 :::
 
 ## The whole text first: chain of modality
@@ -773,7 +773,7 @@ Whatever (ii) leaves over — the time between generating a chunk and finishing 
 :::
 
 ::: {.footer}
-outline 〈key maths 6〉 · derived in this course, not taken from a paper · rates: W6 Demo 2
+derived in this course, not taken from a paper · rates: W6 Demo 2
 :::
 
 ## At a glance: Inner Monologue
@@ -836,7 +836,7 @@ The alignment comes from **another model**; the user's voice in training is most
 :::
 
 ::: {.footer}
-outline 〈training and use〉 (iii) · Moshi: Whisper timestamps · Zeng et al. 2025: synthetic data
+Moshi: Whisper timestamps · Zeng et al. 2025: synthetic data
 :::
 
 ## At a glance: Thinker–Talker
@@ -876,7 +876,7 @@ The mouth cannot tell the brain it misspoke — and once the text can be edited 
 :::
 
 ::: {.footer}
-outline 〈training and use〉 (iv) · the analogy's second failure point
+p50's picture, script and mouth, fails a second time here
 :::
 
 ## $N_q$ tokens in every frame: three answers, and a fourth
@@ -968,7 +968,7 @@ They did not disappear. They **moved into the training pipeline** — and one of
 | the front end (W10) | still in front: a half-duplex model hears noise and bystanders, and does not hear itself |
 
 ::: {.footer}
-outline, supervision axis: ability from other models · W8 p85: the first packet · W10 p36
+ability from other models: p85 · W8 p85: the first packet · W10 p36
 :::
 
 # Thinking: text that is never spoken {.section-title}
@@ -992,7 +992,7 @@ The reasoning will take ten seconds. What should the system do for those ten sec
 :::
 
 ::: {.footer}
-outline 〈key maths 8〉 · place 4 on p14 · a chat window can show a spinner; a voice cannot
+place 4 on p14 · a chat window can show a spinner; a voice cannot
 :::
 
 ## Three places to move the thinking — and a fourth that hides it
@@ -1021,7 +1021,7 @@ Row 2 with $13 : 26$: at $D_{\text{token}} = 53$ ms (p54's ceiling), $39 - 39 = 
 :::
 
 ::: {.footer}
-outline 〈key maths 8〉 · row 2 is the slack of p54 · bounds derived in this course
+row 2 is the slack of p54 · bounds derived in this course
 :::
 
 ## The data format is the latency
@@ -1044,7 +1044,7 @@ Nothing in the model's architecture distinguishes these four. **The order in the
 :::
 
 ::: {.footer}
-outline, learning objective 7 · next-token prediction throughout: only the sequence changes
+next-token prediction throughout: only the sequence changes
 :::
 
 ## Demo 3 — second half: the silence before the first sound
@@ -1098,7 +1098,7 @@ Demo 3, $6 : 12$ ($U_{\text{lead}} = 6$, $n_{\text{first}} = 6$, $N_{\text{step}
 :::
 
 ::: {.footer}
-outline 〈key maths 6〉 · GLM-4-Voice itemises the same sum: prefill, $13 + 10$ tokens, decode 10
+GLM-4-Voice itemises the same sum: prefill, $13 + 10$ tokens, decode 10
 :::
 
 ## W1's budget, refilled
@@ -1215,7 +1215,7 @@ The modules are joined. What is left is **time**: when to speak — and how to l
 :::
 
 ::: {.footer}
-outline 〈where it breaks〉: half duplex itself · p16: the definition
+p16: the definition of half duplex
 :::
 
 # Back to the three axes {.section-title}
@@ -1296,13 +1296,14 @@ The largest cell of the budget is still outside the model. Next: stop **waiting*
 | EPAD, PAD | end-of-padding and padding: the two special tokens of Moshi's text stream (p56) |
 | GSLM | Generative Spoken Language Modeling (p19) |
 | KL | Kullback–Leibler divergence (W9) |
-| LLM, LM | large language model; language model (W1, W4) |
+| KV | key–value, as in the KV cache of a Transformer (W4) |
+| LLM, LM | large language model (W1); language model (W3) |
 
 ## Acronyms in this deck, M–W
 
 | | |
 |:----|:----------------|
-| MC | misconception (the numbered slides) |
+| MC | misconception (p17) |
 | RAG | retrieval-augmented generation: fetching documents for the LLM to read (p60) |
 | RL | reinforcement learning (W9) |
 | RVQ | residual vector quantisation (W6) |

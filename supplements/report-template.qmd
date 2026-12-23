@@ -8,7 +8,7 @@ toc-depth: 2
 
 <!-- 此檔由 bin/publish_report_template.py 從 private repo 的 speech_ai/report-template/README.md 產生，請勿在公開 repo 直接編輯；zip 也是同一支腳本的產物。 -->
 
-**Download: [speech-ai-report-template.zip](speech-ai-report-template.zip)** (44 files, 546 KB; version `01c8d5b`). Start from this ZIP, on Overleaf (upload it as a new project) or on your own computer; the file layout and the instructions below are the template's own `README.md`.
+**Download: [speech-ai-report-template.zip](speech-ai-report-template.zip)** (44 files, 547 KB; version `81b381d`). Start from this ZIP, on Overleaf (upload it as a new project) or on your own computer; the file layout and the instructions below are the template's own `README.md`.
 
 This is the LaTeX project template for the midterm report and the final paper.
 Both use the format of an **Interspeech long paper**, built on the official Interspeech 2026
@@ -204,11 +204,21 @@ in a footnote of the Experimental Setup section or in the supplementary material
 
 The template uses the Interspeech **camera-ready** layout, which shows the author names, and
 adds **line numbers**, so that feedback can refer to lines.
-For a real Interspeech submission, change `\documentclass[cameraready]{Interspeech}` to
-`\documentclass{Interspeech}` (the anonymous review layout, which has line numbers of its own),
-delete the `\AtBeginDocument{\linenumbers}` line, change `\showsourcestrue` to
-`\showsourcesfalse` so that the grey `\src` notes disappear, and remove the Acknowledgments:
-Interspeech allows them only in the camera-ready version.
+Keep this layout for the course.
+
+For a real Interspeech submission, move the paper into **that year's paper kit**. Interspeech
+2027 has a new one (class `Interspeech27`; LaTeX only, on
+[Overleaf](https://www.overleaf.com/latex/templates/interspeech-paper-kit/svqkgcpdbxfg)),
+and rejects without review a paper that does not use it. Copy your sections, figures, `.bib`
+file and `report-guide.sty` (your text uses its commands) into the new kit; use the anonymous
+review layout, `\documentclass{Interspeech27}`, which has line numbers of its own; set
+`\showsourcesfalse` so that the grey `\src` notes disappear; and leave the Acknowledgments
+out, since Interspeech allows them only in the camera-ready version. The `.bib` file is
+submitted together with the PDF. We compiled `final/` in the 2027 kit this way with pdfLaTeX
+(TeX Live 2023, 2026-12-23). The 2027 class does **not** compile with XeLaTeX, so `\zh` is not
+available there: for Han characters use the `CJKutf8` package (not tested with this class) or
+put them in a figure. See the
+[submission instructions](https://interspeech2027.org/for_authors/prepare-a-submission/).
 
 ## Chinese or Taiwanese text in the PDF
 
@@ -273,4 +283,5 @@ No: the Interspeech class does not support it, and allows at most three levels o
 
 `Interspeech.cls`, `IEEEtran.bst` and the page and formatting rules quoted in the guidance come
 from the official Interspeech 2026 paper kit (`Interspeech.cls` version 2025-09-02).
-The Interspeech 2027 rules may differ; check its call for papers when it is published.
+The page rules for Interspeech 2027 long papers are the same (checked on 2026-12-23), so the
+course template has not changed; only a real submission needs the 2027 class file.

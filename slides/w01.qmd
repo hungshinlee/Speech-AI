@@ -80,7 +80,7 @@ Audio: Ohashi et al., EMNLP 2026 · CC BY-NC 4.0 · stereo: left = user, right =
 
 ## The user started speaking at 9.6 s. The system did not stop.
 
-![](assets/w01/timeline-interruption-base.svg){width="100%"}
+![](assets/w01/timeline-interruption-base.svg){.nostretch width="100%"}
 
 ::: {.metrics}
 ::: {.metric .bad}
@@ -97,7 +97,7 @@ Energy-based VAD, 25 ms / 10 ms hop — an estimate, not a reference VAD
 
 ## Same input, same architecture. Only the post-training differs.
 
-![](assets/w01/timeline-interruption-fisher.svg){width="100%"}
+![](assets/w01/timeline-interruption-fisher.svg){.nostretch width="100%"}
 
 ::: {.metrics}
 ::: {.metric .good}
@@ -132,7 +132,7 @@ Not "know about" — **read the papers critically, measure the systems, defend d
 
 ## Fourteen weeks, and which week holds up which
 
-![](assets/w01/course-map.svg){width="100%"}
+![](assets/w01/course-map.svg){.nostretch width="100%"}
 
 ## W6 is the hinge. If you skip one week, do not skip that one.
 
@@ -457,7 +457,7 @@ The 500 ms pause inside the sentence and the silence after it are **the same sig
 
 ## The budget we will refill every week
 
-![](assets/w01/latency-budget-blank.svg){width="100%"}
+![](assets/w01/latency-budget-blank.svg){.nostretch width="100%"}
 
 ## Two rules before you fill in a single cell
 
@@ -650,7 +650,7 @@ Four of these five are out of reach for a half-duplex system. **Interruption** i
 
 ## A base model can be a competent talker and a useless listener
 
-![](assets/w01/timeline-backchannel-base.svg){width="100%"}
+![](assets/w01/timeline-backchannel-base.svg){.nostretch width="100%"}
 
 Forty-two seconds of narration. The model speaks three times, all within the first seven seconds, then nothing.
 
@@ -668,7 +668,7 @@ Audio: Ohashi et al., EMNLP 2026 · CC BY-NC 4.0
 
 ## The same model, post-trained: eleven short utterances spread across the whole clip
 
-![](assets/w01/timeline-backchannel-fisher.svg){width="100%"}
+![](assets/w01/timeline-backchannel-fisher.svg){.nostretch width="100%"}
 
 ::: {.metrics}
 ::: {.metric}
@@ -699,7 +699,7 @@ There is no metric you can minimise to get good turn-taking. The target depends 
 
 The last section measured *user stops → system starts*. Interruption runs the other way.
 
-![](assets/w01/stop-budget-blank.svg){width="100%"}
+{{< include assets/w01/stop-budget-blank.inline.qmd >}}
 
 ::: {.claim .warn}
 The third cell is the trap: a larger playout buffer protects you from glitches **and** makes you slower to shut up. One parameter, two faces — only one of them shows up in the usual latency number.

@@ -9,6 +9,7 @@ subtitle: "Course setup, structure, and the latency budget"
 |:------------|:--------------------------------------|
 | Course | 語音處理與人機互動 · Speech Processing and Human-Machine Interaction |
 | Lecturer | [Hung-Shin Lee (李鴻欣)](https://web.ntnu.edu.tw/~hslee/), Assistant Professor at [NTNU](https://www.ntnu.edu.tw/) |
+| Semester | Fall 2026 (115 學年度第 1 學期) · last updated December 23, 2026 |
 | Audience | Master's / PhD students |
 | Prerequisites | None required; linear algebra, probability and Python are soft expectations |
 | Format | 14 weeks × 3 hours, lectures throughout |
@@ -21,7 +22,7 @@ subtitle: "Course setup, structure, and the latency budget"
 
 ::: {.callout-note}
 ## On "no prerequisites" together with "full derivations"
-The two are in tension, and the course accepts that deliberately. The catch-up load is concentrated in the second half of W2 (signals and representation) and the first half of W3 (a fast review of HMMs), and week 1 hands out a two-page list of the mathematics assumed: inner products and projection from linear algebra, conditional independence and marginalization from probability, and gradient descent. W3, W6 and W8 are the three mathematical peaks; each needs an hour or more at the board.
+The two are in tension, and the course accepts that deliberately. The catch-up load is concentrated in the second half of W2 (signals and representation) and the first half of W3 (a fast review of HMMs), and the mathematics assumed is written up as a two-page refresher, [Math Prerequisites](supplements/math-prerequisites.qmd): sums and averages, inner products and projection, Euler's formula, three rules of probability (marginalization, the chain rule, conditional independence), the log domain, and softmax with gradient descent. W3, W6 and W8 are the three mathematical peaks; each spends an hour or more on derivations, and every step of them is on the slides.
 :::
 
 ## Course Structure

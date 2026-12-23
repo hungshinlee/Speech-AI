@@ -53,7 +53,7 @@ format:
 
 ## Where we are: week 12 of 14
 
-![](assets/w12/course-map.svg){width="100%"}
+![](assets/w12/course-map.svg){.nostretch width="100%"}
 
 ## Last week, in one picture
 
@@ -76,7 +76,7 @@ The user has stopped. **Finished — or not?** On what evidence is that decided,
 :::
 
 ::: {.footer}
-outline 〈positioning〉 · W1 p36: one sentence, two thresholds · W10 p91
+W1 p36: one sentence, two thresholds · W10 p91
 :::
 
 ## Today's route: six stops, in two halves
@@ -117,7 +117,7 @@ vectors bold, scalars italic · $\pi$: only as $\pi_0$, $\pi(d)$ today (W3: a pa
 7. **Where the decision lives** — a module, a predictor on hidden states, the token sequence — and how to measure the result.
 
 ::: {.footer}
-outline 〈Learning objectives〉 1–7 · probability and decision: no new loss
+probability and decision: no new loss this week
 :::
 
 # How do people take turns? {.section-title}
@@ -213,7 +213,7 @@ Indefrey & Levelt 2004 · Levinson & Torreira 2015 · W1 p33–p34
 :::
 
 ::: {.footer}
-outline 〈key mathematics 1〉 · from here on: usr = the user, sys = the system
+from here on: usr = the user, sys = the system
 :::
 
 ## MC 1 — "turn-taking is a downstream use of VAD"
@@ -261,7 +261,7 @@ Levow 2005 (SIGHAN) · pauses longer than gaps: as reported in Ekstedt & Skantze
 {{< include assets/w12/architecture.inline.qmd >}}
 
 ::: {.footer}
-outline 〈concept path: formal〉 · the front end and the reference channel: W10 p10
+the front end and the reference channel: W10 p10
 :::
 
 ## The rule: wait for $T_{\text{sil}}$ frames of silence
@@ -351,7 +351,7 @@ One setting, two costs, **one distribution**. Moving the threshold moves **along
 :::
 
 ::: {.footer}
-outline 〈key mathematics 2〉 · latency against accuracy: Shannon et al. 2017
+latency against accuracy: Shannon et al. 2017
 :::
 
 ## MC 2 — "a better VAD gives better endpointing"
@@ -366,7 +366,7 @@ The swept curve belongs to the **speaker**. A perfect VAD measures the same curv
 | today's curve | waiting against cutting in: pause or end | **evidence other than silence** |
 
 ::: {.footer}
-W10 p12: the VAD's ROC · Demo 1, step 3 · outline 〈key mathematics 2〉 (a)
+W10 p12: the VAD's ROC · Demo 1, step 3
 :::
 
 ## The longer the turn, the more likely the cut
@@ -519,7 +519,7 @@ Eight bits. Why not eight independent outputs, one probability each?
 {{< include assets/w12/joint-marginal.inline.qmd >}}
 
 ::: {.footer}
-outline 〈key mathematics 6〉 · the independent version: Skantze 2017 (60 bins of 50 ms)
+the independent version: Skantze 2017 (60 bins of 50 ms)
 :::
 
 ## Two towers, one softmax — and two readouts
@@ -539,7 +539,7 @@ On a robot, with 39 participants, the gap was tolerable: preferred, with shorter
 :::
 
 ::: {.footer}
-outline 〈training and use〉 (i) · synthetic prosody: W8–W9
+synthetic prosody: W8–W9
 :::
 
 ## Why it works: what the model was found to use
@@ -615,7 +615,7 @@ VAP, the detectors, control tokens (p73): **timing is taught only by real two-ch
 :::
 
 ::: {.footer}
-outline 〈training and use〉 (ii) · Easy Turn §3 · the third shape: W13
+Easy Turn §3 · the third shape: p73, then W13
 :::
 
 ## Before Demo 2: the same recordings, three kinds of evidence
@@ -656,7 +656,7 @@ Demo 2 · demos/w12_d2_three_cues · Smart Turn, MaAI: model cards, not papers
 :::
 
 ::: {.footer}
-Demo 2 · demos/w12_d2_three_cues · predictions from the outline, not yet rehearsed · Inoue et al. 2024: p41
+Demo 2 · demos/w12_d2_three_cues · predictions only, not yet rehearsed · Inoue et al. 2024: p41
 :::
 
 ## What each one cannot see
@@ -754,7 +754,7 @@ our derivation (Bayes, one step) · same family, another formula: Raux & Eskenaz
 | c | a silence threshold is the special case in which $\pi_0$ is the **same for every sentence** | the old rule is this rule with the estimator switched off |
 
 ::: {.footer}
-outline 〈key mathematics 7〉 (a)–(c) · p25 · p52
+the curve: p25 · the line: p52
 :::
 
 ## Discussion: what should the price ratio be?
@@ -828,7 +828,7 @@ p13 · W1 p31–p32 · Roberts & Francis 2013 · Kendrick & Torreira 2015
 | one number in **seconds**: Average Penalty Time (Xia et al. 2026) | a ranking | **an exchange rate, chosen for you**: each error converted to seconds, then averaged |
 
 ::: {.footer}
-outline 〈key mathematics 8〉 · Xia et al., ICME 2026
+Xia et al., ICME 2026
 :::
 
 # More than one decision {.section-title}
@@ -838,7 +838,7 @@ outline 〈key mathematics 8〉 · Xia et al., ICME 2026
 {{< include assets/w12/event-action.inline.qmd >}}
 
 ::: {.footer}
-outline 〈key mathematics 10〉 · Lu et al. 2026: timing × intent × response · Easy Turn's four states
+Lu et al. 2026: timing × intent × response · Easy Turn's four states
 :::
 
 ## MC 10 — "a backchannel is a short turn"
@@ -893,7 +893,7 @@ $D_{\text{dec}}$ is the first half's problem in a mirror: a backchannel and an i
 :::
 
 ::: {.footer}
-W1 p57: the stop budget · W10 p93: $D_{\text{det}}$ and the echo canceller · outline 〈key mathematics 9〉
+W1 p57: the stop budget · W10 p93: $D_{\text{det}}$ and the echo canceller
 :::
 
 ## The second curve: false stops against slow stops
@@ -969,7 +969,7 @@ W3 said it of CTC: **a decision in every frame, supervision that is sparse.** Tu
 :::
 
 ::: {.footer}
-W3 p73: latency and supervision · W9 p81: the base rate · outline 〈key mathematics 10〉
+W3 p73: latency and supervision · W9 p81: the base rate
 :::
 
 # Where does the decision live? {.section-title}
@@ -1107,7 +1107,7 @@ One level up — compare with people: the statistics of IPUs, pauses, gaps and o
 :::
 
 ::: {.footer}
-take-over rate: Full-Duplex-Bench (Lin et al. 2025) · tails: W1's p95 · outline 〈key mathematics 12〉
+take-over rate: Full-Duplex-Bench (Lin et al. 2025) · tails: the 95th percentile (W1)
 :::
 
 # Back to the three axes {.section-title}
@@ -1211,6 +1211,7 @@ The decision is inside the model. What must the model look like to listen and sp
 | ASR, TTS | automatic speech recognition; text-to-speech (W1) |
 | CPC | Contrastive Predictive Coding (W5) |
 | CTC | connectionist temporal classification (W3) |
+| DER | diarization error rate (W10) |
 | FSM | finite-state machine (p72) |
 | HMM | hidden Markov model (W3) |
 | IPU | inter-pausal unit: one speaker's stretch of sound without a break (p11) |
@@ -1221,10 +1222,11 @@ The decision is inside the model. What must the model look like to listen and sp
 
 | | |
 |:----|:----------------|
-| MC | misconception (the numbered slides) |
-| MOS, SIM, DER, WER | four scores of W7–W10 whose values depend on how they were measured |
+| MC | misconception (p16) |
+| MOS, SIM | mean opinion score; speaker similarity (W9) |
 | ROC | receiver operating characteristic: a detector's two error rates as its threshold moves (W10) |
 | TCU | turn-constructional unit (p12) |
 | TRP | transition-relevance place (p12) |
 | VAD | voice activity detection (W10) |
 | VAP | Voice Activity Projection (p35) |
+| WER | word error rate (W7) |

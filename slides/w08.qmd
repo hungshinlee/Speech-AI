@@ -54,7 +54,7 @@ format:
 
 ## Where we are: week 8 of 14
 
-![](assets/w08/course-map.svg){width="100%"}
+![](assets/w08/course-map.svg){.nostretch width="100%"}
 
 ## Last week, in one picture
 
@@ -111,7 +111,7 @@ six stops = the six section pages · half-time: p41 · answered: p99
 | $d_u$, $\mathbf{h}_u$, $a_{t,u}$; $\langle\text{eos}\rangle$; $C$; $D_{\text{fwd}}$, $D_{\text{voc}}$, $D_{\text{buf}}$, $D_{\text{token}}$, $D_{\text{fp}}$ | duration, text-encoder output, decoder attention; stop symbol; chunk size (W1); W1's delay family: forward pass, vocoder, buffer, token (W7), first packet |
 
 ::: {.footer}
-$\ln$ throughout · vectors bold, scalars italic, functions upright · the outline's notation, verbatim
+$\ln$ throughout · vectors bold, scalars italic, functions upright
 :::
 
 ## Six things to leave with today
@@ -243,7 +243,7 @@ The second block is the one with **four answers** — and whichever answer a sys
 :::
 
 ::: {.footer}
-outline 〈形式化〉: front end → alignment / length → acoustic → waveform · p15's columns
+front end → alignment / length → acoustic → waveform · p15's columns
 :::
 
 ## Tacotron 2: attention decides the length — and collapses
@@ -312,7 +312,7 @@ Recognition can leave "where" undecided and still score the sentence. Synthesis 
 :::
 
 ::: {.footer}
-outline 〈關鍵數學 2〉, the key step · W3 p22 · p26 returns to this
+the key step of this section · W3 p22 · p26 returns to this
 :::
 
 ## VITS: one stage, no mel, and a sampled duration
@@ -346,7 +346,7 @@ The length question never disappears: (a)–(c) answer it **inside** the model, 
 :::
 
 ::: {.footer}
-outline 〈關鍵數學 2〉(a)–(d) · (c): §3 · (d): §4, p65
+(c): §3 · (d): §4, p65
 :::
 
 ## MC 2 — "TTS needs no alignment; attention learns it"
@@ -615,7 +615,7 @@ Training pairs one real mel with one random start and asks for the **direction**
 :::
 
 ::: {.footer}
-outline analogy (b); it fails where lines cross (p58) · velocity field: everywhere, which way, how fast
+velocity field: everywhere, which way, how fast · the analogy fails where lines cross (p58)
 :::
 
 ## Seven steps, one question each
@@ -783,7 +783,7 @@ Same optimiser, same loss, opposite outcome. The difference is what is being ave
 :::
 
 ::: {.footer}
-outline 〈為什麼有效〉: "CFM 為什麼把生成變成回歸" · this is Step 4 read backwards
+this is Step 4 read backwards: how CFM turns generation into regression
 :::
 
 ## On the toy: follow the mean arrows, land on a reading
@@ -1176,7 +1176,7 @@ Kong et al. 2020 §2.4: Eq. 5, $\lambda$ after Eq. 6 · W6 p30 · term for term,
 | MPD periods $\{2, 4, 8, 16, 32\}$ instead of coprime | $3.90$ |
 
 ::: {.claim}
-The paper gives **numbers, not sounds** — "what it sounds like without the MPD" is for Demo 3 to find out, not for me to describe. One sentence on MOS this week: before reading any MOS table, find the rating conditions; W9 opens that box.
+The paper gives **numbers, not sounds** — and Demo 3 has no such model to play, so what 2.28 sounds like stays open. One sentence on MOS this week: before reading any MOS table, find the rating conditions; W9 opens that box.
 :::
 
 ::: {.footer}
@@ -1332,7 +1332,7 @@ W6 p51: a codec LM must run $f_r$ steps per second of output — this is that bi
 :::
 
 ::: {.footer}
-outline 〈關鍵數學 9〉 · W6 p51 (steps per second), p59 (the floor $1/f_r$) · W1 p43 (the buffer)
+W6 p51 (steps per second) · W6 p59 (the floor $1/f_r$) · W1 p43 (the buffer)
 :::
 
 ## Chunk-aware flow matching: the mask is seen in training
@@ -1429,7 +1429,7 @@ Cutting the text into short pieces solves **none** of the three problems: a whol
 | the LLM finishes the sentence, then TTS starts? | then the user waits for the whole LLM reply; interleave instead |
 
 ::: {.footer}
-p85–p88 · "每個 chunk 都是一個第四週的 streaming encoder 問題，方向反過來"
+p85–p88 · every chunk is W4's streaming-encoder problem, in the other direction
 :::
 
 # Back to the three axes {.section-title}
@@ -1468,7 +1468,7 @@ W2 p76 · W5 p70 · W6 p58 · W7 p83 · W6 p51: $R_{\text{tok}}$
 | supervision | paired (text, speech) is the only supervision — at three scales; the fourth answer is W9's |
 
 ::: {.footer}
-outline 〈定位〉 three axes · W5 p71 · W6 p60 · W7 p85
+the three axes: W5 p71 · W6 p60 · W7 p85
 :::
 
 ## Local languages: orthography, MMS-TTS's input, tone in the token
@@ -1477,10 +1477,10 @@ outline 〈定位〉 three axes · W5 p71 · W6 p60 · W7 p85
 |:---|:---------|:---------|
 | **1 — Taiwanese text input is unsolved** | one character, several readings; two romanisations (Tâi-lô, POJ); **tone sandhi**: the citation tone survives only at the phrase end | a phone-input system needs a G2P that applies sandhi; a character-input system (E2 / F5) leaves sandhi to data — and Taiwanese TTS corpora are orders of magnitude smaller than Mandarin ones |
 | **2 — MMS-TTS has `nan` and `hak`** | VITS, one speaker, New Testament; the cards say nothing about input; `vocab.json` says POJ and Pha̍k-fa-sṳ (p83) | characters must pass a G2P first; the accent decides whom it serves; "exists" ≠ "usable" |
-| **3 — is the tone still in the token?** | W6 p49: evidence at the SSL-unit level (Osakuade & King 2026); the ASR-supervised semantic tokens of 2026 TTS (the S3 family): **no direct evidence found** | a prediction, marked *to be verified*: Mandarin transcripts carry tone through the characters; Taiwanese ASR data is scarce, so its tokens may not learn seven tones and sandhi — W9 (cloning) and W12 (turn-taking) return to it |
+| **3 — is the tone still in the token?** | W6 p49: once quantised into SSL units, tone goes before segments do (Osakuade & King 2026); the ASR-supervised semantic tokens of 2026 TTS (the S3 family): **no direct evidence found** | a prediction, marked *to be verified*: Mandarin transcripts carry tone through the characters; Taiwanese ASR data is scarce, so its tokens may not learn seven tones and sandhi — W9 (cloning) and W12 (turn-taking) return to it |
 
 ::: {.footer}
-outline 〈定位〉 · W6 p49 · Qwen3-TTS: ten languages, no Min Nan · row 3 is a hypothesis
+W6 p49 · Qwen3-TTS: ten languages, no Min Nan · row 3 is a hypothesis
 :::
 
 ## MC 11 — "the hard part of TTS is sound quality"
@@ -1580,10 +1580,10 @@ It can speak. Next: **whose voice, which emotion, how to measure it, how to stop
 | iSTFT, STFT | inverse short-time Fourier transform; short-time Fourier transform (W2) |
 | JVP | Jacobian–vector product (p59) |
 | KV cache | key–value cache of a Transformer decoder (W4) |
-| LLM, LM | large language model (W1); language model |
+| LLM, LM | large language model (W1); language model (W3) |
 | LSD | log-spectral distance (W2) |
 | MAS | monotonic alignment search (p21) |
-| MC | misconception: a belief that sounds right, and what breaks it |
+| MC | misconception: a belief that sounds right, and what breaks it (p16) |
 | MFA | Montreal Forced Aligner (p21) |
 | MMS | Massively Multilingual Speech (W3) |
 
@@ -1591,7 +1591,7 @@ It can speak. Next: **whose voice, which emotion, how to measure it, how to stop
 
 | | |
 |:----|:----------------|
-| MOS | mean opinion score (W2) |
+| MOS | mean opinion score (W1) |
 | MPD, MSD | multi-period discriminator; multi-scale discriminator (p73, p74) |
 | MRF | multi-receptive-field residual blocks (p73) |
 | MSE | mean squared error (p53) |

@@ -653,13 +653,18 @@ toc-depth: 2
 
 ## 投稿格式備忘
 
-- **INTERSPEECH 2027**：在巴西聖保羅舉行，2027 年 8 月 29 日至 9 月 2 日；[官網](https://interspeech2027.org/)公布的論文截稿日是 **2027 年 2 月 9 日**。日期以官網的最新公告為準。
-- **頁數**（2026 年的官方 paper kit）：regular paper 最多 6 頁，long paper 最多 10 頁。regular 的第 5–6 頁、long 的第 9–10 頁只能放致謝、生成式 AI 使用聲明與參考文獻；附錄必須放在前 4 頁或前 8 頁之內。課程的〈[報告範本](report-template.qmd)〉採 long paper 格式；期中報告篇幅不限，頁數限制只用在期末論文。2027 年的規定可能改變，以 2027 年的 call for papers 為準。
-- **引用**：2026 年的 paper kit 要求，非同儕審查的來源（包括 arXiv、軟體、私人通訊）只在沒有同儕審查版本時才引用，而且要盡量少。卡片上標為「只有 arXiv 版」的文獻，寫論文時先查有沒有正式發表的版本。
-- **生成式 AI**：paper kit 要求以「Generative AI Use Disclosure」一節說明使用程度；生成式 AI 不能列為作者，可以用來編修文字，但不應用來產生論文的相當一部分。
+以下是 INTERSPEECH 2027 已經公布的規定，2026-12-23 對照[官網](https://interspeech2027.org/)、[call for papers](https://interspeech2027.org/calls/call_for_papers/) 與[投稿說明](https://interspeech2027.org/for_authors/prepare-a-submission/)查過；仍以官網的最新公告為準。
+
+- **時間**：2027 年 1 月 19 日開放投稿，**2 月 9 日截稿**，2 月 16 日以前可以更新論文檔。會議在巴西聖保羅，8 月 29 日至 9 月 2 日。
+- **頁數**（與 2026 年相同）：regular paper 最多 6 頁，long paper 最多 10 頁。regular 的第 5–6 頁、long 的第 9–10 頁只能放致謝、生成式 AI 使用聲明與參考文獻；附錄必須放在前 4 頁或前 8 頁之內。Special Session 只收 regular paper。課程的〈[報告範本](report-template.qmd)〉採 long paper 格式；期中報告篇幅不限，頁數限制只用在期末論文。
+- **範本要換**：投稿一定要用 2027 年的 [paper kit](https://www.overleaf.com/latex/templates/interspeech-paper-kit/svqkgcpdbxfg)（`\documentclass{Interspeech27}`，只有 LaTeX），沒有用會直接退稿。課程的範本是 2026 年版，期末論文照舊用它；要投稿時再把內容搬過去，步驟見〈[報告範本](report-template.qmd)〉的 Page layout 一節。PDF 之外，還要交一個 `.bib` 檔。
+- **作者**：每個人以第一作者最多投兩篇，超過的話全部退稿；截稿之後不能再改作者名單。
+- **引用**：非同儕審查的來源（包括 arXiv、軟體、私人通訊）只在沒有同儕審查版本時才引用，而且要盡量少；引到不存在的文獻會直接退稿。卡片上標為「只有 arXiv 版」的文獻，寫論文時先查有沒有正式發表的版本。
+- **生成式 AI**：必須有「Generative AI Use Disclosure」一節說明使用程度，放在參考文獻之前，漏掉會直接退稿；生成式 AI 不能列為作者，可以用來編修文字，但不應用來產生論文的相當一部分。
 
 ## 版本
 
 - 2026-10-16：由前一版的十個預設方法的題目，改寫為問題卡；新增資源型、分析型，以及對話、codec、評估、穩健性方向的卡片；移除未經查證的顯存與訓練時數表；所有資源重新對照官方來源查證，並經第二輪獨立查核。
 - 2026-10-16 晚：專題算力由各組自備，16 GB 是規劃基準、不是上限（〈算力〉一節）；受限語料（TAT、TAT-TTS、HAT、族語E樂園、ILRDF 線上辭典、經 LDC 發行的語料）改為私下聯繫授課老師，授權與費用不寫進公開版；貢獻類型與 PoC 的說法改為與〈期中報告〉頁一致（只能有一個主要類型、PoC 至少完成一項）。
 - 2026-10-16 晚，與 NLP-LLM 對齊：需要申請或付費的語料一律先問授課老師有沒有；寫明題目必須與語音有關；efficiency 表的估計值要標明是估計；BibTeX 要有 `doi` 或 `url`；非同儕審查的來源要在句子裡寫明性質與讀取日期。
+- 2026-12-23：〈投稿格式備忘〉改寫：INTERSPEECH 2027 的 call for papers、投稿說明與 paper kit 都已公布，頁數規則與 2026 年相同，範本的類別檔換了，另有第一作者篇數、作者名單與 `.bib` 檔的新規定。

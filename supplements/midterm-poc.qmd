@@ -92,7 +92,7 @@ PoC 表裡沒有跑的列刪掉，沒有可預期的數字時，Expected 欄寫 
 
 ## 篇幅與格式
 
-- **長度**：期中報告**篇幅不限**，沒有上限也沒有下限，版面照範本。頁數限制只用在期末論文，期末一律是 long paper（依 INTERSPEECH 2026 的 paper kit；2027 年的規定以它的 call for papers 為準）：最多 10 頁，正文、圖表、Limitations、Ethical considerations 與任何附錄都要放在前 8 頁，第 9–10 頁只能放致謝、生成式 AI 使用聲明與參考文獻。把導引框關掉（`\showguidesfalse`）才看得到真正的長度。
+- **長度**：期中報告**篇幅不限**，沒有上限也沒有下限，版面照範本。頁數限制只用在期末論文，期末一律是 long paper（依 INTERSPEECH 2026 的 paper kit；2027 年的頁數規則相同，2026-12-23 查過）：最多 10 頁，正文、圖表、Limitations、Ethical considerations 與任何附錄都要放在前 8 頁，第 9–10 頁只能放致謝、生成式 AI 使用聲明與參考文獻。把導引框關掉（`\showguidesfalse`）才看得到真正的長度。
 - **補充材料**：`supplementary.tex` 是另一份文件，要單獨編譯。裡面三節（Problem Discovery Log、Closest Prior Work、Reproducibility Details）全部選做，不想放進報告本體的細節也可以放這裡；審稿人可以讀但不一定讀，報告本身要能獨立讀懂。它如果沒有引用任何文獻，刪掉檔尾那兩行 bibliography，否則 BibTeX 會報錯。
 - **摘要**：最多 1000 字元、只用 ASCII 字元、不能有引用。
 - **語言**：全文英文。範本預設用 pdfLaTeX，排不了中文字；需要在 PDF 裡放中文、台語或客語的例子時，照範本 README 的〈Chinese or Taiwanese text in the PDF〉改用 XeLaTeX，每段中文都包在 `\zh{...}` 裡（摘要除外，它只能用 ASCII 字元），並查編譯紀錄裡有沒有 `Missing character`。範本的 XeLaTeX 設定還沒在 Prism 上測過，找不到中文字型時告訴老師。（`%` 開頭的註解則可以直接寫中文。）

@@ -53,7 +53,7 @@ format:
 
 ## Where we are: week 6 of 14
 
-![](assets/w06/course-map.svg){width="100%"}
+![](assets/w06/course-map.svg){.nostretch width="100%"}
 
 ## Last week, in one picture
 
@@ -399,7 +399,7 @@ SoundStream §III-C · EnCodec §3.2: codebooks a multiple of 4 · DAC: $p = 0.5
 :::
 
 ::: {.footer}
-AudioLM §IV-B, §IV-D Table III · this outline's own old version got this wrong
+AudioLM §IV-B, §IV-D Table III
 :::
 
 ## SoundStream, EnCodec, DAC: three codecs, one table
@@ -743,7 +743,7 @@ Three goals pull against each other — feed the LM, keep the voice, react fast 
 :::
 
 ::: {.footer}
-Moshi §3.3.1 · Gichamba & Busogi 2026 on the 6.25 Hz cliff · the course's misconception list
+Moshi §3.3.1 · Gichamba & Busogi 2026 on the 6.25 Hz cliff
 :::
 
 ## MC 7 — "frame rate is an implementation detail"
@@ -910,14 +910,14 @@ Back to a world with transcripts. The encoder is W5's; the input may be W2's log
 
 | | |
 |:----|:----------------|
-| LLM, LM | large language model (W1); language model |
-| MC | misconception: a belief that sounds right, and what breaks it |
+| LLM, LM | large language model (W1); language model (W3) |
+| MC | misconception: a belief that sounds right, and what breaks it (p17) |
 | MOS | mean opinion score (W1) |
 | MS-STFT | multi-scale STFT: EnCodec's discriminator (p29) |
 | MSE, RMSE | mean squared error; its square root |
 | MUSHRA | Multi Stimulus test with Hidden Reference and Anchor (p33) |
 | PESQ | Perceptual Evaluation of Speech Quality (p56) |
-| RFC | Request for Comments: the Internet's standards documents; RFC 6716 is Opus |
+| RFC | Request for Comments: the Internet's standards documents; RFC 6716 is Opus (p33) |
 | RQ-Transformer | residual-quantized Transformer (p51) |
 | RVQ | residual vector quantisation (p24) |
 
@@ -925,7 +925,7 @@ Back to a world with transcripts. The encoder is W5's; the input may be W2's log
 
 | | |
 |:----|:----------------|
-| SSL | self-supervised learning |
+| SSL | self-supervised learning (W1) |
 | ST | SpeechTokenizer, in the p32 and p53 figures |
 | STFT, iSTFT | short-time Fourier transform (W2); its inverse |
 | TAAE | Transformer Audio AutoEncoder (p22) |
@@ -933,4 +933,4 @@ Back to a world with transcripts. The encoder is W5's; the input may be W2's log
 | UTMOS | a learned MOS predictor, from UTokyo-SaruLab (p56) |
 | ViSQOL | Virtual Speech Quality Objective Listener (p56) |
 | VQ, VQ-VAE | vector quantisation (W5); Vector Quantised-Variational AutoEncoder (p11) |
-| WER | word error rate (W5) |
+| WER | word error rate (W1) |
