@@ -478,7 +478,7 @@ Sample the same condition $N$ times and there are $N$ different results to compa
 :::
 
 ::: {.footer}
-W8 p32: the stop symbol, length instability · W7 p75: GRPO with WER as the reward
+W8 p32: the stop symbol, length instability · W7 p79: GRPO with WER as the reward
 :::
 
 ## At a glance: Direct Preference Optimization (DPO)
@@ -682,7 +682,7 @@ p37–p38 · Shin et al., ICASSP 2026, §4.5: 200 human pairs per round
 | **The question** | The judge gives **a number** to any sample — not a pair. To learn from it we must know whether a sample did better than *usual*. Must a second network be trained just to estimate "usual"? |
 | **The idea** | Draw a **group** of $N_{\text{grp}}$ samples for the same condition. The group's own mean is "usual"; divide by the group's standard deviation. Put that into PPO's clipped objective, plus a KL term to $\pi_{\text{ref}}$. |
 | **What it added** | No value network; rewards on different scales (WER, SIM, a predicted MOS) become comparable after normalisation. |
-| **What it leaves open** | $N_{\text{grp}}$ generations per condition; a group whose samples all tie carries no signal (p42); and everything the judge cannot see (§4). W7 p75 used it with WER on the ASR side. |
+| **What it leaves open** | $N_{\text{grp}}$ generations per condition; a group whose samples all tie carries no signal (p42); and everything the judge cannot see (§4). W7 p79 used it with WER on the ASR side. |
 :::
 
 ::: {.footer}
@@ -776,7 +776,7 @@ The judge is present **only in training** — its blind spots stay in the weight
 :::
 
 ::: {.footer}
-the fifth shape: W5 p49 · W6 p35 · W7 p69 · W8 p60 · W9: training has a judge, use does not
+the fifth shape: W5 p49 · W6 p35 · W7 p73 · W8 p60 · W9: training has a judge, use does not
 :::
 
 ## DPO's picture, and the fifth shape
@@ -794,7 +794,7 @@ Use is W8's graph in both cases: **the inference cost does not change.**
 :::
 
 ::: {.footer}
-Seed-TTS, arXiv:2406.02430, §4.2 · p38: who made the pairs · W5 p49, W6 p35, W7 p69, W8 p60
+Seed-TTS, arXiv:2406.02430, §4.2 · p38: who made the pairs · W5 p49, W6 p35, W7 p73, W8 p60
 :::
 
 ## MC 6 — "RL makes inference slower" / "RL is an inference-time trick"
@@ -1594,7 +1594,7 @@ p86 · p92 · AudioSeal §6 · AudioMarkBench: removal at every access level; fo
 :::
 
 ::: {.footer}
-the three axes: W5 p75 · W6 p63 · W7 p85 · W8 p95
+the three axes: W5 p75 · W6 p63 · W7 p90 · W8 p95
 :::
 
 ## Local languages: four things this week

@@ -438,7 +438,7 @@ W7's LLM-based recogniser was the special case whose prompt says "transcribe". T
 :::
 
 ::: {.footer}
-W7 p67–p68: SLAM-ASR · SALMONN (Tang et al. 2024) · Qwen-Audio · place 2 on p14
+W7 p71–p72: SLAM-ASR · SALMONN (Tang et al. 2024) · Qwen-Audio · place 2 on p14
 :::
 
 ## Before Demo 2: the same question, typed and spoken
@@ -633,7 +633,7 @@ Asked "is this sound in the clip?", audio LLMs answer poorly (Kuan et al. 2024):
 :::
 
 ::: {.footer}
-W7 p31: flat evidence, the argmax falls to the prior · Kuan, Huang & Lee, Interspeech 2024
+W7 p34: flat evidence, the argmax falls to the prior · Kuan, Huang & Lee, Interspeech 2024
 :::
 
 ## MC 9 — "it answered, so it listened"
@@ -649,7 +649,7 @@ An answer is evidence that the model **can talk** — not that it **heard**. Wit
 | a yes-or-no question about what is in the audio | answer from the audio, not from what is likely |
 
 ::: {.footer}
-Kuan et al. 2024 · W7 p33–p36: W7 Demo 1, the prior alone · tested next, on this laptop
+Kuan et al. 2024 · W7 p36–p39: W7 Demo 1, the prior alone · tested next, on this laptop
 :::
 
 ## Demo 2 — two probes, and one more column
@@ -1076,7 +1076,7 @@ Each is half true. Reasoning placed before the answer costs silence, **token for
 | "it slows the reply" | reasoning before the answer: $U_{\text{th}}\,D_{\text{token}}$ | reasoning moved into speaking, listening or latent states (p71) |
 
 ::: {.footer}
-MiMo-Audio report (2025), limitations · Demo 3 (p73) · W7 p31: prior and weak evidence
+MiMo-Audio report (2025), limitations · Demo 3 (p73) · W7 p34: prior and weak evidence
 :::
 
 # The bill, and the boundary {.section-title}
@@ -1106,7 +1106,7 @@ GLM-4-Voice itemises the same sum: prefill, $13 + 10$ tokens, decode 10
 {{< include assets/w11/budget.inline.qmd >}}
 
 ::: {.footer}
-W1 p38 · W7 p84 and W8 p91 predicted two of these changes · W10 p93: the endpoint's floor
+W1 p38 · W7 p89 and W8 p91 predicted two of these changes · W10 p93: the endpoint's floor
 :::
 
 ## MC 13 — "latency figures compare across papers"

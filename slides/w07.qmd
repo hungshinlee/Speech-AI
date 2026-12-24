@@ -89,7 +89,7 @@ Route: four places → two roads → hallucination → decoding → biasing → 
 :::
 
 ::: {.footer}
-seven stops = the seven section pages · half-time: p42 · answered: p86
+seven stops = the seven section pages · half-time: p45 · answered: p91
 :::
 
 ## Notation for today
@@ -110,13 +110,73 @@ $\ln$ throughout · vectors bold, scalars italic, functions upright
 
 ## Five things to leave with today
 
-1. **One factorisation, four special cases.** CTC, RNN-T, AED and LLM-based ASR differ in *which term on the output side reads $\ell_{<u}$* and *what data that term was trained on* — and that decides latency, biasing, data and cost.
-2. **Decoding is how the two sides are combined.** Prefix beam search merges paths into prefixes; shallow fusion adds a prior; the density ratio says why the model's own prior must be subtracted; the length reward exists because every term is a log-probability.
-3. **Two roads to one encoder, and what each breaks.** 680,000 weakly labelled hours versus ten minutes on an SSL encoder; hallucination as a structural consequence of "flat evidence, strong prior", with three triggers and three countermeasures.
-4. **Three ways to add a name at run time**, each at a different layer — the score, the decoder input, the prompt — each needing something different, each behaving differently when the list changes every turn.
-5. **WER, its four holes, and what to do about Mandarin**: the alignment DP, $(S + D + I)/N$, normalisation, CER and MER, and an error taxonomy that traces each error back to the paradigm, the decoding or the data.
+1. **Why four kinds of ASR are one factorisation.** CTC, RNN-T, AED and LLM-based ASR differ in *which term on the output side reads $\ell_{<u}$* and *what data that term was trained on*; that decides latency, biasing, data and cost.
+2. **Why decoding merges, subtracts and adds.** Prefix beam search merges paths into prefixes; the density ratio says why the model's own prior comes off before another one goes on; a length reward makes up for one thing and leaves another unrepaired.
+3. **Why two roads to one encoder break in different ways.** 680,000 weakly labelled hours, or ten minutes on an SSL encoder; and why a recogniser sometimes writes what nobody said, what sets it off, and what holds it back.
+4. **Three places where one list of names can enter** — the score, the decoder's input, the prompt — what each one costs, and why none of them helps with a name that is not on the list.
+5. **How a WER is counted, and the four things it does not say**: normalisation, weighting, the unit, meaning — and an error taxonomy that traces each error back to the paradigm, the decoding or the data.
 
 # One factorisation, four places for the prior {.section-title}
+
+## You run a breakfast shop: write three orders
+
+::: {.ask}
+One rule: **every time the bell rings, you write one order.** “I didn't hear it” is not allowed.
+:::
+
+<audio controls preload="auto">
+  <source src="assets/w07/shop.m4a" type="audio/mp4">
+  <source src="assets/w07/shop.opus" type="audio/ogg; codecs=opus">
+</audio>
+
+{{< include assets/w07/shop-tickets.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=3}
+Ticket 3 is for **nobody**. You wrote something on it anyway.
+:::
+
+::: {.footer}
+orders invented · a synthetic voice over computed griddle noise
+:::
+
+## What goes on the ticket? Multiply two things
+
+{{< include assets/w07/shop-count.inline.qmd >}}
+
+::: {.ask .fragment fragment-index=2}
+Bell 3: nobody spoke. What does she write? And the part-timer, who has never seen those ten orders?
+:::
+
+::: {.claim .fragment fragment-index=4}
+She writes an egg crêpe **nobody ordered**. He hands in a **blank**. Neither of them misheard anything.
+:::
+
+::: {.footer}
+numbers invented; only the ratios matter · the same three columns come back on p34
+:::
+
+## Swap the words: the shop becomes a speech recogniser
+
+::: {.ask}
+Before each column appears: if the shop were a **speech recogniser**, what would this be?
+:::
+
+| in the shop | in a speech recogniser | its name today |
+|:------------------------------|:-------------------------------------|:------------------------------|
+| how much it sounded like each dish | [how well the sound fits each sentence]{.fragment fragment-index=1} | [the **evidence**, $P(\mathbf{X} \mid \ell)$]{.fragment fragment-index=2} |
+| the last ten orders, 6 : 3 : 1 | [what people usually say, before you listen]{.fragment fragment-index=1} | [the **prior**, $P(\ell)$]{.fragment fragment-index=2} |
+| multiply, write the biggest | [of all sentences, the one with the biggest product]{.fragment fragment-index=1} | [**decoding**: the $\arg\max$ (p13)]{.fragment fragment-index=2} |
+| an egg crêpe nobody ordered | [a sentence nobody said]{.fragment fragment-index=1} | [a **hallucination** (p34)]{.fragment fragment-index=2} |
+| the part-timer, who never saw the orders | [a model that writes only what it hears]{.fragment fragment-index=1} | [**CTC** (W3), our control group]{.fragment fragment-index=2} |
+| another branch; a note on the counter | [another domain; a list of names]{.fragment fragment-index=1} | [**fusion** (p50); **biasing** (p59)]{.fragment fragment-index=2} |
+
+::: {.claim .fragment fragment-index=3}
+The shop hides two things. She **knows** she heard nothing; a model does not tell you (p42). And her ears and her orders are **two things**: in an end-to-end model they are fused (p13).
+:::
+
+::: {.footer}
+one dish at a time, but a sentence goes on, word after word: p40
+:::
 
 ## Bayes, then the hybrid era: two terms, two models
 
@@ -160,7 +220,7 @@ CTC: W3 p34 · RNN-T: W4 p36 · AED: W4 p68 · SLAM-ASR §3.1.3 · colouring our
 ## Ten seconds of silence: what does each one write?
 
 ::: {.ask}
-**Predict before the table appears.** Same four models, the input is ten seconds of nothing. Write down one line per model.
+**Predict before the table appears.** Bell 3 again: ten seconds of nothing, and four models behind the counter. Write down one line per model.
 :::
 
 ::: {.fragment fragment-index=1}
@@ -186,8 +246,8 @@ our reading of the factorisation · evidence: Koenecke 2024; Kumar 2026
 |:---|:-----|:-----|:-----|:-----|
 | **prior** | none on the output side | $\mathbf{g}_u$, small | the decoder | a text LLM |
 | **trained on** | — | paired transcripts | paired (Whisper: 680k h) | text alone |
-| **streams** | yes | **yes** (W4 p60) | no: 30 s windows | no: read / write (p73) |
-| **biasing** | score (p58) | score, deep (p59) | + prompt (p60) | **prompt, first-class** |
+| **streams** | yes | **yes** (W4 p60) | no: 30 s windows | we vote on p76 |
+| **biasing** | score (p62) | score, deep (p63) | + prompt (p64) | **prompt, first-class** |
 | **data** | minutes, on an SSL encoder | hundreds of hours | 680k h, weak | LLM + encoder + hours |
 | **cost** | one encoder pass | + a small decoder | + a decoder | + **an LLM per token** |
 
@@ -199,35 +259,45 @@ Left to right: **more prior buys fluency and control, and costs latency, compute
 each cell is a slide of W3, W4 or this week · paired = the ASR training set
 :::
 
-## MC 1 — "CTC is obsolete"
+## Vote: “the model with no prior is the better checker”
 
-| | where | why a CTC head |
-|:---|:--------------|:---------|
-| **timestamps** | WhisperX aligns Whisper's text with a wav2vec 2.0 phoneme model; Qwen3-ASR ships a separate aligner | attention is not an alignment (W4 p72); a frame-synchronous head is |
-| **joint decoding** | hybrid CTC / attention (Watanabe et al. 2017), ESPnet's default | the CTC term stops the decoder skipping or looping |
-| **data cleaning** | OWSM v4 (Open Whisper-style Speech Model) segments and filters web audio with CTC | a model with no prior does not "fix" what it checks |
-| **control group** | Demo 1: the same noise, CTC vs. Whisper | no prior block → fragments, never a sentence |
-
-::: {.claim}
-CTC's job changed: **the one head whose output is about the audio** — this week's control group.
+::: {.ask}
+Decide first, and show it with your fingers — **1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .ok .fragment}
+**True.** A checker must not quietly repair what it is checking. To check the owner's tickets, ask the part-timer.
+:::
+
+:::: {.fragment}
+| what CTC checks today | where | why a model with no prior |
+|:---|:--------------|:---------|
+| **the times** | WhisperX aligns Whisper's text with a wav2vec 2.0 phoneme model | attention is not an alignment (W4 p72); one output per frame is |
+| **the decoder** | hybrid CTC / attention (Watanabe et al. 2017), ESPnet's default | it stops the decoder skipping or looping |
+| **the training data** | OWSM v4 (Open Whisper-style Speech Model) segments and filters web audio with CTC | it does not "fix" a transcript that is wrong |
+| **the other model** | Demo 1: the same noise, CTC vs. Whisper | fragments, never a sentence |
+
+::: {.small}
+So CTC is not obsolete: its job changed. "The better checker" is our reading; the jobs are the papers'.
+:::
+::::
+
 ::: {.footer}
-WhisperX §2.4 · Watanabe 2017 Eq. 45, 48 · OWSM v4 §2.1 · Qwen3-ASR TR
+WhisperX §2.4 · Watanabe 2017 Eq. 45, 48 · OWSM v4 §2.1
 :::
 
 # Two roads to the encoder: 680,000 hours, or ten minutes {.section-title}
 
-## At a glance: Whisper
+## At a glance: train on subtitles nobody checked (Whisper)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Robust Speech Recognition via Large-Scale Weak Supervision** — "Whisper", Radford, Kim, Xu, Brockman, McLeavey & Sutskever, ICML 2023. An encoder–decoder Transformer (W4 p68), nothing new in the architecture. |
 | **The question** | Can an ASR system be trained on **transcripts nobody has checked**, scraped at a scale no labelling team could reach — and come out more robust, not less? |
 | **The idea** | 680,000 hours of audio with web transcripts, filtered by heuristics rather than by people; one decoder for transcription, translation, language ID and timestamps, steered by **control tokens** in front of the text. |
-| **What it added** | A decoder that has read more transcribed speech than any before it; zero-shot use across datasets ("effective robustness", p22); and the first ASR whose behaviour you change by writing a prompt. |
-| **What it leaves open** | The prior is now strong enough to speak on its own (p31); long audio must be cut into 30 s windows and the windows chained (p37); traditional versus simplified Chinese is left to the prior (p79). |
+| **What it added** | A decoder that has read more transcribed speech than any before it; zero-shot use across datasets ("effective robustness", p26); and the first ASR whose behaviour you change by writing a prompt. |
+| **What it leaves open** | The prior is now strong enough to speak on its own (p34); long audio must be cut into 30 s windows and the windows chained (p40); traditional versus simplified Chinese is left to the prior (p84). |
+| **Its name** | **Whisper**: *Robust Speech Recognition via Large-Scale Weak Supervision*, Radford, Kim, Xu, Brockman, McLeavey & Sutskever, ICML 2023. An encoder–decoder Transformer (W4 p68); nothing new in the architecture. |
 :::
 
 ::: {.footer}
@@ -261,7 +331,7 @@ Whisper §2.2 · 51,865 and 448: the released `small` config, not the paper · b
 :::
 
 ::: {.claim}
-Depth and width scale; **the clock does not**. W3's 5.8 s sentence fills 292 of the 1,500 positions and the rest is padding — W4 Demo 3 found 114 of 144 heads looking mostly there. Anything longer than 30 s has to be cut into windows (p37).
+Depth and width scale; **the clock does not**. W3's 5.8 s sentence fills 292 of the 1,500 positions and the rest is padding — W4 Demo 3 found 114 of 144 heads looking mostly there. Anything longer than 30 s has to be cut into windows (p40).
 :::
 
 ::: {.footer}
@@ -286,7 +356,7 @@ Whisper Table 1, §2.3 (20 ms) · 292 and 114 / 144: W4 Demo 3 (W4 p71), `small`
 :::
 
 ::: {.footer}
-Whisper §1 (hours), §2.1 (filter) · OWSM: public-data replications (p14)
+Whisper §1 (hours), §2.1 (filter) · OWSM: public-data replications (p17)
 :::
 
 ## The multitask format: one line, and the first prompt
@@ -295,12 +365,12 @@ Whisper §1 (hours), §2.1 (filter) · OWSM: public-data replications (p14)
 
 ::: {.fragment fragment-index=1}
 ::: {.small}
-The slot in front holds the previous window's text, added "with some probability" in training (§2.3): the first prompt-based biasing (p60) — and the road a hallucination travels into the next window (p37).
+The slot in front holds the previous window's text, added "with some probability" in training (§2.3): the first prompt-based biasing (p64) — and the road a hallucination travels into the next window (p40).
 :::
 :::
 
 ::: {.claim .fragment fragment-index=2}
-**The control tokens are a prompt**: a few symbols in front of the text that change what the prior does — language, task, timestamps. Everything in the LLM section (p60, p68) is this slot, grown up.
+**The control tokens are a prompt**: a few symbols in front of the text that change what the prior does — language, task, timestamps. Everything in the LLM section (p64, p72) is this slot, grown up.
 :::
 
 ::: {.footer}
@@ -331,6 +401,29 @@ The recipe (§2.4): batches of 256 segments · about a million updates $\approx$
 Whisper §2.3 (the loss), §2.4 (the recipe) · teacher forcing: W4 p39 · "six jobs" is our count
 :::
 
+## Vote: “zero-shot Whisper beats a fine-tuned model”
+
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on where you test.** Somewhere new, the thickest pile of orders wins. At home, with labels of your own, often not.
+:::
+
+:::: {.fragment}
+| where you test | who wins | the evidence |
+|:----------|:-------|:-----------|
+| **somewhere neither has practised** | Whisper, by a lot | WER 12.8 against 29.3, averaged over 13 datasets (p26) |
+| **where the other one was tuned** | the specialised model | Whisper's own paper says so (§3.3) |
+| **your narrow domain**, a hundred labelled hours | often the small, tuned one | medical, call centres, one accent — and a tenth of the compute. An impression, not a theorem |
+| **2026**: a bank's calls, only synthetic speech to adapt on | adapting wins | one LLM-based ASR, before and after reinforcement learning (RL): 36.7 → 22.1 (Kumar et al.) |
+::::
+
+::: {.footer}
+Whisper §3.3, Table 2 · Kumar et al., SLT 2026 (WER 36.71 → 22.09)
+:::
+
 ## Effective robustness: how to read Whisper's table
 
 | WER % | LibriSpeech test-clean | 13 other datasets, average |
@@ -339,7 +432,7 @@ Whisper §2.3 (the loss), §2.4 (the recipe) · teacher forcing: W4 p39 · "six 
 | **Whisper** Large V2, **zero-shot** | 2.7 | **12.8** — **55.2% fewer errors**, dataset by dataset (§3.3) |
 
 ::: {.small}
-After Whisper's own normaliser (p78). The far end — CHiME-6, dinner-party recordings: 65.8 vs 25.5 · the near end — LibriSpeech test-other: 6.2 vs 5.2.
+After Whisper's own normaliser (p82). The far end — CHiME-6, dinner-party recordings: 65.8 vs 25.5 · the near end — LibriSpeech test-other: 6.2 vs 5.2.
 :::
 
 ::: {.claim}
@@ -354,14 +447,14 @@ Whisper §3.3, Table 2 · Likhomanenko et al. 2021: average over many test sets
 
 | the design choice | what it buys | what it costs |
 |:--------|:---------|:---------|
-| **680,000 h of unchecked text** | robust across datasets, zero-shot (p22); punctuated, cased output | writes with nothing to hear: **hallucination** (p31) |
-| **one decoder, control tokens** | 99 language tokens, three tasks, steered by a prompt (p20) | a wrong language token spoils a segment; no Taiwanese or Hakka (p79) |
-| **a fixed 30 s window, text carried over** | long recordings, consistent wording | no streaming (p13); **repetition loops** (p37) |
+| **680,000 h of unchecked text** | robust across datasets, zero-shot (p26); punctuated, cased output | writes with nothing to hear: **hallucination** (p34) |
+| **one decoder, control tokens** | 99 language tokens, three tasks, steered by a prompt (p23) | a wrong language token spoils a segment; no Taiwanese or Hakka (p84) |
+| **a fixed 30 s window, text carried over** | long recordings, consistent wording | no streaming (p16); **repetition loops** (p40) |
 | **an autoregressive decoder** | fluent output | a pass per token; word times are not its own (W4 p74) |
-| **released weights, five sizes** | runs on a laptop; everyone's baseline | at home, specialised models win (p22) |
+| **released weights, five sizes** | runs on a laptop; everyone's baseline | at home, specialised models win (p26) |
 
 ::: {.claim}
-Every cost is the other side of a gain. Two are fatal — **hallucination and loops**: fluent text, and nothing in it says it is wrong (p39–p40).
+Every cost is the other side of a gain. Two are fatal — **hallucination and loops**: fluent text, and nothing in it says it is wrong (p42–p43).
 :::
 
 ::: {.footer}
@@ -372,20 +465,20 @@ Whisper §2.1, §3.3, §3.4, §6 · "fatal" and the pairing are our judgement
 
 | the situation | Whisper? | why — or what instead |
 |:-----------|:----|:----------|
-| unknown domain, accents, noise; **no labels**; offline | **yes** | smallest drop off its home benchmark (p22) |
-| many languages; speech into English text | **yes** | one model, switched by two tokens (p20) |
-| a baseline today; labels for another model | **yes** | zero-shot, runs on a laptop (p18) |
+| unknown domain, accents, noise; **no labels**; offline | **yes** | smallest drop off its home benchmark (p26) |
+| many languages; speech into English text | **yes** | one model, switched by two tokens (p23) |
+| a baseline today; labels for another model | **yes** | zero-shot, runs on a laptop (p21) |
 | live captions; a voice agent's ears | **no** | cannot stream: a transducer (W4 p35) |
-| one narrow domain, 100 labelled hours | **often no** | in-domain labels beat the prior (p28) |
-| Taiwanese, Hakka | **not as is** | no language token (p79) |
-| long pauses; medical, legal | **guarded** | 1.4% hallucinated (p32): add p39 |
+| one narrow domain, 100 labelled hours | **often no** | in-domain labels beat the prior (p25) |
+| Taiwanese, Hakka | **not as is** | no language token (p84) |
+| long pauses; medical, legal | **guarded** | 1.4% hallucinated (p35): add p42 |
 
 ::: {.claim}
-First choice **when you know least** about the audio and can wait. The more you know — domain, names, deadline — the more another column of p13 wins.
+First choice **when you know least** about the audio and can wait. The more you know — domain, names, deadline — the more another column of p16 wins.
 :::
 
 ::: {.footer}
-our judgement, assembled from p13, p22, p28, p32 · not a benchmark result
+our judgement, assembled from p16, p26, p25, p35 · not a benchmark result
 :::
 
 ## Fine-tuning Whisper: the same loss, your data
@@ -394,7 +487,7 @@ our judgement, assembled from p13, p22, p28, p32 · not a benchmark result
 
 ::: {.fragment fragment-index=3}
 ::: {.small}
-The price — the model becomes its labels: other languages and tasks can get worse (what LoRA-Whisper sets out to avoid) · labels without punctuation or timestamps give output without them · it still hallucinates: silence paired with an empty transcript has to be in your data too (p39).
+The price — the model becomes its labels: other languages and tasks can get worse (what LoRA-Whisper sets out to avoid) · labels without punctuation or timestamps give output without them · it still hallucinates: silence paired with an empty transcript has to be in your data too (p42).
 :::
 :::
 
@@ -432,29 +525,12 @@ wav2vec 2.0 Tables 1, 2, 9 · LibriSpeech, WER % · W5 p25
 | **labels needed after** | none: zero-shot | minutes to hundreds of hours, for the CTC head and the domain |
 | **where the prior lives** | the decoder, inside the model | outside: an LM in shallow fusion, or none |
 | **strength** | robust across datasets; many languages and tasks in one model | data-efficient; **domain-adaptable** with a hundred hours; an order of magnitude cheaper to run |
-| **failure mode** | **hallucination**, loops, wrong language (p31–p41) | spelling and **homophones**: little or no prior (W3) |
+| **failure mode** | **hallucination**, loops, wrong language (p34–p44) | spelling and **homophones**: little or no prior (W3) |
 | **is it SSL?** | **no** (W5 p71) | yes (W5) |
 :::
 
 ::: {.footer}
-Radford et al. 2023 · W5; Baevski et al. 2020 · failure modes: p31–p41 vs. W3
-:::
-
-## MC 2 — "big and zero-shot always beats small and fine-tuned"
-
-| | what the big model wins | what the small fine-tuned model wins |
-|:---|:--------|:--------|
-| **its own table** | Whisper on *other* datasets (55.2% fewer errors, p22) | the LibriSpeech-trained models **on LibriSpeech** — Whisper's paper says so |
-| **a narrow domain** | vocabulary it has seen somewhere | medical, call-centre, one accent: a hundred labelled hours of *that* beat the prior's guesses |
-| **cost** | — | latency and compute an order of magnitude lower |
-| **the 2026 case** | — | Kumar et al. 2026: a bank's call data, **only synthetic speech** to adapt on; reinforcement learning (RL) with $1 - \text{WER}$ as reward took WER from 36.7 to 22.1 |
-
-::: {.claim}
-"Beats" needs a test set: a strong prior wins **when the domain is unknown**, in-domain labels **when it is known**.
-:::
-
-::: {.footer}
-Whisper §3.3 · Kumar et al., SLT 2026 (WER 36.71 → 22.09)
+Radford et al. 2023 · W5; Baevski et al. 2020 · failure modes: p34–p44 vs. W3
 :::
 
 ## Discrete units as input: W6's alphabet, recycled
@@ -519,8 +595,8 @@ Koenecke et al., FAccT 2024 §3, §4.2 · Whisper API, temperature 0, 2023
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p31 said the mechanism and p32 the statistics; this is the same thing on this laptop, with the control group p31 promised: **the same audio into a model with a prior and into one without.** |
-| **What runs** | Files with little or nothing to transcribe — silence, white noise, W3's sentence `1272-128104-0000` followed by 30 s of silence, one non-speech clip of mine — each through Whisper `small`, which prints the transcript, every token's log-probability and `no_speech_prob`. The same files through wav2vec2-base-960h (W3 Demo 3's model), greedy. Then Whisper again with its encoder output replaced by zeros, the decoder left to generate a few beams — an approximation of p49's internal-LM estimation (ILME). The next slide draws the keys. |
+| **Why** | p34 said the mechanism and p35 the statistics; this is the same thing on this laptop, with the control group p34 promised: **the same audio into a model with a prior and into one without.** |
+| **What runs** | Files with little or nothing to transcribe — silence, white noise, W3's sentence `1272-128104-0000` followed by 30 s of silence, one non-speech clip of mine — each through Whisper `small`, which prints the transcript, every token's log-probability and `no_speech_prob`. The same files through wav2vec2-base-960h (W3 Demo 3's model), greedy. Then Whisper again with its encoder output replaced by zeros, the decoder left to generate a few beams — an approximation of p52's internal-LM estimation (ILME). The next slide draws the keys. |
 | **Watch for** | What Whisper writes for ten seconds of nothing. How many of those words have a log-probability near zero. What the CTC model writes for the same ten seconds. Whether the third panel's sentences resemble the first panel's. |
 :::
 
@@ -555,7 +631,7 @@ Demo 1 · code: `demos/w07_d1_hallucination` · noise: SNR 0 / 20 / 40 dB agains
 Demo 1 · demos/w07_d1_hallucination · rehearsed 2026-11-01 · w07-metrics.json → demo1
 :::
 
-## Demo 1 — the prior alone: encoder zeroed, and the fallback at $T = 1.0$
+## Demo 1 — the prior alone, and your three bells
 
 ::: {.gen .hit}
 [encoder zeroed · beam 5, all five beams · $-0.18$ per token]{.n}
@@ -565,11 +641,18 @@ I'm sorry, I'm sorry, I'm sorry, I'm sorry, I'm sorry, … (× 40, to the token 
 :::
 
 ::: {.claim}
-With the evidence removed, the decoder's most confident output is a loop of the commonest caption; with the temperature raised on noise, a fluent sentence about nothing. **These are samples of $P_{\text{ILM}}$** (p49).
+Take the evidence away and the decoder loops a common caption; raise the temperature on noise and it writes a fluent sentence about nothing. **These are samples of $P_{\text{ILM}}$** (p52).
+:::
+
+::: {.fragment}
+| the recording of p10 | bell 1: clear | bell 2: under the batter | bell 3: nobody |
+|:------|:------|:---------|:---------|
+| **Whisper** `small`, zh | 老板娘一份蘿蔔糕 | 老板娘一份牛腿飯 (beef-leg rice) | **謝謝觀看** (thanks for watching) |
+| **MMS**: CTC, no LM | 劳0娘一份罗博高 | 劳0年一份罗摩不 | h |
 :::
 
 ::: {.footer}
-Demo 1 · demos/w07_d1_hallucination · rehearsed 2026-11-01 · w07-metrics.json → demo1
+Demo 1 · demos/w07_d1_hallucination · rehearsed 2026-11-01 · bells: shop-heard.json
 :::
 
 ## Long-form: one window's hallucination primes the next
@@ -578,7 +661,7 @@ Demo 1 · demos/w07_d1_hallucination · rehearsed 2026-11-01 · w07-metrics.json
 
 ::: {.fragment fragment-index=0}
 ::: {.small}
-Each window is conditioned on the previous window's text (p20); its last timestamp starts the next (§4.5).
+Each window is conditioned on the previous window's text (p23); its last timestamp starts the next (§4.5).
 :::
 :::
 
@@ -596,12 +679,12 @@ Whisper §4.5 thresholds · "the ratio catches loops" is our reading · W4 p75
 
 | trigger | why the evidence goes flat | countermeasure | what it costs |
 |:---|:------|:----------|:------|
-| **non-speech** | silence, noise, music, pauses: nothing to condition on (p31) | a VAD first, $\leq$ 30 s segments (WhisperX); `no_speech` **with** the log-prob | a VAD has its own errors (W10) |
-| **carry-over** | one window's hallucination primes the next (p37) | fallback; ratio and log-prob gates; drop the previous text | outputs no longer reproducible |
-| **stopping** | end-of-text must beat one more fluent token | timestamps from alignment (WhisperX, CrisperWhisper); RL that calibrates stopping (p75) | a second model, or a training run |
+| **non-speech** | silence, noise, music, pauses: nothing to condition on (p34) | a VAD first, $\leq$ 30 s segments (WhisperX); `no_speech` **with** the log-prob | a VAD has its own errors (W10) |
+| **carry-over** | one window's hallucination primes the next (p40) | fallback; ratio and log-prob gates; drop the previous text | outputs no longer reproducible |
+| **stopping** | end-of-text must beat one more fluent token | timestamps from alignment (WhisperX, CrisperWhisper); RL that calibrates stopping (p79) | a second model, or a training run |
 
 ::: {.claim}
-Each countermeasure removes one place where the evidence was allowed to go flat. **None weakens the prior** — that would cost the robustness of p22.
+Each countermeasure removes one place where the evidence was allowed to go flat. **None weakens the prior** — that would cost the robustness of p26.
 :::
 
 ::: {.footer}
@@ -635,31 +718,41 @@ WhisperX §2.2–2.3, Table 1 · Whisper §4.5 · CrisperWhisper §3.2 · the or
 | **3** ratio gate | `I'm sorry` $\times$ 40, ratio $18.3$ | caught: $18.3 > 2.4$ |
 | **3** retry hotter | the noise again, temperature $1.0$ | a 12-word sentence, then dropped |
 | **1 + 2 + 4** WhisperX | vs. Whisper `large-v2`, two test sets | insertions $7.7 \to 6.7$, $3.2 \to 2.2$%; repeated 5-grams $221 \to 189$, $131 \to 75$ |
-| **5** training | CrisperWhisper; Distil-Whisper | no harmful case on p32's files; $1.3\times$ fewer repeats |
+| **5** training | CrisperWhisper; Distil-Whisper | no harmful case on p35's files; $1.3\times$ fewer repeats |
 
 ::: {.claim}
 **Reduced, not removed** — and gates alone let silence through. Stack the stations; log what station 3 drops: a hallucinated turn makes a voice agent reply (W12).
 :::
 
 ::: {.footer}
-rows 1–4: Demo 1 (p35–p36) · WhisperX Table 2 · CrisperWhisper · Distil-Whisper
+rows 1–4: Demo 1 (p38–p39) · WhisperX Table 2 · CrisperWhisper · Distil-Whisper
 :::
 
-## MC 3 — "hallucination is an accident of dirty data"
+## Vote: “cleaner training data would stop hallucination”
 
-| if it were an accident of the data … | what we actually see |
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** None of those ten orders was wrong. There was just no ticket in the pile that said “nobody spoke”.
+:::
+
+:::: {.fragment}
+| if the data were the problem … | what we actually see |
 |:---|:--------|
-| it would be rare and unpatterned | it tracks **non-vocal time**: 41% vs 15% (p32); more in aphasia than in controls |
-| cleaner training data would remove it | CrisperWhisper **added** noise clips with empty transcripts to its training data to reduce it |
-| a model without the prior would do it too | **CTC does not**: Demo 1's control writes fragments, never a sentence |
-| it would be unrelated to decoding | it is reduced by **changing the decoder's stopping**: RL that calibrates stopping cuts insertions (p75); the compression-ratio gate catches loops |
+| it would be rare, with no pattern | it follows **non-vocal time**: 41% vs 15% (p35) |
+| taking bad pairs out would help | CrisperWhisper **put something in**: 1% noise clips, each with an empty transcript |
+| a model with no prior would do it too | **CTC does not**: fragments, never a sentence (p38–p39) |
+| changing the decoding would not matter | calibrating **when to stop** cuts insertions (p79); the ratio gate catches loops (p43) |
 
-::: {.claim}
-Hallucination is **the price of the prior**, paid wherever the evidence is flat. The same prior buys the robustness of p22. You do not remove it; you decide where it is allowed to speak — which is the next section.
+::: {.small}
+Hallucination is **the price of the prior**, paid wherever the evidence is flat. The same prior buys the robustness of p26. You do not remove it; you decide where it may speak.
 :::
+::::
 
 ::: {.footer}
-Koenecke 2024 · CrisperWhisper §3.2 · Kumar 2026 §V-B · our framing (p31)
+Koenecke 2024 · CrisperWhisper §3.2 · Kumar 2026 §V-B · our framing (p34)
 :::
 
 ## Half-time: the prior can be seen — how do the two sides combine?
@@ -671,7 +764,7 @@ Koenecke 2024 · CrisperWhisper §3.2 · Kumar 2026 §V-B · our framing (p31)
 :::
 
 ::: {.footer}
-the route: p6 · first half: p9–p41 · second half: p43–p81 · answered: p86
+the route: p6 · first half: p9–p44 · second half: p46–p86 · answered: p91
 :::
 
 # Combining the two sides: decoding {.section-title}
@@ -730,22 +823,22 @@ W3 p18 · W3 p24 forward · W3 p25 Viterbi · W3 p55 · W4 p40
 
 $$\hat{\ell} = \arg\max_{\ell}\ \ \ln P_{\text{ASR}}(\ell \mid \mathbf{X}) \;+\; \lambda \ln P_{\text{LM}}(\ell) \;-\; \mu \ln P_{\text{ILM}}(\ell) \;+\; \eta\,|\ell|$$
 
-| term | what it is | the courtroom |
+| term | what it is | in the shop, after a move to another branch |
 |:---|:---------|:---------|
-| $\ln P_{\text{ASR}}(\ell \mid \mathbf{X})$ | the end-to-end model's own score | the verdict the court already reached — evidence *and* record, fused |
-| $+\,\lambda \ln P_{\text{LM}}(\ell)$ | an external LM trained on text alone: **shallow fusion** (Gulcehre et al. 2015) | a second file of prior convictions, added at sentencing |
-| $-\,\mu \ln P_{\text{ILM}}(\ell)$ | the model's **internal** LM, estimated and subtracted (p48–p49) | the first file was already in the verdict — count it once |
-| $+\,\eta\,\lvert \ell \rvert$ | a reward per token (p50) | every term is a log-probability, so short verdicts come cheap |
+| $\ln P_{\text{ASR}}(\ell \mid \mathbf{X})$ | the end-to-end model's own score | what she says now: ears *and* the old orders, already multiplied |
+| $+\,\lambda \ln P_{\text{LM}}(\ell)$ | an external LM trained on text alone: **shallow fusion** (Gulcehre et al. 2015) | the new branch's orders, multiplied in $\lambda$ times |
+| $-\,\mu \ln P_{\text{ILM}}(\ell)$ | the model's **internal** LM, estimated and subtracted (p51–p52) | first forget the old orders |
+| $+\,\eta\,\lvert \ell \rvert$ | a reward per token (p54) | nothing: a ticket is one dish long, a sentence is not |
 
 ::: {style="margin-top: 0.7em;"}
-| p10's pair, on a bank's phone line (made-up) | the model's own $\ln P_{\text{ASR}}$ | a bank-text LM, $\ln P_{\text{LM}}$ | $\lambda = 1,\ \mu = 0$ |
+| p13's pair, on a bank's phone line (made-up) | the model's own $\ln P_{\text{ASR}}$ | a bank-text LM, $\ln P_{\text{LM}}$ | $\lambda = 1,\ \mu = 0$ |
 |:-----------|----:|----:|----:|
 | "… the *principle* …" | $-14$ | $-8$ | $\mathbf{-22}$ |
 | "… the *principal* …" — what the callers mean | $-19$ | $-5$ | $-24$ |
 :::
 
 ::: {.footer}
-Gulcehre 2015 §4.1 · Hannun 2014 Eq. 8 · Kannan 2018 · the courtroom and the pair are ours
+Gulcehre 2015 §4.1 · Hannun 2014 Eq. 8 · Kannan 2018 · the shop and the pair are ours
 :::
 
 ## Density ratio: why subtract — Bayes, three steps
@@ -762,11 +855,11 @@ $$P_{\text{T}}(\ell \mid \mathbf{X}) \;\propto\; P(\mathbf{X} \mid \ell)\,P_{\te
 
 ::: {.fragment fragment-index=2}
 **3 · Divide: $P(\mathbf{X} \mid \ell)$ cancels**
-$$\begin{gathered} P_{\text{T}}(\ell \mid \mathbf{X}) \;\propto\; P_{\text{S}}(\ell \mid \mathbf{X}) \cdot \frac{P_{\text{T}}(\ell)}{P_{\text{S}}(\ell)} \quad\Longrightarrow\quad \ln P_{\text{ASR}} + \lambda \ln P_{\text{LM}} - \mu \ln P_{\text{ILM}} \\ \text{p47's pair:}\quad (-14,\,-19) + (-8,\,-5) - (-4,\,-9) = (-18,\ \mathbf{-15}) = (-10 - 8,\ -10 - 5) \end{gathered}$$
+$$\begin{gathered} P_{\text{T}}(\ell \mid \mathbf{X}) \;\propto\; P_{\text{S}}(\ell \mid \mathbf{X}) \cdot \frac{P_{\text{T}}(\ell)}{P_{\text{S}}(\ell)} \quad\Longrightarrow\quad \ln P_{\text{ASR}} + \lambda \ln P_{\text{LM}} - \mu \ln P_{\text{ILM}} \\ \text{p50's pair:}\quad (-14,\,-19) + (-8,\,-5) - (-4,\,-9) = (-18,\ \mathbf{-15}) = (-10 - 8,\ -10 - 5) \end{gathered}$$
 :::
 
 ::: {.claim .fragment fragment-index=3}
-The denominator is **the prior the model already carries** — its internal LM; with $\mu = 0$ two priors are counted, the old one and the new. **The courtroom fails here**: $P_{\text{S}}(\ell \mid \mathbf{X})$ cannot be taken apart, so $P_{\text{S}}(\ell)$ must be *estimated*.
+The denominator is **the prior the model already carries**, its internal LM. Two priors are counted if $\mu = 0$. **The shop fails here**: she can put the old orders down; a model cannot, so $P_{\text{S}}(\ell)$ must be *estimated*.
 :::
 
 ::: {.footer}
@@ -789,26 +882,42 @@ The prior **cannot be read off** an end-to-end model, so it is imitated, probed,
 McDermott 2019 · Meng et al., SLT 2021 §4 · Variani et al. 2020 §3 · survey §VI-B.4
 :::
 
-## The length reward, and the empty string
+## Vote: “a wider beam gives a better transcript”
 
-::: {.metrics}
-::: {.metric}
-[51.8%]{.num}
-[of WMT15 En–De sentences: under exact search, the empty translation has the best model score (Table 1)]{.lab}
+::: {.ask}
+**1** true · **2** false · **3** it depends
 :::
-::: {.metric}
-[57.7%]{.num}
-[of beam-10 outputs were search errors — the beam had not found the model's own argmax]{.lab}
+
+::: {.claim .warn .fragment}
+**False.** A wider beam finds a better *score*. The score is the model's opinion, not what was said.
 :::
+
+:::: {.fragment}
+| how they searched | on 2,169 sentences to translate |
+|:-----|:----------|
+| **every possible answer**, so the best score is certain | for **51.8%** of them, the best score goes to the **empty string** |
+| **beam 10**, the usual way | for **57.7%** of them, the beam did not find the best score |
+
+::: {.small}
+By hand (made-up): a sentence of 20 tokens at 0.9 each scores $20 \ln 0.9 = -2.1$. The empty string is one end-of-text token at 0.15: $\ln 0.15 = -1.9$. **The empty string wins.** Every factor is below 1, so every extra word costs.
+
+So beam search works partly **because it does not look hard enough**: open it wider, and the empty string is there to be found.
 :::
+::::
+
+::: {.footer}
+Stahlberg & Byrne 2019, Table 1 · a translation model: it scores the way an AED does
+:::
+
+## The length reward, and the empty string
 
 | patch | what it does | what it does not do |
 |:---|:---------|:---------|
-| $\eta\,\lvert\ell\rvert$ | every term is $\ln P \leq 0$, so it pays a hypothesis back for its length | fix *why* the model prefers short |
+| $\eta\,\lvert\ell\rvert$, a **length reward** | pays a hypothesis back for each token it writes | fix *why* the model prefers short |
 | **coverage** | penalises a hypothesis whose attention never covered part of the audio | the same: a patch on the model |
 
 ::: {.small}
-By hand (made-up): a sentence of 20 tokens at 0.9 each scores $20 \ln 0.9 = -2.1$; the empty string is one end-of-text token at 0.15, $\ln 0.15 = -1.9$ — **the empty string wins**. With $\eta = 0.1$ the sentence gets $+2.0$ back.
+p53's two again, with $\eta = 0.1$: the sentence gets $0.1 \times 20 = 2.0$ back, $-2.1 \to -0.1$; the empty string has nothing to be paid for, and stays at $-1.9$. **Now the sentence wins.**
 :::
 
 ::: {.claim}
@@ -816,28 +925,33 @@ By hand (made-up): a sentence of 20 tokens at 0.9 each scores $20 \ln 0.9 = -2.1
 :::
 
 ::: {.footer}
-Stahlberg & Byrne 2019 (translation) · Hannun 2014 · Chorowski & Jaitly 2017 · duality ours
+Hannun 2014 Eq. 8 · Chorowski & Jaitly 2017 · Kannan 2018 · the "two sides" are ours
 :::
 
-## MC 4 — "add an LM, widen the beam: both always help"
-
-| belief | what breaks it | mechanism |
-|:---|:--------|:--------|
-| **bigger $\lambda$** | words the LM likes and the audio lacks | two priors are counted (p48) |
-| **any LM helps** | rare words flattened; wrong-domain text hurts | only a target-domain LM is the target prior |
-| **wider beam** | on AED, shorter outputs, down to $\varnothing$ (p50) | a model error, exposed by better search |
-| **greedy is enough** | the $\arg\max$ path $\neq$ the $\arg\max$ label (p44) | it ignores the $\sum$ in $P(\ell \mid \mathbf{X})$ |
+## Vote: “with CTC, there is nothing to subtract”
 
 ::: {.ask}
-**Stop.** Does a CTC model need the ILM subtraction? Argue from p11.
+**1** true · **2** false · **3** it depends
 :::
 
-::: {.claim}
-Almost not: nothing on CTC's output side reads $\ell_{<u}$, so there is almost no internal prior to subtract — **conditional independence as an advantage**, and why Demo 3 sweeps $\lambda$ on CTC.
+::: {.claim .ok .fragment}
+**True, or very nearly.** The part-timer has no old orders to forget.
 :::
+
+:::: {.fragment}
+| | what on the output side reads $\ell_{<u}$ (p14) | before an external LM goes in |
+|:---|:---------|:---------|
+| **CTC** | nothing | just add it |
+| **RNN-T** | $\mathbf{g}_u$, a small network | subtract: drop $\mathbf{f}_t$ and the blank (ILME), or build it separable (HAT) |
+| **AED** | the whole decoder | subtract: drop $\mathbf{c}_u$ (ILME), or a density ratio |
+
+::: {.small}
+W3 counted conditional independence as a price. Here it pays: what CTC reports is almost pure evidence. But nothing to subtract does not mean any pile will do: orders from the wrong shop hurt.
+:::
+::::
 
 ::: {.footer}
-density ratio §4 · ILME §5 · "almost": CTC's encoder still sees context
+density ratio §4 · ILME §5 · "very nearly": CTC's encoder still sees context
 :::
 
 ## Before Demo 3: how heavy should the prior be?
@@ -845,8 +959,8 @@ density ratio §4 · ILME §5 · "almost": CTC's encoder still sees context
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p47 wrote one line with four knobs; p51 said two of them are not monotone. This demo turns one knob, $\lambda$, on a model with almost no internal prior, and plots what happens — then takes the same model to Mandarin, where W3 said conditional independence should bite hardest. |
-| **What runs** | (1) wav2vec2-base-960h log-probabilities for 30 dev-clean sentences (one per speaker from W5 Demo 1's subset), a numpy prefix beam search (Hannun 2014, Algorithm 1) with the official LibriSpeech 3-gram applied at spaces — read from its ARPA file by our own code, no `kenlm`; $\lambda$ swept from 0 to 4 with $N_{\text{beam}}$ and $\eta$ fixed ($\eta$ tuned once on 10 other sentences); plus the p44 example checked in code. (2) One Mandarin sentence (W1 Demo 2's ticket-booking sentence) through `mms-1b-all`'s CTC (the `cmn-script_simplified` adapter, mapped to traditional for display), Whisper `small` and Qwen3-ASR; every substituted character classified as homophone or not. The next slide draws both halves. |
+| **Why** | p50 wrote one line with four knobs. This demo turns one, $\lambda$, on a model with nothing to subtract (p55), and plots what happens — then takes the same model to Mandarin, where W3 said conditional independence should bite hardest. |
+| **What runs** | (1) wav2vec2-base-960h log-probabilities for 30 dev-clean sentences (one per speaker from W5 Demo 1's subset), a numpy prefix beam search (Hannun 2014, Algorithm 1) with the official LibriSpeech 3-gram applied at spaces — read from its ARPA file by our own code, no `kenlm`; $\lambda$ swept from 0 to 4 with $N_{\text{beam}}$ and $\eta$ fixed ($\eta$ tuned once on 10 other sentences); plus the p47 example checked in code. (2) One Mandarin sentence (W1 Demo 2's ticket-booking sentence) through `mms-1b-all`'s CTC (the `cmn-script_simplified` adapter, mapped to traditional for display), Whisper `small` and Qwen3-ASR; every substituted character classified as homophone or not. The next slide draws both halves. |
 | **Watch for** | The shape of WER against $\lambda$. Where greedy sits on it. Which words change when $\lambda$ grows past the minimum. In Mandarin: whether the CTC output's errors are *homophones* — right sound, wrong character — and whether Whisper's are. |
 :::
 
@@ -859,7 +973,7 @@ Demo 3 · `demos/w07_d3_decoding` · rehearsed 2026-11-02 · openslr 11 3-gram �
 {{< include assets/w07/demo3-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 3 · code: `demos/w07_d3_decoding` · the score is p47's line without the $\mu$ term
+Demo 3 · code: `demos/w07_d3_decoding` · the score is p50's line without the $\mu$ term
 :::
 
 ## Demo 3 — a $\lambda$ sweep, and Mandarin homophones
@@ -875,7 +989,7 @@ Demo 3 · code: `demos/w07_d3_decoding` · the score is p47's line without the $
 | **prefix beam**, $\lambda = 0$ | 2.66 — the same 30 outputs |
 | **prefix beam**, best $\lambda = 0.2$ (0.2–0.3) | **1.60** (S 8, D 1) |
 | **prefix beam**, $\lambda = 2$ · $\lambda = 4$ | 2.84 (S 11, D 4) · **51.7** (S 71, **D 219**) |
-| **p44's example**, in code | greedy → "b"; prefix beam → "a" — matches `w07-data.json` |
+| **p47's example**, in code | greedy → "b"; prefix beam → "a" — matches `w07-data.json` |
 :::
 
 ::: {.fragment fragment-index=2}
@@ -891,16 +1005,16 @@ Demo 3 · demos/w07_d3_decoding · rehearsed 2026-11-02 (M5 Max, transformers 5.
 
 # Adding a prior at run time: contextual biasing {.section-title}
 
-## At a glance: Contextual Listen, Attend and Spell (CLAS)
+## At a glance: let the decoder look at a list (CLAS)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Deep Context: End-to-End Contextual Speech Recognition** — the model is **CLAS**, Contextual Listen, Attend and Spell, Pundak, Sainath, Prabhavalkar, Kannan & Zhao, SLT 2018. "LAS" is the AED of W4 p67. |
 | **The question** | The user's contacts, the song titles on screen, the names in this meeting: they change every turn and never appear in the training transcripts. How does an end-to-end model use a **list it is handed at run time**? |
 | **The idea** | A second encoder embeds each phrase on the list into a vector; the decoder attends over those vectors (plus a learnable "no bias" vector) at every step and feeds the result in next to the acoustic context. |
 | **What it added** | **Biasing inside the model**: the list enters the decoder's input, not the score — so it works while streaming and needs no external decoder; trained by sampling random lists so the model learns *to look*. |
-| **What it leaves open** | It must be trained for. The other two routes — a bonus on the score (p58), the list in the prompt (p60) — need no training, and each pays something else. |
+| **What it leaves open** | It must be trained for. The other two routes — a bonus on the score (p62), the list in the prompt (p64) — need no training, and each pays something else. |
+| **Its name** | **CLAS**, Contextual Listen, Attend and Spell: *Deep Context: End-to-End Contextual Speech Recognition*, Pundak, Sainath, Prabhavalkar, Kannan & Zhao, SLT 2018. "LAS" is the AED of W4 p67. |
 :::
 
 ::: {.footer}
@@ -920,7 +1034,7 @@ Zhao 2019 · Pundak 2018 · Lakomkin 2024; Whisper's prompt slot
 {{< include assets/w07/wfst-failure.inline.qmd >}}
 
 ::: {.claim .fragment fragment-index=2}
-A contextual **weighted finite-state transducer** (WFST) is **the external LM of p47, built from a list**: $+\delta$ per token on a path of $\mathcal{C}$, refunded if the path is abandoned, applied **before** pruning so the name survives the beam.
+A contextual **weighted finite-state transducer** (WFST) is **the external LM of p50, built from a list**: $+\delta$ per token on a path of $\mathcal{C}$, refunded if the path is abandoned, applied **before** pruning so the name survives the beam.
 :::
 
 ::: {.footer}
@@ -937,7 +1051,7 @@ $$a^{\text{bias}}_{u,i} = \mathrm{softmax}_i\big(\mathrm{score}(\mathbf{s}_u, \m
 | **where** | the AED decoder's input, next to $\mathbf{c}_u$ | the prediction network's side of the joint |
 | **training** | random lists; the true phrase kept with $P_{\text{keep}} = 0.5$ | the same, plus shallow fusion and a contextual LM |
 | **run time** | re-encode the list per turn; one attention per step | the same, **while streaming** |
-| **off-list names** | nothing helps — that is the LLM's job (p67) | the same |
+| **off-list names** | nothing helps — that is the LLM's job (p71) | the same |
 
 ::: {style="margin-top: 0.7em;"}
 | one step, attention $a^{\text{bias}}_{u,i}$ (made-up) | no-bias | Tainan | Taipei |
@@ -954,32 +1068,42 @@ Pundak et al. 2018 §3.1–3.2, Eq. 6–7 · Le et al., Interspeech 2021 · the 
 
 | | where the text goes | what it is, really |
 |:---|:--------|:--------|
-| **Whisper** | the previous-text slot (p20): `prompt_ids` | the decoder treats your text as the last window's transcript and continues *in its style* — vocabulary, script, punctuation |
+| **Whisper** | the previous-text slot (p23): `prompt_ids` | the decoder treats your text as the last window's transcript and continues *in its style* — vocabulary, script, punctuation |
 | **Lakomkin 2024** | the title and description of the video, as a text prompt in front of the audio tokens; LLaMA-7B frozen + low-rank adapters (LoRA) | the LLM's ordinary prompt; biasing is a change of input, not of model |
 | **Qwen3-ASR** | context tokens in the system prompt, **trained in by supervised fine-tuning (SFT)**; it does not follow natural-language instructions | a prompt slot the model was taught to use as background — not a chat |
 
 ::: {.claim .warn}
-**Where the prompter's card fails**: the actor may read it aloud. Over speech, Demo 2 could not make it happen; over 8 s of near-silence, **both Whisper and Qwen3-ASR transcribed the card itself** (p65).
+**A prompt is a request, not a guarantee.** The model may ignore the note. And what goes on the ticket when nobody speaks, and only the note is left? Demo 2 tries it.
 :::
 
 ::: {.footer}
 Whisper §2.3 · Lakomkin et al., ICASSP 2024 §1, §3 · Qwen3-ASR TR
 :::
 
-## What each needs, and whether it streams
+## Vote: “a list of names belongs in the prompt”
 
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on what you can touch**: the scores, the training, or only the text. Three places to put the same note.
+:::
+
+:::: {.fragment}
 | | **(a) score** | **(b) deep (CLAS)** | **(c) prompt** |
 |:---|:------|:------|:------|
 | **needs** | per-token scores + a list | a model trained with lists | text only |
 | **retraining** | none | once | none |
-| **streams** | yes, per token | yes, per step | no: the prompt is fixed per window |
-| **per-turn list** | swap the FST: instant | re-encode: cheap | rewrite: free; re-read every window |
-| **off-list name** | nothing | nothing | the LLM may know it (p67) |
-| **failure** | $\delta$ too large: homophones become names | trusts the list when it should not | read aloud, or ignored |
+| **streams** | yes, per token | yes, per step | no: fixed per window |
+| **per-turn list** | swap the FST: instant | re-encode: cheap | free; re-read every window |
+| **off-list name** | nothing | nothing | the LLM may know it (p71) |
+| **how it fails** | $\delta$ too large: other words become names | trusts the list when it should not | ignored — or worse (p69) |
 
-::: {.claim}
-"Biasing is adding words to the prompt" names one layer of three. **In full duplex the list changes every turn** (W12–W13) — and none of the three helps with a name not on it.
+::: {.small}
+In full duplex the list changes every turn (W12–W13). And none of the three helps with a name that is not on it.
 :::
+::::
 
 ::: {.footer}
 W12–W13 for the per-turn list · Demo 2 runs (a) and (c)
@@ -990,7 +1114,7 @@ W12–W13 for the per-turn list · Demo 2 runs (a) and (c)
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p57–p61 described three layers; two need no training and run here. The question is not whether biasing *can* work but **what each layer does to the words not on the list** — and what a prompt does when it is written like a sentence. |
+| **Why** | p61–p65 described three layers; two need no training and run here. The question is not whether biasing *can* work but **what each layer does to the words not on the list** — and what a prompt does when it is written like a sentence. |
 | **What runs** | An English dev-clean sentence with two proper names, and a Mandarin sentence of mine with three (not published). The same list enters three models at three places: Whisper `small`'s `prompt_ids`; a trie on wav2vec2-base-960h's CTC prefix beam search — $+\delta$ per character on the path, refunded if abandoned, $\delta = 1$, $6$, $24$, with $\delta = 0$ as control; Qwen3-ASR 1.7B's context slot. The prompt is also written as a line in **traditional** characters, and as a line of dialogue. Last, the dialogue prompts again over 8 s with nothing to hear. The next slide draws the keys. |
 | **Watch for** | Which names the plain model gets wrong and which the list fixes. Whether the script flips to traditional. Whether the dialogue prompt shows up *in the transcript*. At the largest $\delta$, which ordinary words turn into names. What each model writes when the prompt is all it has. |
 :::
@@ -1004,7 +1128,7 @@ Demo 2 · code: `demos/w07_d2_biasing` · Qwen3-ASR 1.7B-hf runs on this machine
 {{< include assets/w07/demo2-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 2 · code: `demos/w07_d2_biasing` · deep biasing (p59) needs training: not in this demo
+Demo 2 · code: `demos/w07_d2_biasing` · deep biasing (p63) needs training: not in this demo
 :::
 
 ## Demo 2 — the same audio, with and without the list
@@ -1026,15 +1150,15 @@ Demo 2 · code: `demos/w07_d2_biasing` · deep biasing (p59) needs training: not
 Demo 2 · demos/w07_d2_biasing · rehearsed 2026-11-01 · w07-metrics.json
 :::
 
-## Demo 2 — the card read aloud: 8 s of near-silence
+## Demo 2 — the note, copied word for word: 8 s of near-silence
 
 ::: {.gen .hit}
-[8 s of near-silence · Whisper small, en · prompt = a line of dialogue]{.n} Thanks for watching, and don't forget to subscribe to the channel. — **the card, verbatim** (zh: most of it)<br>
+[8 s of near-silence · Whisper small, en · prompt = a line of dialogue]{.n} Thanks for watching, and don't forget to subscribe to the channel. — **the prompt, verbatim** (zh: most of it)<br>
 [same clip · Qwen3-ASR 1.7B · context = any of the three lines]{.n} the context, **verbatim**, every time
 :::
 
 ::: {.claim .warn}
-Over speech the evidence held the card down; with nothing to hear, **the prompt is the prior, and the prior is the output** — Demo 1's mechanism (p31) with a prior you wrote yourself.
+Over speech the evidence held the note down; with nothing to hear, **the prompt is the prior, and the prior is the output** — Demo 1's mechanism (p34) with a prior you wrote yourself.
 :::
 
 ::: {.footer}
@@ -1043,16 +1167,16 @@ Demo 2 · demos/w07_d2_biasing · rehearsed 2026-11-01 · key `0`: synthetic nea
 
 # Making the prior as large as it gets: the LLM turn {.section-title}
 
-## At a glance: LLM-based ASR — the SLAM-ASR recipe
+## At a glance: make a text LLM the decoder (SLAM-ASR)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **An Embarrassingly Simple Approach for LLM with Strong ASR Capacity** ("SLAM-ASR"), Ma et al., 2024, preprint — the generic recipe: an encoder, a projector, a text LLM. Earlier: Fathullah et al. 2024; in production: Qwen3-ASR, 2026. |
 | **The question** | A text LLM already carries the strongest language prior there is. Can it **be** the ASR decoder — and how little must be trained to make it one? |
 | **The idea** | Freeze the encoder and the LLM; stack every $s_{\text{a}} = 5$ encoder frames, project them (Linear–ReLU–Linear) into the LLM's embeddings, and train **only the projector** with next-token cross-entropy. |
-| **What it added** | The prior comes from **text alone**; paired speech trains an adapter, not a language model. The prompt is a first-class input — biasing for free (p60). |
-| **What it leaves open** | Every token is an LLM pass (p70, p72); no natural streaming (p73); no attention to read a timestamp from (p74); and it hallucinates too (p31). |
+| **What it added** | The prior comes from **text alone**; paired speech trains an adapter, not a language model. The prompt is a first-class input — biasing for free (p64). |
+| **What it leaves open** | Every token is an LLM pass (p74–p75). Can it write while it listens (p76)? Can it say *when* a word was said (p77)? |
+| **Its name** | **SLAM-ASR**: *An Embarrassingly Simple Approach for LLM with Strong ASR Capacity*, Ma et al., 2024, preprint; here it stands for **LLM-based ASR** as a whole. Earlier: Fathullah et al. 2024. In production: Qwen3-ASR, 2026. |
 :::
 
 ::: {.footer}
@@ -1074,7 +1198,7 @@ $$P(\ell \mid \mathbf{X}) = \prod_u P_{\text{LLM}}\big(\ell_u \mid \mathbf{e}_{1
 :::
 
 ::: {.footer}
-SLAM-ASR §3.1.3 · SALMONN §3.1 · Qwen3-ASR TR · p11's fourth column, drawn
+SLAM-ASR §3.1.3 · SALMONN §3.1 · Qwen3-ASR TR · p14's fourth column, drawn
 :::
 
 ## Training and use: one picture, two uses
@@ -1105,24 +1229,6 @@ After stacking, speech is still **2–4$\times$ longer than its own transcript**
 arithmetic from the papers (`w07-data.json`) · W4 p16 · W6 p54
 :::
 
-## MC 5 — "LLM-based ASR is Whisper with a bigger decoder"
-
-| | Whisper (AED) | LLM-based ASR |
-|:---|:------|:------|
-| **prior learned** | on 680k h of **paired** transcripts | on **text alone**; paired data trains the adapter |
-| **prompt** | a previous-text slot, a few control tokens | a **first-class input**: instructions, language, lists |
-| **timestamps** | hand-picked attention heads + DTW (W4 p74) | **nothing to read**: a separate aligner (p74) |
-| **streaming** | 30 s windows, chained | a read / write policy to learn (p73) |
-| **the same** | a strong prior; hallucinates on flat evidence | the same, further along the axis |
-
-::: {.claim}
-Four differences, all from **a prior that arrives from outside the paired data** — and one sameness: the week's axis.
-:::
-
-::: {.footer}
-SLAM-ASR · Qwen3-ASR TR · W4 p74
-:::
-
 ## The ASR tail, in three shapes
 
 {{< include assets/w07/asr-tail.inline.qmd >}}
@@ -1131,39 +1237,87 @@ SLAM-ASR · Qwen3-ASR TR · W4 p74
 W1 p38 · W4 Demo 2: 220 ms · W1 Demo 2: 70 ms · widths schematic
 :::
 
-## Streaming a decoder-only model: when to read, when to write
+## Vote: “an LLM only looks back, so it can stream”
 
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** Not looking ahead is the easy half. It must also decide, at every moment, **whether to read more or to write now** — and nobody has taught it that.
+:::
+
+:::: {.fragment}
 | | how it streams | the cost |
-|:---|:--------|:--------|
+|:---|:---------|:--------|
 | **RNN-T** (W4) | emit-or-advance is inside the loss | emission delay: 220 ms (W4 Demo 2) |
 | **Tsunoo 2024** | block-wise speech prompts grow the prefix; CTC drops blank frames | $\approx$ 8% rel. WER on test-other; 2$\times$ faster |
-| **Wan 2026** | speech segments interleaved with text; a read / write policy + monotonic chunkwise attention (MoChA) | latency traded against CER |
+| **Wan 2026** | speech and text interleaved; a read / write policy + monotonic chunkwise attention (MoChA) | latency traded against CER |
 | **TRADE 2026** | Transducer-Augmented Decoder: a transducer branch on the LLM's hidden states | one checkpoint, offline or streaming |
 | **Qwen3-ASR** | a dynamic 1–8 s window; vLLM only | WER 4.40 vs 3.48 offline (0.6B, model card) |
 
-::: {.claim}
-"Streaming is a causal mask" misses a third thing: a decoder-only model must **learn when to read and when to write** — W4's emit-or-advance, now a policy to train. It costs WER.
+::: {.small}
+W4's emit-or-advance is back, now as a policy to train. It costs WER.
 :::
+::::
 
 ::: {.footer}
 Tsunoo 2024 · Wan 2026 · Tang 2026 · Qwen3-ASR model card · W4 p19 · W4 p25
 :::
 
-## MC 6 — "the timestamps come from the decoder"
+## Vote: “the strongest prior is the worst timekeeper”
 
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** The part-timer writes as he hears, so every word has a moment. The LLM hears it all first, and keeps nothing that says *when*.
+:::
+
+:::: {.fragment}
 | | where the time comes from | what can go wrong |
 |:---|:--------|:--------|
 | **CTC** | the frame index of each spike — frame-synchronous by construction | peaky: no rule ties a spike to where the sound starts or ends (W3 p61, W3 p64) |
 | **RNN-T** | the frame at which each label was emitted | emission delay: systematically late (W4 p60) |
 | **Whisper (AED)** | timestamp *tokens* the decoder predicts, or DTW over **hand-picked cross-attention heads** | attention is not an alignment (W4 p72); the heads are chosen per model |
-| **LLM-based** | **nothing to read**: no cross-attention, no frame-synchronous output | a second branch: a CTC aligner (WhisperX's recipe), or a separate non-autoregressive model (Qwen3-ForcedAligner: 80 ms slots, predicted directly) |
+| **LLM-based** | **nothing to read**: no cross-attention, no frame-synchronous output | so add a second model: a CTC aligner (WhisperX's recipe), or Qwen3-ForcedAligner (80 ms slots) |
 
-::: {.claim}
-For W12's turn-taking the system must know **when each word ended**. The paradigm with the strongest prior has the weakest answer — a structural hole, filled by bolting on exactly the frame-synchronous head the prior did away with.
+::: {.small}
+W12 needs to know when each word **ended**, so the frame-by-frame head the prior did away with is bolted back on.
 :::
+::::
 
 ::: {.footer}
 W3 p61 · W3 p64 · W4 p60 · W4 p72 · W4 p74 · Qwen3-ASR TR
+:::
+
+## Vote: “LLM-based ASR is Whisper with a bigger decoder”
+
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** Drawn as boxes they look alike. Four things differ, and you have just voted on two of them. One thing is the same.
+:::
+
+:::: {.fragment}
+| | Whisper (AED) | LLM-based ASR |
+|:---|:------|:------|
+| **prior learned** | on 680k h of **paired** transcripts | on **text alone**; paired data trains the adapter |
+| **prompt** | a previous-text slot, a few control tokens | a **first-class input**: instructions, language, lists |
+| **streaming** | 30 s windows, chained | a read / write policy to learn (p76) |
+| **timestamps** | hand-picked attention heads + DTW (W4 p74) | **nothing to read**: a separate aligner (p77) |
+| **the same** | a strong prior; hallucinates on flat evidence | the same, further along the axis |
+
+::: {.small}
+All four come from one fact: this prior arrived **from outside the paired data**.
+:::
+::::
+
+::: {.footer}
+SLAM-ASR · Qwen3-ASR TR · W4 p74
 :::
 
 ## Post-training with WER as the reward: GRPO, after MWER, after YD
@@ -1188,7 +1342,7 @@ YD Ch 7–8 · Prabhavalkar 2018 · Kumar 2026 §II-D, §V-B · HyPoradise 2023
 
 # Did we choose right? Measuring {.section-title}
 
-## WER: a dynamic-programming (DP) alignment, then $(S + D + I)/N$
+## WER: a dynamic-programming (DP) alignment, then a count
 
 {{< include assets/w07/wer-dp.inline.qmd >}}
 
@@ -1196,42 +1350,75 @@ YD Ch 7–8 · Prabhavalkar 2018 · Kumar 2026 §II-D, §V-B · HyPoradise 2023
 `w07-data.json → wer_example` · Morris et al. 2004 §1 · JM3 Ch 16
 :::
 
-## Four holes in one number
+## Vote: “on one test set, 4.7% WER beats 4.8%”
 
-| hole | what it means | the evidence |
-|:---|:--------|:--------|
-| **normalisation** | case, punctuation, numbers, contractions, script — part of the metric | Whisper's Table 2 is "after applying our text normalizer" |
-| **equal weights** | a dropped "the" counts as much as "don't" heard as "do" | no semantic term; semantic distance (SemDist) measures meaning (W14) |
-| **the unit** | Mandarin: **CER** (character error rate); code-switching: **MER** (mixed error rate) | rankings change across WER, CER and MER (p79) |
-| **significance** | 0.1 point on $N \approx 5 \times 10^4$ words is 50 words | Gillick & Cox 1989: matched pairs; or bootstrap |
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on what the number leaves out**: how the text was cleaned before counting, how many words 0.1 point is, and which words they were.
+:::
+
+:::: {.fragment}
+| ask first | why | the evidence |
+|:-------|:-------|:-----------|
+| **normalised the same way?** | case, punctuation, numbers, script: all part of the metric | by hand (made-up): "doctor smith paid twenty five dollars" against "Dr. Smith paid \$25" is **83%**; normalise both, **0%** |
+| **how many words is 0.1 point?** | on 50,000 words, 50 | luck, or a real difference? matched pairs (Gillick & Cox 1989), or bootstrap |
+| **which words?** | a dropped "the" counts as much as "don't" heard as "do" | no semantic term; semantic distance (SemDist) measures meaning (W14) |
+| **what is a "word"?** | Mandarin has no spaces | the next vote |
 
 ::: {.small}
-Hole 1 by hand (made-up): the reference reads "doctor smith paid twenty five dollars", the model wrote "Dr. Smith paid \$25" — 5 errors against 6 words, **WER 83%**; normalise both sides and it is **0%**. Same audio, same output.
+No normaliser, test-set version or significance test, **no unit**. And a low WER is not yet good dialogue ASR (W14).
+:::
+::::
+
+::: {.footer}
+Whisper Table 2: "after applying our text normalizer" · Kim 2021 · Gillick & Cox 1989
 :::
 
+## Vote: “one Mandarin output can have two WERs”
+
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** Whoever cuts the sentence into words decides how many words there are, and how many are wrong.
+:::
+
+:::: {.fragment}
+| who cuts | the reference | what MMS wrote | wrong |
+|:---|:-----------|:-----------|:-----|
+| **jieba** | **我想订**/一张/**下/周三/去**/台南/的/票 | **我/想定**/一张/**下周/山去**/台南/的/票 | 5 of 8: **62.5%** |
+| **SnowNLP** | 我/**想订**/一/张/**下周三**/去/台南/的/票 | 我/**想定**/一/张/**下周/山**/去/台南/的/票 | 3 of 9: **33%** |
+| **THULAC** | 我/想/**订**/一/张/**下周/三**/去/台南/的/票 | 我/想/**定**/一/张/**下周山**/去/台南/的/票 | 3 of 11: **27%** |
+| **no one** | 13 characters | **定** for 订, **山** for 三 | 2 of 13: **15%** |
+
+::: {.small}
+One sentence from Demo 3. So Mandarin is counted by character: **CER**, character error rate. Nobody has to cut.
+:::
+::::
+
+::: {.footer}
+segmenters run 2026-12-24 (shop-data.json) · the output is Demo 3's, p58
+:::
+
+## Before you count: mixing, script, and what is missing
+
+| | what comes up in Taiwan | settle this first |
+|:---|:-----|:-------------|
+| **mixing** | 我 download 了 file | Chinese by the character, English by the word: **MER**, mixed error rate. Models can change places when the metric changes |
+| **script** | 訂 or 订 | one script on both sides. Whisper switches between them; MMS's Mandarin adapter writes simplified only. Or prompt in traditional (Demo 2) |
+| **languages** | Taiwanese, Hakka | is it on the model's list? Whisper: neither · MMS: `nan`, `hak` · Qwen3-ASR: "Minnan", no Hakka |
+| **test data** | somebody has to record it | *Taiwanese Across Taiwan*, TAT (2020) · *Hakka Across Taiwan* (2025) |
+
 ::: {.claim}
-A WER without its normaliser, test-set version and significance test has **no unit** — and "low WER = good dialogue ASR" is a fifth hole, kept for W14.
+The unit, the script and the language list are **part of the metric**. Write them next to the number.
 :::
 
 ::: {.footer}
-Whisper Table 2; its normaliser's source code · Kim 2021 · Gillick & Cox 1989
-:::
-
-## MC 7 — "Mandarin uses WER, of course"
-
-| | the issue | what to do |
-|:---|:--------|:--------|
-| **word boundaries** | none in Mandarin: two segmenters, two WERs | **CER** (Japanese and Thai too) |
-| **code-switching** | "我 download 了 file": words or characters? | **MER**: characters for Chinese, words for English |
-| **script** | Whisper switches; MMS's Mandarin adapter is simplified only | convert before scoring — or prompt in traditional (Demo 2) |
-| **coverage** | Whisper: no Taiwanese, no Hakka · MMS: `nan`, `hak` · Qwen3-ASR: "Minnan", no Hakka | local data: FSR Challenge, TAT (2020), Hakka Across Taiwan (2025) |
-
-::: {.claim}
-The unit, the script and the language table are **part of the metric** — and Demo 3's conversion to traditional is itself a normalisation step that can be wrong.
-:::
-
-::: {.footer}
-SEAME · whisper/tokenizer.py · MMS card · Qwen3-ASR TR · FSR: Liao 2020, 2025
+SEAME · whisper/tokenizer.py · MMS card · Qwen3-ASR TR · Liao 2020, 2025
 :::
 
 ## Error-analysis workshop: one transcript, as the systems wrote it
@@ -1258,12 +1445,12 @@ front: this page · back: the reference for each segment · mark every error, na
 
 | kind | how to spot it | trace it back to |
 |:---|:--------|:--------|
-| **S / D / I** | the alignment of p77 | acoustics, or a weak prior (CTC without LM) |
-| **hallucination** | fluent, no counterpart in the audio; often in a pause | a strong prior on flat evidence (p31) |
-| **repetition loop** | the same phrase several times | long-form context carried over (p37) |
-| **language misidentification** | a whole segment in the wrong language or script | the first token of $\mathbf{p}$ (p20) |
-| **normalisation false error** | 後 / 后, "twenty" / "20", "Dr." / "Doctor" | the scorer, not the model (p78) |
-| **prompt leakage** | the prompt's wording in the output | the card read aloud (p60) |
+| **S / D / I** | the alignment of p81 | acoustics, or a weak prior (CTC without LM) |
+| **hallucination** | fluent, no counterpart in the audio; often in a pause | a strong prior on flat evidence (p34) |
+| **repetition loop** | the same phrase several times | long-form context carried over (p40) |
+| **language misidentification** | a whole segment in the wrong language or script | the first token of $\mathbf{p}$ (p23) |
+| **normalisation false error** | 後 / 后, "twenty" / "20", "Dr." / "Doctor" | the scorer, not the model (p82) |
+| **prompt leakage** | the prompt's wording in the output | the note copied onto the ticket (p69) |
 | **homophone** | right sound, wrong character | conditional independence (W3; Demo 3) |
 
 ::: {.footer}
@@ -1278,15 +1465,15 @@ W14 returns to this transcript
 |:------|:-----------|:---------------|
 | log-mel (W2) | Whisper's encoder reads it directly | the hop, then the encoder's $s$ (W4 p16) |
 | SSL feature (W5) | wav2vec 2.0 + CTC head; SLAM-ASR's encoder | the CNN stride (W5), then the adapter's $s_{\text{a}}$ |
-| discrete token (W6) | k-means units, de-duplicated and BPE'd — between log-mel and continuous features (p29) | the codec's $f_r$, then de-duplication |
-| **→ the LLM** | whatever came in, stacked to 10–12.5 Hz | **the LLM's context length and decoding budget**: $s \cdot s_{\text{a}}$ (p70) |
+| discrete token (W6) | k-means units, de-duplicated and BPE'd — between log-mel and continuous features (p32) | the codec's $f_r$, then de-duplication |
+| **→ the LLM** | whatever came in, stacked to 10–12.5 Hz | **the LLM's context length and decoding budget**: $s \cdot s_{\text{a}}$ (p74) |
 
 ::: {.claim}
 All three slots have now served as input, and the clock moved one more time: W2 the hop, W5 the stride, W6 a choice — **W7 the LLM's budget**. Mimi's 12.5 Hz and Qwen3-ASR's 12.5 Hz are the same number for the same reason.
 :::
 
 ::: {.footer}
-W2 p79 · W5 p73 · W6 p61 · this week: p29, p70
+W2 p79 · W5 p73 · W6 p61 · this week: p32, p74
 :::
 
 ## Latency: the ASR-tail cell in W1's budget, filled in
@@ -1326,17 +1513,17 @@ p5: where does the prior live, how strong is it, how does it meet the evidence?
 ::: {.prose}
 | | |
 |:----|:-----------------|
-| **1 · Four places** | No prior, a small network, the decoder, a text LLM. (p11, p13) |
-| **2 · Two roads** | Strong prior if the domain is unknown; in-domain labels if known. (p28) |
-| **3 · Hallucination** | A sentence: the price of the prior where evidence is flat. (p41) |
-| **4 · Decoding** | In one line of scores with weights. Subtract, because the model already carries a prior — add an LM on top and it is counted twice. (p47–p48) |
-| **5 · Biasing** | Yes, at three layers — the score, the decoder, the prompt. None of them helps with a name that is not on the list. (p57, p61) |
-| **6 · The LLM turn** | The prior comes from outside the paired data — and the strongest prior has the weakest answer to *when*. (p71, p74) |
-| **7 · Measuring** | WER is an alignment, then a count; without its normaliser, test set and significance test it has no unit. (p77–p78) |
+| **1 · Four places** | No prior, a small network, the decoder, a text LLM. (p14, p16) |
+| **2 · Two roads** | Strong prior if the domain is unknown; in-domain labels if known. (p25) |
+| **3 · Hallucination** | A sentence: the price of the prior where evidence is flat. (p44) |
+| **4 · Decoding** | In one line of scores with weights. Subtract, because the model already carries a prior — add an LM on top and it is counted twice. (p50–p51) |
+| **5 · Biasing** | Yes, at three layers — the score, the decoder, the prompt. None of them helps with a name that is not on the list. (p61, p65) |
+| **6 · The LLM turn** | The prior comes from outside the paired data — and the strongest prior has the weakest answer to *when*. (p78, p77) |
+| **7 · Measuring** | WER is an alignment, then a count; without its normaliser, test set and significance test it has no unit. (p81–p82) |
 :::
 
 ::: {.footer}
-the route: p6 · half-time: p42 · the week in one sentence: p85
+the route: p6 · half-time: p45 · the week in one sentence: p90
 :::
 
 ## Reading, and next week
@@ -1344,7 +1531,7 @@ the route: p6 · half-time: p42 · the week in one sentence: p85
 **Read this week**
 
 - Prabhavalkar, Hori, Sainath, Schlüter & Watanabe, *End-to-End Speech Recognition: A Survey*, IEEE/ACM TASLP 2024 — §II for the three paradigms, §VI-B for LM fusion and internal-LM estimation, §III-B for contextual biasing; the week's "if you read one paper"
-- Radford et al., *Robust Speech Recognition via Large-Scale Weak Supervision* (Whisper), ICML 2023 — §2.1 the data, §2.3 the format, §3.3 effective robustness, §4.5 the long-form heuristics; read §4.5 with p37 in mind
+- Radford et al., *Robust Speech Recognition via Large-Scale Weak Supervision* (Whisper), ICML 2023 — §2.1 the data, §2.3 the format, §3.3 effective robustness, §4.5 the long-form heuristics; read §4.5 with p40 in mind
 - McDermott, Sak & Variani, *A Density Ratio Approach to Language Model Fusion*, ASRU 2019 — §3, three steps you derived today
 
 **If one thing today was new to you, make it this one**
@@ -1362,15 +1549,15 @@ The prior learned to listen; next it has to **speak**. The same question turns a
 | AED | attention-based encoder–decoder (W4) |
 | ARPA | the text file format of an $n$-gram LM |
 | ASR | automatic speech recognition (W1) |
-| AuT | Audio Transformer: Qwen3-ASR's encoder (named in the Qwen3-Omni report; p68) |
+| AuT | Audio Transformer: Qwen3-ASR's encoder (named in the Qwen3-Omni report; p72) |
 | BPE | byte-pair encoding: a text tokenizer (W3) |
-| CER, MER, WER | character / mixed / word error rate (p78) |
-| CLAS | Contextual Listen, Attend and Spell (p56) |
+| CER, MER, WER | character / mixed / word error rate (p83–p84) |
+| CLAS | Contextual Listen, Attend and Spell (p60) |
 | CNN | convolutional neural network (W5) |
 | CTC | connectionist temporal classification (W3) |
 | DASB | Discrete Audio and Speech Benchmark (W6) |
 | DNN, HMM | deep neural network; hidden Markov model (W3) |
-| DP | dynamic programming (p77) |
+| DP | dynamic programming (p81) |
 | DTW | dynamic time warping (W4) |
 
 ## Acronyms in this deck, E–L
@@ -1378,27 +1565,26 @@ The prior learned to listen; next it has to **speak**. The same question turns a
 | | |
 |:----|:----------------|
 | EMA | exponential moving average (W5) |
-| FBank | filterbank features: W2's log-mel (p29) |
+| FBank | filterbank features: W2's log-mel (p32) |
 | GPU, MPS | graphics processing unit; Metal Performance Shaders, PyTorch's GPU backend on Apple silicon (W3) |
-| GRPO | group relative policy optimisation (p75) |
-| HAT | hybrid autoregressive transducer (p49) |
-| ILM, ILME | internal language model (p47); internal-LM estimation (p33) |
-| LAS | Listen, Attend and Spell: an AED (p56) |
+| GRPO | group relative policy optimisation (p79) |
+| HAT | hybrid autoregressive transducer (p52) |
+| ILM, ILME | internal language model (p50); internal-LM estimation (p36) |
+| LAS | Listen, Attend and Spell: an AED (p60) |
 | LLM, LM | large language model (W1); language model (W3) |
-| LoRA | low-rank adaptation (p60) |
+| LoRA | low-rank adaptation (p64) |
 
 ## Acronyms in this deck, M–R
 
 | | |
 |:----|:----------------|
-| MC | misconception: a belief that sounds right, and what breaks it (p14) |
-| MMI, sMBR | maximum mutual information; state-level minimum Bayes risk — hybrid-era sequence-discriminative criteria (YD Ch 7; p75) |
+| MMI, sMBR | maximum mutual information; state-level minimum Bayes risk — hybrid-era sequence-discriminative criteria (YD Ch 7; p79) |
 | MMS | Massively Multilingual Speech (W3) |
-| MoChA | monotonic chunkwise attention (p73) |
-| MWER | minimum word error rate training (p75) |
-| OWSM | Open Whisper-style Speech Model (p14) |
-| Q-Former | Querying Transformer: the adapter SALMONN uses (p68) |
-| RL | reinforcement learning (p28) |
+| MoChA | monotonic chunkwise attention (p76) |
+| MWER | minimum word error rate training (p79) |
+| OWSM | Open Whisper-style Speech Model (p17) |
+| Q-Former | Querying Transformer: the adapter SALMONN uses (p72) |
+| RL | reinforcement learning (p25) |
 | RNN-T | recurrent neural network transducer (W4) |
 | RVQ | residual vector quantisation (W6) |
 
@@ -1407,14 +1593,14 @@ The prior learned to listen; next it has to **speak**. The same question turns a
 | | |
 |:----|:----------------|
 | SALMONN | an audio LLM with a Q-Former adapter: a release name |
-| SemDist | semantic distance (p78) |
-| SFT | supervised fine-tuning (p60) |
-| SLAM-ASR | the SLAM-LLM group's ASR recipe: a release name (p67) |
+| SemDist | semantic distance (p82) |
+| SFT | supervised fine-tuning (p64) |
+| SLAM-ASR | the SLAM-LLM group's ASR recipe: a release name (p71) |
 | SNR | signal-to-noise ratio (W2) |
 | SSL | self-supervised learning (W5) |
 | TR | technical report (in the footers) |
-| TRADE | Transducer-Augmented Decoder for speech LLMs (p73) |
+| TRADE | Transducer-Augmented Decoder for speech LLMs (p76) |
 | TTS | text-to-speech (W1) |
 | VAD | voice activity detection (W1) |
-| WFST, FST | weighted finite-state transducer (p58); finite-state transducer |
+| WFST, FST | weighted finite-state transducer (p62); finite-state transducer |
 | YD | the course's hybrid-era textbook (Yu & Deng), cited by chapter |

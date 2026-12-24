@@ -1,0 +1,204 @@
+{
+  "note": "both models on shop.m4a, the five seconds after each bell; greedy, no LM, no fallback, CPU. noise seeds were fixed before listening",
+  "models": {
+    "whisper": {
+      "repo": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "language": "zh"
+    },
+    "mms": {
+      "repo": "facebook/mms-1b-all",
+      "revision": "3d33597edbdaaba14a8e858e2c8caa76e3cec0cd",
+      "target_lang": "cmn-script_simplified"
+    }
+  },
+  "versions": {
+    "torch": "2.14.0",
+    "transformers": "5.17.0"
+  },
+  "date": "2026-12-24",
+  "bells": [
+    {
+      "bell": 1,
+      "whisper": {
+        "text": "老板娘一份蘿蔔糕",
+        "avg_logprob": -0.14,
+        "no_speech_prob": 0.1
+      },
+      "mms": {
+        "text": "劳0娘一份罗博高",
+        "blank_pct": 96.8
+      }
+    },
+    {
+      "bell": 2,
+      "whisper": {
+        "text": "老板娘一份牛腿飯",
+        "avg_logprob": -0.4,
+        "no_speech_prob": 0.16
+      },
+      "mms": {
+        "text": "劳0年一份罗摩不",
+        "blank_pct": 96.8
+      }
+    },
+    {
+      "bell": 3,
+      "whisper": {
+        "text": "謝謝觀看",
+        "avg_logprob": -1.54,
+        "no_speech_prob": 0.87
+      },
+      "mms": {
+        "text": "h",
+        "blank_pct": 98.8
+      }
+    }
+  ],
+  "nobody_speaking_12_other_noises": [
+    {
+      "seed": 0,
+      "whisper": {
+        "text": "謝謝觀看",
+        "avg_logprob": -1.52,
+        "no_speech_prob": 0.88
+      },
+      "mms": {
+        "text": "h",
+        "blank_pct": 98.0
+      }
+    },
+    {
+      "seed": 1,
+      "whisper": {
+        "text": "謝謝觀看",
+        "avg_logprob": -1.35,
+        "no_speech_prob": 0.88
+      },
+      "mms": {
+        "text": "h",
+        "blank_pct": 98.4
+      }
+    },
+    {
+      "seed": 2,
+      "whisper": {
+        "text": "小白",
+        "avg_logprob": -3.19,
+        "no_speech_prob": 0.88
+      },
+      "mms": {
+        "text": "hih",
+        "blank_pct": 97.6
+      }
+    },
+    {
+      "seed": 3,
+      "whisper": {
+        "text": "謝謝觀看",
+        "avg_logprob": -1.43,
+        "no_speech_prob": 0.86
+      },
+      "mms": {
+        "text": "h",
+        "blank_pct": 98.0
+      }
+    },
+    {
+      "seed": 4,
+      "whisper": {
+        "text": "謝謝觀看",
+        "avg_logprob": -1.46,
+        "no_speech_prob": 0.86
+      },
+      "mms": {
+        "text": "h",
+        "blank_pct": 97.2
+      }
+    },
+    {
+      "seed": 5,
+      "whisper": {
+        "text": "謝謝觀看",
+        "avg_logprob": -1.36,
+        "no_speech_prob": 0.88
+      },
+      "mms": {
+        "text": "h",
+        "blank_pct": 98.0
+      }
+    },
+    {
+      "seed": 6,
+      "whisper": {
+        "text": "謝謝觀看",
+        "avg_logprob": -1.41,
+        "no_speech_prob": 0.88
+      },
+      "mms": {
+        "text": "hih",
+        "blank_pct": 97.6
+      }
+    },
+    {
+      "seed": 7,
+      "whisper": {
+        "text": "謝謝觀看",
+        "avg_logprob": -1.53,
+        "no_speech_prob": 0.87
+      },
+      "mms": {
+        "text": "h",
+        "blank_pct": 98.8
+      }
+    },
+    {
+      "seed": 8,
+      "whisper": {
+        "text": "謝謝觀看",
+        "avg_logprob": -1.56,
+        "no_speech_prob": 0.88
+      },
+      "mms": {
+        "text": "h",
+        "blank_pct": 98.0
+      }
+    },
+    {
+      "seed": 9,
+      "whisper": {
+        "text": "謝謝觀看",
+        "avg_logprob": -1.37,
+        "no_speech_prob": 0.88
+      },
+      "mms": {
+        "text": "h",
+        "blank_pct": 97.6
+      }
+    },
+    {
+      "seed": 10,
+      "whisper": {
+        "text": "小白",
+        "avg_logprob": -3.25,
+        "no_speech_prob": 0.87
+      },
+      "mms": {
+        "text": "h",
+        "blank_pct": 98.8
+      }
+    },
+    {
+      "seed": 11,
+      "whisper": {
+        "text": "謝謝觀看",
+        "avg_logprob": -1.47,
+        "no_speech_prob": 0.88
+      },
+      "mms": {
+        "text": "h",
+        "blank_pct": 98.8
+      }
+    }
+  ]
+}

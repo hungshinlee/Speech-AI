@@ -1,0 +1,235 @@
+{
+  "note": "invented numbers; only the ratios matter. order of the items: egg crêpe 蛋餅, sandwich 三明治, turnip cake 蘿蔔糕",
+  "rule": "every time the bell rings, one order must be written; 'I did not hear' is not allowed",
+  "ledger_last_ten_orders": [
+    6,
+    3,
+    1
+  ],
+  "bells": [
+    {
+      "bell": 1,
+      "heard": [
+        1,
+        1,
+        98
+      ],
+      "product": [
+        6,
+        3,
+        98
+      ],
+      "owner_writes": "turnip cake",
+      "share_pct": 91.6,
+      "part_timer_writes": "turnip cake"
+    },
+    {
+      "bell": 2,
+      "heard": [
+        2,
+        2,
+        6
+      ],
+      "product": [
+        12,
+        6,
+        6
+      ],
+      "owner_writes": "egg crêpe",
+      "share_pct": 50.0,
+      "part_timer_writes": "turnip cake"
+    },
+    {
+      "bell": 3,
+      "heard": [
+        1,
+        1,
+        1
+      ],
+      "product": [
+        6,
+        3,
+        1
+      ],
+      "owner_writes": "egg crêpe",
+      "share_pct": 60.0,
+      "part_timer_writes": null
+    }
+  ],
+  "bell_2_in_the_long_run": {
+    "of_four_hearings_like_it": [
+      2,
+      1,
+      1
+    ],
+    "owner_right": 2,
+    "part_timer_right": 1
+  },
+  "another_branch": {
+    "ledger": [
+      3,
+      3,
+      4
+    ],
+    "heard": [
+      2,
+      2,
+      6
+    ],
+    "old_ledger_fused_in": [
+      12,
+      6,
+      6
+    ],
+    "both_ledgers": [
+      36,
+      18,
+      24
+    ],
+    "writes": "egg crêpe",
+    "old_ledger_divided_out": [
+      6,
+      6,
+      24
+    ],
+    "then_writes": "turnip cake"
+  },
+  "ledger_to_the_power": {
+    "heard": [
+      1,
+      1,
+      98
+    ],
+    "2": [
+      36,
+      9,
+      98
+    ],
+    "3": [
+      216,
+      27,
+      98
+    ],
+    "writes_at_3": "egg crêpe"
+  },
+  "a_note_on_the_counter": {
+    "bonus_10_vague": [
+      12,
+      6,
+      60
+    ],
+    "bonus_10_clear_sandwich": [
+      6,
+      294,
+      10
+    ],
+    "bonus_10_nobody": [
+      6,
+      3,
+      10
+    ],
+    "bonus_1000_clear_sandwich": [
+      6,
+      294,
+      1000
+    ]
+  },
+  "segmenters": {
+    "sentence": "Demo 3, MMS-1B-all CTC (simplified), rehearsed 2026-11-02",
+    "ref": "我想订一张下周三去台南的票",
+    "hyp": "我想定一张下周山去台南的票",
+    "cer": {
+      "errors": 2,
+      "N": 13,
+      "pct": 15.4
+    },
+    "wer": {
+      "jieba 0.42.1": {
+        "ref": [
+          "我想订",
+          "一张",
+          "下",
+          "周三",
+          "去",
+          "台南",
+          "的",
+          "票"
+        ],
+        "hyp": [
+          "我",
+          "想定",
+          "一张",
+          "下周",
+          "山去",
+          "台南",
+          "的",
+          "票"
+        ],
+        "errors": 5,
+        "N": 8,
+        "ops": "ISCDSSCCC",
+        "wer_pct": 62.5
+      },
+      "SnowNLP 0.12.3": {
+        "ref": [
+          "我",
+          "想订",
+          "一",
+          "张",
+          "下周三",
+          "去",
+          "台南",
+          "的",
+          "票"
+        ],
+        "hyp": [
+          "我",
+          "想定",
+          "一",
+          "张",
+          "下周",
+          "山",
+          "去",
+          "台南",
+          "的",
+          "票"
+        ],
+        "errors": 3,
+        "N": 9,
+        "ops": "CSCCISCCCC",
+        "wer_pct": 33.3
+      },
+      "THULAC 0.2.2": {
+        "ref": [
+          "我",
+          "想",
+          "订",
+          "一",
+          "张",
+          "下周",
+          "三",
+          "去",
+          "台南",
+          "的",
+          "票"
+        ],
+        "hyp": [
+          "我",
+          "想",
+          "定",
+          "一",
+          "张",
+          "下周山",
+          "去",
+          "台南",
+          "的",
+          "票"
+        ],
+        "errors": 3,
+        "N": 11,
+        "ops": "CCSCCDSCCCC",
+        "wer_pct": 27.3
+      }
+    }
+  }
+}

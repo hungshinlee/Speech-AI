@@ -119,7 +119,7 @@ With $L$ = 0–1 loss and one point for $\theta$, this is Week 7's $\arg\max_\el
 :::
 
 ::: {.footer}
-the two-term form: W7 p10 · $L$: a loss between label sequences; $\mathcal{L}$ stays for training
+the two-term form: W7 p13 · $L$: a loss between label sequences; $\mathcal{L}$ stays for training
 :::
 
 ## Six treatments of that one equation
@@ -407,7 +407,7 @@ The reward changed — phone accuracy, then word errors, then UTMOS, SIM, timing
 :::
 
 ::: {.footer}
-sMBR (state-level MBR) on DNNs: Veselý et al. 2013 · MWER: W7 p75 · Shannon 2017
+sMBR (state-level MBR) on DNNs: Veselý et al. 2013 · MWER: W7 p79 · Shannon 2017
 :::
 
 ## MC 2 — "training on WER as a reward is something RL brought to speech"
@@ -809,7 +809,7 @@ Kept apart, each side trains on **its own data**, and the prior can be **swapped
 :::
 
 ::: {.footer}
-noisy channel: Bahl, Jelinek & Mercer 1983 · W7 p10 · one graph: Mohri et al. 2002
+noisy channel: Bahl, Jelinek & Mercer 1983 · W7 p13 · one graph: Mohri et al. 2002
 :::
 
 ## Inside the prior account: what to give the words never seen
@@ -821,7 +821,7 @@ An $n$-gram model is a table of counts. The hard part is not the counting — it
 :::
 
 ::: {.footer}
-back-off: Katz 1987 · discount, then share out: Kneser & Ney 1995 · the $n$-gram as the prior: W7 p10
+back-off: Katz 1987 · discount, then share out: Kneser & Ney 1995 · the $n$-gram as the prior: W7 p13
 :::
 
 ## Kneser–Ney: not how often, but after how many words
@@ -842,8 +842,8 @@ $N_{1+}(\bullet\, w)$: how many different words were seen before $w$ · Chen & G
 
 | | the link | kind |
 |:----|:-----------|:----|
-| **shallow fusion** with an $n$-gram (W7 p47) | the same kind of model, still plugged in at decoding time | lineage |
-| **contextual biasing** as a graph (W7 p58) | a small weighted graph built from a list of names, scored like an external LM | lineage |
+| **shallow fusion** with an $n$-gram (W7 p50) | the same kind of model, still plugged in at decoding time | lineage |
+| **contextual biasing** as a graph (W7 p62) | a small weighted graph built from a list of names, scored like an external LM | lineage |
 | **neural language models** | "never seen" is handled by similar embeddings, not by a discount | our reading |
 | **subword units** | unseen *words* almost disappear; unseen *sequences* do not | our reading |
 
@@ -852,7 +852,7 @@ One thing a table still does better than a network: **adding a word means editin
 :::
 
 ::: {.footer}
-the large comparison, and modified Kneser–Ney: Chen & Goodman 1999 · W7 p58: Zhao et al. 2019
+the large comparison, and modified Kneser–Ney: Chen & Goodman 1999 · W7 p62: Zhao et al. 2019
 :::
 
 ## Take the built-in prior out, put the wanted prior in
@@ -864,7 +864,7 @@ The hybrid system did it **per frame, over states**; ILME, HAT and the density r
 :::
 
 ::: {.footer}
-Bourlard & Morgan 1994 · McDermott et al. 2019 · Variani et al. 2020 · Meng et al. 2021 · W7 p48
+Bourlard & Morgan 1994 · McDermott et al. 2019 · Variani et al. 2020 · Meng et al. 2021 · W7 p51
 :::
 
 ## The price of two accounts
@@ -875,7 +875,7 @@ $$\hat{\ell} = \arg\max_{\ell}\;\; \ln p(\mathbf{X} \mid \ell) \;+\; \lambda \ln
 | knob | why it exists |
 |:---|:-----------|
 | $\lambda$, the LM scale | the acoustic model is **over-confident**: frames are treated as independent, so its likelihoods have far too large a dynamic range |
-| $\beta$, a word-insertion penalty | every word adds another $\lambda \ln P$, so a scaled-up LM favours short outputs; $\beta$ offsets that (W7 p47's $\eta$) |
+| $\beta$, a word-insertion penalty | every word adds another $\lambda \ln P$, so a scaled-up LM favours short outputs; $\beta$ offsets that (W7 p50's $\eta$) |
 | $\kappa < 1$ in training (p22) | the same over-confidence, patched on the other side — in practice $\kappa = 1 / \lambda$: "acoustic deweighting" |
 :::
 
@@ -884,7 +884,7 @@ Two accounts buy a swappable prior and pay with **joint calibration**: the scale
 :::
 
 ::: {.footer}
-Gales & Young 2008, §2 (footnote 2) and §4.2.2 · compare W7 p47: "one line, four knobs"
+Gales & Young 2008, §2 (footnote 2) and §4.2.2 · compare W7 p50: "one line, four knobs"
 :::
 
 ## Half-time: five things moved house. What did not?
