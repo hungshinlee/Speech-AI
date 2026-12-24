@@ -97,7 +97,7 @@ whose voice → in what manner → a reward → its blind spots → judging the 
 :::
 
 ::: {.footer}
-six stops = the six section pages · half-time: p53 · answered: p97
+six stops = the six section pages · half-time: p56 · answered: p100
 :::
 
 ## Notation for today
@@ -119,18 +119,47 @@ $\ln$ throughout · vectors bold, scalars italic, functions upright
 
 ## Six things to leave with today
 
-1. **Three shapes of the condition** in zero-shot cloning — a speaker embedding, prompt continuation, a factorized codec — what each keeps and what each leaks, and an experiment that measures the leak.
-2. **Three generations of style and emotion control**, why emotion is entangled with speaker, text and lexical tone, and why "did it follow the instruction" needs a judge of its own.
-3. **DPO, derived**: the closed-form optimum of reward maximisation under a KL constraint, the reward solved for, Bradley–Terry, the loss. **GRPO**: the group-relative advantage and the clipped objective — and how an AR codec LM and a flow each connect to a reward.
-4. **A reward for TTS, and how each one breaks alone**: WER, SIM, a MOS predictor, human preferences — reward hacking, with the measured evidence.
-5. **Evaluation**: four dimensions, a listening test and what it must report, why ratings are clustered, why MOS is not comparable across tests, and how a MOS predictor's training differs from its use.
-6. **Two threat models**: anti-spoofing and watermarking — EER, DCF, the precision of one alarm at a realistic base rate, and where each defence is known to fail.
+1. **What a clone really copies**, and why that is settled by where the reference goes in — as a vector, as it is, or taken apart first — and an experiment that measures it.
+2. **Why "how to say it" is harder to control than "who says it"**: three generations of control and what each one costs; why "did it follow the instruction" needs a judge of its own.
+3. **Why a model can learn from "this one is better" alone**: DPO, every step and the reason for it. Why GRPO scores each draw against its own group, and why it clips. What changes when the generator is a flow.
+4. **What goes wrong when one score is all you train on**: WER, SIM, a MOS predictor, human preferences — with the measured evidence.
+5. **What a MOS really measures**: what a thousand ratings are worth, when two scores can be compared, what a listening test must report; and how far a model that predicts MOS can be trusted.
+6. **Who each defence is for**: detectors and watermarks; what EER and DCF measure, how often one alarm is right, and where each defence is known to fail.
 
 ::: {.footer}
 derivations stay on the slides, revealed step by step
 :::
 
 # Whose voice: where the reference goes in {.section-title}
+
+## Vote: “a clone copies the room you recorded in”
+
+::: {.ask}
+Three seconds of your voice go in; a sentence you never said comes out.\
+Decide first, and show it with your fingers — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** Nobody told it which part of the three seconds is **you**.
+:::
+
+:::: {.fragment}
+| in those three seconds | did you ask for it? |
+|:--------------------------------------------------------|:----------------------------|
+| the colour of your voice — its **timbre** | yes |
+| the mood and the pace of that one sentence | no |
+| your accent | sometimes |
+| the room, the microphone | no |
+| the air conditioner, the song next door | no |
+
+::: {.small}
+"… methods tend to preserve the acoustic environment of the audio prompt" (Lu et al. 2025). **How much** comes along is settled by where the recording goes in: three ways, the next three slides.
+:::
+::::
+
+::: {.footer}
+Lu et al., Interspeech 2025 (abstract) · the W8 vote on cloning (W8 p32), one step further
+:::
 
 ## (a) A speaker embedding: the reference passes a bottleneck
 
@@ -210,7 +239,7 @@ Demo 1 measures (a) and (b)
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p10–p13 argued from the architecture that a bottleneck filters and continuation does not. This measures it here: **one speaker's prompt in four versions, through three ways of conditioning.** |
+| **Why** | p11–p14 argued from the architecture that a bottleneck filters and continuation does not. This measures it here: **one speaker's prompt in four versions, through three ways of conditioning.** |
 | **What runs** | A 4.9 s prompt of one LibriSpeech dev-clean speaker (W8 Demo 1's), made into four: clean, with white noise (signal-to-noise ratio, SNR, $10$ dB), with music at the same SNR, telephone band (low-passed at 3.4 kHz). The same sentence through SpeechT5 (**a bottleneck**), F5-TTS and Qwen3-TTS (**none**): twelve outputs, four measurements on each. The next slide draws all of it. |
 | **Watch for** | Before listening: which of the three carry the noise into the output? With a telephone-band prompt, do the high frequencies come back? After: which system scores the **higher** SIM against the noisy prompt — and is that a good thing? |
 :::
@@ -269,6 +298,29 @@ Continuation continues **that recording** — its mood, its rate, its speaker's 
 Demo 1, the extra row · rehearsed 2026-11-14 · the lecturer's own voice, not published
 :::
 
+## Vote: “a higher SIM means a better copy”
+
+::: {.ask}
+SIM: a network trained to recognise people scores how alike two recordings are.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on what you wanted copied.** The score goes up when the voice gets closer — and when the **noise** gets closer.
+:::
+
+:::: {.fragment .wrap1}
+| a high SIM tells you | it does not tell you |
+|:---------|:---------|
+| this network finds the two recordings close | that a listener hears the same person — for that, ask listeners (SMOS) |
+| the output shares whatever this network listens to | that it sounds natural, or says the right words |
+| — the noise included: Demo 1, $0.932$ against the noisy prompt, $0.874$ against the clean one | that a number from another paper, and another network, means the same |
+::::
+
+::: {.footer}
+Demo 1 (p17), F5-TTS, the noisy prompt · SMOS: similarity mean opinion score (p67)
+:::
+
 ## SIM: one speaker encoder, judging
 
 $$
@@ -276,7 +328,7 @@ $$
 $$
 
 ::: {.small}
-Demo 1, F5-TTS given the noisy prompt (p16): $0.874$ against the clean prompt — an angle of $29^\circ$ between the two vectors; $0.932$ against the noisy one — $21^\circ$.
+Demo 1, F5-TTS given the noisy prompt (p17): $0.874$ against the clean prompt — an angle of $29^\circ$ between the two vectors; $0.932$ against the noisy one — $21^\circ$.
 :::
 
 | the number depends on | because |
@@ -290,41 +342,7 @@ The one measuring and the thing measured are **the same kind of network**. SIM i
 :::
 
 ::: {.footer}
-Voicebox, NeurIPS 2023, §4 · Seed-TTS §3.1 · SMOS: similarity mean opinion score (p64)
-:::
-
-## MC 1 — "voice cloning copies the timbre"
-
-::: {.claim .warn}
-Prompt continuation has no bottleneck: it copies **everything in the prompt** — the room, the noise, the microphone, that sentence's mood and rate, the speaker's accent. A speaker embedding narrows the reference to one vector — and in Demo 1 that vector still carried the noise and the bandwidth. **Neither route copies "only the timbre".**
-:::
-
-| | what is copied | the price |
-|:---|:---------|:---------|
-| prompt continuation | the recording | whatever came with it comes along |
-| a speaker embedding | what speaker verification kept — the channel too (Demo 1) | a ceiling on similarity; no manner |
-| a factorized codec | what you select | only as clean as the split |
-
-::: {.footer}
-W8's vote on cloning (W8 p32), one step further · Demo 1 (p16–p17)
-:::
-
-## MC 2 — "a high SIM means it sounds like them"
-
-::: {.claim .warn}
-SIM is one speaker encoder's cosine. Change the encoder and the number changes; compute it against the original or the resynthesised prompt and it changes again. It rewards **"that encoder thinks so"** — and when it is used as a reward, training becomes unstable and the model may never emit its stop symbol.
-:::
-
-::: {.wrap1}
-| a high SIM tells you | it does not tell you |
-|:---------|:---------|
-| this $E_{\text{spk}}$ maps the two recordings close together | that a listener hears the same person (that is SMOS) |
-| the output shares what this encoder attends to | that the speech is natural, or says the right words |
-| — including the prompt's noise (Demo 1: $0.932$ vs $0.874$) | that another paper's number, from another encoder, is comparable |
-:::
-
-::: {.footer}
-Voicebox: SIM-o / SIM-r · Shin et al., ICASSP 2026, §4.4 (SIM as a reward) · p56
+Voicebox, NeurIPS 2023, §4 · Seed-TTS §3.1 · SMOS: similarity mean opinion score (p67)
 :::
 
 # In what manner: style, emotion, an instruction {.section-title}
@@ -334,7 +352,7 @@ Voicebox: SIM-o / SIM-r · Shin et al., ICASSP 2026, §4.4 (SIM as a reward) · 
 ::: {.wrap1}
 | generation | what you hand the model | what it buys | what it costs |
 |:---------|:------|:-----|:------|
-| **explicit prosodic parameters** — FastSpeech 2 (W8 p21) | pitch, energy, duration: values | interpretable, one dial each | labels or extraction; dials, not "angry" |
+| **explicit prosodic parameters** — FastSpeech 2 (W8 p21) | pitch, energy, duration: values | interpretable, one dial each | labels or extraction; you must know what to turn |
 | **a reference encoder; Global Style Tokens (GST)** — 2018 | a recording → a prosody vector; or learned style embeddings | no annotation | no guarantee what was learned |
 | **a natural-language description** — PromptTTS; Lyth & King; CosyVoice, Qwen3-TTS | a sentence: $\ell^{\text{ins}}$ | the most natural interface | the coarsest control |
 :::
@@ -345,6 +363,29 @@ How **strongly** the condition is applied is still W8's dial: the CFG weight $w$
 
 ::: {.footer}
 PromptTTS, ICASSP 2023 · Lyth & King, arXiv:2402.01912 (45k hours, synthetic labels) · W8 p67
+:::
+
+## Vote: “for an angry voice, turn one dial: louder”
+
+::: {.ask}
+Try it on your neighbour first: *“You're late again.”*\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** Now say it through your teeth: quieter — and angrier. Anger turns several dials at once, and not always the same way.
+:::
+
+:::: {.fragment .wrap1}
+| you wrote one word: “angry” | the voice still has to decide |
+|:---------|:---------|
+| one label out of a handful | pitch, length and loudness for **every syllable** — and whether the voice is pressed or breathy |
+| the same word for every sentence | a short order and a long complaint are not angry in the same way |
+| the same word for every speaker | how wide is wide? That depends on how this person normally talks |
+::::
+
+::: {.footer}
+adding one “emotion embedding” to the model is the left column: one label, one vector
 :::
 
 ## Entanglement: emotion is not a separate dial
@@ -364,6 +405,28 @@ PromptTTS, ICASSP 2023 · Lyth & King, arXiv:2402.01912 (45k hours, synthetic la
 
 ::: {.footer}
 IndexTTS2, AAAI 2026 · W2: $F_0$ is physical, pitch perceptual; tone lives in the source
+:::
+
+## Vote: “a longer instruction gives finer control”
+
+::: {.ask}
+“Angry” is too coarse. So you write: *“low voice, slow, bite every word, let the end drop”*.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on two others**: whoever described the training recordings, and whoever checks the result.
+:::
+
+:::: {.fragment .wrap1}
+| the extra words help | they are only more text |
+|:---------|:---------|
+| if the model met such words in training, tied to a sound | if the descriptions never had them — most are written by a **tool**, and the tool can tell only so many things apart |
+| if someone can hear whether you got what you asked for | if nobody can: then nothing ever tells the model that it missed |
+::::
+
+::: {.footer}
+descriptions written by a tool: Lyth & King, arXiv:2402.01912 · who can hear it: p26
 :::
 
 ## An instruction needs a judge of its own
@@ -393,7 +456,7 @@ $$
 | read as | |
 |:---|:---------|
 | a score | a step of $(w - 1)$ times $\nabla_{\mathbf{X}} \ln p(\mathbf{c} \mid \mathbf{X})$ beyond the conditional field: **the model's own implicit classifier** of "does this sound match the condition?" |
-| a judge | the first one today — and it already has today's illness: at large $w$ the output drifts to an extreme of the condition (heard in W8 Demo 2) |
+| a judge | the first today to **take part in the making** — and it already has today's illness: at large $w$ the output drifts to an extreme of the condition (heard in W8 Demo 2) |
 | a bill | two forward passes at every step |
 
 ::: {.small}
@@ -415,45 +478,65 @@ Moving the judge **from inference into training** is why post-training matters i
 :::
 
 ::: {.footer}
-best-of-$N$: generate $N$, a judge picks one · W8 p96: the first-packet cell · p34: why picking works
-:::
-
-## MC 3 — "emotion control is one emotion embedding"
-
-::: {.claim .warn}
-Emotion is entangled with rate, loudness, the range of $F_0$ and voice quality; a discrete label has far less expressive power than prosody; the same "angry" on different text sounds very different. Systems that take separate prompts for timbre and emotion are dealing with the fact that the two arrive glued together — and in a tone language, the $F_0$ that emotion wants to move is the word.
-:::
-
-::: {.wrap1}
-| a label gives | prosody needs |
-|:---------|:---------|
-| one of a handful of categories | a contour over every syllable: $F_0$, duration, energy, voice quality |
-| the same vector for every sentence | a realisation that depends on the text |
-| no account of the speaker | a range relative to *this* speaker's |
-:::
-
-::: {.footer}
-p23 · IndexTTS2 · W2: $F_0$ and pitch; source and filter in a tone language
-:::
-
-## MC 4 — "the more detailed the instruction, the finer the control"
-
-::: {.claim .warn}
-A sentence has fewer degrees of freedom than prosody does — and **whether it was followed has to be judged by another model** (InstructTTSEval uses Gemini, and reports that current systems are still far from following instructions). An instruction the judge cannot hear, the generator has no reason to learn.
-:::
-
-::: {.wrap1}
-| adding detail to the instruction | does not add |
-|:---------|:---------|
-| more words in $\ell^{\text{ins}}$ | more dimensions the model was trained to tie to words |
-| a more specific request | a judge that can check the more specific request |
-:::
-
-::: {.footer}
-p24 · Huang et al., InstructTTSEval, arXiv:2506.16381 (abstract)
+best-of-$N$: generate $N$, a judge picks one · W8 p96: the first-packet cell · p37: why picking works
 :::
 
 # Turning the judge into a reward {.section-title}
+
+## Your phone got it wrong. Say it again
+
+::: {.ask}
+I am your phone. You say 「我們約四點在圖書館前見面」. I write **十**點. Now say it again.
+:::
+
+{{< include assets/w09/phone-again.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=1}
+Slower. Louder. One character at a time. **Nobody asked you to** — one wrong character did.
+:::
+
+::: {.footer}
+“let's meet in front of the library at four” — the phone wrote ten · drawn, not measured
+:::
+
+## Six tries, and only the phone keeps score
+
+{{< include assets/w09/phone-six.inline.qmd >}}
+
+::: {.ask .fragment fragment-index=3}
+A hundred rounds of this. How do you sound now — to the phone, and to your friend?
+:::
+
+::: {.claim .fragment fragment-index=4}
+To the phone: **perfect**. To your friend: slow, over-clear, **not like you**. The phone cannot hear that part, so nothing pulls it back.
+:::
+
+::: {.footer}
+scores invented · the same six numbers come back on p45
+:::
+
+## Swap the words: your phone becomes the judge
+
+::: {.ask}
+Before each column appears: if **you** were a speech synthesiser, what would this be?
+:::
+
+| you and your phone | training a synthesiser | its name today |
+|:-----------------------------|:------------------------------------|:------------------------------|
+| the phone, counting characters | [a frozen recogniser: it only scores, it no longer learns]{.fragment fragment-index=1} | [the **judge** (p5)]{.fragment fragment-index=2} |
+| how many of the 12 it got | [$1 - \mathrm{WER}$]{.fragment fragment-index=1} | [the **reward**, $r$]{.fragment fragment-index=2} |
+| your way of saying it, never twice the same | [the odds it gives every next token]{.fragment fragment-index=1} | [the **policy**, $\pi_\theta$ (p33)]{.fragment fragment-index=2} |
+| six tries at one sentence | [six draws for one line of text]{.fragment fragment-index=1} | [a **group** (p43)]{.fragment fragment-index=2} |
+| better or worse than your own average | [the reward, minus the group's mean]{.fragment fragment-index=1} | [the **advantage**, $\hat{A}$ (p45)]{.fragment fragment-index=2} |
+| what your friend hears and the phone does not | [pace, mood, "sounds like a person"]{.fragment fragment-index=1} | [the judge's **blind spot** (p59)]{.fragment fragment-index=2} |
+
+::: {.claim .fragment fragment-index=3}
+Put the phone down, and you talk like yourself again. A model **cannot put it down**: its habits have moved. So real training ties it to where it started (p35).
+:::
+
+::: {.footer}
+you plan the next try; a model only gets more of what scored well: p37, p44
+:::
 
 ## An AR codec LM is already a policy
 
@@ -481,16 +564,16 @@ Sample the same condition $N$ times and there are $N$ different results to compa
 W8 p34: the stop symbol, length instability · W7 p79: GRPO with WER as the reward
 :::
 
-## At a glance: Direct Preference Optimization (DPO)
+## At a glance: learn from “this one is better” (DPO)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Direct Preference Optimization: Your Language Model is Secretly a Reward Model** — Rafailov, Sharma, Mitchell, Ermon, Manning & Finn, NeurIPS 2023. Written for text LLMs; carried over to AR TTS unchanged. |
-| **The question** | All we have is pairs — "this output is preferred to that one". Must we first train a reward model on the pairs and then run RL against it? |
+| **The question** | All we have is pairs — "this output is preferred to that one". Must we first train a reward model on the pairs, and then run RL against it? |
 | **The idea** | Under a KL constraint the best policy has a **closed form** in terms of the reward — so the reward can be written in terms of policies. Substitute that into a model of pairwise preference and fit the policy directly. |
 | **What it added** | A loss that looks like classification, on pairs collected beforehand: **no reward model, no sampling inside the training loop.** |
-| **What it leaves open** | Who made the pairs (p38) — and whether "no reward model" means "no reward hacking" (p39). The derivation is the next six slides (p32–p37). |
+| **What it leaves open** | Who made the pairs, and what came in with them (p41–p42). The derivation is the next six slides (p35–p40). |
+| **Its name** | **Direct Preference Optimization: Your Language Model is Secretly a Reward Model** — Rafailov, Sharma, Mitchell, Ermon, Manning & Finn, NeurIPS 2023. Written for text LLMs; carried over to AR TTS unchanged. |
 :::
 
 ::: {.footer}
@@ -518,7 +601,7 @@ Two outputs, $\pi_{\text{ref}} = (0.5,\ 0.5)$. Move to $\pi = (0.9,\ 0.1)$: $\ma
 | $\beta \to 0$ | no leash: all the probability goes to the highest-reward output |
 
 ::: {.footer}
-DPO Eq. 3 · the same objective, with the same $\beta$, returns inside GRPO (p43)
+DPO Eq. 3 · the same objective, with the same $\beta$, returns inside GRPO (p46)
 :::
 
 ## Step 2 — complete it into one KL: the optimal policy
@@ -550,7 +633,7 @@ DPO Eq. 4 · $Z(\mathbf{c})$: the partition function — it only makes $\pi^{*}$
 {{< include assets/w09/pi-star.inline.qmd >}}
 
 ::: {.claim}
-**Best-of-$N$** is a draw from $\pi^{*}$ at $\beta \to 0$: the judge stays in inference (p26).
+**Best-of-$N$** is a draw from $\pi^{*}$ at $\beta \to 0$: the judge stays in inference (p28).
 :::
 
 ::: {.footer}
@@ -569,7 +652,7 @@ $$
 | the second term | $Z(\mathbf{c}) = \sum_{\mathbf{k}} \pi_{\text{ref}}\, e^{r/\beta}$ — a sum over **every possible token sequence**. It cannot be computed. |
 
 ::: {.small}
-p34's toy, $\beta = 0.5$, $Z = 3.26$. Output 5: $0.5 \ln \tfrac{0.182}{0.08} + 0.5 \ln 3.26 = 0.41 + 0.59 = 1.0$. Output 1: $0.5 \ln \tfrac{0.137}{0.30} + 0.59 = -0.39 + 0.59 = 0.2$. Both rewards come back — and the second term is the same $0.59$ for both.
+p37's toy, $\beta = 0.5$, $Z = 3.26$. Output 5: $0.5 \ln \tfrac{0.182}{0.08} + 0.5 \ln 3.26 = 0.41 + 0.59 = 1.0$. Output 1: $0.5 \ln \tfrac{0.137}{0.30} + 0.59 = -0.39 + 0.59 = 0.2$. Both rewards come back — and the second term is the same $0.59$ for both.
 :::
 
 ::: {.claim}
@@ -639,6 +722,33 @@ Raise the likelihood of $\mathbf{k}^{+}$, lower that of $\mathbf{k}^{-}$ — **h
 DPO Eq. 7; the gradient: §4 · maximum likelihood on the pairs, with $\pi^{*}$ replaced by $\pi_\theta$
 :::
 
+## Vote: “DPO uses no scores, so nothing can be gamed”
+
+::: {.ask}
+No numbers anywhere. Only pairs: *this one is better than that one*.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** Let your phone pick the better of every two tries. No score in sight — and you end up talking the very same way.
+:::
+
+:::: {.fragment}
+| the six tries of p31, two at a time | the phone prefers | so you do more of |
+|:---------------------------------------------------|:----------------------|:-----------------|
+| 1 · the way you talk &nbsp;—&nbsp; 2 · slowly | **2** (12 against 11) | slowly |
+| 3 · slowly, louder &nbsp;—&nbsp; 4 · in a hurry | **3** (12 against 9) | slowly |
+| 5 · slowly &nbsp;—&nbsp; 6 · laughing, to a friend | **5** (12 against 10) | slowly |
+
+::: {.small}
+The judge is **whoever picks**. Ask your friend to pick from the same three pairs, and you would learn something else.
+:::
+::::
+
+::: {.footer}
+invented numbers, from p31 · who picks in a real TTS model: the next slide
+:::
+
 ## DPO on TTS: where the pairs come from
 
 ::: {.wrap1}
@@ -657,32 +767,16 @@ DPO has no reward *model*. It still has a reward — implicit in the ratio of po
 Shin et al., ICASSP 2026 · SpeechAlign, NeurIPS 2024 · Tian et al. 2025 · Koel-TTS 2025
 :::
 
-## MC 5 — "DPO has no reward model, so no reward hacking"
-
-::: {.claim .warn}
-DPO has a reward — implicit in the ratio of policies, and **defined by the pairs**. If the pairs were ranked automatically by WER or SIM, that judge's blind spots come in unchanged. Only pairs labelled by people change the judge.
-:::
-
-| pairs made by | the judge DPO inherits |
-|:---|:---------|
-| WER from a frozen ASR | the ASR: blind to prosody, rate, naturalness |
-| SIM from a speaker encoder | the encoder: blind to content and naturalness |
-| people, A / B | human preference — a different judge, with its own costs (§5) |
-
-::: {.footer}
-p37–p38 · Shin et al., ICASSP 2026, §4.5: 200 human pairs per round
-:::
-
-## At a glance: Group Relative Policy Optimization (GRPO)
+## At a glance: better than your own average (GRPO)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Group Relative Policy Optimization** — introduced in *DeepSeekMath*, Shao et al. (11 authors), arXiv 2024, §4.1; a variant of Proximal Policy Optimization (PPO; Schulman et al. 2017). |
 | **The question** | The judge gives **a number** to any sample — not a pair. To learn from it we must know whether a sample did better than *usual*. Must a second network be trained just to estimate "usual"? |
 | **The idea** | Draw a **group** of $N_{\text{grp}}$ samples for the same condition. The group's own mean is "usual"; divide by the group's standard deviation. Put that into PPO's clipped objective, plus a KL term to $\pi_{\text{ref}}$. |
 | **What it added** | No value network; rewards on different scales (WER, SIM, a predicted MOS) become comparable after normalisation. |
-| **What it leaves open** | $N_{\text{grp}}$ generations per condition; a group whose samples all tie carries no signal (p42); and everything the judge cannot see (§4). W7 p79 used it with WER on the ASR side. |
+| **What it leaves open** | $N_{\text{grp}}$ generations per condition; a group whose samples all tie carries no signal (p45); and everything the judge cannot see (§4). W7 p79 used it with WER on the ASR side. |
+| **Its name** | **Group Relative Policy Optimization** — introduced in *DeepSeekMath*, Shao et al. (11 authors), arXiv 2024, §4.1; a variant of Proximal Policy Optimization (PPO; Schulman et al. 2017). |
 :::
 
 ::: {.footer}
@@ -745,7 +839,7 @@ $$
 |:---|:---------|
 | $\rho_{n,t}\,\hat{A}_n$ | the samples were drawn by last round's model $\pi_{\theta_{\text{old}}}$; the ratio corrects for that. Raise a token's probability if its draw did better than the group |
 | $\mathrm{clip}(\cdot,\, 1 - \varepsilon,\, 1 + \varepsilon)$ | **PPO**: no credit for moving a probability by more than a factor $1 \pm \varepsilon$ in one round |
-| $\beta\,\mathrm{KL}(\pi_\theta \,\Vert\, \pi_{\text{ref}})$ | step 1's leash (p32), unchanged |
+| $\beta\,\mathrm{KL}(\pi_\theta \,\Vert\, \pi_{\text{ref}})$ | step 1's leash (p35), unchanged |
 
 ::: {.footer}
 DeepSeekMath §4.1, Eq. 3 · PPO: Schulman et al. 2017 · $\rho_{n,t}$ is our symbol for the ratio
@@ -762,7 +856,30 @@ Move the right way, and the credit **stops at $1 \pm \varepsilon$**. Move the wr
 :::
 
 ::: {.footer}
-PPO (Schulman et al. 2017), Figure 1 · $\varepsilon = 0.2$ · advantages from p42 · the KL term is not drawn
+PPO (Schulman et al. 2017), Figure 1 · $\varepsilon = 0.2$ · advantages from p45 · the KL term is not drawn
+:::
+
+## Vote: “after all this, the first sound comes just as soon”
+
+::: {.ask}
+Groups of draws, a row of judges, a second copy of the model, a clip, a leash.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** You practise with the phone; you do not bring it along to meet your friend. Only the weights have changed.
+:::
+
+:::: {.fragment}
+| | while training | when it speaks |
+|:----------------------|:-----------------------------------------|:-----------------------------------|
+| DPO, GRPO | pairs or groups, judges, $\pi_{\text{ref}}$ | **nothing extra** |
+| CFG (W8 p67) | the condition is hidden now and then | 2 passes at every step |
+| best-of-$N$ (p28) | nothing | $N$ generations; no streaming |
+::::
+
+::: {.footer}
+slow is what keeps the judge around while it speaks · the first-packet cell: W8 p96
 :::
 
 ## Training and use are two different pictures
@@ -794,23 +911,34 @@ Use is W8's graph in both cases: **the inference cost does not change.**
 :::
 
 ::: {.footer}
-Seed-TTS, arXiv:2406.02430, §4.2 · p38: who made the pairs · W5 p49, W6 p35, W7 p73, W8 p64
+Seed-TTS, arXiv:2406.02430, §4.2 · p42: who made the pairs · W5 p49, W6 p35, W7 p73, W8 p64
 :::
 
-## MC 6 — "RL makes inference slower" / "RL is an inference-time trick"
+## Vote: “flow matching cannot learn from a score”
 
-::: {.claim .warn}
-Post-training changes **the weights only**. The inference graph is W8's, and the first packet is unchanged. What is slower is keeping the judge in inference: CFG (two forward passes per step) and best-of-$N$ ($N$ generations, no streaming).
+::: {.ask}
+W8's other generator: start from noise, follow the arrows, arrive at a mel.\
+**1** true · **2** false · **3** it depends
 :::
 
-| | at training | at inference |
-|:---|:------|:------|
-| DPO, GRPO | pairs or groups, judges, $\pi_{\text{ref}}$ | **nothing extra** |
-| CFG | (condition dropout) | 2 passes per step |
-| best-of-$N$ | — | $N$ generations; cannot stream |
+::: {.claim .fragment}
+**It depends on what it draws.** As it stands, only the starting noise — and no weight can make a good noise come up more often.
+:::
+
+:::: {.fragment}
+| | an AR codec LM | a flow, as in W8 |
+|:---|:---------|:---------|
+| what is drawn | every token | the starting noise, once |
+| whose odds are they | the model's own: $\pi_\theta$ | nobody's: a fixed Gaussian, no weights |
+| “do more of this one” | raise the odds of those tokens | there is nothing to raise |
+
+::: {.small}
+The ways out, on the next slides: let it jitter as it walks; let it predict a spread and not only a direction; or change the score, so that nothing has to be drawn.
+:::
+::::
 
 ::: {.footer}
-p26 · p45–p46 · W8 p67, p96
+W8 p65, last row: a diffusion model can jitter as it walks — “W9's RL needs that”
 :::
 
 ## Flow matching: there is no step probability to differentiate
@@ -867,7 +995,7 @@ $$
 | what follows | **GRPO applies unchanged** — the "token" is now one solver step |
 
 ::: {.small}
-p48's toy: $g = 0.9$, $h = 0.02$ — each step lands with a standard deviation of $0.9 \times \sqrt{0.02} = 0.13$. Landing one standard deviation from the mean costs $0.5$ in $\ln \pi_\theta$; two, $2$.
+p52's toy: $g = 0.9$, $h = 0.02$ — each step lands with a standard deviation of $0.9 \times \sqrt{0.02} = 0.13$. Landing one standard deviation from the mean costs $0.5$ in $\ln \pi_\theta$; two, $2$.
 :::
 
 ::: {.claim}
@@ -897,24 +1025,6 @@ Route 3's price, in RRPO's abstract: a **differentiable** reward model is easier
 F5R-TTS, arXiv:2504.02407 · DiffRO, Interspeech 2025 · DMOSpeech 2 · RRPO, ICASSP 2026
 :::
 
-## MC 7 — "flow matching is deterministic, so it cannot do RL"
-
-::: {.claim .warn}
-Three routes: replace the ODE by an SDE with the same marginals (every step a Gaussian policy); let the model output a distribution over the velocity; or make the reward differentiable with respect to the tokens and do not sample at all.
-:::
-
-::: {.wrap1}
-| the obstacle | the way round |
-|:---------|:---------|
-| no probability of a step | add noise that leaves $p_\tau$ unchanged (p49–p50) |
-| no probability of a step | predict a variance as well as a mean (F5R-TTS) |
-| the reward is not differentiable | compute it on tokens, through Gumbel-softmax (DiffRO) |
-:::
-
-::: {.footer}
-W8 p65, last row: a diffusion model can jitter as it walks, and "W9's RL needs that" — delivered
-:::
-
 ## Half-time: the judge is inside training — what can it not see?
 
 {{< include assets/w09/half-time.inline.qmd >}}
@@ -924,32 +1034,10 @@ W8 p65, last row: a diffusion model can jitter as it walks, and "W9's RL needs t
 :::
 
 ::: {.footer}
-the route: p6 · first half: p9–p52 · second half: p54–p93 · answered: p97
+the route: p6 · first half: p9–p55 · second half: p57–p96 · answered: p100
 :::
 
 # What the judge cannot see {.section-title}
-
-## A reward is a sum of judges — each with a blind spot
-
-$$
-r \;=\; \lambda_{\text{wer}}\,(1 - \mathrm{WER}) \;+\; \lambda_{\text{sim}}\,\mathrm{SIM} \;+\; \lambda_{\text{mos}}\,\widehat{\mathrm{MOS}} \;+\; \cdots
-$$
-
-| the judge | what it cannot see |
-|:---|:---------|
-| WER — a frozen ASR | prosody, speaking rate, naturalness (W8 p102) |
-| SIM — a frozen speaker encoder | the words, naturalness |
-| $\widehat{\mathrm{MOS}}$ — a MOS predictor | anything outside the systems and listeners it was trained on (§5) |
-| an emotion classifier | whether the cue it responds to is speech at all |
-| a length penalty | everything but the length |
-
-::: {.claim}
-**Goodhart's law**: a judge that is optimised against has its blind spots learned. It has appeared twice already, unnamed — the discriminators $\Phi_j$ of W6 and W8, and the vocoder artefacts they could not see.
-:::
-
-::: {.footer}
-FlowTTS-GRPO §2.3–2.4 · Multi-Reward GRPO: a length penalty · W6 p34 · W8 p77–p80
-:::
 
 ## Predict first: optimise one judge alone
 
@@ -975,18 +1063,40 @@ Four papers, one event: **the dimension the judge cannot see is traded for score
 Seed-TTS §4.2 · Shin et al. and RRPO, ICASSP 2026 · FlowTTS-GRPO, Interspeech 2026
 :::
 
+## A reward is a sum of judges — each with a blind spot
+
+$$
+r \;=\; \lambda_{\text{wer}}\,(1 - \mathrm{WER}) \;+\; \lambda_{\text{sim}}\,\mathrm{SIM} \;+\; \lambda_{\text{mos}}\,\widehat{\mathrm{MOS}} \;+\; \cdots
+$$
+
+| the judge | what it cannot see |
+|:---|:---------|
+| WER — a frozen ASR | prosody, speaking rate, naturalness (W8 p102) |
+| SIM — a frozen speaker encoder | the words, naturalness |
+| $\widehat{\mathrm{MOS}}$ — a MOS predictor | anything outside the systems and listeners it was trained on (§5) |
+| an emotion classifier | whether the cue it responds to is speech at all |
+| a length penalty | everything but the length |
+
+::: {.claim}
+**Goodhart's law**: a judge that is optimised against has its blind spots learned. It has appeared twice already, unnamed — the discriminators $\Phi_j$ of W6 and W8, and the vocoder artefacts they could not see.
+:::
+
+::: {.footer}
+FlowTTS-GRPO §2.3–2.4 · Multi-Reward GRPO: a length penalty · W6 p34 · W8 p77–p80
+:::
+
 ## Before Demo 2: twelve draws, three judges
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p56's evidence came from actually training models. The same signal is visible without training: **draw the same sentence twelve times and let each judge pick its favourite.** If the judges disagree with each other — and with our ears — that disagreement is what a reward would be optimising. |
+| **Why** | p58's evidence came from actually training models. The same signal is visible without training: **draw the same sentence twelve times and let each judge pick its favourite.** If the judges disagree with each other — and with our ears — that disagreement is what a reward would be optimising. |
 | **What runs** | A tongue-twister — the same few words, repeated in a new order: hard for an AR model (one English, one Mandarin). Qwen3-TTS, the same prompt, $N_{\text{grp}} = 12$ draws. Five numbers per draw: three judges — WER (Whisper), SIM, a MOS predictor — and two descriptors that are **not** judges, syllables per second and the standard deviation of log-$F_0$. Then $\hat{A}_n$ per judge. The next slide draws it. |
 | **Watch for** | Is there a long tail — a draw that drops words, repeats, or does not stop? Which column of $\hat{A}_n$ carries no signal? And the draw the WER judge ranks first: is it **faster or slower**, **flatter or livelier** than the rest? |
 :::
 
 ::: {.footer}
-Demo 2 · demos/w09_d2_judges_pick · not RL: $\pi^{*}$ at $\beta \to 0$, $N = 12$ (p34)
+Demo 2 · demos/w09_d2_judges_pick · not RL: $\pi^{*}$ at $\beta \to 0$, $N = 12$ (p37)
 :::
 
 ## Demo 2: how it runs
@@ -1036,6 +1146,34 @@ This is **not RL**: it is best-of-12, the judge kept in inference. Post-training
 Demo 2 · rehearsed 2026-11-14; blind pick 2026-11-16 · group mean $4.21$, $4.90$ · on screen: rank against rate and $F_0$ spread
 :::
 
+## Vote: “with enough judges, nothing gets lost”
+
+::: {.ask}
+WER cannot hear the voice? Add SIM. SIM cannot hear the words? WER is already there. Keep adding.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** Each new judge covers a hole the others left. What **none of them** can hear is still for sale.
+:::
+
+:::: {.fragment}
+| one Korean TTS model, post-trained four ways | words wrong (CER) | people like it (Elo) |
+|:-------------------------------------------------|-----------------------:|------------------------:|
+| before | $2.90\%$ | $1150$ |
+| one judge: a recogniser | $\mathbf{2.20\%}$ | $754$ |
+| two judges: a recogniser and SIM | $42.63\%$ | $879$ |
+| **people**: 200 pairs a round, second round | $3.60\%$ | $\mathbf{1190}$ |
+
+::: {.small}
+The first judge made the words perfect and the tune flat. The second did not bring the tune back — it cannot hear it either — and the model stopped knowing when to stop.
+:::
+::::
+
+::: {.footer}
+Shin et al., ICASSP 2026, Table 1, §4.3–4.5 · Elo from 596 votes by 27 people
+:::
+
 ## Many judges watch each other; what none can see goes back to people
 
 ::: {.wrap1}
@@ -1054,22 +1192,6 @@ Many rewards make the judges **watch one another**. What none of them sees — w
 Multi-Reward GRPO, arXiv:2511.21270 · GLM-TTS · SpeechJudge, arXiv:2511.07931 · GSRM
 :::
 
-## MC 8 — "RL post-training makes TTS better across the board"
-
-::: {.claim .warn}
-It pushes the model **toward the reward**; the dimensions the reward cannot see are traded for score. Optimise WER alone and the speech turns slower, over-articulated, flat in pitch (Seed-TTS §4.2; Shin et al.'s log-$F_0$).
-:::
-
-| "better" on the judge's sheet | what happened to the speech |
-|:---|:---------|
-| WER down | slower; every syllable spelled out; prosody monotone |
-| SIM up | unstable training; no stop symbol |
-| emotion-classifier accuracy up | artefacts that fool the classifier |
-
-::: {.footer}
-p56 · Demo 2 (p59–p60): the same question, asked without training
-:::
-
 # Judging the judges: people and machines {.section-title}
 
 ## Four dimensions, and who judges each
@@ -1078,11 +1200,11 @@ p56 · Demo 2 (p59–p60): the same question, asked without training
 |:---|:------|:------|:------|
 | **intelligibility** | transcribe what you heard | WER / CER — **which ASR, which text normalisation** (W7) | its prior repairs a mumbled sound (W8 p102) |
 | **naturalness** | MOS, CMOS, MUSHRA | a MOS predictor (UTMOS and its kin) | outside its training systems and listeners |
-| **similarity** | SMOS | SIM — **which $E_{\text{spk}}$, original or resynthesised prompt** | p18 |
+| **similarity** | SMOS | SIM — **which $E_{\text{spk}}$, original or resynthesised prompt** | p20 |
 | **controllability** | did it do as told? | an emotion classifier; an LLM as judge (InstructTTSEval: Gemini) | the instruction needs understanding, not acoustics |
 
 ::: {.claim}
-Behind every cell of the "ask a model" column is **a frozen model**. Change the model and the number changes: WER, SIM and MOS are not comparable across papers — one sentence, three times.
+Behind every cell of the "ask a model" column is **a frozen model**. Another model, another number: a WER, a SIM or a *predicted* MOS from another paper was given by a different judge.
 :::
 
 ::: {.footer}
@@ -1109,6 +1231,32 @@ The scale is **ordinal**: the step from 1 to 2 is not the step from 4 to 5. Aver
 
 ::: {.footer}
 ITU-T P.800, P.808 · ITU-R BS.1534 (MUSHRA): specifications, not papers · W8 p80
+:::
+
+## Vote: “800 ratings can tell you less than 400”
+
+::: {.ask}
+Test A: 10 people score 80 sentences each. Test B: 20 people score 20 sentences each.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** One strict person is strict 80 times. Test A hears from **half as many people**.
+:::
+
+:::: {.fragment}
+| | people | sentences each | ratings | the average may be off by |
+|:---------------|--------:|--------------:|---------:|--------------------------:|
+| Test A | $10$ | $80$ | $800$ | $\pm 0.16$ |
+| Test B | $20$ | $20$ | $400$ | $\pm 0.14$ |
+
+::: {.small}
+One standard error each. Assumed: people differ by 0.5 points, sentences by 0.3, and everything else adds 0.8 (standard deviations). The sum is on the next slide.
+:::
+::::
+
+::: {.footer}
+computed: w09-data.json · Wester et al. 2015: *Are we using enough listeners? No!*
 :::
 
 ## Ratings come in clusters
@@ -1144,7 +1292,7 @@ $$
 | MUSHRA | yes — all systems on one screen | they cancel; the hidden reference and the anchor pin the two ends of the scale |
 
 ::: {.small}
-p66's assumed $\sigma$'s, $J = M = 20$, two systems. Two separate tests: the difference of the two means has s.e. $\sqrt{2} \times 0.136 = 0.19$. Paired — every rater hears both systems on every sentence: $\sqrt{2 \times 0.8^2 / 400} = 0.057$, **more than three times finer.**
+p70's assumed $\sigma$'s, $J = M = 20$, two systems. Two separate tests: the difference of the two means has s.e. $\sqrt{2} \times 0.136 = 0.19$. Paired — every rater hears both systems on every sentence: $\sqrt{2 \times 0.8^2 / 400} = 0.057$, **more than three times finer.**
 :::
 
 ::: {.claim}
@@ -1152,21 +1300,36 @@ A paired test asks an easier question — **which of these two** — and removes
 :::
 
 ::: {.footer}
-Bradley–Terry (p36) is the model of exactly this kind of data
+Bradley–Terry (p39) is the model of exactly this kind of data
 :::
 
-## MC 9 — "enough ratings, and the interval is narrow enough"
+## Vote: “the same recordings can lose a whole MOS point”
 
-::: {.claim .warn}
-Ratings are clustered: one rater's forty ratings are not forty independent samples. Only **more raters** shrink the rater term; more sentences per rater do not. Paired designs — CMOS, A / B, MUSHRA — cancel the rater and sentence offsets, which is why they are sensitive.
+::: {.ask}
+Not one sample has changed. You just ask people to score them again, in another test.\
+**1** true · **2** false · **3** it depends
 :::
 
-$$
-\mathrm{Var}\big(\mathrm{MOS}_a\big) = \frac{\sigma_b^2}{J} + \frac{\sigma_u^2}{M} + \frac{\sigma_\varepsilon^2}{JM}
-$$
+::: {.claim .ok .fragment}
+**True.** Measured: 1.28 points. What had changed was **who else was in the test**.
+:::
+
+:::: {.fragment}
+| the test keeps | systems | the biggest fall of any one system |
+|:--------------------------------------|----------------:|---------------------------------------------:|
+| everybody | $187$ | — |
+| the better half | $93$ | $1.05$ |
+| the better half of those | $46$ | $1.11$ |
+| and again | $23$ | $0.89$ |
+| and again | $11$ | $\mathbf{1.28}$ |
+
+::: {.small}
+Same recordings each time; the fall is measured against the first, full test. So before you compare two MOS numbers, ask whether they come from **one** test.
+:::
+::::
 
 ::: {.footer}
-p66–p67 · Wester et al., Interspeech 2015: *Are we using enough listeners? No!*
+Cooper & Yamagishi, Interspeech 2023, Tables 1 and 4 · W8 p80: the rating conditions
 :::
 
 ## MOS is relative: the range-equalizing bias
@@ -1175,7 +1338,7 @@ p66–p67 · Wester et al., Interspeech 2015: *Are we using enough listeners? No
 
 ::: {.fragment fragment-index=2}
 ::: {.small}
-Listeners spread whatever they are given over the whole scale. Measured (Cooper & Yamagishi 2023): 187 systems, re-tested as the top 93, then 46, 23 and 11 — the lowest-ranked of the top 11 fell **1.28 MOS points** below its score in the full test.
+Nobody knows what a 5 is. So listeners spread **whatever they are given** over the whole scale: the best here near 5, the worst here near 1. S is drawn with the last slide's fall, 1.28.
 :::
 :::
 
@@ -1193,8 +1356,8 @@ Cooper & Yamagishi, Interspeech 2023, Table 4: 1.28 points · the dots are schem
 | report | because |
 |:---------|:---------|
 | how raters were recruited and screened; native language, location | rater offsets $b_j$ differ by population |
-| the instructions, **verbatim**; payment; stimuli per rater | the wording changes the scores; clustering (p66) |
-| the reference, the anchors, the other systems in the test | the range the scale was stretched over (p69) |
+| the instructions, **verbatim**; payment; stimuli per rater | the wording changes the scores; clustering (p70) |
+| the reference, the anchors, the other systems in the test | the range the scale was stretched over (p73) |
 | headphones or loudspeakers | which artefacts could be heard at all |
 :::
 
@@ -1206,37 +1369,43 @@ Chiang, Huang & Lee (2023): of over 80 Interspeech 2022 papers on speech synthes
 Chiang et al. 2023 · Kirkland et al., SSW 2023 · Wester et al. 2015 · Le Maguer et al. 2024
 :::
 
-## MC 10 — "MOS 4.5 in this paper, 4.3 in that one: this one is better"
-
-::: {.claim .warn}
-Two listening tests have no common zero: raters fill the scale, so a score depends on who else was in the test (range-equalizing). Change the instructions, the rater pool or the payment, and the same systems come out in a different order (Chiang et al. 2023).
-:::
-
-::: {.wrap1}
-| comparable | not comparable |
-|:---------|:---------|
-| two systems **in the same test**: same raters, same sentences, same session | a number from one test against a number from another |
-| better still: a paired test of the two (p67) | "MOS 4.5" with nothing said about the test |
-:::
-
-::: {.footer}
-p69–p70 · W8 p80: "find the rating conditions first" · MOS is not comparable across papers
-:::
-
-## At a glance: UTMOS
+## At a glance: guess the score people would give (UTMOS)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **UTMOS: UTokyo-SaruLab System for VoiceMOS Challenge 2022** — Saeki, Xin, Nakata, Koriyama, Takamichi & Saruwatari, Interspeech 2022. "UT" is the team (the University of Tokyo), not an acronym of the method. |
 | **The question** | Listening tests are slow and costly. Can a model listen to one utterance and **predict the score people would give**? |
 | **The idea** | Fine-tune an SSL encoder (W5) to regress the rating — and tell it **which listener** gave it (listener-dependent), because each listener uses the scale differently. An ensemble of strong and weak learners. |
-| **What it added** | The representative of the *learned judge*: one number per utterance, no listeners. Now the default "naturalness" metric — and a reward (p55). |
-| **What it leaves open** | It was trained on one test's listeners and systems (BVCC: 187 English TTS and voice-conversion (VC) systems). Everything else is out of distribution (p73–p74). |
+| **What it added** | The representative of the *learned judge*: one number per utterance, no listeners. Now the default "naturalness" metric — and a reward (p59). |
+| **What it leaves open** | It learnt from one listening test: BVCC, 187 English TTS and voice-conversion (VC) systems. What that makes it good for, and what not: the next four slides. |
+| **Its name** | **UTMOS: UTokyo-SaruLab System for VoiceMOS Challenge 2022** — Saeki, Xin, Nakata, Koriyama, Takamichi & Saruwatari, Interspeech 2022. "UT" is the team (the University of Tokyo), not an acronym of the method. |
 :::
 
 ::: {.footer}
 Saeki et al., Interspeech 2022, pp. 4521–4525 · VoiceMOS Challenge 2022 · earlier: MOSNet, 2019
+:::
+
+## Vote: “a MOS predictor can stand in for listeners”
+
+::: {.ask}
+One recording in, one predicted score out. No listeners, no waiting, no bill.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on the job.** Which of my two versions is better? Ask it. Is my system better than **yours**? Ask people.
+:::
+
+:::: {.fragment .wrap1}
+| the job | fit? | because |
+|:--------------------------------------|:------|:------------------------------------------|
+| ranking your own versions while you develop, same setup | yes | cheap, fast, and roughly right |
+| the main result of a paper; a comparison with another paper | no | it learnt the taste of one test: those people, those systems, English |
+| choosing between two takes of **one** system — a reward | no | that is where it is weakest (p78); and a generator that chases it walks off to where it has never been |
+::::
+
+::: {.footer}
+what it learnt from: p77 · VoiceMOS Challenge 2024, Track 1: among the best systems only
 :::
 
 ## UTMOS: training and use are two different pictures
@@ -1250,7 +1419,7 @@ It estimates what **those listeners, in that test,** would have said on average 
 :::
 
 ::: {.footer}
-UTMOS §3.1.3: at inference, the "mean listener" embedding · p69: nothing to be relative to
+UTMOS §3.1.3: at inference, the "mean listener" embedding · p73: nothing to be relative to
 :::
 
 ## System-level is not utterance-level
@@ -1274,32 +1443,42 @@ synthetic data: w09-data.json · UTMOS §4.2: SRCC 0.897 (utterances, pooled), 0
 | what it catches | a bad utterance | a model whose every utterance is fine — and all alike |
 
 ::: {.claim}
-W8's "regress to the mean" model is clear in every sentence and **narrow as a distribution**. Per-utterance metrics cannot see that; Shin et al.'s narrowed log-$F_0$ (p56) is the same picture.
+W8's "regress to the mean" model is clear in every sentence and **narrow as a distribution**. Per-utterance metrics cannot see that; Shin et al.'s narrowed log-$F_0$ (p58) is the same picture.
 :::
 
 ::: {.footer}
 TTSDS: Text-to-Speech Distribution Score, SLT 2024 · TTSDS2 · Varadhan et al. 2025
 :::
 
-## MC 11 — "a MOS predictor can replace listeners"
+# When the judge is the adversary {.section-title}
 
-::: {.claim .warn}
-It was trained on one set of listeners and one set of systems. A high system-level correlation does not make single utterances reliable; unseen systems, a range zoomed in on the best systems, and another language are all out of distribution. Good for relative ranking during development — not as a conclusion, not across papers, not as an unconstrained reward.
+## Vote: “mark all synthetic speech, and fakes are solved”
+
+::: {.ask}
+Every speech product must hide an inaudible mark in whatever it makes.\
+**1** true · **2** false · **3** it depends
 :::
 
-::: {.wrap1}
-| use | fit? |
-|:-----------|:------|
-| ranking your own checkpoints, same setup, during development | yes |
-| the headline number of a paper; a comparison with another paper's number | no |
-| a reward, alone and unconstrained | no — the generator walks out of its training distribution (p55–p56) |
+::: {.claim .warn .fragment}
+**False.** The people you are worried about are the ones who **will not add it**.
 :::
+
+:::: {.fragment}
+| who | what they do | the mark |
+|:---------------------------------|:------------------------------|:-----------------------------------|
+| a company, with its own synthesiser | adds it | is there: the speech can be traced |
+| someone running open weights at home | switches it off | was never there |
+| anyone who holds the file | makes the sound over again | may be gone (p90) |
+| anyone who holds the detector | edits until it says what they want | gone — or **put onto a real recording** |
+
+::: {.small}
+So a mark traces those who cooperate. For the others there is a second defence: listen for what a generator leaves behind.
+:::
+::::
 
 ::: {.footer}
-p73–p74 · VoiceMOS Challenge 2024, Track 1
+AudioSeal §6: keep the detector secret · AudioMarkBench: removal and forgery, by level of access
 :::
-
-# When the judge is the adversary {.section-title}
 
 ## Two threat models: who cooperates, who is the adversary
 
@@ -1308,14 +1487,40 @@ p73–p74 · VoiceMOS Challenge 2024, Track 1
 | the idea | inspect the audio for traces a generator leaves | mark the audio when it is generated; look for the mark later |
 | who must cooperate | **nobody** | **the generating side** |
 | the adversary | the generating side | anyone who later holds the audio |
-| the analogy | a banknote checker: it knows the flaws of known forgeries | a security thread woven in at the mint |
+| the analogy | a banknote checker: it looks for what a forger gets wrong | a security thread woven in at the mint |
 
 ::: {.claim}
 They defend against **different people**. And synthetic speech is not counterfeit money: most uses are legitimate, so "block everything" is not on the menu.
 :::
 
 ::: {.footer}
-the full comparison closes this part (p92)
+the full comparison closes this part (p96)
+:::
+
+## Vote: “if no person said it, a detector can tell”
+
+::: {.ask}
+A detector is a network: speech goes in, “a person” or “not a person” comes out.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** It has never met “not a person”. It has met **the generators in its training set**.
+:::
+
+:::: {.fragment}
+| what it learnt | what it did not learn |
+|:---------------------------------------------|:---------------------------------------------|
+| the small flaws those generators leave in the sound | “nobody said this” |
+| a line that held on the day of the benchmark | a line that still holds for next year's generator |
+
+::: {.small}
+“Synthetic” is not a property of a sound. It is the sound's **history** — and all a detector can hear is the trace that history left. New generator, new trace.
+:::
+::::
+
+::: {.footer}
+how it is trained: the next slide · what it misses, measured: p88 · Demo 3 (p94) tries one from 2019
 :::
 
 ## A countermeasure: trained on yesterday's generators
@@ -1375,21 +1580,38 @@ About **ten alarms in eleven are real people**. The benchmark was half fake; the
 :::
 
 ::: {.footer}
-assumed numbers, computed: w09-data.json → base_rate · hence TPR at a fixed low FPR (p86)
+assumed numbers, computed: w09-data.json → base_rate · hence TPR at a fixed low FPR (p90)
 :::
 
-## MC 12 — "an EER of 1%: ready to deploy"
+## Vote: “at 99.9% right, you can trust the alarm”
 
-::: {.claim .warn}
-EER is measured on a half-genuine, half-fake set, with the threshold chosen afterwards. In deployment fakes are rare: plug in an assumed base rate and **most alarms are real people**. The threshold must be fixed in advance, and the two errors do not cost the same — which is why ASVspoof 5 moved its primary metric to DCF.
+::: {.ask}
+Same phone lines, one call in a thousand synthetic. Now the detector is **ten times better**.\
+**1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .warn .fragment}
+**False.** Ten times better, and an alarm is a **coin toss**: half of the callers it flags are real people.
+:::
+
+:::: {.fragment}
 $$
-P(\text{spoof} \mid \text{alarm}) \;=\; \frac{P_{\text{spoof}}\,(1 - P_{\text{fa}})}{P_{\text{spoof}}\,(1 - P_{\text{fa}}) + (1 - P_{\text{spoof}})\,P_{\text{miss}}} \;\approx\; 9\% \quad \text{at } P_{\text{spoof}} = 10^{-3},\ \text{EER } 1\%
+P(\text{spoof} \mid \text{alarm}) \;=\; \frac{P_{\text{spoof}}\,(1 - P_{\text{fa}})}{P_{\text{spoof}}\,(1 - P_{\text{fa}}) + (1 - P_{\text{spoof}})\,P_{\text{miss}}}
 $$
+
+| both error rates | of 100 fakes, caught | of 99,900 real callers, flagged | the alarm is right |
+|:------------------|--------------------:|---------------------------------:|--------------------:|
+| $1\%$ (p86) | $99$ | $999$ | $9\%$ |
+| $0.1\%$ | $100$ | $100$ | $50\%$ |
+| $0.01\%$ | $100$ | $10$ | $91\%$ |
+
+::: {.small}
+How good a detector is says little until you know **how rare the fakes are**. A number does not travel without its conditions.
+:::
+::::
 
 ::: {.footer}
-p80–p81 · as with "DER depends on the collar": a number does not travel without its conditions
+assumed numbers, computed: w09-data.json → base_rate · counts rounded · DCF: p85
 :::
 
 ## Four measured failures to generalise
@@ -1409,23 +1631,6 @@ And the other direction: **genuine speech** that has passed through an enhancer,
 
 ::: {.footer}
 Müller et al., Interspeech 2022 · CodecFake · SEA-CF, arXiv:2606.15968 · W6 p34, W8 p77
-:::
-
-## MC 13 — "a detector recognises synthetic speech"
-
-::: {.claim .warn}
-It recognises **the traces left by the generators it was trained on**. A codec-based system, one pass through a neural codec, another language, a real-world recording — each has a measured degradation. Genuine speech that has been through an enhancer may be called fake.
-:::
-
-::: {.wrap1}
-| what it learned | what it did not learn |
-|:---------|:---------|
-| the artefacts of the vocoders in its training set | "this was not spoken by a person" |
-| a boundary that held on the benchmark | a boundary that holds for next year's decoder |
-:::
-
-::: {.footer}
-p83 · Demo 3 (p90) · W10: enhancement makes speech sound better — and may make it look fake
 :::
 
 ## AudioSeal: two halves, on two sides
@@ -1479,7 +1684,7 @@ AudioSeal Table 3 · AudioMarkBench Fig. 3 · Zhu et al., arXiv:2609.26235 (prep
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p83 and p86 gave the literature's answers — which, for a watermark through a codec, disagree. Here: **the sounds this course has already made**, through a detector trained on 2019 data — and a watermark through W6's codec and W8's vocoder. |
+| **Why** | p88 and p90 gave the literature's answers — which, for a watermark through a codec, disagree. Here: **the sounds this course has already made**, through a detector trained on 2019 data — and a watermark through W6's codec and W8's vocoder. |
 | **What runs** | (1) An AASIST trained on ASVspoof 2019 LA scores, one by one: real recordings (dev-clean; one sentence into the microphone), W2's Griffin-Lim, W8–W9 outputs (SpeechT5 + HiFi-GAN, F5 + Vocos, Kokoro, Qwen3-TTS, MMS-TTS `nan`), and **real speech resynthesised** by Mimi and EnCodec (W6 Demo 1). (2) AudioSeal marks one F5 output; then resampling, noise, MP3 — and **regeneration**: EnCodec from high to low $n_q$, Mimi, Vocos, each with an **unmarked control**. The next slide draws both halves. |
 | **Watch for** | Does a 2019 detector catch 2025–2026 generators? Is **real** speech that went through a codec called fake? After EnCodec, is the watermark still detected — and down to which $n_q$? That is the cell where published results disagree. |
 :::
@@ -1538,7 +1743,7 @@ The detector breaks on **what it has not seen** — two new generators, and 11 o
 :::
 
 ::: {.footer}
-Demo 3 · rehearsed 2026-11-16 · one utterance, one run · p86: published results disagree
+Demo 3 · rehearsed 2026-11-16 · one utterance, one run · p90: published results disagree
 :::
 
 ## Two defences, side by side
@@ -1560,23 +1765,6 @@ Complementary, not interchangeable: one is for the generator that **will not** c
 
 ::: {.footer}
 Tomashenko et al., CSL 2022 · Yu, Zhai & Zhang, CCS 2023 · W10: with speaker verification
-:::
-
-## MC 14 — "a watermark prevents deepfakes"
-
-::: {.claim .warn}
-A watermark's threat model is **a cooperating generator, traced afterwards** — not an adversary. Someone who does not cooperate does not add it; someone who holds the audio can resynthesise it or enhance it; someone who holds the detector can forge it. Against the generator that will not cooperate, the tool is anti-spoofing. The two are complementary.
-:::
-
-| who | what they do | the watermark |
-|:---|:---------|:---------|
-| a platform's own TTS | adds it | traceable |
-| a user of open weights | switches it off | absent |
-| anyone with the file | mel resynthesis; speech enhancement | removed — depending on watermark and conditions |
-| anyone with the detector | gradient attack | removed, or **forged onto a real recording** |
-
-::: {.footer}
-p86 · p92 · AudioSeal §6 · AudioMarkBench: removal at every access level; forgery white-box
 :::
 
 # Back to the three axes {.section-title}
@@ -1621,16 +1809,16 @@ p5: who is the judge, what can it not see — and does the generator learn exact
 ::: {.prose}
 | | |
 |:----|:-----------------|
-| **1 · Whose voice** | Neither route copies only the timbre: what came with the prompt comes along. (p19) |
-| **2 · In what manner** | An instruction the judge cannot hear, the generator has no reason to learn. (p24) |
-| **3 · A reward** | Yes: post-training changes only the weights. The judge is in training, not in use. (p45, p47) |
-| **4 · Blind spots** | Goodhart's law: what the judge cannot see is traded for score. Many judges watch one another; the rest only people supply. (p55–p56, p61) |
-| **5 · Judging the judges** | MOS is relative: two listening tests have no common zero. A MOS predictor estimates *those* listeners, in *that* test. (p69, p73) |
-| **6 · The adversary** | A detector knows the traces of the generators it was trained on; a watermark traces a generator that cooperates. (p84, p92–p93) |
+| **1 · Whose voice** | Neither route copies only the timbre: what came with the prompt comes along. (p10, p17) |
+| **2 · In what manner** | An instruction the judge cannot hear, the generator has no reason to learn. (p26) |
+| **3 · A reward** | Yes: post-training changes only the weights. The judge is in training, not in use. (p48–p49) |
+| **4 · Blind spots** | Goodhart's law: what the judge cannot see is traded for score. Many judges watch one another; the rest only people supply. (p58–p59, p65) |
+| **5 · Judging the judges** | MOS is relative: two listening tests have no common zero. A MOS predictor estimates *those* listeners, in *that* test. (p73, p77) |
+| **6 · The adversary** | A detector knows the traces of the generators it was trained on; a watermark traces a generator that cooperates. (p83, p96) |
 :::
 
 ::: {.footer}
-the route: p6 · half-time: p53 · the week in one sentence: p95
+the route: p6 · half-time: p56 · the week in one sentence: p98
 :::
 
 ## Reading, and next week
@@ -1643,7 +1831,7 @@ the route: p6 · half-time: p53 · the week in one sentence: p95
 
 **If one thing today was new to you, make it this one**
 
-- Shao et al., *DeepSeekMath*, arXiv:2402.03300 — §4.1 only: GRPO in two pages; read it with p42–p43 open
+- Shao et al., *DeepSeekMath*, arXiv:2402.03300 — §4.1 only: GRPO in two pages; read it with p45–p46 open
 
 **Next week — the physical layer of full duplex**
 
@@ -1653,52 +1841,52 @@ Every judge today heard **a finished recording**. In a conversation the micropho
 
 | | |
 |:----|:----------------|
-| AASIST | Audio Anti-Spoofing using Integrated Spectro-Temporal graph attention networks: a detector (p79) |
-| ACR | absolute category rating (p65) |
+| AASIST | Audio Anti-Spoofing using Integrated Spectro-Temporal graph attention networks: a detector (p84) |
+| ACR | absolute category rating (p68) |
 | AR | autoregressive (W8) |
 | ASR | automatic speech recognition (W1) |
-| ASVspoof | the Automatic Speaker Verification Spoofing and Countermeasures challenge (p79) |
+| ASVspoof | the Automatic Speaker Verification Spoofing and Countermeasures challenge (p84) |
 | CER, WER | character / word error rate (W7) |
 | CFG | classifier-free guidance (W8) |
-| CM | countermeasure: a spoofing detector (p78) |
-| CMOS | comparison mean opinion score (p65) |
+| CM | countermeasure: a spoofing detector (p82) |
+| CMOS | comparison mean opinion score (p68) |
 | CNF | continuous normalizing flow (W8) |
-| DCF | detection cost function (p80) |
-| DiffRO | Differentiable Reward Optimization (p51) |
-| DPO | Direct Preference Optimization (p31) |
+| DCF | detection cost function (p85) |
+| DiffRO | Differentiable Reward Optimization (p55) |
+| DPO | Direct Preference Optimization (p34) |
 
 ## Acronyms in this deck, E–N
 
 | | |
 |:----|:----------------|
-| EER | equal error rate (p80) |
+| EER | equal error rate (p85) |
 | $F_0$ | fundamental frequency (W2) |
-| FACodec | NaturalSpeech 3's factorized codec (p12) |
-| FPR, TPR | false-positive rate, true-positive rate (p86) |
-| GRPO | Group Relative Policy Optimization (p40) |
+| FACodec | NaturalSpeech 3's factorized codec (p13) |
+| FPR, TPR | false-positive rate, true-positive rate (p90) |
+| GRPO | Group Relative Policy Optimization (p43) |
 | GST | Global Style Tokens (p22) |
-| KL | Kullback–Leibler divergence (p7, p32) |
-| LA | logical access: ASVspoof's synthesised-and-converted-speech condition (p79) |
-| LFCC | linear-frequency cepstral coefficients (p79) |
+| KL | Kullback–Leibler divergence (p7, p35) |
+| LA | logical access: ASVspoof's synthesised-and-converted-speech condition (p84) |
+| LFCC | linear-frequency cepstral coefficients (p84) |
 | LM, LLM | language model (W3); large language model (W1) |
-| MOS | mean opinion score (p65) |
-| MUSHRA | multiple stimuli with hidden reference and anchor (p65) |
-| NLL | negative log-likelihood (p56) |
+| MOS | mean opinion score (p68) |
+| MUSHRA | multiple stimuli with hidden reference and anchor (p68) |
+| NLL | negative log-likelihood (p58) |
 
 ## Acronyms in this deck, O–W
 
 | | |
 |:----|:----------------|
-| ODE, SDE | ordinary differential equation (W8); stochastic differential equation (p49) |
-| PPO | Proximal Policy Optimization (p40) |
-| RL | reinforcement learning (p30) |
-| RRPO | Robust Reward Policy Optimization (p51) |
-| s.e., std | standard error; standard deviation (p66, p42) |
-| SIM | speaker similarity: a cosine between two speaker embeddings (p18) |
-| SMOS | similarity mean opinion score (p18) |
-| SNR | signal-to-noise ratio (p14) |
+| ODE, SDE | ordinary differential equation (W8); stochastic differential equation (p53) |
+| PPO | Proximal Policy Optimization (p43) |
+| RL | reinforcement learning (p33) |
+| RRPO | Robust Reward Policy Optimization (p55) |
+| s.e., std | standard error; standard deviation (p70, p45) |
+| SIM | speaker similarity: a cosine between two speaker embeddings (p20) |
+| SMOS | similarity mean opinion score (p19) |
+| SNR | signal-to-noise ratio (p15) |
 | SSL | self-supervised learning (W5) |
 | TTS | text-to-speech (W1) |
-| TTSDS | Text-to-Speech Distribution Score (p75) |
-| UTMOS | the UTokyo-SaruLab MOS-prediction system — "UT" is the team, not a method (p72) |
-| VC | voice conversion (p72) |
+| TTSDS | Text-to-Speech Distribution Score (p79) |
+| UTMOS | the UTokyo-SaruLab MOS-prediction system — "UT" is the team, not a method (p75) |
+| VC | voice conversion (p75) |

@@ -1,0 +1,100 @@
+{
+  "note": "數字是編的；平均、差、挑的那幾次是算的。與 w09-data.json → group_advantage 的六個 reward 同一組",
+  "sentence": "我們約四點在圖書館前見面",
+  "wrote": "我們約十點在圖書館前見面",
+  "n_characters": 12,
+  "tries": [
+    {
+      "how": "the way you talk",
+      "how_zh": "照平常",
+      "misheard": [
+        "四"
+      ],
+      "right": 11,
+      "minus_mean": 0
+    },
+    {
+      "how": "slowly, one by one",
+      "how_zh": "慢慢地",
+      "misheard": [],
+      "right": 12,
+      "minus_mean": 1
+    },
+    {
+      "how": "slowly, and louder",
+      "how_zh": "更大聲",
+      "misheard": [],
+      "right": 12,
+      "minus_mean": 1
+    },
+    {
+      "how": "in a hurry",
+      "how_zh": "趕時間",
+      "misheard": [
+        "約",
+        "四",
+        "前"
+      ],
+      "right": 9,
+      "minus_mean": -2
+    },
+    {
+      "how": "slowly, one by one",
+      "how_zh": "慢慢地",
+      "misheard": [],
+      "right": 12,
+      "minus_mean": 1
+    },
+    {
+      "how": "laughing, to a friend",
+      "how_zh": "邊笑邊說",
+      "misheard": [
+        "四",
+        "面"
+      ],
+      "right": 10,
+      "minus_mean": -1
+    }
+  ],
+  "mean": 11.0,
+  "all_perfect": "平均 12，每一次減平均都是 0：沒有東西可以學",
+  "round2": {
+    "right": [
+      12,
+      12,
+      12,
+      11,
+      12,
+      10
+    ],
+    "mean": 11.5,
+    "ordinary_now": -0.5
+  },
+  "phone_picks_better_of_two": [
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "picked": 2,
+      "how": "slowly, one by one"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "picked": 3,
+      "how": "slowly, and louder"
+    },
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "picked": 5,
+      "how": "slowly, one by one"
+    }
+  ],
+  "friend_picks": 6
+}

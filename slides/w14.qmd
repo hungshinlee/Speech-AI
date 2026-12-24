@@ -194,7 +194,7 @@ A system with **WER 0%** and **MOS 4.5**. Where could it still make you want to 
 {{< include assets/w14/three-layers.inline.qmd >}}
 
 ::: {.footer}
-the written tests: W7 p82, W9 p65 · robustness: W10
+the written tests: W7 p82, W9 p68 · robustness: W10
 :::
 
 ## 1997: satisfaction is success minus cost
@@ -230,7 +230,7 @@ Both are **written tests**. One asks whether the words are right, the other whet
 | what the user lives through | two channels, over minutes | — |
 
 ::: {.footer}
-W7 p82: four holes, and a fifth · W9 p65, W9 p71: MOS and its conditions
+W7 p82: four holes, and a fifth · W9 p68, W9 p72: MOS and its conditions
 :::
 
 # Timing has no reference answer. How is it measured? {.section-title}
@@ -292,7 +292,7 @@ In pauses, $\mathrm{TOR}$ estimates W12's $P_{\text{cut}}$; at hand-overs, $1 - 
 :::
 
 ::: {.footer}
-W12 p27–p28: the curve · W9 p80: two errors, EER, DCF · W12 p62: Average Penalty Time
+W12 p27–p28: the curve · W9 p85: two errors, EER, DCF · W12 p62: Average Penalty Time
 :::
 
 ## The latency cell: a mean over those who answered
@@ -534,7 +534,7 @@ v1.5: ICASSP 2026 · v2: ACL 2026 (§2, rubric) · v3: arXiv 2026 · neighbours:
 {{< include assets/w14/judges.inline.qmd >}}
 
 ::: {.footer}
-W9 p64: who judges each dimension — asked once before · partners: p42
+W9 p67: who judges each dimension — asked once before · partners: p42
 :::
 
 ## Before Demo 2: can a judge that reads the transcript see time?
@@ -601,7 +601,7 @@ A model judge is usable — **if the paper says what it read**: the transcript, 
 :::
 
 ::: {.footer}
-Purwar et al. 2026 · ParaPairAudioBench · MTalk-Bench · W9 p72–p76 · abstracts
+Purwar et al. 2026 · ParaPairAudioBench · MTalk-Bench · W9 p75–p78 · abstracts
 :::
 
 ## MC 6 — "use an LLM as the judge, and spoken dialogue is evaluated"
@@ -679,7 +679,7 @@ p42, p43
 | **TOR** and the interaction scores | the VAD; the definition of a backchannel; the partner; the voice prompt | **today** |
 
 ::: {.footer}
-W7 p82 · W9 p71, W9 p80 · W10 p86, W10 p88 · W1 p39 · the last row is this week's addition
+W7 p82 · W9 p72, W9 p85 · W10 p86, W10 p88 · W1 p39 · the last row is this week's addition
 :::
 
 ## Four questions for any benchmark table
@@ -720,7 +720,7 @@ the route: p6 · first half: p10–p46 · second half: p49–p85 · answered: p9
 {{< include assets/w14/events-vs-frames.inline.qmd >}}
 
 ::: {.footer}
-W3: the blank · W9 p81: the base rate · W13 p74: the padding · W9 p41: the log-derivative trick
+W3: the blank · W9 p86: the base rate · W13 p74: the padding · W9 p44: the log-derivative trick
 :::
 
 ## The same picture, one arrow back
@@ -732,7 +732,7 @@ Stop 4 changes one thing: the ruler's output is no longer only written into a ta
 :::
 
 ::: {.footer}
-W9 p29: turning the judge into a reward · W9 p55: each judge has a blind spot
+W9 p29: turning the judge into a reward · W9 p59: each judge has a blind spot
 :::
 
 ## At a glance: aligning from user interactions
@@ -748,7 +748,7 @@ W9 p29: turning the judge into a reward · W9 p55: each judge has a blind spot
 :::
 
 ::: {.footer}
-arXiv:2506.21463 · DPO: W9 p31, W9 p37 · judge: Mistral Large 2; timing also checked by program
+arXiv:2506.21463 · DPO: W9 p34, W9 p40 · judge: Mistral Large 2; timing also checked by program
 :::
 
 ## A timing preference: the same words, more padding
@@ -760,7 +760,7 @@ Because timing is tokens, a preference about **when** needs no new machinery: $\
 :::
 
 ::: {.footer}
-Wu et al. 2025 §4.1 · W9 p37's loss, length-normalised, on text tokens · user's stream: input
+Wu et al. 2025 §4.1 · W9 p40's loss, length-normalised, on text tokens · user's stream: input
 :::
 
 ## At a glance: interactivity alignment
@@ -776,7 +776,7 @@ Wu et al. 2025 §4.1 · W9 p37's loss, length-normalised, on text tokens · user
 :::
 
 ::: {.footer}
-arXiv:2606.11167 · GRPO: W9 p40, W9 p43 · Fisher 2,000 h; Seamless Interaction 1,300 + 2,700 h
+arXiv:2606.11167 · GRPO: W9 p43, W9 p46 · Fisher 2,000 h; Seamless Interaction 1,300 + 2,700 h
 :::
 
 ## Week 1's two recordings, once more
@@ -814,7 +814,7 @@ Audio: Ohashi et al., EMNLP 2026 · kyutai samples · CC BY-NC 4.0 · left: user
 {{< include assets/w14/pipeline.inline.qmd >}}
 
 ::: {.footer}
-Ohashi et al. 2026 §3.2–§3.4 · GRPO's objective: W9 p43 · Inner Monologue: W13 p26
+Ohashi et al. 2026 §3.2–§3.4 · GRPO's objective: W9 p46 · Inner Monologue: W13 p26
 :::
 
 ## Five rewards, one by one
@@ -845,7 +845,7 @@ The latency cell got **better**. The model learned to speak at every opening. An
 :::
 
 ::: {.footer}
-Ohashi et al. 2026, Table 3 · W9 p56: predict first — optimise one judge alone · W9 p39
+Ohashi et al. 2026, Table 3 · W9 p58: predict first — optimise one judge alone · W9 p41
 :::
 
 ## Where each reward pushes the model
@@ -926,7 +926,7 @@ ASPIRin (Hsiao et al. 2026; a preprint) · the logits are **summed**, as in the 
 {{< include assets/w14/window.inline.qmd >}}
 
 ::: {.footer}
-Hu et al. 2026 (a preprint), Fig. 1 · W12 p28: the survival function · W9 p59
+Hu et al. 2026 (a preprint), Fig. 1 · W12 p28: the survival function · W9 p62
 :::
 
 ## Moving the curve, or moving along it?
@@ -1008,7 +1008,7 @@ So: several rulers that hold each other back — and an acceptance test that is 
 :::
 
 ::: {.footer}
-W9 p39, W9 p55–p56, W9 p61: the same lesson, for TTS
+W9 p41, W9 p58–p59, W9 p65: the same lesson, for TTS
 :::
 
 # On the bench the numbers hold. Then the conditions change {.section-title}
@@ -1224,7 +1224,7 @@ Interrupting is something the **user** can do. It is not a safety property of th
 | a cloned voice (W9) | detection and watermarking, as before: neither stops an attacker who does not cooperate |
 
 ::: {.footer}
-JALMBench · Chen et al., IEEE S&P 2026 · LateIntent-Bench · abstracts · p34 · W9 p77
+JALMBench · Chen et al., IEEE S&P 2026 · LateIntent-Bench · abstracts · p34 · W9 p80
 :::
 
 # What is still open? {.section-title}
@@ -1301,7 +1301,7 @@ What a ruler can see depends on what its input representation kept — the quest
 :::
 
 ::: {.footer}
-W1 p11: three questions we ask every week · W9 p95: a fourth supervision
+W1 p11: three questions we ask every week · W9 p98: a fourth supervision
 :::
 
 ## The same knob, a sixth and last time

@@ -48,22 +48,22 @@
     "N_grp": 6,
     "hard_sentence": {
       "r": [
+        0.9167,
         1.0,
-        0.92,
         1.0,
         0.75,
         1.0,
-        0.83
+        0.8333
       ],
       "mean": 0.9167,
-      "std": 0.0967,
+      "std": 0.0962,
       "A_hat": [
-        0.862,
-        0.034,
-        0.862,
-        -1.723,
-        0.862,
-        -0.896
+        0.0,
+        0.866,
+        0.866,
+        -1.732,
+        0.866,
+        -0.866
       ]
     },
     "easy_sentence": {
@@ -79,7 +79,7 @@
       "std": 0.0,
       "A_hat": null
     },
-    "note": "玩具 reward r_n = 1 − WER_n（造的）；mean、std、Â_n 是算的；std 用母體標準差。平手的那一組 std = 0，Â_n 無定義——沒有訊號"
+    "note": "玩具 reward r_n = 1 − WER_n（造的；p31 的 6 次除以 12）；mean、std、Â_n 是算的；std 用母體標準差。平手的那一組 std = 0，Â_n 無定義——沒有訊號"
   },
   "ode_vs_sde": {
     "mus": [
@@ -679,11 +679,24 @@
           0.00022,
           0.0016
         ],
-        "var": 0.25183,
+        "var": 0.25182,
         "se": 0.502,
         "naive_se": 0.049
+      },
+      "ten_by_eighty": {
+        "J": 10,
+        "M": 80,
+        "terms": [
+          0.025,
+          0.00112,
+          0.0008
+        ],
+        "var": 0.02693,
+        "se": 0.164,
+        "naive_se": 0.035
       }
     },
+    "break_even_sigma_b": 0.289,
     "note": "三個 σ 是為了算而設的數字（不是任何一場聽測的估計）；加性的 crossed random-effects 模型、無交互作用（教學用的簡化）。naive_se 是把 JM 筆當成獨立樣本的算法"
   },
   "sys_vs_utt": {
@@ -1737,6 +1750,26 @@
     "alarms_total": 1098,
     "missed_spoof": 1,
     "precision": 0.0902,
+    "sweep": [
+      {
+        "both_errors": 0.01,
+        "fakes_caught": 99.0,
+        "real_flagged": 999.0,
+        "precision": 0.0902
+      },
+      {
+        "both_errors": 0.001,
+        "fakes_caught": 99.9,
+        "real_flagged": 99.9,
+        "precision": 0.5
+      },
+      {
+        "both_errors": 0.0001,
+        "fakes_caught": 99.99,
+        "real_flagged": 9.99,
+        "precision": 0.9092
+      }
+    ],
     "note": "EER 1% 與 P_spoof = 10^-3 是為了算而設的數字（verification/2026-11-14-w9.md 第五節第 11 條：0.0902）"
   },
   "worked": {
@@ -1877,19 +1910,19 @@
     "p44": {
       "kind": "toy",
       "eps": 0.2,
-      "A_good": 0.86,
-      "A_worst": -1.72,
+      "A_good": 0.866,
+      "A_worst": -1.732,
       "unclipped": {
-        "rho1.5_good": 1.29,
-        "rho0.5_worst": -0.86
+        "rho1.5_good": 1.299,
+        "rho0.5_worst": -0.866
       },
       "terms": {
-        "rho1.1_good": 0.946,
-        "rho1.5_good": 1.032,
-        "rho0.5_worst": -1.376,
-        "rho1.5_worst": -2.58
+        "rho1.1_good": 0.9526,
+        "rho1.5_good": 1.0392,
+        "rho0.5_worst": -1.3856,
+        "rho1.5_worst": -2.598
       },
-      "src": "group_adv_example() 的 Â（+0.862、−1.723）取兩位；ρ 是為了算而挑的"
+      "src": "group_adv_example() 的 Â（+0.866、−1.732）；ρ 是為了算而挑的"
     },
     "p50": {
       "kind": "toy",

@@ -391,7 +391,7 @@ $$\nabla_\theta \sum_{\ell} P_\theta(\ell)\, A(\ell) \;=\; \sum_{\ell} P_\theta(
 :::
 
 ::: {.claim .fragment fragment-index=3}
-The score-function estimator with a baseline — W9 p41 — **is** the MPE gradient. Same equation.
+The score-function estimator with a baseline — W9 p44 — **is** the MPE gradient. Same equation.
 :::
 
 ::: {.footer}
@@ -422,7 +422,7 @@ sMBR (state-level MBR) on DNNs: Veselý et al. 2013 · MWER: W7 p79 · Shannon 2
 
 ::: {.fragment fragment-index=1}
 ::: {.small}
-**Our reading:** the KL "leash" of today's post-training (W9 p32) plays the role I-smoothing played — keep the new model near a trusted one. No paper was found that draws this line; the two leashes act on different objects (sufficient statistics vs. a policy).
+**Our reading:** the KL "leash" of today's post-training (W9 p35) plays the role I-smoothing played — keep the new model near a trusted one. No paper was found that draws this line; the two leashes act on different objects (sufficient statistics vs. a policy).
 :::
 :::
 
@@ -552,7 +552,7 @@ The x-vector kept half of this line — *one vector per utterance* — and dropp
 :::
 
 ::: {.footer}
-schematic of the two formulas on p36; no numbers implied · x-vector: W9 p10
+schematic of the two formulas on p36; no numbers implied · x-vector: W9 p11
 :::
 
 ## Training and use are two different pictures
@@ -602,11 +602,11 @@ TDNN: time-delay neural network · LDA: linear discriminant analysis · Saon et 
 :::
 
 - Multiply $\mathbf{N}$ by ten in p36: the covariance shrinks, the mean moves out. That is the model *knowing* how much it heard.
-- "Speaker embeddings carry more than the speaker" (W9 p16) was not discovered in Week 9. **The i-vector was designed from that admission.**
+- "Speaker embeddings carry more than the speaker" (W9 p17) was not discovered in Week 9. **The i-vector was designed from that admission.**
 - What the network won: accuracy with enough data. What it does not report: its own uncertainty.
 
 ::: {.footer}
-no error rates on this slide on purpose: an EER does not travel without its conditions (W9 p82)
+no error rates on this slide on purpose: an EER does not travel without its conditions (W9 p87)
 :::
 
 # 4 · The conditional mean: why does the most likely output sound muffled? {.section-title}
@@ -739,7 +739,7 @@ VC: voice conversion · $\mathbf{x}$, $\mathbf{y}$: a source frame, a target fra
 
 ::: {.fragment fragment-index=1}
 ::: {.small}
-**Today, and our reading:** zero-shot cloning (W9 p11) needs no parallel recordings. This is a **contrast, not lineage**: the task changed from "learn a mapping between two voices" to "generate, conditioned on a prompt".
+**Today, and our reading:** zero-shot cloning (W9 p12) needs no parallel recordings. This is a **contrast, not lineage**: the task changed from "learn a mapping between two voices" to "generate, conditioned on a prompt".
 :::
 :::
 
@@ -788,7 +788,7 @@ Zen et al. 2007 · Zen, Senior & Schuster 2013 · Yamagishi et al. 2009 (constra
 |:----|:------|:------|:------|:------|
 | **enhancement** | $\mathbb{E}[S \mid Y]$, cell by cell | less energy than the speech had; musical noise from the SNR estimate | decision-directed smoothing — it mends the second, not the first | draw a clean signal (W10 p44) |
 | **synthesis** | the most likely trajectory (MLPG) | muffled | global variance | sample (W8 p11) |
-| **conversion** | $\mathbb{E}[\mathbf{y} \mid \mathbf{x}]$ under a joint GMM | muffled | a trajectory, plus global variance | generate from a prompt (W9 p11) |
+| **conversion** | $\mathbb{E}[\mathbf{y} \mid \mathbf{x}]$ under a joint GMM | muffled | a trajectory, plus global variance | generate from a prompt (W9 p12) |
 
 ::: {.claim .fragment fragment-index=1}
 Three fields met the wall one after another, and each mended **one statistic**. Weeks 8 to 10 give one answer for all three: **do not output the mean — output a sample.** A sample can be wrong in a new way: it can invent (W10 p58).

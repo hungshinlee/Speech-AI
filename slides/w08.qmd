@@ -466,7 +466,7 @@ Wang et al. 2023 §4.3 ("in-context learning") · W7 p73 · "continuation": this
 | who does it | VALL-E; F5, whose prompt is a mel | SpeechT5, the FastSpeech family; CosyVoice's flow gets one too |
 | what is copied | everything audible: voice, rate, style, room, noise | what the encoder was trained to keep — mostly the voice |
 | how you steer it | change the prompt | add, mix or swap vectors |
-| what leaks in | the room and the microphone come along | less — and some of the voice is lost too |
+| what leaks in | the room and the microphone come along | less, by design (W9 measures it) — and some of the voice is lost too |
 | what it needs | 3 s of audio (and its text, for VALL-E) | one pass through a speaker encoder |
 ::::
 
