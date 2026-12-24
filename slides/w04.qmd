@@ -94,7 +94,7 @@ three protagonists, one question · the route: next slide
 :::
 
 ::: {.footer}
-five stops = the five section pages · half-time: p30 · answered: p81
+five stops = the five section pages · half-time: p30 · answered: p84
 :::
 
 ## Notation for today
@@ -116,11 +116,11 @@ Logs are $\ln$ · no $L$ (W2's window): left context is $H$ · lookahead is $m$,
 
 ## Five things to leave with today
 
-1. **Attention's dimension flow and its $T \times T$ score** — and the Conformer block: convolution gives the local bias attention lacks; relative positions because chunks make absolute ones meaningless.
+1. **Why every frame can read the whole utterance, and what that costs**: a $T \times T$ block of scores — and why the Conformer adds a convolution (the local bias attention lacks) and counts positions by distance (chunks make absolute ones meaningless).
 2. **Two mechanical delays**: right context per layer *stacks* ($m = \sum_k r_k$); the chunk wait does *not* ($\alpha C$). Both are in encoder frames: $D_{\text{alg}} = (m + \alpha C)\,s\Delta$.
-3. **The RNN-T in full**: the $(t, u)$ lattice, $\alpha$, $\beta$, $P = \alpha(T,U)\,\varnothing(T,U)$, and a gradient that reads as *occupancy $\times$ softmax $-$ edge posterior* — W3's $y - \gamma$ with one factor in front.
+3. **The RNN-T, with a reason for every step**: the $(t, u)$ lattice, $\alpha$, $\beta$, $P = \alpha(T,U)\,\varnothing(T,U)$, and a gradient that reads as *occupancy $\times$ softmax $-$ edge posterior* — W3's $y - \gamma$ with one factor in front.
 4. **A third delay the architecture does not show**: emission delay, which the loss can be told to fight (FastEmit).
-5. **Attention is not alignment**, and the state of a Transformer grows with $T$.
+5. **What an attention map says about alignment, and what it does not** — and why the state of a Transformer grows with $T$.
 
 # The box: what does each frame get to see, and what does that cost? {.section-title}
 
@@ -172,16 +172,16 @@ Made-up numbers; the query is frame 2. Frame 3 has not been spoken yet — and i
 one row of p10's formula · weights: $e^{2}, e^{1}, e^{3}$ over their sum · made-up scores
 :::
 
-## At a glance: the Conformer
+## At a glance: see it all, favour the neighbours (Conformer)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | Convolution-augmented Transformer — "Conformer", a portmanteau, not an acronym. Gulati et al., Interspeech 2020. |
 | **The question** | Self-attention reads the whole utterance by content; speech is also local — a formant glide, a burst, a few neighbouring frames. Can one block have both the global read and the local bias? |
-| **The idea** | Keep the Transformer block; add a convolution module beside the attention; split the feed-forward layer into two half-steps around them ("Macaron"); use relative positions. Four modules, a residual around each. |
-| **What it added** | The encoder shape this course keeps meeting (W5's SSL models, W7's paradigms, W8's streaming synthesis), and an ablation that reads as one path back to a plain Transformer. |
-| **What it leaves open** | What each module does (next two slides); how the front end's stride $s$ sets everything downstream; why positions must be relative once the utterance is cut into chunks; and the next section's question — how to make this block *causal*. |
+| **The idea** | Keep the Transformer block; add a convolution module beside the attention; split the feed-forward layer into two half-steps around them; use relative positions. Four modules, a residual around each. |
+| **What it added** | The encoder shape this course keeps meeting (W5's SSL models, W7's paradigms, W8's streaming synthesis), and a table that takes the block apart, one module at a time (p15). |
+| **What it leaves open** | What each module does (p14, p15); how the front end's stride $s$ sets everything downstream (p16); why positions must be relative once the utterance is cut into chunks (p17); and the next section's question: how to make this block *causal*. |
+| **Its name** | The **Conformer**, a convolution-augmented Transformer: a portmanteau, not an acronym. The two half-steps are its "Macaron". Gulati et al., Interspeech 2020. |
 :::
 
 ::: {.footer}
@@ -200,22 +200,30 @@ Modules and order as in Gulati et al. (2020), Fig. 1–2; the two FFN halves are
 Gulati et al. 2020 · kernel 32 · $s = 4$ (10 → 40 ms) · Macaron: ½ FFN each side
 :::
 
-## MC 1 — "the conv module just adds a bit of locality"
+## Vote: “the biggest jump marks the most important module”
 
-| Step (each removes one more thing — cumulative) | dev-other | test-other |
+::: {.ask}
+The Conformer, taken apart: word error rate, lower is better. Decide first, and show it with your fingers — **1** true · **2** false · **3** it depends
+:::
+
+| Each row takes away one more part | dev-other | test-other |
 |:--|--:|--:|
 | Conformer (M) | 4.4 | 4.3 |
-| $-$ Swish, $+$ ReLU | 4.4 | 4.5 |
-| $-$ convolution module | 4.8 | 4.9 |
-| $-$ Macaron FFN | 5.1 | 5.0 |
-| $-$ relative positional encoding | 5.8 | 5.6 |
+| … and no Swish: ReLU instead | 4.4 | 4.5 |
+| … and no convolution module | 4.8 | 4.9 |
+| … and no Macaron pair: one feed-forward layer | 5.1 | 5.0 |
+| … and no relative positions: a plain Transformer | 5.8 | 5.6 |
 
-::: {.claim}
-The paper's own conclusion: *"the convolution sub-block is the most important feature."* Read the table as **one path from Conformer to Transformer**, not as five independent experiments — the last step's jump is also the step that lands on a vanilla Transformer.
+::: {.claim .warn .fragment}
+**False.** By the last step, the convolution and the Macaron are already gone. Reading this same table, the authors name the **convolution**.
+:::
+
+::: {.fragment}
+**The order matters.** On this road, losing the Macaron costs 0.3 (4.8 → 5.1); taken alone out of the full model, 0.1 (4.4 → 4.5). Read the table as **one road**, not as five experiments.
 :::
 
 ::: {.footer}
-Gulati et al. 2020, Table 3 · the paper's numbers · WER is not comparable across papers
+Gulati et al. 2020, Tables 3 and 5 · their numbers · WER is not comparable across papers
 :::
 
 ## Subsampling: $s$ decides $T$, and $T$ decides the rest
@@ -314,22 +322,37 @@ W1 wrote $\ell\Delta + \alpha C\Delta$ on the 10 ms grid — correct for a model
 | $\alpha C = \tfrac12 \times 8$ | 4 | 160 |
 | $D_{\text{alg}}$ (mean) | 28 | **1120** — worst case 1280 |
 
-## MC 2 — "add lookahead to get the quality back"
+## Vote: “looking 2 more frames ahead costs 80 ms”
 
-Raising $r_k$ from $2$ to $8$ at every layer, with $s = 4$:
-
-$$\text{per layer: } 2 \times 40 = 80 \text{ ms} \;\longrightarrow\; 8 \times 40 = 320 \text{ ms} \qquad\text{(not } 20 \to 80\text{: that forgot } s\text{)}$$
-
-- **One layer** at $r_k = 8$ already spends a whole human-scale budget (a few hundred ms, W1).
-- Lookahead's benefit saturates quickly; its cost is linear, **per layer**, and in $s\Delta$ units.
-- The budget is spent at the *sum*, so the only cheap right context is the kind that does not stack: put it in the chunk, or copy it per segment (Emformer, p27).
-
-::: {.claim}
-Before adding one frame of right context, ask three questions: **which layer, times how many layers, times what frame size.**
+::: {.ask}
+One encoder frame is 40 ms ($s = 4$). **1** true · **2** false · **3** it depends
 :::
 
-## MC 3 — "streaming is just a causal mask"
+::: {.claim .fragment}
+**It depends on how many layers do it.** One layer: $2 \times 40 = 80$ ms. All twelve: $12 \times 80 = 960$ ms, more than a whole reply's budget.
+:::
 
+::: {.fragment}
+**And to get the quality back, 8 frames instead of 2?** One layer goes from 80 to **320 ms** (not from 20 to 80: that forgot $s$).
+
+- One layer at $r_k = 8$ already spends a human-scale budget (a few hundred ms, W1).
+- The benefit saturates quickly; the cost is linear, **per layer**, and in steps of $s\Delta$.
+- The cheap kind does not stack: put it in the chunk, or copy it once per segment (Emformer, p27).
+
+Before adding one frame, ask: **which layer, times how many layers, times what frame size.**
+:::
+
+## Vote: “a streaming encoder never looks at the future”
+
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** It looks as far ahead as it is willing to wait. Never looking — the purely causal mask — is one corner of the space, and the corner nobody ships.
+:::
+
+:::: {.fragment}
 | Setting | $m$ | $C$ | $D_{\text{alg}}$ | What you pay |
 |:------------|-------:|---:|:--------------|:----------------|
 | purely causal | 0 | 1 | $\approx 0$ | the largest quality loss; every frame answers with no future |
@@ -337,9 +360,8 @@ Before adding one frame of right context, ask three questions: **which layer, ti
 | chunk + per-layer $R$ | $\geq n_{\text{layer}} R$ | $C$ | $\geq (n_{\text{layer}} R + \alpha C)\,s\Delta$<br>at least 1120 ms | quality back; latency grows with depth |
 | chunk + copied $R$ (Emformer) | $R$ | $C$ | $(R + \alpha C)\,s\Delta$<br>**240 ms** | right context once, not per layer |
 
-::: {.claim}
-Streaming is a **three-number trade-off** — $m$, $C$, $H$ — not a switch. The causal mask is one corner of that space, and the corner nobody ships.
-:::
+Streaming is a **three-number trade-off** — $m$, $C$, $H$ — not a switch.
+::::
 
 ::: {.footer}
 ms: p23's example ($R = 2$, $C = 8$) · "at least": see p26 · "nobody ships": a field judgement
@@ -415,25 +437,80 @@ Master: W1 p38 · 1120 ms is the p23 example, not a measurement · Demo 2 measur
 {{< include assets/w04/half-time.inline.qmd >}}
 
 ::: {.claim}
-**So far:** the box is open, and causal — its delay is a **lower bound**; Demo 2 measures the rest. **From here:** last week's second hole is still open — **the outputs have no memory.**
+**So far:** the box is open, and causal — its delay is a **lower bound**; Demo 2 measures the rest. **From here:** last week's other hole is still open — **the outputs have no memory.**
 :::
 
 ::: {.footer}
-the route: p6 · first half: p9–p29 · second half: p31–p76 · answered: p81
+the route: p6 · first half: p9–p29 · second half: p31–p79 · answered: p84
 :::
 
 # RNN-T: how does the output get a memory without losing the lattice? {.section-title}
 
-## At a glance: the recurrent neural network transducer (RNN-T)
+## Walk to school: right or up, nothing else
+
+::: {.ask}
+The school is two blocks to the right and two blocks up. You may only walk **right** or **up**. **Trace one route** with your finger. Is it the same as your neighbour's?
+:::
+
+{{< include assets/w04/walk-map.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=1}
+Six routes, and nobody gets lost. Every one is **two blocks right and two blocks up**; only the order differs.
+:::
+
+::: {.footer}
+a made-up town: every street is one-way, right or up
+:::
+
+## Write a number on every corner
+
+{{< include assets/w04/walk-count.inline.qmd >}}
+
+::: {.ask .fragment fragment-index=3}
+The school moves one block to the left. How many ways now? And one block more? Could it ever be **none**?
+:::
+
+::: {.claim .fragment fragment-index=4}
+**3, then 1 — never 0.** Both numbers were on the map already. Going up uses up **no street to the right**.
+:::
+
+::: {.footer}
+this table comes back on p48 and p49 · the narrow town comes back on p45 and p46
+:::
+
+## Swap the words: the walk becomes writing while you listen
+
+::: {.ask}
+Before each column appears: if the walker were **taking dictation**, what would this be?
+:::
+
+| a walk to school | taking dictation | its name today |
+|:------------------------------|:-------------------------------------------|:------------------------------|
+| one block **right** | [done with this bit of sound; play the next one]{.fragment fragment-index=1} | [a **blank**, $\varnothing$]{.fragment fragment-index=2} |
+| one block **up** | [write the next letter; the sound waits]{.fragment fragment-index=1} | [**emit** a label]{.fragment fragment-index=2} |
+| the corner you stand on | [which bit of sound, how many letters so far]{.fragment fragment-index=1} | [a **node**, $(t, u)$]{.fragment fragment-index=2} |
+| one whole route | [when each letter was written; nobody saw it]{.fragment fragment-index=1} | [an **alignment**]{.fragment fragment-index=2} |
+| the number on a corner | [every way to have got this far, added up]{.fragment fragment-index=1} | [**forward**, $\alpha(t, u)$ (p48)]{.fragment fragment-index=2} |
+| all six routes | [every way to write this text during this sound]{.fragment fragment-index=1} | [the sum inside the **loss** (p48)]{.fragment fragment-index=2} |
+
+::: {.claim .fragment fragment-index=3}
+Two things the town hides. Every corner has **its own odds**, set by the sound *and* by the letters so far, so counting becomes **weighing**. And in use nobody can see the school: **no one knows how many letters are coming**.
+:::
+
+::: {.footer}
+the odds: p36–p40 · weighing: p48, p50 · a town with no top: p47 · all six, or just one: p57
+:::
+
+## At a glance: an output that remembers (RNN-T)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | Recurrent neural network transducer — "RNN-T", or "the transducer". Graves, arXiv:1211.3711 (2012); this deck follows its notation. |
 | **The question** | CTC trains from audio and text alone and streams, but its outputs never see each other. Can the output side remember what it has written — without giving up the monotonic lattice? |
-| **The idea** | Keep the encoder. Add a network that reads only the labels emitted so far, and a joint that combines the two at every pair $(t, u)$. A path is a walk on a $T \times (U + 1)$ grid — right consumes a frame, up emits a label — and the loss sums every walk. |
+| **The idea** | Keep the encoder. Add a network that reads only the labels emitted so far, and a joint that combines the two at every corner $(t, u)$. A path is the walk you just did, on a $T \times (U + 1)$ town; the loss sums every walk. |
 | **What it added** | An output-side language model inside a streamable model; no floor on $T$ (a frame may emit several labels); a gradient that is W3's $y - \gamma$ with one factor in front. The on-device streaming workhorse of 2019–2023. |
-| **What it leaves open** | How two sequences of different length meet, and who runs when (next five slides); the lattice, its paths, the sum (the sixteen after); the bill — a memory wall when training, a learned delay when decoding (the rest). |
+| **What it leaves open** | How two sequences of different length meet, and who runs when (p36–p40); the lattice, its paths, the sum (p41–p56); the bill — a memory wall when training, a learned delay when decoding (p57–p65). |
+| **Its name** | The **recurrent neural network transducer (RNN-T)**, or just "the transducer". Graves, arXiv:1211.3711 (2012); this deck follows its notation. |
 :::
 
 ::: {.footer}
@@ -530,18 +607,25 @@ Right: one joint evaluation and a new frame. Up: one joint evaluation **plus a p
 greedy: argmax at each step · $\ell = \text{ab}$, $T = 3$ · argmax results staged, not a model's output
 :::
 
-## MC 4 — "the RNN-T blank is the CTC blank"
+## Vote: “an RNN-T says blank exactly once per frame”
 
-| | CTC (W3) | RNN-T (today) | W1's $\varnothing$ |
-|:--|:--|:--|:--|
-| what $\varnothing$ means | *this frame emits no new label* — a bookkeeping symbol | *consume one frame; advance $t$* — a **clock** | *the system is not speaking in this slot* |
-| on the lattice | stay in the same row of $\ell'$ | move **right** one column | — |
-| labels per frame | exactly one symbol of $\mathcal{V}'$ | zero, one, or several, then a blank | — |
-| repeated labels | need a blank between them ($\mathcal{B}$ collapses) | need nothing: emit and emit | — |
-
-::: {.claim}
-Same glyph, three semantics. W3 p77 planted this; here it is paid: the RNN-T's blank is **time**, and that is exactly what lets labels pile up inside one frame.
+::: {.ask}
+Look back at the five steps (p40). **1** true · **2** false · **3** it depends
 :::
+
+::: {.claim .ok .fragment}
+**True, whatever it writes.** Here $\varnothing$ means *done with this frame, the next one please*. So $T$ frames take exactly $T$ blanks: the RNN-T's blank is a **clock**.
+:::
+
+:::: {.fragment}
+| Same glyph, three meanings | CTC (W3) | RNN-T (today) | W1's $\varnothing$ |
+|:------------------|:----------------------|:----------------------|:----------------------|
+| what $\varnothing$ means | *this frame emits no new label*: bookkeeping | *consume one frame; advance $t$* | *the system is not speaking in this slot* |
+| what moves you to the next frame | any symbol, blank or not | **only** $\varnothing$ | — |
+| how many $\varnothing$ in $T$ frames | any number: a a b has none | **exactly $T$** | — |
+| labels per frame | exactly one symbol of $\mathcal{V}'$ | zero, one, or several, then a blank | — |
+| repeated labels | need a blank between them ($\mathcal{B}$ collapses) | need nothing: emit, and emit again | — |
+::::
 
 ## The lattice: right is a frame, up is a label
 
@@ -617,19 +701,27 @@ E = emit (up, no frame used), R = blank (right, one frame used); CTC has one pat
 W3's floor on the frame rate is gone; in its place a **cost per emitted label** — the opening the token-and-duration transducer (TDT) exploits.
 :::
 
-## MC 5 — "RNN-T also needs $T \geq U + r$"
+## Vote: “an RNN-T can keep writing on one frame forever”
 
-…and its twin, *"an RNN-T emits at most one label per frame."* Both wrong, for the same reason: **emitting does not consume a frame.** A path may go up as many times as it likes before it goes right; $T = 1$ already has a path for any $\ell$.
+::: {.ask}
+A decoder, taking one step at a time. **1** true · **2** false · **3** it depends
+:::
 
-But every decoder you will meet has a line like
+::: {.claim .ok .fragment}
+**True.** Going up costs no frame; only a blank moves the clock. On paper the town has a top row. A decoder's town has none.
+:::
+
+:::: {.fragment}
+So every decoder you will meet has a line like
 
 ```python
 max_symbols_per_step = 5   # stop emitting, force a blank, move on
 ```
 
-- That cap is an **engineering limit** on greedy / beam search — it bounds the number of joint evaluations per frame and prevents a runaway loop of emits.
+- That cap is an **engineering limit** on greedy / beam search: it bounds the number of joint evaluations per frame and prevents a runaway loop of emits.
 - It is **not a property of the model**: the training sum includes paths that emit more than that in one frame.
 - Remove the cap (Demo 1, part 3) and watch what a badly calibrated $\varnothing(t,u)$ does.
+::::
 
 ## Forward on the RNN-T lattice
 
@@ -656,7 +748,7 @@ With uniform softmaxes the forward table **is Pascal's triangle**: every node is
 :::
 
 ::: {.footer}
-$\ell = \text{ab}$, $T = 3$: the lattice of p39 · uniform $\mathbf{y}^{t,u}$ is for counting, not a model
+$\ell = \text{ab}$, $T = 3$: the lattice of p42 · uniform $\mathbf{y}^{t,u}$ is for counting, not a model
 :::
 
 ## Check the recursion against brute force
@@ -846,18 +938,22 @@ $$\frac{\partial \tilde{\mathcal{L}}}{\partial y(t,u)} = (1 + \lambda)\,\frac{\p
 Yu et al., ICASSP 2021 (FastEmit), eq. 11–12 · "when to speak" as a training signal: W14
 :::
 
-## MC 6 — "computed latency is measured latency"
+## Vote: “smaller chunks shrink every part of the delay”
 
-$$D_{\text{what you measure}} \;\geq\; \underbrace{(m + \alpha C)\,s\Delta}_{\text{architecture: a lower bound}} \;+\; \underbrace{D_{\text{emit}}}_{\text{learned; same encoder, different training}} \;+\; D_{\text{comp}}$$
+::: {.ask}
+One model, one sentence, fed in pieces of 1280, 640, 320 ms. **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment fragment-index=0}
+**False.** The model writes each word 220 ms late (median) in **all three runs**. It learned that in training; how you feed it does not change it.
+:::
 
 {{< include assets/w04/delay-stack.inline.qmd >}}
 
-::: {.small}
-220 ms in every row: the model's delay, not the feed's · black tick = the architecture's bound. Per-symbol medians add up; the per-word medians in the table do not.
-:::
+::: {.fragment fragment-index=3}
+What you measure $\;\geq\; (m + \alpha C)\,s\Delta + D_{\text{emit}} + D_{\text{comp}}$. The architecture fixes only the first term, a **lower bound** (black tick); $D_{\text{emit}}$ is learned — same encoder, different training, different delay.
 
-::: {.claim}
-$D_{\text{alg}}$ is what the architecture *guarantees you cannot beat.* What you actually get is a property of the trained model.
+[Medians per symbol, so the parts add up; p65's are per word, and do not.]{.small}
 :::
 
 ## Before Demo 2: when does a streamed word appear?
@@ -865,7 +961,7 @@ $D_{\text{alg}}$ is what the architecture *guarantees you cannot beat.* What you
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | MC 6 drew the measured delay as three stacked parts: the model's emission delay, the architecture's $m + \alpha C$, and compute. This demo produces those parts live, word by word, and checks the middle one against the formula. |
+| **Why** | The last slide drew the measured delay as three stacked parts: the model's emission delay, the architecture's $m + \alpha C$, and compute. This demo produces those parts live, word by word, and checks the middle one against the formula. |
 | **What runs** | `sherpa-onnx`'s streaming zipformer transducer on the CPU, fed W3's sentence at real-time pace in 1280, 640 and 320 ms pieces; the model's own chunk stays 320 ms. Every word gets three clocks, read against the end of its acoustic evidence (W3's forced alignment) — the next slide draws them. |
 | **Expect** | The emitting frame does not move when the feed changes — that part belongs to the model; only the middle part follows the feed. Watch which word waits longest, and whether it is the last word of the sentence. |
 :::
@@ -906,16 +1002,16 @@ Demo 2 · sherpa-onnx streaming zipformer · measured 2026-10-06 on M5 Max · w0
 
 # Attention as the third alignment: is what the decoder learns about *where* an alignment? {.section-title}
 
-## At a glance: the attention-based encoder–decoder (AED)
+## At a glance: let the decoder look where it likes (AED)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | Attention-based encoder–decoder — "AED", or sequence-to-sequence with attention. For speech: Chorowski et al., NIPS 2015; Chan et al., *Listen, Attend and Spell* (LAS), ICASSP 2016. Whisper is this family at scale. |
 | **The question** | CTC and the RNN-T carry a blank and a monotonic lattice — machinery that says *which frame we are at*. What if the decoder is handed all $T$ encoder outputs and left to learn where to read from? |
 | **The idea** | A decoder state $\mathbf{s}_u$ scores every encoder frame; a softmax turns the scores into weights $a_{u,t}$; the weighted average is a context $\mathbf{c}_u$; the next label comes from $[\mathbf{s}_u; \mathbf{c}_u]$. No blank, no lattice, no monotonicity. |
 | **What it added** | The best full-context accuracy of the three families, a decoder with the full output history — and no notion of "consumed a frame", the root of its failures. |
-| **What it leaves open** | Whether $a_{u,t}$ is an alignment at all (Demo 3); why it need not be sharp to be right (MC 7); where word timestamps really come from; what happens on long inputs; and what this family cannot do without extra machinery — stream. |
+| **What it leaves open** | Whether $a_{u,t}$ is an alignment at all (Demo 3, p72–p73); where word timestamps really come from (p74); what happens on long inputs (p75); and what this family cannot do without extra machinery — stream (p76). |
+| **Its name** | The **attention-based encoder–decoder (AED)**, or sequence-to-sequence with attention. For speech: Chorowski et al., NIPS 2015; Chan et al., *Listen, Attend and Spell* (LAS), ICASSP 2016. Whisper is this family at scale. |
 :::
 
 ::: {.footer}
@@ -929,7 +1025,7 @@ The third column of W3's table — **no lattice, no blank**: one label per step,
 {{< include assets/w04/aed-arch.inline.qmd >}}
 
 ::: {.claim .fragment fragment-index=3}
-What AED learns about *where* is a weighting $a_{u,t}$: soft, never forced to move right — and **not the same thing as an alignment**.
+What the decoder learns about *where* is a weighting $a_{u,t}$: soft, and never forced to move right. **Is that an alignment?** Demo 3 asks a real model.
 :::
 
 ::: {.footer}
@@ -978,23 +1074,19 @@ Demo 3 · code: `demos/w04_d3_attention_heads` · the map is to scale: 292 of 15
 Demo 3 · whisper-small, eager, CPU · dev-clean 1272-128104-0000 · measured 2026-10-06
 :::
 
-## MC 7 — "attention weights are the alignment"
+## Vote: “attention tells you which frames a word came from”
+
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment fragment-index=0}
+**False.** It says how much was read from each frame: **the weights of an average**. “Whose frame is this?” is another question, answered by **a seating chart**.
+:::
 
 {{< include assets/w04/weights-vs-seating.inline.qmd >}}
 
-::: {.small}
-[One column per frame, one occupant each: blank holds 150 of 292.]{.fragment fragment-index=0} [Below: the same $T = 292$ frames, 4 per column — Whisper small L8H6: flat by the stated rule, transcript still right.]{.fragment fragment-index=1}
-:::
-
-::: {.claim}
-**Weights of an average** are not **a seating chart**: flat weights, right transcript.
-:::
-
-::: {.footer}
-“how much from each position” is not “which position is mine”
-:::
-
-## MC 7 — why a flat head still gets it right
+## Why a flat head still gets it right
 
 {{< include assets/w04/why-flat-works.inline.qmd >}}
 
@@ -1068,19 +1160,26 @@ W3 p72 had three columns; this is the fourth, and the row W3 could not fill
 `w04-data.json`: $n_{\text{layer}} = 12$, $d = 512$, $T = 1500$ → $1.8 \times 10^7$ numbers, 37 MB fp16
 :::
 
-## MC 8 — "the KV cache is a serving detail"
+## Vote: “a Transformer beats an RNN”
 
-| Claim (two of them) | What is actually true |
-|:--|:--|
-| "a Transformer always beats an RNN" | on quality with full context, usually; under strict streaming and on-device, a **constant-memory state** (RNN; state-space model, SSM) is a structural advantage |
-| "the cache is an engineering detail" | the cache *is* the model's state; its linear growth decides whether a full-duplex model survives twenty minutes — at p75's rate, 37 MB a minute is 0.74 GB by minute twenty, per stream |
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on how long it has to run.** With the whole input in view: on quality, usually yes. In a conversation, its state grows by 37 MB a minute (p78): 0.74 GB by minute twenty, per stream. An RNN's never grows.
+:::
+
+:::: {.fragment}
+| You will also hear | What is actually true |
+|:------------|:-------------------------|
+| "the KV cache is a serving detail" | the cache *is* the model's state; its linear growth decides whether a full-duplex model survives twenty minutes |
 | "Zipformer solves this" | no — Zipformer is an *encoder-efficiency* design (U-Net-style downsampling); it does not bound the decoder's state |
 
-Three ways to bound the state: **truncate** (sliding window), **compress** (memory bank), or **replace** (recurrent / state-space, constant $O(d)$ — W11, keywords only).
+Three ways to bound the state: **truncate** (sliding window), **compress** (memory bank), or **replace** it with a constant $O(d)$ one (recurrent, or a state-space model, SSM — W11, keywords only).
 
-::: {.claim}
-W11 and W13 will ask every architecture one question first: **how is the state kept bounded?** Today is where the question comes from.
-:::
+W11 and W13 will ask every architecture one question first: **how is the state kept bounded?**
+::::
 
 # Back to the three axes: what did today put on each? {.section-title}
 
@@ -1133,13 +1232,13 @@ p5: open the box, give the output a memory, meet the third alignment. Through al
 |:----|:-----------------|
 | **1 · The box** | Attention lets every frame read the whole utterance — a $T \times T$ score — so it has to wait for all of it. (p10) |
 | **2 · Making it causal** | Per-layer right context adds up; a chunk boundary is shared by every layer. Streaming is a trade-off in $m$, $C$, $H$ — not a switch. (p22, p25) |
-| **3 · RNN-T** | A prediction network that sees only the labels emitted so far, and a blank that means *time*: one more axis on the lattice. The bills: a memory wall, and an emission delay no formula contains. (p33, p38, p55, p57) |
-| **4 · Attention** | No. What the decoder learns is a weighting — weights of an average, not a seating chart; the timestamps are manufactured on top. (p65, p69, p71) |
-| **5 · The state** | The KV cache. The encoder's is bounded by $H$; the decoder's is not — so ask of every architecture how the state is kept bounded. (p75–p76) |
+| **3 · RNN-T** | A prediction network that sees only the labels emitted so far, and a blank that means *time*: one more axis on the lattice. The bills: a memory wall, and an emission delay no formula contains. (p36, p41, p58, p60) |
+| **4 · Attention** | No. What the decoder learns is a weighting — weights of an average, not a seating chart; the timestamps are manufactured on top. (p68, p72, p74) |
+| **5 · The state** | The KV cache. The encoder's is bounded by $H$; the decoder's is not — so ask of every architecture how the state is kept bounded. (p78–p79) |
 :::
 
 ::: {.footer}
-the route: p6 · half-time: p30 · the week in one sentence: p80
+the route: p6 · half-time: p30 · the week in one sentence: p83
 :::
 
 ## Reading, and next week
@@ -1162,15 +1261,15 @@ The box is open; now where does its ability come from? Masked prediction over au
 
 | | |
 |:----|:----------------|
-| AED | attention-based encoder–decoder (p64) |
+| AED | attention-based encoder–decoder (p67) |
 | ASR | automatic speech recognition (W1) |
 | BLSTM, LC-BLSTM | bidirectional LSTM; latency-controlled BLSTM (p19) |
 | CTC | connectionist temporal classification (W3) |
-| DTW | dynamic time warping (p66) |
+| DTW | dynamic time warping (p69) |
 | FFN | feed-forward network: the Conformer block's two half-steps (p14) |
 | GLU | gated linear unit (p14) |
-| KV | key–value: the cache a Transformer keeps (p75) |
-| LAS | Listen, Attend and Spell (p64) |
+| KV | key–value: the cache a Transformer keeps (p78) |
+| LAS | Listen, Attend and Spell (p67) |
 | LM | language model (W3) |
 | LSTM | long short-term memory network (W3) |
 
@@ -1178,12 +1277,11 @@ The box is open; now where does its ability come from? Masked prediction over au
 
 | | |
 |:----|:----------------|
-| MC | misconception: a belief that sounds right, and what breaks it (p15) |
 | MHA, MHSA | multi-head attention (p11); multi-head self-attention (p14) |
-| RNN | recurrent neural network (p32) |
-| RNN-T | recurrent neural network transducer (W1; the card is p32) |
+| RNN | recurrent neural network (p35) |
+| RNN-T | recurrent neural network transducer (W1; the card is p35) |
 | SG | stop-gradient (p27) |
 | SSL | self-supervised learning (W1) |
-| SSM | state-space model (p76) |
-| TDT | token-and-duration transducer (p43) |
+| SSM | state-space model (p79) |
+| TDT | token-and-duration transducer (p46) |
 | WER | word error rate (W1) |

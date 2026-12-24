@@ -1,36 +1,36 @@
 <!-- 由 scripts/make_figs_w04.py 產生，勿手改；投影片用 {{< include assets/w04/delay-stack.inline.qmd >}} 貼入 -->
 ```{=html}
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 262" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
-<text x="984.0" y="16.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">measured — Demo 2, 2026-10-06, per-symbol medians</text>
-<text x="138.0" y="76.0" font-size="19" font-weight="600" fill="#6b7280" text-anchor="end" dominant-baseline="auto">feed chunk</text>
-<g class="fragment" data-fragment-index="0">
-<rect x="20.0" y="30.0" width="16.0" height="16.0" rx="2" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
-<text x="42.0" y="44.0" font-size="19" font-weight="600" fill="#b45309" text-anchor="start" dominant-baseline="auto">emitted − end: emission delay (learned)</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 236" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
 <g class="fragment" data-fragment-index="1">
-<rect x="412.0" y="30.0" width="16.0" height="16.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
-<text x="434.0" y="44.0" font-size="19" font-weight="600" fill="#15803d" text-anchor="start" dominant-baseline="auto">fed − emitted: chunk wait + pad</text>
+<rect x="20.0" y="4.0" width="16.0" height="16.0" rx="2" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<text x="42.0" y="18.0" font-size="19" font-weight="600" fill="#b45309" text-anchor="start" dominant-baseline="auto">emitted − end: emission delay (learned)</text>
 </g>
 <g class="fragment" data-fragment-index="2">
-<rect x="734.0" y="30.0" width="16.0" height="16.0" rx="2" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2"/>
-<text x="756.0" y="44.0" font-size="19" font-weight="600" fill="#6b7280" text-anchor="start" dominant-baseline="auto">wall − fed: compute</text>
+<rect x="412.0" y="4.0" width="16.0" height="16.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+<text x="434.0" y="18.0" font-size="19" font-weight="600" fill="#15803d" text-anchor="start" dominant-baseline="auto">fed − emitted: chunk wait + pad</text>
 </g>
-<g class="fragment" data-fragment-index="0">
-<text x="138.0" y="111.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="end" dominant-baseline="middle">320 ms</text>
-<rect x="150.0" y="92.0" width="107.0" height="36.0" rx="2" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
-<text x="203.5" y="111.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="middle" dominant-baseline="middle">220</text>
-<text x="138.0" y="175.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="end" dominant-baseline="middle">640 ms</text>
-<rect x="150.0" y="156.0" width="107.0" height="36.0" rx="2" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
-<text x="203.5" y="175.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="middle" dominant-baseline="middle">220</text>
-<text x="138.0" y="239.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="end" dominant-baseline="middle">1280 ms</text>
-<rect x="150.0" y="220.0" width="107.0" height="36.0" rx="2" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
-<text x="203.5" y="239.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="middle" dominant-baseline="middle">220</text>
+<g class="fragment" data-fragment-index="3">
+<rect x="734.0" y="4.0" width="16.0" height="16.0" rx="2" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2"/>
+<text x="756.0" y="18.0" font-size="19" font-weight="600" fill="#6b7280" text-anchor="start" dominant-baseline="auto">wall − fed: compute</text>
 </g>
 <g class="fragment" data-fragment-index="1">
-<rect x="257.0" y="92.0" width="243.1" height="36.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
-<text x="378.5" y="111.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="middle">500</text>
-<line x1="490.4" y1="86.0" x2="490.4" y2="134.0" stroke="#1f2328" stroke-width="1.6"/>
-<svg x="423.781" y="65.9" width="133.152" height="22.8" viewBox="0 0 133.152 22.8"><defs>
+<text x="984.0" y="46.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">measured: Demo 2, 2026-10-06</text>
+<text x="138.0" y="50.0" font-size="19" font-weight="600" fill="#6b7280" text-anchor="end" dominant-baseline="auto">feed chunk</text>
+<text x="138.0" y="85.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="end" dominant-baseline="middle">320 ms</text>
+<rect x="150.0" y="66.0" width="107.0" height="36.0" rx="2" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<text x="203.5" y="85.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="middle" dominant-baseline="middle">220</text>
+<text x="138.0" y="149.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="end" dominant-baseline="middle">640 ms</text>
+<rect x="150.0" y="130.0" width="107.0" height="36.0" rx="2" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<text x="203.5" y="149.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="middle" dominant-baseline="middle">220</text>
+<text x="138.0" y="213.0" font-size="19" font-weight="600" fill="#1f2328" text-anchor="end" dominant-baseline="middle">1280 ms</text>
+<rect x="150.0" y="194.0" width="107.0" height="36.0" rx="2" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+<text x="203.5" y="213.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="middle" dominant-baseline="middle">220</text>
+</g>
+<g class="fragment" data-fragment-index="2">
+<rect x="257.0" y="66.0" width="243.1" height="36.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+<text x="378.5" y="85.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="middle">500</text>
+<line x1="490.4" y1="60.0" x2="490.4" y2="108.0" stroke="#1f2328" stroke-width="1.6"/>
+<svg x="423.781" y="39.9" width="133.152" height="22.8" viewBox="0 0 133.152 22.8"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
  <g id="w4t150-figure_1">
@@ -368,10 +368,10 @@ z
   </g>
  </g>
 </svg>
-<rect x="257.0" y="156.0" width="311.2" height="36.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
-<text x="412.6" y="175.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="middle">640</text>
-<line x1="568.2" y1="150.0" x2="568.2" y2="198.0" stroke="#1f2328" stroke-width="1.6"/>
-<svg x="501.576" y="129.9" width="133.152" height="22.8" viewBox="0 0 133.152 22.8"><defs>
+<rect x="257.0" y="130.0" width="311.2" height="36.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+<text x="412.6" y="149.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="middle">640</text>
+<line x1="568.2" y1="124.0" x2="568.2" y2="172.0" stroke="#1f2328" stroke-width="1.6"/>
+<svg x="501.576" y="103.9" width="133.152" height="22.8" viewBox="0 0 133.152 22.8"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
  <g id="w4t151-figure_1">
@@ -712,10 +712,10 @@ z
   </g>
  </g>
 </svg>
-<rect x="257.0" y="220.0" width="466.8" height="36.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
-<text x="490.4" y="239.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="middle">960</text>
-<line x1="723.7" y1="214.0" x2="723.7" y2="262.0" stroke="#1f2328" stroke-width="1.6"/>
-<svg x="657.168" y="193.9" width="133.152" height="22.8" viewBox="0 0 133.152 22.8"><defs>
+<rect x="257.0" y="194.0" width="466.8" height="36.0" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+<text x="490.4" y="213.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle" dominant-baseline="middle">960</text>
+<line x1="723.7" y1="188.0" x2="723.7" y2="236.0" stroke="#1f2328" stroke-width="1.6"/>
+<svg x="657.168" y="167.9" width="133.152" height="22.8" viewBox="0 0 133.152 22.8"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
  <g id="w4t152-figure_1">
@@ -1078,13 +1078,13 @@ z
  </g>
 </svg>
 </g>
-<g class="fragment" data-fragment-index="2">
-<rect x="500.1" y="92.0" width="10.2" height="36.0" rx="2" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2"/>
-<text x="518.3" y="111.0" font-size="19" font-weight="600" fill="#6b7280" text-anchor="start" dominant-baseline="middle">21 → 741 ms</text>
-<rect x="568.2" y="156.0" width="16.0" height="36.0" rx="2" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2"/>
-<text x="592.2" y="175.0" font-size="19" font-weight="600" fill="#6b7280" text-anchor="start" dominant-baseline="middle">33 → 893 ms</text>
-<rect x="723.7" y="220.0" width="26.3" height="36.0" rx="2" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2"/>
-<text x="758.0" y="239.0" font-size="19" font-weight="600" fill="#6b7280" text-anchor="start" dominant-baseline="middle">54 → 1234 ms</text>
+<g class="fragment" data-fragment-index="3">
+<rect x="500.1" y="66.0" width="10.2" height="36.0" rx="2" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2"/>
+<text x="518.3" y="85.0" font-size="19" font-weight="600" fill="#6b7280" text-anchor="start" dominant-baseline="middle">21 → 741 ms</text>
+<rect x="568.2" y="130.0" width="16.0" height="36.0" rx="2" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2"/>
+<text x="592.2" y="149.0" font-size="19" font-weight="600" fill="#6b7280" text-anchor="start" dominant-baseline="middle">33 → 893 ms</text>
+<rect x="723.7" y="194.0" width="26.3" height="36.0" rx="2" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2"/>
+<text x="758.0" y="213.0" font-size="19" font-weight="600" fill="#6b7280" text-anchor="start" dominant-baseline="middle">54 → 1234 ms</text>
 </g>
 </svg>
 ```
