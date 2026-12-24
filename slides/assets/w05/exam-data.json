@@ -1,0 +1,185 @@
+{
+  "note": "invented for the slides: two people, four questions, the same ones in a different order; every number is by enumeration",
+  "questions": [
+    "7 × 8 = ?",
+    "The capital of Peru?",
+    "The fastest land animal?",
+    "The colour of a ripe lemon?"
+  ],
+  "partner_order": [
+    3,
+    1,
+    4,
+    2
+  ],
+  "slip_order": [
+    3,
+    1,
+    4,
+    2
+  ],
+  "agree_only": {
+    "all_A": 4,
+    "sentence": 4,
+    "of": 4
+  },
+  "find_the_slip": {
+    "all_A": {
+      "fits": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "slips_left": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "p": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mean_p": 0.25,
+      "loss_nat": 1.3862943611198906
+    },
+    "sentence": {
+      "fits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "slips_left": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "p": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_p": 1.0,
+      "loss_nat": 0.0
+    },
+    "in_order_different_papers": {
+      "fits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "slips_left": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "p": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_p": 0.0,
+      "loss_nat": null
+    },
+    "in_order_same_papers": {
+      "fits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "slips_left": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "p": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_p": 1.0,
+      "loss_nat": 0.0
+    },
+    "three_letters": {
+      "fits": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "slips_left": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "p": [
+        1.0,
+        1.0,
+        0.5,
+        0.5
+      ],
+      "mean_p": 0.75,
+      "loss_nat": 0.34657359027997264
+    }
+  },
+  "equal_slips_removed": {
+    "all_A": {
+      "fits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "slips_left": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "p": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_p": 1.0,
+      "loss_nat": 0.0
+    },
+    "three_letters": {
+      "fits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "slips_left": [
+        4,
+        4,
+        3,
+        3
+      ],
+      "p": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_p": 1.0,
+      "loss_nat": 0.0
+    }
+  },
+  "ln_4": 1.386294
+}

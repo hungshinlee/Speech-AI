@@ -1217,7 +1217,7 @@ $S$: states pooled in a node · $\boldsymbol{\Sigma}(S)$: pooled covariance · $
 | lattice-free MMI (2016) | leaves of a tree built for it | the data |
 | flat-start LF-MMI (2018) | full biphones — **no tree** | — |
 | CTC, RNN-T, attention models | characters or subwords | **a person**: the vocabulary size |
-| self-supervised units, codecs | k-means clusters; codebook entries | a person: $K$ (W5 p36), the codebook size (W6 p18) |
+| self-supervised units, codecs | k-means clusters; codebook entries | a person: $K$ (W5 p39), the codebook size (W6 p18) |
 
 ::: {.claim .fragment fragment-index=1}
 **Our reading:** every row answers "how finely should speech be cut?" The tree became coarser by itself where data were thin. Should Taiwanese or Hakka get the same subword vocabulary size as English — and who decides?
@@ -1301,7 +1301,7 @@ Kenny et al. 2010 → Diez et al. 2018 → Landini et al. 2022 · pyannote 4.0: 
 :::
 
 ::: {.footer}
-Anguera et al. 2012, §III-C · W6 p18 · W5 p36 · Lee & Glass 2012; Ondel et al. 2016
+Anguera et al. 2012, §III-C · W6 p18 · W5 p39 · Lee & Glass 2012; Ondel et al. 2016
 :::
 
 # 9 · Still in place: is there a model the network did not replace? {.section-title}

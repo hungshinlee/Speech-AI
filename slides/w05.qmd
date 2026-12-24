@@ -90,7 +90,7 @@ One pipeline, one question: **what is the answer for the masked frame — and wh
 :::
 
 ::: {.footer}
-the four answers: next slide · the pipeline with its numbers: p11
+the four answers: next slide · the pipeline with its numbers: p14
 :::
 
 ## The problem this week handles: four answers
@@ -103,13 +103,13 @@ the four answers: next slide · the pipeline with its numbers: p11
 <tr class="fragment" data-fragment-index="0"><td><strong>1</strong></td><td>a latent the model quantises itself</td><td><strong>wav2vec 2.0</strong> — the model; contrasted against negatives from the same utterance</td><td>online · discrete</td></tr>
 <tr class="fragment" data-fragment-index="1"><td><strong>2</strong></td><td>a cluster id from an offline k-means</td><td><strong>HuBERT</strong> — a teacher that never moves, then becomes the next teacher</td><td>fixed · discrete · iterates</td></tr>
 <tr class="fragment" data-fragment-index="2"><td><strong>3</strong></td><td>a continuous target from an EMA teacher</td><td><strong>data2vec</strong> — the teacher is the student, smoothed in time</td><td>online · continuous</td></tr>
-<tr class="fragment" data-fragment-index="3"><td><strong>4</strong></td><td>a random projection and a random codebook</td><td><strong>BEST-RQ</strong> — frozen at initialisation; consistency without meaning</td><td>fixed · discrete · random</td></tr>
+<tr class="fragment" data-fragment-index="3"><td><strong>4</strong></td><td>a random projection and a random codebook</td><td><strong>BEST-RQ</strong> — random numbers, frozen at initialisation</td><td>fixed · discrete · random</td></tr>
 </tbody>
 </table>
 ```
 
 ::: {.footer}
-1: p12–p30 · 2: p31–p38 · 3: p39 · 4: p40 · all four in one row: p41–p42
+1: p15–p33 · 2: p34–p41 · 3: p42 · 4: p43 · all four in one row: p44–p45
 :::
 
 ## Today's route: six stops, in two halves
@@ -121,7 +121,7 @@ the four answers: next slide · the pipeline with its numbers: p11
 :::
 
 ::: {.footer}
-six stops = the six section pages · half-time: p44 · answered: p73
+six stops = the six section pages · half-time: p47 · answered: p76
 :::
 
 ## Notation for today
@@ -143,13 +143,73 @@ Logs are $\ln$ · two temperatures: $\kappa$ divides a similarity, $\tau$ a Gumb
 
 ## Five things to leave with today
 
-1. **InfoNCE is a lower bound on mutual information**: the best critic is a density ratio; substitute it back and $I(\mathbf{z};\mathbf{c}) \geq \ln N - \mathcal{L}_N$. The bound can never exceed $\ln N$ — and that decides what negatives can and cannot buy.
+1. **Why a multiple-choice question can only teach so much**: the best critic is a density ratio; put it back and $I(\mathbf{z};\mathbf{c}) \geq \ln N - \mathcal{L}_N$. What does that say about adding more wrong answers?
 2. **Four ways to build the target** — wav2vec 2.0, HuBERT, data2vec, BEST-RQ — and for each: who builds it, does it move, what stops collapse, how it fails.
-3. **Gumbel-softmax with a straight-through gradient**, and a diversity loss that is an entropy: the two problems they answer come back in W6, harder.
-4. **Layers are not a ladder**: speaker low, phones in the middle, and a pre-trained top that can turn back toward the input. *Which layer* is a representation decision; a learned weighted sum tells you some of it.
-5. **How to read an SSL comparison**: data size, domain and model size confound every claim; frozen benchmarks favour a kind of model; and HuBERT's units are not phonemes.
+3. **Why Gumbel-softmax, and why a diversity loss**: picking one entry from a list has no gradient, and the list can shrink to a few entries. Both problems come back in W6, harder.
+4. **What each layer holds**: the speaker, the phones, how much still looks like the input — and why *which layer* is a representation decision.
+5. **How to read an SSL comparison**: what else changed besides the method, what kind of model a frozen benchmark favours, and what HuBERT's units are.
 
 # Targets, first kind: contrast {.section-title}
+
+## Two papers, one rule: a point when they agree
+
+::: {.ask}
+You and the person next to you get the same four questions, in a different order. Every answer is one letter, **A to D**. You score whenever **the two papers agree** on a question; nobody checks who is right. You may say **one sentence** to each other first. What do you say?
+:::
+
+{{< include assets/w05/exam-papers.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=1}
+**“Write A for everything.”** Full marks, and nobody read a question. Two people who really tried might get only three.
+:::
+
+::: {.footer}
+a made-up exam
+:::
+
+## A new rule: find the slip that answers the same question
+
+::: {.ask}
+The other paper is now **cut into four slips**, letters only, and shuffled. For each of your questions, find the slip that answers **the same question**. Does “write A for everything” still work?
+:::
+
+{{< include assets/w05/exam-slips.inline.qmd >}}
+
+::: {.ask .fragment fragment-index=2}
+All four right. Does that prove you could tell **a hundred** questions apart?
+:::
+
+::: {.claim .fragment fragment-index=3}
+**Only these four.** To show a hundred, you need a hundred slips on the table.
+:::
+
+::: {.footer}
+the same table comes back on p20 · a hundred slips: p18, p22
+:::
+
+## Swap the words: one model writes both papers
+
+::: {.ask}
+Before each column appears: if **the same model** wrote both papers, what would this be?
+:::
+
+| two exam papers | a model and a recording | its name today |
+|:------------------------------|:-----------------------------------------|:------------------------------|
+| one question | [one frame, cut out of the recording]{.fragment fragment-index=1} | [a **masked** frame, $t \in M$]{.fragment fragment-index=2} |
+| your paper | [what the model writes for that frame]{.fragment fragment-index=1} | [the **prediction**, $\mathbf{c}_t$]{.fragment fragment-index=2} |
+| the paper next to you | [that frame's answer, from the same model]{.fragment fragment-index=1} | [the **target**]{.fragment fragment-index=2} |
+| “write A for everything” | [one vector, whatever it hears: zero loss]{.fragment fragment-index=1} | [**collapse** (p30)]{.fragment fragment-index=2} |
+| the right slip, not the other three | [the real answer, not another frame's]{.fragment fragment-index=1} | [**contrastive**, with **negatives** (p16)]{.fragment fragment-index=2} |
+| a paper written first, and locked | [answers fixed before training starts]{.fragment fragment-index=1} | [a **fixed teacher** (p36, p43)]{.fragment fragment-index=2} |
+| a paper that follows yours, slowly | [answers from a slow copy of the model]{.fragment fragment-index=1} | [an **EMA teacher** (p42)]{.fragment fragment-index=2} |
+
+::: {.claim .fragment fragment-index=3}
+The exam hides two things. **Nobody has to agree on it**: training drifts into “write A” by itself. And a “wrong” slip may carry **the same answer** as yours.
+:::
+
+::: {.footer}
+EMA = exponential moving average · both hidden things: p30 · three ways to stop it: p44–p45
+:::
 
 ## The pipeline three of the four share
 
@@ -167,20 +227,20 @@ Logs are $\ln$ · two temperatures: $\kappa$ divides a similarity, $\tau$ a Gumb
 CNN = convolutional neural network · wav2vec 2.0 §2, §3.3 · same front end: HuBERT, data2vec
 :::
 
-## At a glance: Contrastive Predictive Coding (CPC)
+## At a glance: pick out the real future (CPC)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Contrastive Predictive Coding** (CPC), Oord, Li & Vinyals, arXiv 2018. Its loss is **InfoNCE**: "a loss based on NCE", noise-contrastive estimation. |
 | **The question** | With no transcript, what can a model be asked to predict about speech? |
 | **The idea** | Fold the past into $\mathbf{c}_t$ with a causal GRU (gated recurrent unit), then pick the true future latent $\mathbf{z}_{t+k}$ out of a set of distractors — a classification, not a reconstruction. |
 | **What it added** | No labels, and no model of the waveform itself: the best classifier learns a density ratio, and its loss bounds the mutual information $I(\mathbf{z};\mathbf{c})$ from below. |
-| **What it leaves open** | The context sees only the past, and only a narrow band of $k$ is useful; wav2vec 2.0 fills a hole instead (p20). |
+| **What it leaves open** | The context sees only the past, and only a narrow band of $k$ is useful; wav2vec 2.0 fills a hole instead (p23). |
+| **Its name** | **Contrastive Predictive Coding** (CPC), Oord, Li & Vinyals, arXiv 2018. Its loss is **InfoNCE**: "a loss based on NCE", noise-contrastive estimation. |
 :::
 
 ::: {.footer}
-CPC §2.3: "a loss based on NCE, which we will call InfoNCE" · the mechanism: p13–p15
+CPC §2.3: "a loss based on NCE, which we will call InfoNCE" · the mechanism: p16–p18
 :::
 
 ## CPC: predict the future, against negatives
@@ -213,7 +273,7 @@ Oord, Li & Vinyals 2018, eq. 4 · Table 1: phone probe 64.6% vs MFCC 39.7%
 | **density ratio** — what $f^{*}$ has to learn | **2.8** | 0.4 | 0.4 | 0.4 |
 
 ::: {.small}
-Under $p(\mathbf{z})$ the ratios average to $\tfrac14(2.8 + 3 \times 0.4) = 1$; under $p(\mathbf{z} \mid \mathbf{c})$ their logs average to $0.45$ nat. Both return on p15.
+Under $p(\mathbf{z})$ the ratios average to $\tfrac14(2.8 + 3 \times 0.4) = 1$; under $p(\mathbf{z} \mid \mathbf{c})$ their logs average to $0.45$ nat. Both return on p18.
 :::
 :::
 
@@ -273,17 +333,23 @@ Small $N$: the estimate stays under the ceiling, far below the truth.
 Demo 3 · `demos/w05_d3_infonce_bound` recomputes this curve live (seed 20261011) · numbers: w05-data.json
 :::
 
-## MC 1 — "more negatives is always better"
+## Vote: “the more wrong answers to choose from, the better”
 
-| | what the bound says | what happens in practice |
-|:--|:--|:--|
-| few negatives | the ceiling $\ln N$ sits **below** the truth: you cannot see the information you want | the estimate is pinned under the ceiling (Demo 3: $N = 8$ gives $1.54$ against a ceiling of $2.08$ and a truth of $2.69$) |
-| many negatives | the ceiling clears the truth; the bound can tighten | the ceiling rises only as $\ln N$: one more nat costs $e$ times the negatives; past the truth, more buys only a smaller variance (Demo 3) |
-| wav2vec 2.0 | $N - 1 = 100$ distractors — a ceiling of $\ln 101 \approx 4.6$ nat | sampled from the **same utterance**: same speaker, same channel — only content can separate them |
-
-::: {.claim}
-**Hard beats many.** The negatives decide what the critic is forced to attend to; their number only decides how high the ceiling is.
+::: {.ask}
+Decide first, and show it with your fingers — **1** true · **2** false · **3** it depends
 :::
+
+::: {.claim .fragment}
+**It depends on which ones.** More of them only lifts the ceiling, $\ln N$. Where they come from decides what the critic has to listen to.
+:::
+
+:::: {.fragment}
+| wrong answers | what the bound says | what happens |
+|:------|:-----------------|:-------------------------|
+| a few | the ceiling $\ln N$ sits **below** the truth | Demo 3, $N = 8$: estimate $1.54$, ceiling $2.08$, truth $2.69$ |
+| many | the ceiling is only $\ln N$: one more nat costs $e$ times as many | Demo 3, $N = 64 \to 1024$: only $+0.31$ nat, and a smaller spread |
+| **which ones** | nothing — the bound does not ask | wav2vec 2.0 takes $100$, all from the **same utterance**; from the whole batch, it got worse |
+::::
 
 ::: {.footer}
 wav2vec 2.0 §4.2, App. F (whole-batch negatives hurt) · Poole et al. 2019 §2.3
@@ -307,20 +373,20 @@ vq-wav2vec, ICLR 2020 · BERT = Bidirectional Encoder Representations from Trans
 
 # wav2vec 2.0: the model quantises its own target {.section-title}
 
-## At a glance: wav2vec 2.0
+## At a glance: fill the hole, by multiple choice (wav2vec 2.0)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **wav2vec 2.0**, Baevski, Zhou, Mohamed & Auli, NeurIPS 2020. Not an acronym: the second of a line, after wav2vec (2019, purely convolutional, contrastive) and vq-wav2vec (2020: quantise first, then run BERT). |
 | **The question** | If the target is the model's own latent, how do you stop the model from making the contrast easy? |
 | **The idea** | Mask spans of the CNN latents; at each masked step a Transformer must pick the **vector-quantised** (VQ) latent $\mathbf{q}_t$ out of distractors from the same utterance. |
 | **What it added** | Masking and quantisation in one model, trained end to end — and fine-tuning on ten minutes of labels, the result its abstract leads with. |
-| **What it leaves open** | The quantiser has no gradient, and a target that moves can collapse. One picture of the whole model first; then the next slides take both: Gumbel-softmax, then the diversity loss. |
+| **What it leaves open** | Picking one entry of a list has no gradient, and nothing makes the model use the whole list. One picture of the model first; then the next slides take both: Gumbel-softmax, then the diversity loss. |
+| **Its name** | **wav2vec 2.0**, Baevski, Zhou, Mohamed & Auli, NeurIPS 2020. Not an acronym: the second of a line, after wav2vec (2019, purely convolutional, contrastive) and vq-wav2vec (2020: quantise first, then run BERT). |
 :::
 
 ::: {.footer}
-wav2vec, Interspeech 2019 · vq-wav2vec, ICLR 2020 · the ten-minute numbers: p63
+wav2vec, Interspeech 2019 · vq-wav2vec, ICLR 2020 · the ten-minute numbers: p65
 :::
 
 ## wav2vec 2.0: two paths that meet only at the masked steps
@@ -328,7 +394,7 @@ wav2vec, Interspeech 2019 · vq-wav2vec, ICLR 2020 · the ten-minute numbers: p6
 {{< include assets/w05/w2v2-arch.inline.qmd >}}
 
 ::: {.claim .fragment fragment-index=3}
-**The quantiser sees the latent before it is masked; the Transformer sees the hole.** They meet only at the masked steps — the loss on p29 writes exactly this.
+**The quantiser sees the latent before it is masked; the Transformer sees the hole.** They meet only at the masked steps — the loss on p32 writes exactly this.
 :::
 
 ::: {.footer}
@@ -372,7 +438,7 @@ $$\text{(b) follow the slope:}\quad \nabla_{l_g}\,\mathbb{E}_{n_g}\big[\mathcal{
 :::
 
 ::: {.claim .fragment fragment-index=3}
-**Fix the luck, and the choice is a function of $l_g$**: backprop can follow the loss's slope instead of grading each draw. A discrete choice is still a staircase — $\tau$ (p24) gives it a slope.
+**Fix the luck, and the choice is a function of $l_g$**: backprop can follow the loss's slope instead of grading each draw. A discrete choice is still a staircase — $\tau$ (p27) gives it a slope.
 :::
 
 ::: {.footer}
@@ -384,7 +450,7 @@ Jang, Gu & Poole 2017: §3.1 path derivative, §3.2 score function · Kingma & W
 {{< include assets/w05/codebook-usage.inline.qmd >}}
 
 ::: {.small}
-[Collapse: the contrastive task is easy, and $\mathbf{q}$ carries little.]{.fragment fragment-index=0} [$-H(\bar{p}_g)$ is what $\mathcal{L}_d$ minimises — smallest when $\bar{p}_g$ is uniform. All $V = 320$ entries used evenly: $H = \ln 320 \approx 5.8$ nat; only three, evenly: $\ln 3 \approx 1.1$.]{.fragment fragment-index=1}
+[Three codewords do all the work: whatever the sound, $\mathbf{q}$ can say only three things.]{.fragment fragment-index=0} [$-H(\bar{p}_g)$ is what $\mathcal{L}_d$ minimises — smallest when $\bar{p}_g$ is uniform. All $V = 320$ entries used evenly: $H = \ln 320 \approx 5.8$ nat; only three, evenly: $\ln 3 \approx 1.1$.]{.fragment fragment-index=1}
 :::
 
 $$\mathcal{L}_d = \frac{1}{GV}\sum_{g=1}^{G}\big(-H(\bar{p}_g)\big) = \frac{1}{GV}\sum_{g=1}^{G}\sum_{v=1}^{V}\bar{p}_{g,v}\ln\bar{p}_{g,v}$$
@@ -397,32 +463,40 @@ $\bar{p}_{g,v}$ is the batch mean of $\mathrm{softmax}(l_g)_v$ over the raw logi
 wav2vec 2.0 eq. 4 · $\mathcal{L} = \mathcal{L}_m + \alpha\mathcal{L}_d$, $\alpha = 0.1$ · W6: the same disease, other cures
 :::
 
-## MC 2 — "no negatives means collapse"
+## Vote: “wrong answers make collapse impossible”
+
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment fragment-index=0}
+**False.** On paper, “write A” finds the right slip 1 time in 101. The code first throws out every slip identical to the right one — and then “write A” is never wrong.
+:::
 
 {{< include assets/w05/two-collapses.inline.qmd >}}
 
 :::: {.columns}
 ::: {.column width="50%"}
-::: {.fragment fragment-index=0}
+::: {.fragment fragment-index=1}
 ::: {.small}
-data2vec / BYOL: an EMA teacher + stop-gradient avoids it in practice.
+data2vec, BYOL: no wrong answers at all. A slow EMA teacher plus stop-gradient avoids it in practice.
 :::
 :::
 :::
 ::: {.column width="50%"}
-::: {.fragment fragment-index=1}
+::: {.fragment fragment-index=2}
 ::: {.small}
-The contrast becomes trivial; $\mathcal{L}_d$ pushes $\bar{p}_g$ to uniform. wav2vec 2.0 has negatives and still needs this: its code drops negatives equal to the answer.
+wav2vec 2.0 has a hundred wrong answers and needs $\mathcal{L}_d$ anyway: fewer codewords, an easier question.
 :::
 :::
 :::
 ::::
 
 ::: {.footer}
-BYOL = Bootstrap Your Own Latent (Grill et al., NeurIPS 2020) · EMA = exponential moving average
+BYOL = Bootstrap Your Own Latent, NeurIPS 2020 · the code: fairseq and HF, not the paper
 :::
 
-## MC 2 — who can collapse: ask whether the target moves
+## Who can collapse? Ask whether the target moves
 
 ::: {.prose}
 | the target… | methods | can it collapse? |
@@ -432,11 +506,11 @@ BYOL = Bootstrap Your Own Latent (Grill et al., NeurIPS 2020) · EMA = exponenti
 :::
 
 ::: {.claim}
-Collapse is a property of **online targets**, not of "non-contrastive". A fixed target cannot collapse and needs no negatives; a moving target can — with or without them.
+**Ask whether the other paper can still change.** A locked target cannot collapse, and needs no negatives. A moving one can — with or without them.
 :::
 
 ::: {.footer}
-(a), (b): the two collapses on p27 · the four targets in one row: p41–p42
+(a), (b): the two collapses on p30 · the four targets in one row: p44–p45
 :::
 
 ## The whole loss, and where the negatives come from
@@ -445,14 +519,14 @@ $$\mathcal{L} = \mathcal{L}_m + \alpha\,\mathcal{L}_d, \qquad \mathcal{L}_m = -\
 
 | piece | wav2vec 2.0 BASE | why |
 |:--|:--|:--|
-| target | $\mathbf{q}_t = \mathrm{VQ}(\mathbf{z}_t)$ at masked $t$; $G = 2$, $V = 320$ | discrete, finite freedom (p20) |
-| negatives $\mathcal{Z}_t \setminus \{\mathbf{q}_t\}$ | $N - 1 = 100$, **other masked steps of the same utterance** | same speaker, same channel: only content separates them |
+| target | $\mathbf{q}_t = \mathrm{VQ}(\mathbf{z}_t)$ at masked $t$; $G = 2$, $V = 320$ | discrete, finite freedom (p23) |
+| negatives $\mathcal{Z}_t \setminus \{\mathbf{q}_t\}$ | $N - 1 = 100$, **other masked steps of the same utterance** | [same speaker, same channel: only content separates them]{.fragment} |
 | temperatures | $\kappa = 0.1$ (contrast); $\tau\colon 2 \to 0.5$ (Gumbel) | two knobs, two jobs |
 | masking | spans of 10 steps, start prob. 0.065; $\approx 49\%$ of steps masked | long enough that interpolation fails |
 | regulariser | $\alpha = 0.1$ on $\mathcal{L}_d$ | the only guard against collapse |
 
 ::: {.ask}
-**Stop.** Why *must* the negatives come from the same utterance? What would the critic learn if they came from other speakers?
+**Stop.** One cell is empty. Why *must* the negatives come from the same utterance? What would the critic learn if they came from other speakers?
 :::
 
 ::: {.footer}
@@ -489,16 +563,16 @@ LS-960 = LibriSpeech 960 h · LV-60k = Libri-light 60k h · wav2vec 2.0 App. B �
 
 # Targets, second kind: a teacher {.section-title}
 
-## At a glance: Hidden-Unit BERT (HuBERT)
+## At a glance: lock the answer sheet first (HuBERT)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Hidden-Unit BERT** (HuBERT), Hsu et al., IEEE/ACM TASLP 2021. The hidden units are what it predicts: cluster ids found offline, the way BERT predicts masked words. |
 | **The question** | What if the answer for each masked frame is written down before training starts, and never moves? |
 | **The idea** | Cluster frames with k-means; predict the cluster id of every masked frame (a $K$-way classification); then cluster a middle layer of the trained model and train again. |
-| **What it added** | No negatives and no collapse by construction; a target that improves by iteration; and a consistent teacher matters more than an accurate one. |
-| **What it leaves open** | How good must the first teacher be — and what does a "hidden unit" actually hold? The next two slides, and the units section from p53. |
+| **What it added** | No negatives, and no collapse by construction; and an answer sheet that can be rewritten, round after round. |
+| **What it leaves open** | How good must the first teacher be — and what does a "hidden unit" actually hold? The next slides, and the units section from p56. |
+| **Its name** | **Hidden-Unit BERT** (HuBERT), Hsu et al., IEEE/ACM TASLP 2021. The hidden units are what it predicts: cluster ids found offline, the way BERT predicts masked words. |
 :::
 
 ::: {.footer}
@@ -511,14 +585,14 @@ Hsu et al., arXiv abstract: "the Hidden-Unit BERT (HuBERT) approach" · TASLP 29
 
 ::: {.fragment fragment-index=0}
 ::: {.small}
-Teacher 1 is consistent, not correct — MFCC k-means, 100 clusters: phone purity 0.335, PNMI 0.255 (arXiv v1 §V-C).
+Teacher 1 is not a good one: MFCC k-means, 100 clusters, phone purity 0.335, PNMI 0.255 (arXiv v1 §V-C).
 :::
 :::
 
 $$\mathcal{L}_m = -\sum_{t \in M}\ln p(k_t \mid \tilde{\mathbf{X}}, t), \qquad p(k \mid \tilde{\mathbf{X}}, t) = \frac{\exp(\mathrm{sim}(\mathbf{A}\mathbf{c}_t, \mathbf{e}_k)/\kappa)}{\sum_{k'=1}^{K}\exp(\mathrm{sim}(\mathbf{A}\mathbf{c}_t, \mathbf{e}_{k'})/\kappa)}$$
 
 ::: {.small}
-Before any learning every id gets $1/K$: with $K = 100$, a loss of $\ln 100 \approx 4.6$ nat per masked frame — the know-nothing end of p13, with all the other ids as the wrong choices.
+Before any learning every id gets $1/K$: with $K = 100$, a loss of $\ln 100 \approx 4.6$ nat per masked frame — the know-nothing end of p16, with all the other ids as the wrong choices.
 :::
 
 ::: {.footer}
@@ -535,16 +609,8 @@ Layer 6, not the top: the clusters of iteration 1 are best there (v1 §V-C, Fig.
 :::
 :::
 
-::: {.fragment fragment-index=0}
-::: {.claim .warn}
-The student learns what the teacher clusters **consistently** — speaker too, if the teacher does.
-:::
-:::
-
-::: {.fragment fragment-index=1}
-::: {.small}
-Each round, the teacher never moves during training.
-:::
+::: {.claim .fragment fragment-index=1}
+**Within a round the answer sheet is locked; between rounds the student rewrites it.** Nothing to cheat with, so none of wav2vec 2.0's guards are needed.
 :::
 
 ::: {.footer}
@@ -592,21 +658,27 @@ Here $H(y) = 1.59$ nat, $H(y \mid z) = 0.66$: PNMI $= 0.58$.
 PNMI = phone-normalized mutual information (HuBERT §IV-E) · MFCC teacher, $K = 100$: 0.099 · 0.335 · 0.255 (v1 §V-C)
 :::
 
-## MC 3 — "the k-means must be right to teach"
+## Vote: “a teacher who is mostly wrong can still teach”
 
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True** — as long as it is wrong **the same way every time**, and the student is graded only where the answer cannot be copied.
+:::
+
+:::: {.fragment}
 | teacher ($\mathcal{L} = \alpha\mathcal{L}_m + (1-\alpha)\mathcal{L}_u$) | $\alpha = 1$ masked only | $\alpha = 0.5$ | $\alpha = 0$ unmasked only |
-|:--|--:|--:|--:|
-| MFCC k-means, $K = 100$ | **17.86** | 29.57 | 96.37 |
+|:------------------------|--------------:|--------:|---------------:|
+| MFCC k-means, $K = 100$: wrong about 2 in 3 | **17.86** | 29.57 | 96.37 |
 | HuBERT it. 1 layer 6, $K = 500$ | **11.91** | 13.47 | 23.29 |
 | chenone (supervised, for reference) | 10.38 | **9.16** | 9.79 |
 
 ::: {.small}
-dev-other word error rate (WER) after fine-tuning, HuBERT Table V. $\mathcal{L}_u$ is the same loss on the *unmasked* frames.
+dev-other word error rate (WER) after fine-tuning, HuBERT Table V. $\mathcal{L}_u$ is the same loss on the *unmasked* frames. The abstract's word for it: HuBERT relies "primarily on the **consistency**" of the clustering, not on its quality.
 :::
-
-::: {.claim}
-"HuBERT relies primarily on the **consistency** of the unsupervised clustering step rather than the intrinsic quality of the assigned cluster labels." A bad teacher who answers the same way twice can be learned past — if you only listen to it where you cannot see.
-:::
+::::
 
 ::: {.footer}
 Hsu et al., TASLP 2021, abstract and Table V · the ICASSP 2021 "bad teacher" paper
@@ -639,7 +711,7 @@ Chen et al., IEEE JSTSP 2022: §IV-B, Fig. 1 · 20% of utterances mixed (§V-A),
 | what it buys | content | content, plus a representation that already separates speakers and ignores noise |
 
 ::: {.claim}
-Three things changed at once — the task, the position bias **and** the data. When WavLM wins a benchmark, you cannot tell which one paid. Keep that for p65.
+Three things changed at once — the task, the position bias **and** the data. When WavLM wins a benchmark, you cannot tell which one paid. Keep that for p68.
 :::
 
 ::: {.footer}
@@ -747,23 +819,29 @@ Who builds the target, and whether it moves, decides **collapse, negatives and i
 :::
 
 ::: {.footer}
-the fixed two: p41 · the two collapses: p27–p28
+the fixed two: p44 · the two collapses: p30–p31
 :::
 
-## MC 4 — "self-supervised means no labels"
+## Vote: “without any labels, you cannot tell if it worked”
 
-| stage | labels? | what SSL changed |
-|:--|:--|:--|
-| pre-training | none — but HuBERT's $k_t$ are **pseudo-labels** from a teacher a human designed | the target is built, not annotated |
-| fine-tuning | yes: 10 min, 1 h, 10 h, 100 h, 960 h | **the marginal value of a labelled hour** — wav2vec 2.0's abstract sells ten minutes |
-| evaluation | yes, always — WER needs a transcript, purity needs phones, a probe needs speakers | nothing |
-
-::: {.claim}
-SSL moved the labels from the loss to the **fine-tuning and the evaluation**. It bent the curve of "what an hour of labels buys"; it did not remove the hour.
+::: {.ask}
+**1** true · **2** false · **3** it depends
 :::
+
+::: {.claim .ok .fragment}
+**True.** The loss cannot tell you: “write A for everything” has a perfect loss. Every score that can — a WER, a purity, a probe — needs labels.
+:::
+
+:::: {.fragment}
+| stage | labels? | what self-supervision changed |
+|:----------|:---------------------------|:---------------------------|
+| pre-training | none — though a person chose MFCC, k-means and $K = 100$ | the target is built, not annotated |
+| fine-tuning | yes: 10 min, 1 h, 10 h, 100 h, 960 h | **what one labelled hour buys**: wav2vec 2.0's abstract sells ten minutes |
+| evaluation | yes, always: transcripts, phones, speakers | nothing |
+::::
 
 ::: {.footer}
-wav2vec 2.0 Table 1 (10 min → 960 h) · "pseudo-labels" is our word; HuBERT says "cluster assignments"
+wav2vec 2.0 Table 1 (10 min → 960 h) · the labels moved downstream; they did not go away
 :::
 
 ## Half-time: the answer is written — what does that choice do?
@@ -775,7 +853,7 @@ wav2vec 2.0 Table 1 (10 min → 960 h) · "pseudo-labels" is our word; HuBERT sa
 :::
 
 ::: {.footer}
-the route: p7 · first half: p10–p43 · second half: p45–p68 · answered: p73
+the route: p7 · first half: p10–p46 · second half: p48–p71 · answered: p76
 :::
 
 # What the target does to the layers {.section-title}
@@ -835,34 +913,45 @@ Demo 1 · demos/w05_d1_layer_probe · curves schematic · table: M5 Max 2026-10-
 
 ## Why the top layers turn back
 
-| | wav2vec 2.0 (pre-trained) | HuBERT / WavLM (pre-trained) | any model, fine-tuned for ASR |
-|:--|:--|:--|:--|
-| the target the top layer serves | $\mathbf{q}_t = \mathrm{VQ}(\mathbf{z}_t)$: **local**, a function of one CNN frame | $k_t$: k-means on an **intermediate layer** of the previous model | characters / phones |
-| so the top layer becomes similar to | the CNN output (layer 0) — "as if reconstructing the input" | that intermediate layer | the transcript; the turn-back disappears |
-| where phone content peaks | middle layers, then drops | higher layers | top |
+| | wav2vec 2.0 | HuBERT, WavLM |
+|:---------------|:--------------------------|:--------------------------|
+| the target the top layer serves | $\mathbf{q}_t = \mathrm{VQ}(\mathbf{z}_t)$: **local**, a function of one CNN frame | $k_t$: k-means on an **intermediate layer** of the previous model |
+| so the top becomes similar to | the CNN output (layer 0): "as if reconstructing the input" | that intermediate layer |
+| where phone content peaks | middle layers, then it drops | higher layers |
+| the phone probe in Demo 1 | $0.80$ at layer 9, $0.56$ at the top | $0.81$ at layer 11, $0.80$ at the top |
 
 ::: {.claim}
-A layer looks like whatever it is asked to predict. The top of a pre-trained encoder is shaped by the pre-training target, not by your task — **so "the last layer" is a choice someone else made.**
+**A layer looks like whatever it is asked to predict.** The top of a pre-trained encoder was shaped by the pre-training target, not by your task.
 :::
 
 ::: {.footer}
 Pasad, Chou & Livescu, ASRU 2021 (Fig. 3) · Pasad, Shi & Livescu, ICASSP 2023 (seven models)
 :::
 
-## MC 5 — "the last layer is the best one"
+## Vote: “if you can read only one layer, read the last one”
 
-| if your task is… | read… | because… |
-|:--|:--|:--|
-| speaker verification, emotion | **low** layers — or the turned-back top (Demo 1) | the information is acoustic and gets diluted upward, then partly comes back with the turn-back |
-| phone recognition, ASR with a frozen encoder | **middle** layers (wav2vec 2.0) · higher (HuBERT) | content needs context, then the top serves the pre-training target |
-| anything, with fine-tuning | the top — after fine-tuning reshapes it | the turn-back disappears once the target is yours |
-
-::: {.claim}
-**Measure, do not guess.** Which layer is a representation decision; it depends on the model's pre-training target, and a CCA or a linear probe tells you in an afternoon (Demo 1).
+::: {.ask}
+**1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .fragment}
+**It depends on whether you fine-tune.** Fine-tuned, yes: the last layer becomes yours. Frozen, it still serves the pre-training target — so measure first.
+:::
+
+:::: {.fragment}
+| | HuBERT-base | wav2vec 2.0 base |
+|:-----------------------|:--------------------------|:--------------------------|
+| frozen, **who** is speaking | layer 2: $0.94$ · last: $0.78$ | layer 2: $0.89$ · last: $0.94$ |
+| frozen, **which phone** | layer 11: $0.81$ · last: $0.80$ | layer 9: $0.80$ · last: $0.56$ |
+| fine-tuned for ASR | the last one | the last one: the turn-back disappears |
+
+::: {.small}
+Probe accuracies from Demo 1. No rule covers the four frozen cells; one afternoon of probes does.
+:::
+::::
+
 ::: {.footer}
-Pasad et al. 2023: the best single layer often matches or beats the weighted sum
+fine-tuning: Pasad et al. 2021 · probes: Demo 1, one frame at a time, 40 speakers
 :::
 
 ## SUPERB: a learned weighted sum of layers
@@ -877,7 +966,7 @@ SUPERB = Speech processing Universal PERformance Benchmark. $\boldsymbol{\theta}
 
 ::: {.fragment fragment-index=2}
 ::: {.small}
-What $\mathbf{w}$ cannot see: layer scales mix into $\mathbf{w}$ · all layers are assumed at one frame rate · linearly readable information is favoured. And the best single layer often matches or beats the sum.
+What $\mathbf{w}$ cannot see: layer scales mix into $\mathbf{w}$, and all layers are assumed to run at one frame rate. And the best single layer often matches or beats the sum.
 :::
 :::
 
@@ -885,7 +974,7 @@ What $\mathbf{w}$ cannot see: layer scales mix into $\mathbf{w}$ · all layers a
 Yang et al., Interspeech 2021 · Pasad et al. 2023: best single layer beats the sum by 4–9% (ASR)
 :::
 
-# What the teacher writes down: units, not phones {.section-title}
+# What the teacher writes down: what is a unit? {.section-title}
 
 ## Before Demo 2: how phone-like are the units?
 
@@ -948,7 +1037,7 @@ The same string in part (content), other units differ (red) — Demo 2: about ha
 :::
 
 ::: {.claim}
-**One phone, several units; one unit, several contexts; two speakers, about half the runs in common.** The next slide puts Demo 2's numbers on each.
+**One phone, several units; edges that miss each other; two speakers, about half the runs in common.** The next slide puts Demo 2's numbers on each.
 :::
 
 ::: {.footer}
@@ -967,26 +1056,40 @@ schematic (hand-written ids) · Demo 2 key `2` draws it with real units · phone
 :::
 
 ::: {.claim}
-**Finer, context-bound, redundant — and without F0.** What the teacher writes down is not a phonetic transcription.
+**Finer than phones, cut in other places — and without F0.** Some of the speaker is still in there.
 :::
 
 ::: {.footer}
-Demo 2 keys `2`, `3` → w05-metrics.json demo2.sentence · redundancy: Sicherman & Adi 2023
+Demo 2 keys `2`, `3` → w05-metrics.json demo2.sentence · F0: Polyak et al., Interspeech 2021
 :::
 
-## MC 6 — "a discrete unit is a phoneme"
+## Vote: “the same phoneme always gets the same units”
 
-| phoneme | HuBERT unit |
-|:--|:--|
-| a linguistic category: ~39 for English, defined by contrast between words | a k-means cell: $K = 50$–$500$, defined by distance in a layer's feature space |
-| one symbol per segment, variable duration | one id per 20 ms frame — **finer**, many ids per segment |
-| context-independent by definition | **context-dependent**: the same phoneme lands on different ids |
-| no redundancy by construction | **redundant** ids (Sicherman & Adi 2023) |
-| carries no speaker, no F0 | speaker **reduced, not gone**; F0 **largely absent** — by design, not by accident (next slide) |
-
-::: {.claim}
-Units correlate strongly with phonemes and that is exactly what makes the confusion tempting. They are a **quantised, contextual, redundant** code — the raw material of W6's tokens and W11's unit LM, not a phonetic transcription.
+::: {.ask}
+**1** true · **2** false · **3** it depends
 :::
+
+::: {.claim .warn .fragment}
+**False.** In that one sentence the vowel AH comes up eight times, and is written eight different ways. A unit follows the neighbours, not only the phoneme.
+:::
+
+:::: {.fragment}
+| [a]{.underline}postle | apost[le]{.underline} | [o]{.underline}f | th[e]{.underline} | midd[le]{.underline} | class[e]{.underline}s | welc[o]{.underline}me | gosp[e]{.underline}l |
+|:--------|:--------|:-----|:-----|:--------|:----------|:--------|:--------|
+| 20 57 65 | 38 30 **14** | 3 | 57 | 87 85 **14** | 63 93 9 23 | 50 46 | 70 **14** |
+
+::: {.small}
+Layer 6, $K = 100$ (Demo 2). The three that end in **14** are the three that run into an **L**.
+:::
+::::
+
+:::: {.fragment}
+| | a phoneme | a HuBERT unit |
+|:-----------|:---------------------------|:----------------------------------|
+| what it is | one of ~39 sounds that tell words apart | a cell in one layer's feature space: $K = 50$ to $500$ |
+| how often | one per segment | one every 20 ms |
+| the same sound | the same symbol | depends on the neighbours; several units will do |
+::::
 
 ::: {.footer}
 GSLM = generative spoken language modeling, Lakhotia et al. 2021 · Sicherman & Adi 2023
@@ -1006,6 +1109,31 @@ Polyak et al., Interspeech 2021 (abstract: content, prosody, speaker extracted s
 
 # What the target does not decide {.section-title}
 
+## Vote: “A makes fewer mistakes than B, so A's idea is better”
+
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on what else changed.** Here the idea did not. The model only heard more audio: about a quarter fewer mistakes with 10 minutes of labels.
+:::
+
+:::: {.fragment}
+| model | pre-trained on | 10 min of labels | 100 h of labels |
+|:-----------------------|:------------------------|:----------------|:----------------|
+| wav2vec 2.0 LARGE | LibriSpeech, 960 h | 6.8 / 10.8 | 2.3 / 5.0 |
+| **the same** wav2vec 2.0 LARGE | Libri-light, 60,000 h | 4.8 / 8.2 | 2.0 / 4.0 |
+
+::: {.small}
+WER (%), test-clean / test-other, with a Transformer LM. The objective, the architecture and the fine-tuning recipe are identical.
+:::
+::::
+
+::: {.footer}
+Baevski et al., NeurIPS 2020, Table 1
+:::
+
 ## Three confounders under every leaderboard
 
 {{< include assets/w05/confound.inline.qmd >}}
@@ -1015,7 +1143,7 @@ Polyak et al., Interspeech 2021 (abstract: content, prosody, speaker extracted s
 <colgroup><col style="width:19%"><col style="width:33%"><col style="width:48%"></colgroup>
 <thead><tr><th>hidden axis</th><th>what differs</th><th>evidence</th></tr></thead>
 <tbody>
-<tr class="fragment" data-fragment-index="1"><td><strong>pre-training hours</strong></td><td>960 h vs 60k h vs 94k h</td><td>wav2vec 2.0 Table 1: the same LARGE on LS-960 and on LV-60k, 10 min of labels, test-other: 10.8 → 8.2 — nothing changed but the data</td></tr>
+<tr class="fragment" data-fragment-index="1"><td><strong>pre-training hours</strong></td><td>960 h vs 60k h vs 94k h</td><td>the last slide: the same model, 10.8 → 8.2, and nothing changed but the hours</td></tr>
 <tr class="fragment" data-fragment-index="2"><td><strong>domain</strong></td><td>read audiobooks vs conversation, far-field, 143 languages</td><td>Robust wav2vec 2.0 (Interspeech 2021), ML-SUPERB (Interspeech 2023)</td></tr>
 <tr class="fragment" data-fragment-index="3"><td><strong>model size</strong></td><td>BASE (12 layers, 768-d) vs LARGE (24 layers, 1024-d)</td><td>HuBERT's LARGE is also a 60k-hour model: size and data move together</td></tr>
 </tbody>
@@ -1028,25 +1156,6 @@ Polyak et al., Interspeech 2021 (abstract: content, prosody, speaker extracted s
 
 ::: {.footer}
 wav2vec 2.0 Table 1 · Robust wav2vec 2.0, Interspeech 2021 · ML-SUPERB, Interspeech 2023
-:::
-
-## MC 7 — "A beats B, so A's architecture wins"
-
-| model | pre-training data | 10 min labels, test-clean / test-other | 100 h labels, test-clean / test-other |
-|:--|:--|--:|--:|
-| wav2vec 2.0 LARGE | LibriSpeech 960 h | 6.8 / 10.8 | 2.3 / 5.0 |
-| wav2vec 2.0 LARGE — **same architecture** | Libri-light 60k h | 4.8 / 8.2 | 2.0 / 4.0 |
-
-::: {.small}
-WER (%) with a Transformer LM, wav2vec 2.0 Table 1. One row to the next: the objective, the architecture, the fine-tuning recipe are identical.
-:::
-
-::: {.claim}
-Before crediting an architecture, line up the pre-training hours, the domain and the size. HuBERT LARGE and WavLM LARGE are **60k-hour-plus models**; a comparison with a 960-hour BASE says little about objectives.
-:::
-
-::: {.footer}
-Baevski et al., NeurIPS 2020, Table 1 · HuBERT / WavLM LARGE: 60k h / 94k h
 :::
 
 ## Domain shift: pre-train on what you will test on
@@ -1065,25 +1174,26 @@ The cheapest hour of data you can add is an **unlabelled hour from the right dom
 Hsu et al., Robust wav2vec 2.0, Interspeech 2021 — numbers from the abstract
 :::
 
-## MC 8 — "higher SUPERB score, better encoder"
+## Vote: “a model can be good and still score low on SUPERB”
 
 ::: {.ask}
-**Stop.** The upstream is frozen, the head is light, the input is a learned weighted sum. *What kind of model does this protocol favour?*
+**1** true · **2** false · **3** it depends
 :::
 
-| the protocol's choice | what it favours | what it penalises |
-|:--|:--|:--|
-| frozen upstream | information that is **already linearly readable** | models that need fine-tuning to show what they know |
-| light downstream head | the same | tasks whose head must do real work |
-| one weighted sum per task | models whose layers specialise cleanly | models with one strong layer and noisy others |
-| the leaderboard itself | **WavLM** — 94k h, denoising task, gated bias: three changes, one score | — |
-
-::: {.claim}
-A benchmark measures a model **under a protocol**. WavLM's lead is partly data and partly the auxiliary task; the protocol cannot split them, and neither can you from the score.
+::: {.claim .ok .fragment}
+**True.** The model is frozen and the head on top is light, so SUPERB rewards what can be read out at once. A model that needs fine-tuning never gets to show it.
 :::
+
+:::: {.fragment}
+| what the protocol does | who it favours | who it hurts |
+|:-------------------------|:---------------------------------|:------------------------------|
+| freezes the model, light head | information that is **already linearly readable** | models that show what they know only after fine-tuning |
+| one weighted sum of layers per task | models whose layers specialise cleanly | one strong layer among noisy ones |
+| prints one score | **WavLM**: more hours, noisy input, a gated bias | the reader, who cannot tell which one paid |
+::::
 
 ::: {.footer}
-The two "partly"s are this course's judgement, not a paper's conclusion
+SUPERB: p55 · WavLM's three changes: p41 · who the protocol favours is this course's reading
 :::
 
 ## ML-SUPERB, Dynamic-SUPERB: the biases move, not vanish
@@ -1101,41 +1211,52 @@ Changing the benchmark changes **which** bias you are measuring under. Read the 
 Shi et al. 2023 (143 languages; multilingual $\neq$ always better) · Huang et al. 2024
 :::
 
-## MC 9 — "an SSL encoder streams as it is"
+## Vote: “one output every 20 ms, so it only waits 20 ms”
 
-| | a standard SSL encoder | what streaming needs | the bill (W4's accounting) |
-|:--|:--|:--|:--|
-| attention | bidirectional, whole utterance | a causal or chunked mask (W4's $C$, $m$, $H$) | retrain or fine-tune with the mask; a quality cost (W4 p24–p25) |
-| frame rate | $s\Delta = 20$ ms, fixed by the CNN | W4's Conformer ran at 40 ms | **twice the frames**: $T$ doubles, $T^2$ quadruples, KV cache doubles |
-| compute per frame | ~100M (BASE) to ~300M (LARGE) parameters every 20 ms | a term $D_{\text{comp}}$ did not have | measure it (W3 Demo 3's MPS number is one forward of one short utterance) |
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** It reads the whole utterance, both ways. The first output is ready only after you have stopped talking.
+:::
+
+:::: {.fragment}
+| | a standard SSL encoder | what streaming needs | the bill |
+|:--------|:------------------------|:------------------------|:---------------------------|
+| attention | both directions, the whole utterance | a causal or chunked mask (W4's $C$, $m$, $H$) | retrain with the mask, and lose some quality (W4 p24–p25) |
+| the clock | $s\Delta = 20$ ms, set by the CNN | W4's Conformer ran at 40 ms | **twice the frames**: $T^2$ is four times as big, the KV cache twice |
+| each frame | ~100M (BASE) to ~300M (LARGE) parameters | a term $D_{\text{comp}}$ did not have | measure it on your machine |
 
 ::: {.small}
-Only BEST-RQ among today's papers evaluates a streaming variant — pre-trained with a streaming objective, not converted afterwards.
+Among today's papers only BEST-RQ evaluates a streaming variant — pre-trained as a streaming model, not converted afterwards.
 :::
-
-::: {.claim}
-"Pre-trained encoder" does not mean "ready for the budget". The non-causal box of W4 is the default here — and the 20 ms clock was set before you arrived.
-:::
+::::
 
 ::: {.footer}
 BEST-RQ §4 · W4 p16 ($s$), p23 ($D_{\text{alg}}$), p78 (KV cache) · W1 p38 budget
 :::
 
-## MC 10 — "Whisper is self-supervised too"
+## Vote: “nobody labelled Whisper's data: it is self-supervised”
 
-| | this week's models | Whisper (W4 Demo 3's model) |
-|:--|:--|:--|
-| training signal | none — a target the model or a teacher builds | **680k hours of transcribed audio**: weak supervision, but supervision |
-| architecture | encoder only; a head is added later | encoder–decoder, trained end-to-end to emit text |
-| what it learned | a representation; what it is *for* is decided downstream | ASR and translation directly |
-| how to compare | on a frozen-upstream benchmark, or after fine-tuning | as an ASR system; its encoder *can* be probed, but it was never trained without text |
-
-::: {.claim}
-Two roads to a speech foundation model: **no transcripts and a built target** (today), or **a great many transcripts** (Whisper). W7 puts them side by side; do not file them under one name.
+::: {.ask}
+**1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .warn .fragment}
+**False.** Its 680,000 hours came **with transcripts**, gathered from the web. Not checked line by line, so the supervision is weak — but the answer is a line of text, not something the model built.
+:::
+
+:::: {.fragment}
+| | this week's models | Whisper (W4 Demo 3's model) |
+|:--------------|:--------------------------------|:--------------------------------|
+| who wrote the answer | the model, or a teacher | the transcript that came with the audio |
+| architecture | an encoder; a head is added later | encoder and decoder, trained to write text |
+| what it learned | a representation; its use is decided downstream | recognition and translation, directly |
+::::
+
 ::: {.footer}
-W4 p71 (Whisper cross-attention heads) · W7 compares the two roads
+Radford et al., ICML 2023 · W4 p71: its cross-attention heads · W7 compares the two roads
 :::
 
 # Back to the three axes {.section-title}
@@ -1187,16 +1308,16 @@ p5: what is the answer for the masked frame, and who wrote it down? What does th
 ::: {.prose}
 | | |
 |:----|:-----------------|
-| **1 · Contrast** | The estimate never exceeds $\ln N$ — and hard negatives matter more than many. (p15, p19) |
-| **2 · Its own answer** | A recipe full of guards against cheating, and hundreds of GPU-days to cook it once. (p29–p30) |
-| **3 · A teacher** | Consistent, not correct: a bad teacher who answers the same way twice can be learned past. (p36, p41–p42) |
-| **4 · The layers** | A layer looks like what it is asked to predict, so the top turns back toward the target. Which layer to read is measured. (p50–p51) |
-| **5 · The units** | Finer than phones, context-bound, redundant — and without $F_0$: in a tonal language, part of the word went with it. (p58–p60) |
-| **6 · Not decided** | The data, the domain, the protocol and the clock. Match those before crediting the target. (p62–p67) |
+| **1 · Contrast** | The estimate never exceeds $\ln N$ — and hard negatives matter more than many. (p18, p22) |
+| **2 · Its own answer** | A recipe full of guards against cheating, and hundreds of GPU-days to cook it once. (p32–p33) |
+| **3 · A teacher** | Consistent, not correct: a bad teacher who answers the same way twice can be learned past. (p39, p44–p45) |
+| **4 · The layers** | A layer looks like what it is asked to predict, so the top turns back toward the target. Which layer to read is measured. (p53–p54) |
+| **5 · The units** | Finer than phones, context-bound, redundant — and without $F_0$: in a tonal language, part of the word went with it. (p61–p63) |
+| **6 · Not decided** | The data, the domain, the protocol and the clock. Match those before crediting the target. (p65–p70) |
 :::
 
 ::: {.footer}
-the route: p7 · half-time: p44 · the week in one sentence: p72
+the route: p7 · half-time: p47 · the week in one sentence: p75
 :::
 
 ## Reading, and next week
@@ -1205,7 +1326,7 @@ the route: p7 · half-time: p44 · the week in one sentence: p72
 
 - Mohamed et al., *Self-Supervised Speech Representation Learning: A Review*, IEEE JSTSP 2022 — the survey; read the taxonomy section, then re-sort it by target as we did today
 - Hsu et al., *HuBERT*, IEEE/ACM TASLP 2021 — §II for the loss, §IV-E for the three purities, Table V for the $\alpha$ ablation you saw
-- Baevski et al., *wav2vec 2.0*, NeurIPS 2020 — §2–3 and Appendix B; look at Table 1 with p63 in mind
+- Baevski et al., *wav2vec 2.0*, NeurIPS 2020 — §2–3 and Appendix B; look at Table 1 with p65 in mind
 
 **If one thing today was new to you, make it this one**
 
@@ -1220,18 +1341,18 @@ Today's unit was *predicted*; next week's token is *reconstructed*. What changes
 | | |
 |:----|:----------------|
 | ASR | automatic speech recognition (W1) |
-| BERT | Bidirectional Encoder Representations from Transformers (p20) |
-| BEST-RQ | BERT-based Speech pre-Training with Random-projection Quantizer (p40) |
-| BYOL | Bootstrap Your Own Latent (p27) |
-| CCA, PWCCA | canonical correlation analysis; projection-weighted CCA (p47) |
-| CNN | convolutional neural network (p11) |
-| CPC | Contrastive Predictive Coding (p12) |
+| BERT | Bidirectional Encoder Representations from Transformers (p23) |
+| BEST-RQ | BERT-based Speech pre-Training with Random-projection Quantizer (p43) |
+| BYOL | Bootstrap Your Own Latent (p30) |
+| CCA, PWCCA | canonical correlation analysis; projection-weighted CCA (p50) |
+| CNN | convolutional neural network (p14) |
+| CPC | Contrastive Predictive Coding (p15) |
 | CTC | connectionist temporal classification (W3) |
-| EMA | exponential moving average (p27) |
-| GRU | gated recurrent unit (p12) |
-| GSLM | generative spoken language modeling (p59) |
-| HuBERT | Hidden-Unit BERT (p32) |
-| InfoNCE | CPC's loss, "based on NCE": noise-contrastive estimation (p12) |
+| EMA | exponential moving average (p13) |
+| GRU | gated recurrent unit (p15) |
+| GSLM | generative spoken language modeling (p62) |
+| HuBERT | Hidden-Unit BERT (p35) |
+| InfoNCE | CPC's loss, "based on NCE": noise-contrastive estimation (p15) |
 
 ## Acronyms in this deck, K–W
 
@@ -1239,14 +1360,13 @@ Today's unit was *predicted*; next week's token is *reconstructed*. What changes
 |:----|:----------------|
 | KV | key–value: the cache a Transformer keeps (W4) |
 | LM | language model (W3) |
-| LS-960, LV-60k | LibriSpeech, 960 h; Libri-light, 60k h (p30) |
-| MC | misconception: a belief that sounds right, and what breaks it (p19) |
-| MFA | Montreal Forced Aligner (p47) |
+| LS-960, LV-60k | LibriSpeech, 960 h; Libri-light, 60k h (p33) |
+| MFA | Montreal Forced Aligner (p50) |
 | MFCC | mel-frequency cepstral coefficients (W2) |
-| ML-SUPERB | multilingual SUPERB (p62) |
+| ML-SUPERB | multilingual SUPERB (p66) |
 | MPS | Metal Performance Shaders: Apple's GPU backend (W3) |
-| PNMI | phone-normalized mutual information (p35) |
+| PNMI | phone-normalized mutual information (p38) |
 | SSL | self-supervised learning (W1) |
-| SUPERB | Speech processing Universal PERformance Benchmark (p52) |
-| VQ, VQ-VAE | vector quantisation (p22); vector-quantised variational autoencoder (p24) |
-| WER | word error rate (p36) |
+| SUPERB | Speech processing Universal PERformance Benchmark (p55) |
+| VQ, VQ-VAE | vector quantisation (p25); vector-quantised variational autoencoder (p27) |
+| WER | word error rate (p39) |
