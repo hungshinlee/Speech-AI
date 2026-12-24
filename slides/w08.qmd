@@ -95,7 +95,7 @@ Route: not regression → length → AR tokens → flow matching → vocoder →
 :::
 
 ::: {.footer}
-six stops = the six section pages · half-time: p41 · answered: p99
+six stops = the six section pages · half-time: p42 · answered: p103
 :::
 
 ## Notation for today
@@ -116,14 +116,30 @@ $\ln$ throughout · vectors bold, scalars italic, functions upright
 
 ## Six things to leave with today
 
-1. **TTS is sampling, not regression.** Regressing to $\mathbb{E}[\mathbf{X} \mid \ell]$ returns the average reading — the over-smoothed spectrum W2 promised — and ten years of systems are three decisions moving house: who sets the length, who generates the variation, who renders the waveform.
-2. **Four answers to the length question**: attention (and how it fails), a duration predictor whose teacher is MFA or MAS — W3's Viterbi without the blank — the autoregressive stop symbol, and a length handed in from outside.
-3. **The conditional flow-matching objective, derived**: why the CNF likelihood is expensive, why regressing on the conditional field has the same gradient as the marginal one, the straight-line loss, Euler sampling, score ↔ velocity, CFG and its sound, and why reflow and MeanFlow bring $N_{\text{FE}}$ to 1–2.
-4. **VALL-E's AR + NAR factorisation**, cloning as continuation, length instability from a learned $\langle\text{eos}\rangle$, and the three 2026 configurations placed on the four-decision table.
-5. **HiFi-GAN's three losses in W6's notation**, why the MPD folds the waveform, what the ablation measured, and how iSTFT vocoders dodge phase wrapping.
-6. **The first packet in W1's notation**: three shapes, numbers with their conditions, the per-chunk RTF constraint, and why chunk-aware flow matching must see the mask in training.
+1. **Why TTS is a draw and not a regression**: what a model hands back when it may give only one answer and the line has many right readings — and how to read ten years of systems as three decisions moving house: who sets the length, who generates the variation, who renders the waveform.
+2. **Why the length is a question of its own**, with four answers — attention, a duration predictor, a stop symbol, a number handed in from outside — what each one costs, and where W3's Viterbi comes back.
+3. **Why flow matching may regress and still not return the average**: each step from "the likelihood is too expensive" to a loss that fits on one line; how many steps sampling needs, and why; what the guidance weight does to the sound.
+4. **Why three seconds are enough to clone a voice** — and why the same model skips, repeats and sometimes cannot stop; where three systems of 2026 put the four decisions.
+5. **Why a mel is not sound yet**: what each of HiFi-GAN's three losses buys, why one of its judges folds the waveform, how iSTFT vocoders get around wrapped phase.
+6. **Why the first packet takes as long as it does**: three shapes, numbers with their conditions, a deadline on every chunk — and what a flow needs before it can stream.
 
 # One line of text, many readings: why TTS is not regression {.section-title}
+
+## Class is over. Which door do you take?
+
+::: {.ask}
+The room from above. Everyone picks one of the two doors at the back, and walks **straight to it, in exactly one minute**. Average the places where people end up. **Where is that?**
+:::
+
+{{< include assets/w08/doors-pick.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=1}
+**A wall.** The average of two doors is not a door.
+:::
+
+::: {.footer}
+an invented room: the doors are 2 m apart, 0.8 m wide each · more people stand near the middle
+:::
 
 ## One-to-many: what a regression returns
 
@@ -165,7 +181,7 @@ exit 1: §3 (VALL-E, CosyVoice, Qwen3-TTS) · exit 2: §4 (Voicebox, E2, F5, Mat
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p10 derived what a regression returns and p11 named the two exits; this looks at them, and listens, on this laptop. **The same sentence, once through a model that regresses the mel and once through a model that draws it** — and the second one three times. |
+| **Why** | p11 derived what a regression returns and p12 named the two exits; this looks at them, and listens, on this laptop. **The same sentence, once through a model that regresses the mel and once through a model that draws it** — and the second one three times. |
 | **What runs** | W3's sentence, text only, through two models, each with its own vocoder. (1) SpeechT5 (`microsoft/speecht5_tts`) regresses an 80-bin log-mel; its voice is an x-vector of *another* speaker (ARCTIC `bdl`). F5-TTS (`F5TTS_v1_Base`, 32 NFE, $w = 3$) draws its mel, from a 4.9 s prompt of the same speaker. The real recording, through the same front end, sits under each mel. (2) F5 again, same prompt, three seeds. The next slide draws all of it. |
 | **Watch for** | Before the mels appear: above 2 kHz, will the regressed mel keep the fine grain of the real recording, or come out smooth? After: do the three F5 draws have the same length, and where do they differ? |
 :::
@@ -213,23 +229,33 @@ Demo 1 · demos/w08_d1_mean_vs_sample · rehearsal 2026-11-08 (M5 Max) · w08-me
 | F5-TTS (2025) | **given from outside** (a ratio) | the starting noise, a flow | Vocos / BigVGAN |
 
 ::: {.footer}
-three more rows at p40 · Tacotron 2 abstract: MOS 4.53 vs 4.58 for recordings
+three more rows at p41 · years are of publication
 :::
 
-## MC 1 — "TTS is regression; a big enough network will learn it"
+## Vote: “a bigger network would stop the blur”
 
-::: {.claim .warn}
-No capacity fixes a structural fact: the optimum of a squared-error regression is $\mathbb{E}[\mathbf{X} \mid \ell]$, and for a multimodal $P(\mathbf{X} \mid \ell)$ that mean is not a sample.
+::: {.ask}
+Decide first, and show it with your fingers — **1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .warn .fragment}
+**False.** A bigger network finds the average **more exactly**. It is still the wall between two doors.
+:::
+
+:::: {.fragment}
 | what a bigger network buys | what it cannot buy |
 |:---|:---------|
-| a sharper estimate of the mean | a mean that is a legitimate reading |
-| better low-frequency envelopes | harmonics that sit at one $F_0$ rather than between two |
-| better pitch / energy *predictors* (FastSpeech 2) | a *choice* between two readings — a predictor still averages |
+| a sharper estimate of the mean | a mean that somebody could have said |
+| a better overall shape of the spectrum | harmonics that sit at one $F_0$ rather than between two |
+| better pitch and energy *predictors* (FastSpeech 2) | a *choice* between two readings — a predictor still averages |
+
+::: {.small}
+The best answer under a squared error is $\mathbb{E}[\mathbf{X} \mid \ell]$, whatever the network. The way out is to put a draw in: a token (§3), or the starting noise (§4).
+:::
+::::
 
 ::: {.footer}
-Demo 1 shows it; p10 proves it · the fix: move the randomness (§3 a token draw, §4 the noise)
+p11 proves it; Demo 1 shows it (p15) · the table is our reading of p11
 :::
 
 # Length and alignment: who decides how many frames {.section-title}
@@ -243,7 +269,7 @@ The second block is the one with **four answers** — and whichever answer a sys
 :::
 
 ::: {.footer}
-front end → alignment / length → acoustic → waveform · p15's columns
+front end → alignment / length → acoustic → waveform · p16's columns
 :::
 
 ## Tacotron 2: attention decides the length — and collapses
@@ -312,7 +338,7 @@ Recognition can leave "where" undecided and still score the sentence. Synthesis 
 :::
 
 ::: {.footer}
-the key step of this section · W3 p25 · p26 returns to this
+the key step of this section · W3 p25 · p27 returns to this
 :::
 
 ## VITS: one stage, no mel, and a sampled duration
@@ -320,7 +346,7 @@ the key step of this section · W3 p25 · p26 returns to this
 | block | VITS (Kim, Kong & Son, ICML 2021) |
 |:---|:---------|
 | alignment / length | MAS; a **stochastic duration predictor** — the length is drawn, not predicted |
-| acoustic generation | a conditional VAE (variational autoencoder): posterior from the waveform's spectrogram, prior from the text through a normalizing flow — **the first row of p15 with variation in it** |
+| acoustic generation | a conditional VAE (variational autoencoder): posterior from the waveform's spectrogram, prior from the text through a normalizing flow — **the first row of p16 with variation in it** |
 | waveform | a HiFi-GAN-style decoder trained with W6's discriminators; no mel in between |
 | descendants | MMS-TTS (`nan`, `hak`; W7, Demo 3), the Kokoro family (W1 Demo 2) |
 
@@ -338,7 +364,7 @@ Kim et al. 2021 §2.1–2.5 (PMLR 139) · MMS: Pratap et al. 2024 §7.1 · W6 p3
 |:---|:---------|:---------|:---|:--------|
 | (a) attention | a stop token, step by step | nothing — that is the problem | yes (AR) | repeats, skips, never stops |
 | (b) duration predictor | $T = \sum_u \hat{d}_u$, before any frame | a teacher: attention / MFA / MAS | no (whole mel) | wrong rate, flat prosody |
-| (c) AR $\langle\text{eos}\rangle$ | the first draw of $\langle\text{eos}\rangle$ — learned | a token vocabulary (W6) | yes | early stop, never stops, loops (p32) |
+| (c) AR $\langle\text{eos}\rangle$ | the first draw of $\langle\text{eos}\rangle$ — learned | a token vocabulary (W6) | yes | early stop, never stops, loops (p34) |
 | (d) given from outside | the user, or a character-count ratio | nothing inside — the problem moved out | with chunks (§6) | stretched / squeezed when $T$ is off |
 
 ::: {.claim}
@@ -346,38 +372,44 @@ The length question never disappears: (a)–(c) answer it **inside** the model, 
 :::
 
 ::: {.footer}
-(c): §3 · (d): §4, p65
+(c): §3 · (d): §4, p70
 :::
 
-## MC 2 — "TTS needs no alignment; attention learns it"
+## Vote: “attention can work out the timing by itself”
 
-::: {.claim .warn}
-Tacotron's repeats and skips **are** attention failing to learn an alignment. FastSpeech, Glow-TTS and VITS all pulled the alignment **out** into an explicit duration; E2 / F5 pushed it back **in** — and paid with a length that must be handed in and an alignment nobody can inspect.
+::: {.ask}
+**1** true · **2** false · **3** it depends
 :::
 
-| | explicit duration (FastSpeech 2, VITS, Voicebox) | implicit, in attention (Tacotron 2, E2 / F5) |
+::: {.claim .fragment}
+**It depends on what you hand it, and what you want back.** Given the total length, it can. Asked for the length as well, it slips.
+:::
+
+:::: {.fragment}
+| | the timing taken out, as durations (FastSpeech 2, VITS, Voicebox) | the timing left to attention (Tacotron 2; E2 / F5) |
 |:---|:---------|:---------|
-| can you read the alignment? | yes: $d_u$ | no |
-| can you control the rate? | yes: scale $d_u$ | only by changing $T$ (F5) — crudely |
-| front end | G2P + aligner, or MAS | characters, nothing else |
-| what you give up | simplicity of the front end | inspectability; stability on long or odd input |
+| can you read it? | yes: $d_u$ | no |
+| can you slow one word down? | yes: scale its $d_u$ | no — only the whole sentence, through $T$ (F5) |
+| what comes in | phones, plus an aligner or MAS | characters, nothing else |
+| how it breaks | wrong rate, flat rhythm | Tacotron 2 repeats and skips (p20); E2 / F5 must be told $T$, and nobody can see what went wrong |
+::::
 
 ::: {.footer}
-a design trade, not a generation gap · W4 p72 · p66: the three systems in a row
+a trade, not a generation gap · W4 p72: attention is not an alignment · p71: three systems in a row
 :::
 
 # Variation, answer one: autoregression over W6's alphabet {.section-title}
 
-## At a glance: VALL-E
+## At a glance: hear three seconds, keep talking (VALL-E)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers** — "VALL-E", Wang et al. (13 authors, Microsoft), arXiv 2023; no journal version found. A decoder-only Transformer over EnCodec tokens (W6). |
-| **The question** | If speech is a string of W6's letters, can TTS be **language modelling** — and can a prompt of 3 s make it speak in that voice without any training for that speaker? |
-| **The idea** | Tokens: EnCodec, $f_r = 75$ Hz, $N_q = 8$, $V = 1024$. One AR model writes the first level token by token; one NAR model writes each of the other seven levels in a single pass. The prompt's tokens go into the context, and the model **continues** them. 60,000 hours of LibriLight with ASR transcripts. |
-| **What it added** | Zero-shot voice cloning as **in-context learning** (the paper's term): no speaker embedding, no fine-tuning; variation from a token draw; a length decided by $\langle\text{eos}\rangle$. |
-| **What it leaves open** | The stop symbol is learned, so the length is unstable (p32); eight levels at 75 Hz is 600 steps per second of speech (W6 p54) — the 2026 configurations exist to fix both (p34–p37). |
+| **The question** | If speech is a string of W6's letters, can TTS be **language modelling** — and can it take on anybody's voice from three seconds of it? |
+| **The idea** | EnCodec tokens: $f_r = 75$ Hz, $N_q = 8$, $V = 1024$. One AR model writes the first level, token by token; one NAR model writes each of the other seven levels in a single pass. The prompt's tokens go in the context; the model **continues** them. |
+| **What it added** | Zero-shot cloning as **in-context learning** (the paper's term): nothing is trained for a new speaker. Variation comes from drawing tokens, the length from drawing $\langle\text{eos}\rangle$. |
+| **What it leaves open** | The stop symbol is learned, so the length is unstable (p34); eight levels at 75 Hz is 600 steps a second (W6 p54). The 2026 configurations exist to fix both (p36–p39). |
+| **Its name** | **VALL-E** — "Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers", Wang et al. (13 authors, Microsoft), arXiv 2023. A decoder-only Transformer; 60,000 hours of LibriLight. |
 :::
 
 ::: {.footer}
@@ -418,10 +450,34 @@ W7: a text prompt steers an ASR's prior. W8: a speech prompt steers a TTS's prio
 Wang et al. 2023 §4.3 ("in-context learning") · W7 p73 · "continuation": this course's bridge
 :::
 
+## Vote: “cloning starts with a vector for the voice”
+
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on the road.** VALL-E has no such vector: it just goes on from the prompt. SpeechT5, in Demo 1, was handed one.
+:::
+
+:::: {.fragment}
+| | keep talking (the prompt in the context) | a vector for the voice (x-vector, ECAPA) |
+|:---|:---------|:---------|
+| who does it | VALL-E; F5, whose prompt is a mel | SpeechT5, the FastSpeech family; CosyVoice's flow gets one too |
+| what is copied | everything audible: voice, rate, style, room, noise | what the encoder was trained to keep — mostly the voice |
+| how you steer it | change the prompt | add, mix or swap vectors |
+| what leaks in | the room and the microphone come along | less — and some of the voice is lost too |
+| what it needs | 3 s of audio (and its text, for VALL-E) | one pass through a speaker encoder |
+::::
+
+::: {.footer}
+Demo 1: SpeechT5 an x-vector, F5 a prompt mel (p13) · which copies what: W9's first question
+:::
+
 ## Why continuation clones: a prior large enough to resemble
 
 ::: {.claim}
-W6's tokens encode **speaker, prosody and content together**; the LM only learns "what follows this string". To keep the loss low it must keep whatever the prompt had — and with tens of thousands of speakers in 60,000 hours, what it learns is the rule "**preserve the prompt's properties**", not any one voice.
+W6's tokens encode **speaker, prosody and content together**; the LM only learns "what follows this string". To keep the loss low it must keep whatever the prompt had — and with over 7,000 speakers in 60,000 hours, what it learns is the rule "**preserve the prompt's properties**", not any one voice.
 :::
 
 | the mechanism, step by step | |
@@ -462,23 +518,23 @@ Chen et al., VALL-E 2, arXiv:2406.05370 §1 · W7 p54: the length reward · noth
 | **MaskGCT** (Wang et al., ICLR 2025) | **both** stages: text → semantic tokens and semantic → acoustic tokens are masked generation; no alignment, no phone durations | the **total length**: a separate flow-matching duration model predicts it from the text and the prompt's length (§3.2.2) |
 
 ::: {.claim}
-Take the autoregression away and the length question does not go away with it — it moves to a conditioning stage or to a separate model. Row (d) of p25 again.
+Take the autoregression away and the length question does not go away with it — it moves to a conditioning stage or to a separate model. Row (d) of p26 again.
 :::
 
 ::: {.footer}
 Borsos et al. 2023 §3.3 · MaskGCT §1, §3.2 · every answer to variation answers length somewhere
 :::
 
-## At a glance: CosyVoice 2
+## At a glance: tokens first, then a flow (CosyVoice 2)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **CosyVoice 2: Scalable Streaming Speech Synthesis with Large Language Models** — Du et al. (19 authors, Alibaba), arXiv 2024, technical report. The 2026 recipe: an AR LM over **semantic** tokens, a flow to mel, a vocoder. |
-| **The question** | Can one system be both an LLM that streams and a high-quality generator — by giving each paradigm **one layer**? |
-| **The idea** | A tokenizer that is an ASR encoder with an FSQ inserted (25 Hz, 6,561 codes, 100 % used); a text LLM that writes those tokens, reading $N = 5$ text tokens for every $M = 15$ speech tokens it writes; a **chunk-aware** flow matching model that decodes each chunk of tokens to mel; HiFi-GAN to waveform. |
-| **What it added** | Streaming on both ends (text in, audio out) with a first-packet formula in the paper (Eq. 11–12); a flow decoder trained with four attention masks so the same weights serve offline and streaming (§2.4). |
-| **What it leaves open** | The token leans to content, so timbre and detail are the flow's job (p35); the chunk boundary is a seam the mask must cover (p87); the paper gives **no millisecond figure** — 150 ms is the GitHub README. |
+| **The question** | Can one system be both an LLM that streams and a high-quality generator — by giving each of the two paradigms **one layer**? |
+| **The idea** | An ASR encoder with an FSQ inserted turns speech into **semantic** tokens (25 Hz, 6,561 codes, all used). A text LLM writes them, reading $N = 5$ text tokens for every $M = 15$ it writes. A **chunk-aware** flow decodes each chunk to mel; HiFi-GAN makes the waveform. |
+| **What it added** | Streaming at both ends, text in and audio out, with a first-packet formula in the paper (Eq. 11–12); a flow trained with four attention masks, so the same weights serve offline and streaming (§2.4). |
+| **What it leaves open** | The token leans to content, so timbre and detail are the flow's job (p37); a chunk boundary is a seam the mask must cover (p92); the paper gives **no millisecond figure** — 150 ms is the GitHub README. |
+| **Its name** | **CosyVoice 2** — Du et al. (19 authors, Alibaba), arXiv 2024, a technical report. It stands here for the 2026 recipe: an AR LM over semantic tokens, a flow to mel, a vocoder. |
 :::
 
 ::: {.footer}
@@ -527,36 +583,31 @@ No codebook: variation is decided at every step by a tiny flow on a 64-dim vecto
 Zhang et al., CuteTTS §3.1, §3.3, Table 2 (49.0 ms, RTX 4090) · Meng et al., MELLE, ACL 2025 §3.2
 :::
 
-## MC 3 — "a codec LM is an LLM with the vocabulary swapped"
+## Vote: “a codec LM is an LLM with new vocabulary”
 
-::: {.claim .warn}
-Three things differ: **(a)** the length comes from a learned $\langle\text{eos}\rangle$ (p32); **(b)** several codebook levels force a choice — who is AR, who is NAR, or one level plus a flow; **(c)** the prompt's tokens carry timbre *and* channel, and continuation keeps both (p31).
+::: {.ask}
+**1** true · **2** false · **3** it depends
 :::
 
-| what is the same | what is not |
+::: {.claim .warn .fragment}
+**False.** The training is the same. The words are not: these tokens **are** the sound, and somebody has to say when it ends.
+:::
+
+:::: {.fragment}
+| what is not the same | |
 |:---|:---------|
-| a strong prior that writes on its own — "hallucination" here is a sound not in the text | the vocabulary is a *reconstruction* (W6 p48): every property of the prompt is in it |
-| next-token cross-entropy, sampling, repetition penalties, CFG | the **unit of a step**: 12.5–75 per second of output, not per word (W6 p54) |
+| **the length** | a learned $\langle\text{eos}\rangle$, after hundreds of steps: early, late, or never (p34) |
+| **the levels** | several codebooks a frame: who is AR, who is NAR — or one level, and then a flow |
+| **the vocabulary** | made to rebuild sound (W6 p48): everything in the prompt goes on, the voice and the room (p33) |
+| **the step** | 12.5–75 a second of output, not one per word (W6 p54) |
+
+::: {.small}
+What is the same: next-token cross-entropy, drawing, repetition penalties, CFG — and a strong prior that writes on its own. Here a "hallucination" is a sound that is not in the text.
+:::
+::::
 
 ::: {.footer}
-W6 p60 · W7 p34 (the prior speaks on its own) · the 2026 configurations differ in (b)
-:::
-
-## MC 4 — "zero-shot cloning extracts a speaker embedding"
-
-::: {.claim .warn}
-The VALL-E family has **no embedding step**: the prompt's tokens go into the context and are continued. Speaker embeddings (x-vector, ECAPA) are the *other* road — SpeechT5, the FastSpeech family, CosyVoice's speaker vector — and the two roads differ in what can be controlled and what leaks.
-:::
-
-| | continuation (prompt in context) | an embedding (a vector for the voice) |
-|:---|:---------|:---------|
-| what is copied | everything audible: timbre, rate, style, room, noise | what the encoder was trained to keep — timbre, mostly |
-| control | change the prompt | add, interpolate, swap vectors |
-| leakage | the channel comes along (p31) | less — and so does some of the voice |
-| needs | 3 s of audio (and its text, for VALL-E) | an enrolment pass through the speaker encoder |
-
-::: {.footer}
-W9's first question · Demo 1: SpeechT5 uses an x-vector, F5 a prompt mel
+W6 p60 · W7 p34 (the prior speaks on its own) · the three configurations differ in the second row
 :::
 
 ## The four decisions: the table, three more rows
@@ -585,21 +636,85 @@ the table of the week, complete · AR for "when", a flow or a decoder for "what 
 :::
 
 ::: {.footer}
-the route: p6 · first half: p9–p40 · second half: p42–p92 · answered: p99
+the route: p6 · first half: p9–p41 · second half: p43–p96 · answered: p103
 :::
 
 # Variation, answer two: flow matching {.section-title}
 
-## At a glance: Flow Matching
+## The same room, another question: one tile
+
+::: {.ask}
+Not where people end up — **which way they were going**. Every class in the school has walked. Ten people stepped on this tile, half a minute in: 7 on the way to the blue door, moving 1.6 metres a minute toward it; 3 to the violet one, at 2.4. **Tape one arrow to the tile: their average. Which way? How long?**
+:::
+
+{{< include assets/w08/doors-tile.inline.qmd >}}
+
+::: {.fragment fragment-index=0}
+$$
+\frac{7 \times 1.6 \;-\; 3 \times 2.4}{10} \;=\; 0.4 \quad \text{metres a minute, toward the blue door}
+$$
+:::
+
+::: {.footer}
+sideways speed only · 0.8 m to go in half a minute is 1.6 a minute · the numbers are invented
+:::
+
+## Lights out: all he has is the arrow under his feet
+
+::: {.ask}
+The lights go off. A **new student** sees only the tile under his torch: read the arrow, take one small step, read the next one. **Every arrow is an average. Does he hit the wall?**
+:::
+
+{{< include assets/w08/doors-walk.inline.qmd >}}
+
+:::: {.fragment fragment-index=1}
+::: {.claim}
+Average where people **end up**: a wall. Average which way they **go**, and look again at every step: a **door**.
+:::
+
+::: {.small}
+Looks → where he ends: 1 → $0.00$ m, the wall · 2 → $0.46$ m, still the wall · 4 → $1.00$ m, the door · 1,000 → $1.00$ m
+:::
+::::
+
+::: {.footer}
+he starts 0.5 m from the middle · an arrow on every tile that somebody stepped on
+:::
+
+## Swap the words: two doors, two readings
+
+::: {.ask}
+Before each column appears: if the doors were **two ways to read one line**, what would this be?
+:::
+
+| in the classroom | in speech synthesis | its name today |
+|:------------------------------|:------------------------------|:------------------------------------|
+| the two doors | [two right ways to read one line]{.fragment fragment-index=1} | [two **samples**: $X_1 = \pm 1$ (p50)]{.fragment fragment-index=2} |
+| where you stand at the blackboard | [a start drawn at random]{.fragment fragment-index=1} | [**noise**, $\mathbf{X}_0$]{.fragment fragment-index=2} |
+| one tile: how far down, how far across | [how far along; the mel so far]{.fragment fragment-index=1} | [progress $\tau$, and $\mathbf{X}_\tau$]{.fragment fragment-index=2} |
+| the arrow taped to it | [the average change to make next]{.fragment fragment-index=1} | [the **velocity field**, $\mathbf{u}_\tau$]{.fragment fragment-index=2} |
+| asking the walkers one by one | [training on one pair at a time]{.fragment fragment-index=1} | [**conditional flow matching**]{.fragment fragment-index=2} |
+| one look, one step | [running the model once]{.fragment fragment-index=1} | [one **function evaluation** ($N_{\text{FE}}$)]{.fragment fragment-index=2} |
+| walking by the arrows | [making one new reading]{.fragment fragment-index=1} | [**sampling** (p60)]{.fragment fragment-index=2} |
+
+::: {.claim .fragment fragment-index=3}
+The room hides two things. A mel is **tens of thousands** of numbers, not one. And nobody can tape every tile: **a network learns the arrows**.
+:::
+
+::: {.footer}
+walkers' paths cross; a path that follows the arrows bends instead (p62)
+:::
+
+## At a glance: learn which way to go (Flow Matching)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Flow Matching for Generative Modeling** — Lipman, Chen, Ben-Hamu, Nickel & Le, ICLR 2023. Independently: *rectified flow* (Liu, Gong & Liu) and *stochastic interpolants* (Albergo & Vanden-Eijnden), both ICLR 2023. |
-| **The question** | A continuous normalizing flow is a beautiful generative model whose training is too expensive (p47). Can the **velocity field** that moves noise to data be learned by plain regression — without ever computing a likelihood? |
-| **The idea** | Pick a simple *conditional* path from noise to each data point (a straight line will do); regress the model's velocity onto that path's velocity, $\mathbf{X}_1 - \mathbf{X}_0$. The marginal field you actually want has **the same gradient** (Theorem 2), so the cheap loss trains the right thing. |
-| **What it added** | Training as stable as any regression; a straight path that solvers cross in few steps; diffusion as a choice of schedule inside one framework (p61). In TTS: Voicebox, Matcha-TTS, E2, F5, the decoders of CosyVoice and FlashTTS. |
-| **What it leaves open** | Why the field still bends, and how to straighten it (p58–p59); guidance (p62); and — for speech — the **length** must be given before the first noise is drawn (p65). |
+| **The question** | Regress the mel and you get the average reading (p11). Is there something to regress whose **average is exactly what you need** — and can it be done without the likelihood that makes older flow models so expensive to train (p51)? |
+| **The idea** | Draw a simple path from noise to each data point — a straight line will do — and regress the model onto that path's velocity, $\mathbf{X}_1 - \mathbf{X}_0$. The field over all the data, the one you actually want, has **the same gradient** (Theorem 2), so the cheap loss trains the right thing. |
+| **What it added** | Training as stable as any regression, and a path that solvers cross in few steps. In TTS: Voicebox, Matcha-TTS, E2, F5, the decoders of CosyVoice and FlashTTS. |
+| **What it leaves open** | Why the learned paths still bend, and how to straighten them (p62–p63); guidance (p67); and, for speech, the **length** must be given before the first noise is drawn (p70). |
+| **Its name** | **Flow Matching for Generative Modeling** — Lipman, Chen, Ben-Hamu, Nickel & Le, ICLR 2023. Twice more, independently, at the same conference: *rectified flow* (Liu, Gong & Liu) and *stochastic interpolants* (Albergo & Vanden-Eijnden). |
 :::
 
 ::: {.footer}
@@ -615,35 +730,35 @@ Training pairs one real mel with one random start and asks for the **direction**
 :::
 
 ::: {.footer}
-velocity field: everywhere, which way, how fast · the analogy fails where lines cross (p58)
+velocity field: everywhere, which way, how fast · p45's room, with a whole mel at every point
 :::
 
 ## Seven steps, one question each
 
 | step | the question, in plain words | page |
 |:--|:----------------------------|:---|
-| 1 | The classic model — a continuous normalizing flow — is elegant. Why is training it too expensive? | p47 |
-| 2 | If someone handed us the right arrows, what would training be? | p48 |
-| 3 | Nobody will. What can we write down for **one** data point — and how do the pieces add up? | p49–p50 |
-| 4 | Why is training on one data point at a time **enough**? (the key step) | p51–p53 |
-| 5 | Which path? A straight line — and the loss fits on one line. | p55 |
-| 6 | The model is trained. How do we generate, and what does a step cost? | p56–p57 |
-| 7 | Every training line was straight. Why does sampling still take many steps? | p58–p59 |
+| 1 | The classic model — a continuous normalizing flow — is elegant. Why is training it too expensive? | p51 |
+| 2 | If someone handed us the right arrows, what would training be? | p52 |
+| 3 | Nobody will. What can we write down for **one** data point — and how do the pieces add up? | p53–p54 |
+| 4 | Why is training on one data point at a time **enough**? (the key step) | p55–p57 |
+| 5 | Which path? A straight line — and the loss fits on one line. | p59 |
+| 6 | The model is trained. How do we generate, and what does a step cost? | p60–p61 |
+| 7 | Every training line was straight. Why does sampling still take many steps? | p62–p63 |
 
 ::: {.claim}
 Steps 1–2 say what we would like to have. Steps 3–5 get it by plain regression. Steps 6–7 are the bill at sampling time.
 :::
 
 ::: {.footer}
-a toy carried through: p46 → p50, p51, p54, p57 · the steps follow Lipman et al. 2023 §3–§4
+a toy carried through: p50 → p54, p55, p58, p61 · the steps follow Lipman et al. 2023 §3–§4
 :::
 
-## A toy to carry along: two readings, one number
+## The room again, as a toy: two readings, one number
 
 {{< include assets/w08/toy-setup.inline.qmd >}}
 
 ::: {.claim}
-Shrink a sentence to **one number**: the high reading is $+1$, the low reading is $-1$. A regressor answers $0$ — §1's problem in a single dot. Every step from here is checked on this toy.
+Shrink a sentence to **one number**: the high reading is $+1$, the low reading is $-1$. A regressor answers $0$ — the wall. Every step from here is checked on this toy.
 :::
 
 ::: {.footer}
@@ -704,7 +819,7 @@ $$
 Lipman et al. 2023 §3: Eq. 6, Eq. 8, **Theorem 1** · the weights: a posterior over the data point
 :::
 
-## Step 3 on the toy: a vote, weighted by each line's start
+## Step 3 on the toy: the same tile, exact numbers
 
 {{< include assets/w08/toy-vote.inline.qmd >}}
 
@@ -716,11 +831,11 @@ $$
 :::
 
 ::: {.small}
-Anywhere on the toy the same vote gives $u_\tau(x) = \dfrac{\tanh\!\big(\tau x / (1 - \tau)^2\big) - x}{1 - \tau}$ — a closed form, only because there are two data points.
+Anywhere on the toy the same average gives $u_\tau(x) = \dfrac{\tanh\!\big(\tau x / (1 - \tau)^2\big) - x}{1 - \tau}$ — a closed form, only because there are two data points.
 :::
 
 ::: {.footer}
-Step 3's formula with two data points · weights: $\mathcal{N}(-0.6)$ against $\mathcal{N}(1.4)$, a ratio of $e^{0.8}$
+p44's tile: 7 people against 3 · weights: $\mathcal{N}(-0.6)$ against $\mathcal{N}(1.4)$, a ratio of $e^{0.8}$
 :::
 
 ## Step 4, the idea first: to learn a mean, regress on single draws
@@ -732,13 +847,13 @@ $$
 | | the random target $\mathbf{U}$ | the best single answer $\mathbf{v}$ |
 |:---|:---------|:---------|
 | a die | $1, \ldots, 6$, one sixth each | $3.5$ — never rolled, and nobody computed it in advance |
-| the toy at $(0.5,\ 0.2)$ | $1.6$ (probability $0.69$) or $-2.4$ ($0.31$) | $0.36$ — p50's vote; the loss stops at $3.42$, not at $0$ |
+| the toy at $(0.5,\ 0.2)$ | $1.6$ (probability $0.69$) or $-2.4$ ($0.31$) | $0.36$ — p54's mean; the loss stops at $3.42$, not at $0$ |
 | flow matching at $(\mathbf{X}, \tau)$ | $\mathbf{X}_1 - \mathbf{X}_0$ of whichever line passes through | the marginal field $\mathbf{u}_\tau(\mathbf{X})$ |
 
-**Squared error cannot tell a noisy target from its mean** — its gradient in $\mathbf{v}$ is the same. So nobody has to compute the vote: show the model one line at a time.
+**Squared error cannot tell a noisy target from its mean** — its gradient in $\mathbf{v}$ is the same. So nobody has to do the averaging: show the model one line at a time.
 
 ::: {.footer}
-split $\mathbf{v} - \mathbf{U}$ as $(\mathbf{v} - \mathbb{E}\mathbf{U}) + (\mathbb{E}\mathbf{U} - \mathbf{U})$: the cross term averages to zero · p52: at every point
+split $\mathbf{v} - \mathbf{U}$ as $(\mathbf{v} - \mathbb{E}\mathbf{U}) + (\mathbb{E}\mathbf{U} - \mathbf{U})$: the cross term averages to zero · p56: at every point
 :::
 
 ## Step 4 — the same gradient: the conditional loss will do
@@ -775,7 +890,7 @@ Lipman et al. 2023 Eq. 9 (CFM: conditional flow matching), Thm 2 · the key step
 | | §1: regress the **mel** | §4: regress the **velocity** |
 |:---|:---------|:---------|
 | the MSE (mean squared error) optimum is | $\mathbb{E}[\mathbf{X} \mid \ell]$ — the mean reading | $\mathbb{E}[\mathbf{X}_1 - \mathbf{X}_0 \mid \mathbf{X}_\tau, \tau]$ — the mean **direction** at this place and time |
-| that mean is | not a sample (p10) | exactly the marginal field $\mathbf{u}_\tau$ (Step 3) |
+| that mean is | not a sample (p11) | exactly the marginal field $\mathbf{u}_\tau$ (Step 3) |
 | where the randomness went | nowhere — one output per input | into $\mathbf{X}_0$: integrate the mean direction from a random start and you land on **a** sample, not on the mean of samples |
 
 ::: {.claim}
@@ -795,7 +910,7 @@ The **arrows** were averaged; the **endpoints** were not. Every start ends at $+
 :::
 
 ::: {.footer}
-the eight starts of p46, following p50's field in small steps · w08-data.json → flow_toy
+the eight starts of p50, following p54's field in small steps · w08-data.json → flow_toy
 :::
 
 ## Step 5 — a straight line: the loss on one slide
@@ -812,7 +927,7 @@ $$
 $$
 
 ::: {.small}
-One draw on the toy: $\tau = 0.5$, $X_0 = -0.6$, $X_1 = +1$ mix to $X_\tau = 0.2$; the target is $1 - (-0.6) = 1.6$ — p50's blue line.
+One draw on the toy: $\tau = 0.5$, $X_0 = -0.6$, $X_1 = +1$ mix to $X_\tau = 0.2$; the target is $1 - (-0.6) = 1.6$ — p54's blue line.
 :::
 :::
 
@@ -853,7 +968,7 @@ At $\tau = 0$ the field knows nothing yet: $\mathbf{u}_0(\mathbf{X}_0) = \mathbb
 :::
 
 ::: {.footer}
-the toy's exact field, not a learned one · its knee (4 steps) is not F5's: Demo 2, p70
+the toy's exact field, not a learned one · its knee (4 steps) is not F5's: Demo 2, p74
 :::
 
 ## Step 7 — why the marginal field bends: crossing lines
@@ -881,7 +996,7 @@ Liu, Gong & Liu, ICLR 2023 §2.1, Thm 3.3, §5.2 · the crossing is computed; th
 | in TTS | — | FlashTTS: 2-NFE token → mel (X-pred MeanFlow); Dai et al. 2026: 1-NFE token → waveform latent, RTF 0.0046 on an H20 vs 0.0775 for CosyVoice 2's 10-step token2wav |
 
 ::: {.small}
-On the toy from $x_0 = 0.5$ (p57): the instantaneous velocity at the start is $-0.5$, so one Euler step lands on $0$; the **average** velocity over the whole trip is $1 - 0.5 = +0.5$, so one step lands on $+1$.
+On the toy from $x_0 = 0.5$ (p61): the instantaneous velocity at the start is $-0.5$, so one Euler step lands on $0$; the **average** velocity over the whole trip is $1 - 0.5 = +0.5$, so one step lands on $+1$.
 :::
 
 ::: {.footer}
@@ -904,6 +1019,30 @@ Four shapes so far: W5 half the model goes · W6 both halves stay, apart · W7 o
 
 ::: {.footer}
 the fourth shape: W5 p49 · W6 p35 · W7 p73 · W8: the data and the line disappear
+:::
+
+## Vote: “a trained diffusion model can run as a flow”
+
+::: {.ask}
+Diffusion, the method behind many image generators, also starts from noise and ends at data.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** Same family: what it learned converts into arrows, with **no retraining**. But it still walks its own path — and that path bends.
+:::
+
+:::: {.fragment}
+| | flow matching | diffusion |
+|:---|:---------|:---------|
+| how data and noise are mixed | straight across: one pair makes a straight line | on another **schedule**: one pair makes a bend (p66) |
+| what the network was taught | which way to go: the velocity | where the crowd gets denser: the score (p66) |
+| steps, in two TTS systems | Matcha-TTS (2024): 2–10 | Grad-TTS (2021): 10–1,000 |
+| jitter as it walks | not in the plain recipe | yes: a stochastic differential equation (SDE). W9's RL needs that |
+::::
+
+::: {.footer}
+Matcha-TTS §4.1–4.2 · Grad-TTS Table 2 · reflow and MeanFlow (p63) start from the straight side
 :::
 
 ## Diffusion is the same family: a bent path, a score for a velocity
@@ -954,42 +1093,64 @@ $$
 | F5's sway sampling (Eq. 7) | $\tau \leftarrow \tau + s\big(\cos\tfrac{\pi}{2}\tau - 1 + \tau\big)$, $s \in [-1, \tfrac{2}{\pi - 2}]$, F5 takes $s = -1$: more steps spent at small $\tau$, where the large structure is decided — inference only |
 
 ::: {.small}
-On the toy at $(0.5,\ 0.2)$: with no condition the arrow is $0.36$ (p50's vote); told "the high reading", it is $1.6$. With $w = 3$: $0.36 + 3 \times (1.6 - 0.36) = 4.08$ — steeper than any real line through that point. That is the exaggeration.
+On the toy at $(0.5,\ 0.2)$: with no condition the arrow is $0.36$ (p54); told "the high reading", it is $1.6$. With $w = 3$: $0.36 + 3 \times (1.6 - 0.36) = 4.08$ — steeper than any real line through that point. That is the exaggeration.
 :::
 
 ::: {.footer}
 Ho & Salimans Eq. 6: $(1 + w)\boldsymbol{\epsilon}_{\mathbf{c}} - w\boldsymbol{\epsilon}$, their $w$ is ours $- 1$ · Voicebox Eq. 8 · F5 §5, Eq. 7
 :::
 
-## MC 5 — "flow matching is diffusion under another name"
+## Vote: “1,000 steps sound better than 10”
 
-::: {.claim .warn}
-Same family — both learn a path from noise to data — but the **schedule is not a detail**: straight vs. bent decides how many steps a solver needs, velocity vs. score decides what is regressed, ODE vs. SDE decides whether you can distil to one step and whether W9's RL has a stochastic policy to work with.
+::: {.ask}
+One trained model, one sentence: 10 steps from noise to mel, or 1,000?\
+**1** true · **2** false · **3** it depends
 :::
 
-| if you only remember one line | |
-|:---|:---------|
-| what is the same | $\mathbf{X}_\tau = \alpha_\tau \mathbf{X}_1 + \sigma_\tau \mathbf{X}_0$; velocity ↔ score by a linear map (p61) |
-| what the straight line buys | 2–16 NFE instead of hundreds; reflow and MeanFlow only make sense on it |
-| what the SDE keeps | a stochastic sampler — the hook W9's RL post-training uses |
-
-::: {.footer}
-p61 · Grad-TTS (2021): score-based, 10–1000 steps; Matcha-TTS (2024): CFM, 2–10
+::: {.claim .warn .fragment}
+**False.** Listeners scored them almost the same. Once you are through the door, another look changes nothing — except the wait.
 :::
 
-## MC 6 — "more NFE is always better"
-
+:::: {.fragment}
 | Grad-TTS, Table 2 (Popov et al. 2021) | $N_{\text{FE}} = 4$ | $10$ | $100$ | $1000$ |
 |:---|---:|---:|---:|---:|
-| MOS | $3.96$ | $4.38$ | $4.38$ | $4.44$ |
+| MOS (95% interval) | $3.96 \pm 0.07$ | $4.38 \pm 0.06$ | $4.38 \pm 0.06$ | $4.44 \pm 0.05$ |
 | RTF (real-time factor) | $0.012$ | $0.033$ | $0.363$ | $3.663$ |
 
-::: {.claim .warn}
-Ten steps and a thousand steps: **the same MOS** ($4.38$ vs $4.44$, §4.1: "almost no difference"). Four steps is where it drops. Past the knee, every extra pass buys latency and nothing else — and a distilled model at 1–2 steps is not "worse", it is a different model that can only produce what its teacher produced.
+::: {.small}
+Between 10 and 1,000 the paper sees "almost no difference" (§4.1); at 4 steps the score drops. Past that knee, every extra pass buys latency and nothing else. And one step is not always worse: a **distilled** model, or MeanFlow, is a different model, taught to jump (p63).
 :::
+::::
 
 ::: {.footer}
-Popov et al., ICML 2021, Table 2 · Demo 2 (p70) looks for F5's knee here — prediction: 8–16
+Popov et al., ICML 2021, Table 2 · Demo 2 (p74) looks for F5's knee on this laptop
+:::
+
+## Vote: “count the letters, and you know the length”
+
+::: {.ask}
+A flow must be told the total length before it starts. You have the text, and a five-second prompt with its own text.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on the text.** Plain words, one language: close enough. Digits, or two scripts in one line: far off.
+:::
+
+:::: {.fragment}
+| the line to read | what counting gives | what it takes |
+|:---|:---------|:---------|
+| Demo 1's sentence, 91 letters | 5.31 s, from the prompt's rate | 5.86 s in the real recording |
+| "2026" | 4 letters | "twenty twenty-six": 17 |
+| four Chinese characters | 4 — or 12: F5 counts each as 3, in its code, not its paper | about as long as twenty English letters |
+
+::: {.small}
+A wrong length is heard as a wrong **pace**, not always as wrong words: E2 stretched its lengths by 0.7 to 1.3, and the word errors rose only moderately (§3.6.3).
+:::
+::::
+
+::: {.footer}
+F5 §3.1: the ratio of text lengths · without a duration model, length needs *more* care, not less (p26)
 :::
 
 ## E2 / F5: no duration model — a filler, infilling, an outside $T$
@@ -1008,7 +1169,7 @@ Demo 1: $T^{\text{p}} = 460$, $|\ell^{\text{p}}| = 84$, $|\ell| = 91$: $460 \tim
 :::
 
 ::: {.claim .warn}
-The alignment is not modelled, so it can be wrong without a trace; and **the length problem was pushed outside the model, not solved** — row (d) of p25.
+The alignment is not modelled, so it can be wrong without a trace; and **the length problem was pushed outside the model, not solved** — row (d) of p26.
 :::
 
 ::: {.footer}
@@ -1030,25 +1191,7 @@ Left to right: the front end gets simpler and the alignment becomes a black box.
 :::
 
 ::: {.footer}
-Le et al. §3.2–3.3, §5.1 · Mehta et al. §3.2, §4.1 · Eskimez et al. §2 · Chen et al. §3 · p25 row (d)
-:::
-
-## MC 7 — "no duration model, so no need to care about length"
-
-::: {.claim .warn}
-A flow-matching TTS needs the length **more**, not less: $T$ fixes how much noise to draw, before the first solver step. E2 asks the user; F5 estimates from character counts; MaskGCT trains a separate predictor. The problem was moved outside the model, not removed.
-:::
-
-::: {.wrap1}
-| what goes wrong when $T$ is off | why you cannot see it |
-|:---------|:---------|
-| stretched or squeezed speech (rate drifts across the utterance) | no $d_u$ to read; the attention that did the alignment is not exposed |
-| mixed scripts, digits, abbreviations: the character count is a poor proxy for speaking time | a similar stretch of speech can be twenty characters of English or four of Chinese — F5's per-script weighting (a Chinese character counts 3, a Latin letter 1) is in the code, not the paper |
-| long inputs: dropped or garbled words with no diagnostic | E2 §3.6.3 scaled $T$ by 0.7–1.3 to measure exactly this |
-:::
-
-::: {.footer}
-p25 row (d) · p33 (MaskGCT) · contrast FastSpeech: $d_u$ is a number you can print
+Le et al. §3.2–3.3, §5.1 · Mehta et al. §3.2, §4.1 · Eskimez et al. §2 · Chen et al. §3 · p26 row (d)
 :::
 
 ## Before Demo 2: where is the knee?
@@ -1056,8 +1199,8 @@ p25 row (d) · p33 (MaskGCT) · contrast FastSpeech: $d_u$ is a number you can p
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p56 drew Euler with 4 and 16 steps, p62 said what $w$ does to the sound, p64 quoted a 2021 table. This hears all three on this laptop, on one sentence, with one model. **How many steps before you stop hearing a difference — and what does $w$ do?** |
-| **What runs** | F5-TTS, W1's ticket-booking sentence in Mandarin (Demo 1's English sentence on a second key), Demo 1's 4.9 s prompt, seed 1 — all three fixed. Then three sweeps, one thing changed at a time: (1) $N_{\text{FE}} \in \{1, 2, 4, 8, 16, 32\}$ on a uniform time grid; (2) $N_{\text{FE}} = 16$ fixed, $w \in \{0, 1, 2, 3, 4\}$ on p62's scale ($w = 0$: the unconditional field alone; $w = 3$: F5's default); (3) sway sampling on ($s = -1$) and off ($s = 0$) at the same 16 steps. The next slide draws it. The second half of this demo — the first packet — comes in §6 (p90). |
+| **Why** | p60 drew Euler with 4 and 16 steps, p67 said what $w$ does to the sound, p68 quoted a 2021 table. This hears all three on this laptop, on one sentence, with one model. **How many steps before you stop hearing a difference — and what does $w$ do?** |
+| **What runs** | F5-TTS, W1's ticket-booking sentence in Mandarin (Demo 1's English sentence on a second key), Demo 1's 4.9 s prompt, seed 1 — all three fixed. Then three sweeps, one thing changed at a time: (1) $N_{\text{FE}} \in \{1, 2, 4, 8, 16, 32\}$ on a uniform time grid; (2) $N_{\text{FE}} = 16$ fixed, $w \in \{0, 1, 2, 3, 4\}$ on p67's scale ($w = 0$: the unconditional field alone; $w = 3$: F5's default); (3) sway sampling on ($s = -1$) and off ($s = 0$) at the same 16 steps. The next slide draws it. The second half of this demo — the first packet — comes in §6 (p95). |
 | **Watch for** | Write a number before the clips play: the smallest $N_{\text{FE}}$ at which you expect no audible difference from 32. Then: which of $w = 0$ and $w = 4$ sounds wrong, and how. |
 :::
 
@@ -1070,7 +1213,7 @@ Demo 2 · `demos/w08_d2_nfe_cfg_first_packet` · rehearsed 2026-11-09 on this la
 {{< include assets/w08/demo2-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 2 · `demos/w08_d2_nfe_cfg_first_packet` · F5's `cfg_strength` is $w - 1$ · second half: p90
+Demo 2 · `demos/w08_d2_nfe_cfg_first_packet` · F5's `cfg_strength` is $w - 1$ · second half: p95
 :::
 
 ## Demo 2 — the NFE sweep, the CFG sweep, sway on and off
@@ -1100,16 +1243,16 @@ Demo 2 · demos/w08_d2_nfe_cfg_first_packet · rehearsed 2026-11-30 (M5 Max, MPS
 
 | W2 p62 said a vocoder must | because | this week |
 |:---|:---------|:---------|
-| **1** put the phase back | the mel kept only magnitudes; Griffin-Lim showed the phase is largely recoverable but the algorithm is slow and buzzy (W2 p53–p55) | a GAN (generative adversarial network) generator learns it; or Vocos predicts it directly (p77) |
+| **1** put the phase back | the mel kept only magnitudes; Griffin-Lim showed the phase is largely recoverable but the algorithm is slow and buzzy (W2 p53–p55) | a GAN (generative adversarial network) generator learns it; or Vocos predicts it directly (p82) |
 | **2** undo the mel compression | 80 bins from 513: the pseudo-inverse is minimum-norm, not the original (W2 p59) | learned from data — the generator has seen what real spectra look like |
-| **3** sharpen a *predicted* mel | the acoustic model regressed: its mel is an average (p10) — the third job, promised in W2, delivered today | discriminators (W6 p33) push the output toward real speech, not toward the blurred input |
+| **3** sharpen a *predicted* mel | the acoustic model regressed: its mel is an average (p11) — the third job, promised in W2, delivered today | discriminators (W6 p33) push the output toward real speech, not toward the blurred input |
 
 ::: {.claim}
 $\hat{\mathbf{x}} = G(\mathbf{X})$, trained against W6's $\Phi_j$. A codec decoder is a vocoder whose input is tokens; a vocoder is the codec's second half trained on its own.
 :::
 
 ::: {.footer}
-W2 p62 · W2 p53–p55, p59 · W6 p33, p35 · Demo 3 (p80–p83) plays all three
+W2 p62 · W2 p53–p55, p59 · W6 p33, p35 · Demo 3 (p84–p87) plays all three
 :::
 
 ## HiFi-GAN: a generator and two families of discriminators
@@ -1153,7 +1296,7 @@ $$
 \qquad \lambda_{\text{fm}} = 2,\ \lambda_{\text{mel}} = 45
 $$
 
-| term | HiFi-GAN | W6's codec recipe (p30) |
+| term | HiFi-GAN | W6's codec recipe (p31) |
 |:---|:---------|:---------|
 | $\mathcal{L}_{\text{adv}}$ | least-squares: $\mathbb{E}(\Phi_j(\hat{\mathbf{x}}) - 1)^2$ (LS-GAN, Eq. 1–2) | hinge, mostly |
 | $\mathcal{L}_{\text{feat}}$ | L1 between $\Phi_j$'s intermediate features on real and generated | the same term (MelGAN's import of Larsen et al.) |
@@ -1181,6 +1324,34 @@ The paper gives **numbers, not sounds** — and Demo 3 has no such model to play
 
 ::: {.footer}
 Table 2: one test, one rater pool — comparable **within** · Kirkland et al., SSW 2023
+:::
+
+## Vote: “a perfect mel can still sound bad”
+
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** A mel is not sound yet. The last step can spoil a perfect one — so it also sets the ceiling.
+:::
+
+:::: {.fragment}
+| the same **real** spectrograms, turned back into sound by | MOS |
+|:---|---:|
+| nothing: the recordings themselves | $4.45$ |
+| HiFi-GAN V1 | $4.36$ |
+| WaveNet (mixture of logistics) | $4.02$ |
+| WaveGlow | $3.81$ |
+| MelGAN | $3.79$ |
+
+::: {.small}
+And it is not a small step: a time-domain $G$ works its way up to every sample, and is often the largest compute in the pipeline. The next slide avoids that.
+:::
+::::
+
+::: {.footer}
+Kong et al. 2020, Table 1; §4.1: ground-truth spectrograms in · not the same test as p80's
 :::
 
 ## iSTFT vocoders: Vocos predicts a magnitude and a phase
@@ -1216,30 +1387,13 @@ Siuzdak, ICLR 2024 §3.1–3.2, §4.3 · Kaneko et al., iSTFTNet, ICASSP 2022 ·
 Lee et al. §3.2–3.4, §4.6 · W6 p39 · Welker et al., arXiv:2509.15085 (no DOI yet) · Demo 3
 :::
 
-## MC 8 — "the vocoder is a small last step"
-
-::: {.claim .warn}
-It sets the ceiling on quality and is often the **largest consumer of compute and latency**: a time-domain $G$ upsamples sample by sample. iSTFT vocoders run at the frame rate and are an order of magnitude cheaper — one reason an on-device pipeline reaches a first packet of about 100 ms.
-:::
-
-| | time-domain $G$ (HiFi-GAN, BigVGAN) | iSTFT family (iSTFTNet, Vocos) |
-|:---|:---------|:---------|
-| where the network runs | up to the sample rate | at the frame rate |
-| relative cost | 1 | $\approx$ 1/13 on GPU, $\approx$ 1/29 on CPU (Vocos vs HiFi-GAN, Table 6) |
-| phase | implicit in the samples | explicit, as $(\cos\phi, \sin\phi)$; consistency not guaranteed |
-| three jobs (p72) | all three, learned | all three — with the phase job made explicit |
-
-::: {.footer}
-Siuzdak 2024 §4.3, Table 6 · W1 Demo 2: Kokoro's first packet 124 ms p50 on this laptop
-:::
-
 ## Before Demo 3: one mel, three vocoders; then a predicted mel
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p72 listed three jobs and p76 gave numbers without sounds. This plays them: **the same mel through three vocoders**, then a *predicted* mel through the same three, then a system that has no mel at all. |
-| **What runs** | (1) W3's recording (`1272-128104-0000`, 16 kHz → 24 kHz) → a log-mel **in each vocoder's own front end** (W2 Demo 3's lesson: Vocos and BigVGAN are both "100-band, 24 kHz, hop 256" — HTK vs Slaney scale, unnormalised vs area-normalised filters) → W2's Griffin-Lim, Vocos (`charactr/vocos-mel-24khz`), BigVGAN v2 (`nvidia/bigvgan_v2_24khz_100band_256x`); fit to the mel given, LSD to the original and wall-clock printed for each. (2) Demo 1's SpeechT5 mel and F5 mel, converted to each front end, through the same three. (3) MMS-TTS `nan` and `hak` (VITS, 16 kHz, straight to waveform): one Taiwanese and one Hakka sentence, in **romanised** input — p83 says why. The next slide draws it. |
+| **Why** | p76 listed three jobs and p80 gave numbers without sounds. This plays them: **the same mel through three vocoders**, then a *predicted* mel through the same three, then a system that has no mel at all. |
+| **What runs** | (1) W3's recording (`1272-128104-0000`, 16 kHz → 24 kHz) → a log-mel **in each vocoder's own front end** (W2 Demo 3's lesson: Vocos and BigVGAN are both "100-band, 24 kHz, hop 256" — HTK vs Slaney scale, unnormalised vs area-normalised filters) → W2's Griffin-Lim, Vocos (`charactr/vocos-mel-24khz`), BigVGAN v2 (`nvidia/bigvgan_v2_24khz_100band_256x`); fit to the mel given, LSD to the original and wall-clock printed for each. (2) Demo 1's SpeechT5 mel and F5 mel, converted to each front end, through the same three. (3) MMS-TTS `nan` and `hak` (VITS, 16 kHz, straight to waveform): one Taiwanese and one Hakka sentence, in **romanised** input — p87 says why. The next slide draws it. |
 | **Watch for** | Griffin-Lim plays first. Then: can you tell Vocos from BigVGAN on the real mel? On the predicted mel? Which input hurts Griffin-Lim more — and what does that say about which of the three jobs it was never doing? |
 :::
 
@@ -1283,7 +1437,7 @@ Demo 3 · demos/w08_d3_vocoder_three_things · rehearsed 2026-11-08 here (MPS) �
 | which accent | — | to be heard (Sixian? Hailu?) |
 
 ::: {.claim}
-"A model exists" and "it is usable" differ by an orthography and an accent — and for Taiwanese the input itself is unsettled (p96).
+"A model exists" and "it is usable" differ by an orthography and an accent — and for Taiwanese the input itself is unsettled (p100).
 :::
 
 ::: {.footer}
@@ -1291,6 +1445,29 @@ Pratap et al., JMLR 2024 §7.1–7.2 · `vocab.json` read 2026-11-04 · Whisper 
 :::
 
 # Streaming and the first packet: W1's cell, filled in {.section-title}
+
+## Vote: “cut the sentence short, and you have streaming”
+
+::: {.ask}
+The answer is one long paragraph. You cut it into short sentences and synthesise them one after another.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** For one kind of system it brings the **first** sound forward. Everything that makes the rest flow is still to do.
+:::
+
+:::: {.fragment}
+| still to solve | | this section |
+|:---|:---------|:---|
+| **on time** | the next piece has to be ready before this one has finished playing | p91 |
+| **no seams** | pieces made apart do not join up: the rhythm starts over at every cut, and you hear the edge | p92 |
+| **the text is late too** | the LLM is still writing the answer; wait for the whole paragraph, and the user has already waited | p93 |
+::::
+
+::: {.footer}
+"one kind of system": whole utterance at once — the first line of the next slide
+:::
 
 ## Three shapes of the first packet
 
@@ -1324,7 +1501,7 @@ $$
 | | smaller $C$ | larger $C$ |
 |:---|:-----------------|:---------|
 | first packet | earlier | later |
-| seams | more chunk boundaries: more flow seams (p87), more KV-cache re-reads | fewer |
+| seams | more chunk boundaries: more flow seams (p92), more KV-cache re-reads | fewer |
 | budget | the LM must emit $C$ tokens in $C / f_r$ s **every time**: at 25 Hz, 40 ms per token, nothing left for a slow step | more slack per chunk |
 
 ::: {.small}
@@ -1367,21 +1544,31 @@ The text streams too: the LM reads $N$ text tokens, writes $M$ speech tokens, re
 CosyVoice 2 §2.3: $N = 5$, $M = 15$; Eq. 12 adds $N d_{\text{llm}}$ · DSM: 150 ms at batch 1
 :::
 
-## MC 9 — "flow is always slower than AR"
+## Vote: “flow matching is slower than autoregression”
 
-::: {.claim .warn}
-Speed is set by **implementation, token rate and chunk design**, not by the paradigm. A flow decoder at 1–2 NFE (MeanFlow) is a handful of passes per chunk; an AR model at 75 Hz $\times$ 8 levels was 600 steps per second (W6 p54). The 2026 systems use one of each precisely because neither is "the fast one".
+::: {.ask}
+**1** true · **2** false · **3** it depends
 :::
 
-| number | system, hardware, definition — **do not put these in one table** |
+::: {.claim .fragment}
+**It depends on how it is built** — how many steps, how many tokens a second, how the chunks are cut. Not on which of the two it is.
+:::
+
+:::: {.fragment}
+| first packet | system, hardware, definition — **do not rank these** |
 |:---|:---------|
-| **124 ms** p50 | Kokoro on this laptop, whole utterance, no flow, iSTFT out (W1 Demo 2, 2026-09-21) |
+| **124 ms** p50 | Kokoro on this laptop: whole utterance, no flow, iSTFT out (W1 Demo 2, 2026-09-21) |
 | **97 ms** | Qwen3-TTS-12Hz-0.6B: LM 93 + decode 4, $C = 4$ tokens; vLLM, concurrency 1, GPU not stated (TR §3.4) |
-| **325 ms** vs **843 ms** | FlashTTS vs CosyVoice 2 on an RTX 4090, same measurement, multi-token prediction (MTP-3) + 2-NFE vs 10-NFE (Xie et al. 2026 Table 1) |
-| **49.0 ms** mean | CuteTTS on an RTX 4090, 12.5 Hz patches, a flow head per step (Table 2) |
+| **325 ms** vs **843 ms** | FlashTTS vs CosyVoice 2: one paper, one RTX 4090, one way of measuring — 2-step vs 10-step flow, and multi-token prediction (MTP-3) (Xie et al. 2026, Table 1) |
+| **49.0 ms** mean | CuteTTS on an RTX 4090: 12.5 Hz patches, a flow head at every step (Table 2) |
+
+::: {.small}
+A flow at 1–2 steps is a handful of passes per chunk; an AR model at 75 Hz $\times$ 8 levels was 600 steps a second (W6 p54). The 2026 systems use one of each.
+:::
+::::
 
 ::: {.footer}
-each number with its own conditions; Demo 2 (p90) measures two more on this laptop
+each number with its own conditions · Demo 2 (p95) measures two more on this laptop
 :::
 
 ## Demo 2 — the first packet here: F5, Qwen3-TTS, Kokoro
@@ -1414,22 +1601,6 @@ W6 put the floor $1 / f_r$ in this cell. W11 merges it with "first token": an au
 
 ::: {.footer}
 W1 p38 · W1 p51–p53 (Kokoro 124 ms) · W6 p62 (the floor) · W7 p89 (the ASR-tail cell) · W11
-:::
-
-## MC 10 — "streaming TTS is just cutting the sentence short"
-
-::: {.claim .warn}
-Cutting the text into short pieces solves **none** of the three problems: a whole-utterance flow still seams at every boundary unless it was trained with chunk masks (p87); an AR model still has to meet RTF $< 1$ on every chunk (p86); and the **text** side must stream too — the $N{:}M$ ratio sets the first packet and the prosody at once (p88).
-:::
-
-| "cut it short" | what actually has to change |
-|:---|:---------|
-| shorter sentences → earlier first packet? | only for the whole-utterance shape, and the prosody breaks at every cut |
-| the flow decodes each piece independently? | the pieces must overlap or the model must have seen the chunk mask — otherwise an audible seam |
-| the LLM finishes the sentence, then TTS starts? | then the user waits for the whole LLM reply; interleave instead |
-
-::: {.footer}
-p85–p88 · every chunk is W4's streaming-encoder problem, in the other direction
 :::
 
 # Back to the three axes {.section-title}
@@ -1468,7 +1639,7 @@ W2 p79 · W5 p73 · W6 p61 · W7 p88 · W6 p54: $R_{\text{tok}}$
 | supervision | paired (text, speech) is the only supervision — at three scales; the fourth answer is W9's |
 
 ::: {.footer}
-the three axes: W5 p74 · W6 p63 · W7 p90
+the three axes: W5 p75 · W6 p63 · W7 p90
 :::
 
 ## Local languages: orthography, MMS-TTS's input, tone in the token
@@ -1476,44 +1647,65 @@ the three axes: W5 p74 · W6 p63 · W7 p90
 | | the fact | the consequence |
 |:---|:---------|:---------|
 | **1 — Taiwanese text input is unsolved** | one character, several readings; two romanisations (Tâi-lô, POJ); **tone sandhi**: the citation tone survives only at the phrase end | a phone-input system needs a G2P that applies sandhi; a character-input system (E2 / F5) leaves sandhi to data — and Taiwanese TTS corpora are orders of magnitude smaller than Mandarin ones |
-| **2 — MMS-TTS has `nan` and `hak`** | VITS, one speaker, New Testament; the cards say nothing about input; `vocab.json` says POJ and Pha̍k-fa-sṳ (p83) | characters must pass a G2P first; the accent decides whom it serves; "exists" ≠ "usable" |
+| **2 — MMS-TTS has `nan` and `hak`** | VITS, one speaker, New Testament; the cards say nothing about input; `vocab.json` says POJ and Pha̍k-fa-sṳ (p87) | characters must pass a G2P first; the accent decides whom it serves; "exists" ≠ "usable" |
 | **3 — is the tone still in the token?** | W6 p52: once quantised into SSL units, tone goes before segments do (Osakuade & King 2026); the ASR-supervised semantic tokens of 2026 TTS (the S3 family): **no direct evidence found** | a prediction, marked *to be verified*: Mandarin transcripts carry tone through the characters; Taiwanese ASR data is scarce, so its tokens may not learn seven tones and sandhi — W9 (cloning) and W12 (turn-taking) return to it |
 
 ::: {.footer}
 W6 p52 · Qwen3-TTS: ten languages, no Min Nan · row 3 is a hypothesis
 :::
 
-## MC 11 — "the hard part of TTS is sound quality"
+## Vote: “by 2018, TTS already sounded almost human”
 
-::: {.claim .warn}
-At 24 kHz, quality has been near saturation since Tacotron 2's 4.53 vs 4.58 (2018). What is hard now is **stability** (length, repeats), **latency** (first packet, RTF), **controllability** (W9), spontaneous speech (fillers, restarts, laughter) — and, for our languages, **what the input even is**.
+::: {.ask}
+**1** true · **2** false · **3** it depends
 :::
 
-| 2018 problem | 2026 problem |
+::: {.claim .ok .fragment}
+**True.** Tacotron 2, one studio voice reading sentences: MOS $4.53$; the recordings, $4.58$. What was left was **not the sound**.
+:::
+
+:::: {.fragment}
+| the question in 2018 | the question in 2026 |
 |:---|:---------|
-| does it sound like a person? | does it say every word once, and stop? (p32) |
-| does the vocoder buzz? | does the first packet arrive before the user notices? (p85) |
+| does it sound like a person? | does it say every word once, and stop? (p34) |
+| does the vocoder buzz? | does the first packet arrive before the user notices? (p90) |
 | one studio voice | this voice, this emotion, this room — and not that one (W9) |
-| English | characters or romanisation, sandhi by rule or by data (p96) |
+| English | characters or romanisation, sandhi by rule or from data (p100) |
+
+::: {.small}
+Side by side, raters still leaned toward the recording ($-0.27$ on a scale from $-3$ to $3$) — and the main reason they gave was a **mispronounced word**.
+:::
+::::
 
 ::: {.footer}
-Shen et al. 2018 abstract · p15's table: the variation column is where the last decade happened
+Shen et al. 2018, abstract, Table 1, §3.2 · the right column is this week, W9, and our own languages
 :::
 
-## MC 12 — "WER is an objective TTS metric"
+## Vote: “a low WER means the TTS is good”
 
-::: {.claim .warn}
-The judge is W7's ASR — a model with a strong prior that **repairs** a mumbled sound and **drops** a sound that should not be there. WER cannot see over-smoothing, prosody, or the effect of $w$; it is a cheap **stability** metric (dropped words, repeats, never stopping), not a quality metric — and the place where W9's reward hacking begins.
+::: {.ask}
+Synthesise the text, run W7's recogniser on the result, count the errors.\
+**1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .fragment}
+**It depends on what you mean by good.** Every word there, once, and it stops: yes. Sounds like a person — the right one: WER cannot tell.
+:::
+
+:::: {.fragment}
 | what WER catches | what it misses |
 |:---|:---------|
-| a dropped word, a repeated phrase, a model that does not stop | the average reading of p10 — the ASR reads it fine |
-| gross mispronunciation the ASR cannot repair | an exaggerated $w$, a flat prosody, a wrong accent |
-| — with the caveat that the ASR's normaliser decides what counts (W7) | whose voice it is: that needs speaker similarity (SIM) from a speaker verifier (Seed-TTS §3.1: a fine-tuned WavLM-large) — another model as judge |
+| a dropped word, a repeated phrase, a model that does not stop | the average reading of p11 — the recogniser reads it fine |
+| a sound so wrong that the recogniser cannot repair it | too much $w$, a flat rhythm, a wrong accent |
+| — and its normaliser decides what counts (W7) | whose voice it is: that takes speaker similarity (SIM), from a speaker verifier — another model as judge |
+
+::: {.small}
+The judge is W7's ASR: a strong prior, which **repairs** a mumbled word and may **drop** a sound that should not be there.
+:::
+::::
 
 ::: {.footer}
-W7: hallucination, the length reward, WER's holes · Seed-TTS §3.1: WER by ASR, SIM by WavLM · W9
+W7: hallucination, WER's holes · Seed-TTS §3.1: WER by ASR, SIM by a fine-tuned WavLM-large · W9: who is the judge
 :::
 
 ## The opening question, answered
@@ -1525,16 +1717,16 @@ p5: one line of text, many readings. Where does "which reading" get decided — 
 ::: {.prose}
 | | |
 |:----|:-----------------|
-| **1 · Not regression** | A regression returns the mean — and the mean is not a reading. (p10) |
-| **2 · Length** | Attention, a duration model, the stop symbol — or outside. (p18, p25) |
-| **3 · AR over tokens** | Sample W6's tokens one by one; cloning is continuation. (p30) |
-| **4 · Flow matching** | Regress a direction, not the destination: the sample is reached by integration. Past the knee, more steps buy only latency. (p44, p53, p64) |
-| **5 · The vocoder** | A generator against discriminators for what repeats and what continues. It sets the ceiling on quality — and often the compute. (p73, p79) |
-| **6 · The first packet** | Three shapes; every chunk must finish in $C / f_r$. Speed is set by implementation and chunk design, not by the paradigm. (p85–p86, p89) |
+| **1 · Not regression** | A regression returns the mean — and the mean is not a reading. (p11) |
+| **2 · Length** | Attention, a duration model, the stop symbol — or outside. (p19, p26) |
+| **3 · AR over tokens** | Sample W6's tokens one by one; cloning is continuation. (p31) |
+| **4 · Flow matching** | Average the direction, not the destination — and look again at every step. Past the knee, more steps buy only latency. (p45, p57, p68) |
+| **5 · The vocoder** | A generator against discriminators for what repeats and what continues. It can spoil a perfect mel — and it is often where the compute goes. (p77, p81) |
+| **6 · The first packet** | Three shapes; every chunk must finish in $C / f_r$. Speed is set by implementation and chunk design, not by the paradigm. (p90–p91, p94) |
 :::
 
 ::: {.footer}
-the route: p6 · half-time: p41
+the route: p6 · half-time: p42
 :::
 
 ## Reading, and next week
@@ -1542,13 +1734,13 @@ the route: p6 · half-time: p41
 **Read this week**
 
 - Lipman et al., *Flow Matching for Generative Modeling*, ICLR 2023 — §3 (Eq. 5, 9; Thm 1–2), §4.1 Example II: today's seven steps in the original; the week's "if you read one paper"
-- Lipman et al., *Flow Matching Guide and Code*, arXiv:2412.06264 — §2 (quick tour, with code), §4.8 (the conversions behind p61)
+- Lipman et al., *Flow Matching Guide and Code*, arXiv:2412.06264 — §2 (quick tour, with code), §4.8 (the conversions behind p66)
 - Wang et al., VALL-E, arXiv:2301.02111 — §3–4: the AR + NAR split, and cloning as continuation
 - Kong, Kim & Bae, *HiFi-GAN*, NeurIPS 2020 — §2.3–2.4, Table 2: discriminators, losses, the ablation
 
 **If one thing today was new to you, make it this one**
 
-- Du et al., *CosyVoice 2*, arXiv:2412.10117 — §2.3–2.5: interleaving, the four masks, and the first-packet formula; read §2.5 with p85 open
+- Du et al., *CosyVoice 2*, arXiv:2412.10117 — §2.3–2.5: interleaving, the four masks, and the first-packet formula; read §2.5 with p90 open
 
 **Next week — TTS II: control, post-training, evaluation, misuse**
 
@@ -1558,33 +1750,32 @@ It can speak. Next: **whose voice, which emotion, how to measure it, how to stop
 
 | | |
 |:----|:----------------|
-| AMP | anti-aliased multi-periodicity composition: BigVGAN's up/down-sampling (p78) |
-| AR, NAR | autoregressive; non-autoregressive (p29) |
+| AMP | anti-aliased multi-periodicity composition: BigVGAN's up/down-sampling (p83) |
+| AR, NAR | autoregressive; non-autoregressive (p30) |
 | ASR | automatic speech recognition (W1) |
 | BPE | byte-pair encoding: a text tokenizer (W3) |
-| CFG | classifier-free guidance (p62) |
-| CFM, FM | conditional flow matching; flow matching (p48, p52) |
-| CNF | continuous normalizing flow (p47) |
+| CFG | classifier-free guidance (p67) |
+| CFM, FM | conditional flow matching; flow matching (p52, p56) |
+| CNF | continuous normalizing flow (p51) |
 | CPU, GPU, MPS | the processors; Metal Performance Shaders, PyTorch's GPU backend on Apple silicon (W3) |
-| DP | duration predictor (p20); dynamic programming (p21, p22) |
-| DSM | Delayed Streams Modeling (p88) |
+| DP | duration predictor (p21); dynamic programming (p22, p23) |
+| DSM | Delayed Streams Modeling (p93) |
 
 ## Acronyms in this deck, F–M
 
 | | |
 |:----|:----------------|
 | FSQ | finite scalar quantisation (W6) |
-| G2P | grapheme-to-phoneme conversion (p21) |
-| GAN, LS-GAN | generative adversarial network (p72); least-squares GAN (p75) |
+| G2P | grapheme-to-phoneme conversion (p22) |
+| GAN, LS-GAN | generative adversarial network (p76); least-squares GAN (p79) |
 | HMM | hidden Markov model (W3) |
 | iSTFT, STFT | inverse short-time Fourier transform; short-time Fourier transform (W2) |
-| JVP | Jacobian–vector product (p59) |
+| JVP | Jacobian–vector product (p63) |
 | KV cache | key–value cache of a Transformer decoder (W4) |
 | LLM, LM | large language model (W1); language model (W3) |
 | LSD | log-spectral distance (W2) |
-| MAS | monotonic alignment search (p21) |
-| MC | misconception: a belief that sounds right, and what breaks it (p16) |
-| MFA | Montreal Forced Aligner (p21) |
+| MAS | monotonic alignment search (p22) |
+| MFA | Montreal Forced Aligner (p22) |
 | MMS | Massively Multilingual Speech (W3) |
 
 ## Acronyms in this deck, M–R
@@ -1592,27 +1783,27 @@ It can speak. Next: **whose voice, which emotion, how to measure it, how to stop
 | | |
 |:----|:----------------|
 | MOS | mean opinion score (W1) |
-| MPD, MSD | multi-period discriminator; multi-scale discriminator (p73, p74) |
-| MRF | multi-receptive-field residual blocks (p73) |
-| MSE | mean squared error (p53) |
-| MTP | multi-token prediction: FlashTTS (p89) |
-| NFE | number of function evaluations (p56) |
-| ODE, SDE | ordinary / stochastic differential equation (p47; p61) |
-| OT | optimal transport — Lipman's name for the straight path (p55) |
-| POJ | Pe̍h-ōe-jī, the romanisation of Taiwanese (p83) |
-| RK4 | fourth-order Runge–Kutta solver (p56) |
+| MPD, MSD | multi-period discriminator; multi-scale discriminator (p77, p78) |
+| MRF | multi-receptive-field residual blocks (p77) |
+| MSE | mean squared error (p57) |
+| MTP | multi-token prediction: FlashTTS (p94) |
+| NFE | number of function evaluations: how often the model is run (p46, p60) |
+| ODE, SDE | ordinary / stochastic differential equation (p51; p65) |
+| OT | optimal transport — Lipman's name for the straight path (p59) |
+| POJ | Pe̍h-ōe-jī, the romanisation of Taiwanese (p87) |
+| RK4 | fourth-order Runge–Kutta solver (p60) |
 | RL | reinforcement learning (W7) |
-| RTF | real-time factor (p64) |
+| RTF | real-time factor (p68) |
 | RVQ, VQ | residual vector quantisation; vector quantisation (W6) |
 
 ## Acronyms in this deck, S–W
 
 | | |
 |:----|:----------------|
-| SIM | speaker similarity, from a speaker-verification model (p98) |
-| SPSS | statistical parametric speech synthesis (p15) |
+| SIM | speaker similarity, from a speaker-verification model (p102) |
+| SPSS | statistical parametric speech synthesis (p16) |
 | TR | technical report (in the footers) |
 | TTS | text-to-speech (W1) |
-| VAE | variational autoencoder (p24) |
-| VP | variance-preserving: a diffusion schedule (p61) |
+| VAE | variational autoencoder (p25) |
+| VP | variance-preserving: a diffusion schedule (p66) |
 | WER | word error rate (W7) |

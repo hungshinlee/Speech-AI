@@ -1,0 +1,60 @@
+{
+  "note": "a classroom with two doors: invented numbers. the field, the paths and the starts are the one-dimensional toy of w08-data.json (flow_toy); 1 metre = 1, 1 minute = progress 1",
+  "doors_m": {
+    "blue": 1.0,
+    "violet": -1.0,
+    "from_to": [
+      0.6,
+      1.4
+    ]
+  },
+  "starts_m": [
+    -1.7,
+    -1.0,
+    -0.5,
+    -0.15,
+    0.15,
+    0.5,
+    1.0,
+    1.7
+  ],
+  "picked": [
+    1,
+    -1,
+    1,
+    -1,
+    1,
+    -1,
+    1,
+    -1
+  ],
+  "mean_end_m": 0.0,
+  "tile": {
+    "minute": 0.5,
+    "metres_toward_blue": 0.2,
+    "blue": 7,
+    "violet": 3,
+    "blue_m_per_min": 1.6,
+    "violet_m_per_min": 2.4,
+    "mean_m_per_min": 0.4,
+    "exact_share_blue": 0.69,
+    "exact_mean": 0.3599
+  },
+  "newcomer": {
+    "start_m": 0.5,
+    "ends_at_m_by_number_of_looks": {
+      "1": 0.0,
+      "2": 0.462,
+      "3": 0.94,
+      "4": 1.0,
+      "8": 1.0,
+      "1000": 1.0
+    },
+    "short_of_the_door_with_2_looks_m": 0.138
+  },
+  "counterexamples": {
+    "mean_end_is_inside_a_door_when_share_is_at_least": 0.8,
+    "class_60_40_following_the_mean": 0.6,
+    "class_60_40_following_the_majority": 0.816
+  }
+}

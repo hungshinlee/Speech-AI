@@ -249,7 +249,7 @@ $$\hat{\boldsymbol{\mu}}_j \;=\; \frac{\sum_t \gamma_t(j)\, \mathbf{x}_t}{\sum_t
 :::
 
 ::: {.footer}
-$\mathcal{Q}(\theta, \theta^{\text{old}}) = \sum_{\pi} P(\pi \mid \mathbf{X}, \theta^{\text{old}}) \ln p(\mathbf{X}, \pi \mid \theta)$ is what the M step maximises · MAS: W8 p22
+$\mathcal{Q}(\theta, \theta^{\text{old}}) = \sum_{\pi} P(\pi \mid \mathbf{X}, \theta^{\text{old}}) \ln p(\mathbf{X}, \pi \mid \theta)$ is what the M step maximises · MAS: W8 p23
 :::
 
 ## The same $\gamma$, two destinations
@@ -271,7 +271,7 @@ $\partial \mathcal{L}_{\text{CTC}} / \partial u^t_k = y^t_k - \gamma_t(k)$: W3 p
 | **hybrid DNN-HMM** (2012) | trains the DNN on forced alignments from a GMM-HMM | lineage |
 | **lattice-free MMI** (2016) | the authors carry practices recently used with CTC *back* into an HMM system; both maximise the conditional log-likelihood of the transcript — CTC normalises locally, MMI globally | lineage, **both ways** |
 | **CTC, RNN-T** | forward–backward inside the loss (W3, W4) | same equation |
-| **MAS** in TTS | Viterbi over a monotonic alignment (W8 p22) | same equation |
+| **MAS** in TTS | Viterbi over a monotonic alignment (W8 p23) | same equation |
 | **CTC vs. HMM topologies** | analysed side by side by Zeyer, Schlüter & Ney (2021) | lineage |
 
 ::: {.claim}
@@ -676,7 +676,7 @@ MMSE: minimum mean-square error · STSA: short-time spectral amplitude · Ephrai
 | **Generative story** | The recognition HMM, run backwards: each state has a Gaussian over spectral features **and their frame-to-frame differences**. |
 | **Estimated / integrated out** | Training: EM, as in stop 1. Generation: **no sampling** — the single most likely trajectory. |
 | **Data it assumed** | An hour or so of one speaker; minutes when adapting an average voice. |
-| **Where it is today** | The method is gone — it is one row of W8 p15. **The problem it exposed — over-smoothing — is Week 8's opening** (W8 p10; our reading). |
+| **Where it is today** | The method is gone — it is one row of W8 p16. **The problem it exposed — over-smoothing — is Week 8's opening** (W8 p11; our reading). |
 :::
 
 ::: {.footer}
@@ -762,7 +762,7 @@ $\mathbf{v}(\mathbf{c})$: the variance of the trajectory over the utterance. GV 
 :::
 
 ::: {.footer}
-the toy: W8 p46 · Toda & Tokuda 2005; Toda et al. 2007 · $\omega$ balances the two terms
+the toy: W8 p50 · Toda & Tokuda 2005; Toda et al. 2007 · $\omega$ balances the two terms
 :::
 
 ## MC 4 — "global variance solved over-smoothing"
@@ -787,7 +787,7 @@ Zen et al. 2007 · Zen, Senior & Schuster 2013 · Yamagishi et al. 2009 (constra
 | | the estimate | what was heard | the patch of its day | today's answer |
 |:----|:------|:------|:------|:------|
 | **enhancement** | $\mathbb{E}[S \mid Y]$, cell by cell | less energy than the speech had; musical noise from the SNR estimate | decision-directed smoothing — it mends the second, not the first | draw a clean signal (W10 p44) |
-| **synthesis** | the most likely trajectory (MLPG) | muffled | global variance | sample (W8 p10) |
+| **synthesis** | the most likely trajectory (MLPG) | muffled | global variance | sample (W8 p11) |
 | **conversion** | $\mathbb{E}[\mathbf{y} \mid \mathbf{x}]$ under a joint GMM | muffled | a trajectory, plus global variance | generate from a prompt (W9 p11) |
 
 ::: {.claim .fragment fragment-index=1}
@@ -1131,7 +1131,7 @@ $\mathcal{F}$ is the **ELBO** (evidence lower bound) that a VAE maximises, with 
 :::
 
 ::: {.footer}
-Watanabe et al. 2004 · Watanabe & Chien 2015 · Kingma & Welling 2014 · W6 p11, W8 p24
+Watanabe et al. 2004 · Watanabe & Chien 2015 · Kingma & Welling 2014 · W6 p11, W8 p25
 :::
 
 ## Passing a point, or passing a distribution
