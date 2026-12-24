@@ -283,7 +283,7 @@ All three hand the acoustic model **one** alignment to learn from. The third one
 :::
 
 ::: {.footer}
-McAuliffe et al. 2017 (MFA) · Kim et al. 2020 (Glow-TTS §3.1–3.2: MAS) · W3 p22, p26
+McAuliffe et al. 2017 (MFA) · Kim et al. 2020 (Glow-TTS §3.1–3.2: MAS) · W3 p25, p29
 :::
 
 ## MAS is W3's Viterbi without the blank
@@ -295,7 +295,7 @@ A^{*} = \arg\max_{A\ \text{monotone, onto}} \sum_t \ln \mathcal{N}\big(\mathbf{z
 $$
 
 ::: {.footer}
-Glow-TTS §3.1–3.2 · w08-data.json → mas_example · W3 p22: the same lattice, with $\sum$ and blanks
+Glow-TTS §3.1–3.2 · w08-data.json → mas_example · W3 p25: the same lattice, with $\sum$ and blanks
 :::
 
 ## Why TTS cannot sum the alignment away, as CTC does
@@ -312,7 +312,7 @@ Recognition can leave "where" undecided and still score the sentence. Synthesis 
 :::
 
 ::: {.footer}
-the key step of this section · W3 p22 · p26 returns to this
+the key step of this section · W3 p25 · p26 returns to this
 :::
 
 ## VITS: one stage, no mel, and a sampled duration

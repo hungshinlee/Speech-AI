@@ -144,18 +144,73 @@ roads 1 and 2 are today · road 3 (attention) is W4 · the route: next slide
 :::
 
 ::: {.footer}
-six stops = the next six section pages · half-time: p28 · answered: p76
+six stops = the next six section pages · half-time: p31 · answered: p79
 :::
 
 ## Five things to leave with today
 
 1. **HMM forward and Viterbi are one recursion in two semirings** — sum gives the probability of the sequence, max gives one best alignment, and they are not interchangeable.
-2. **CTC in full**: the extended sequence $\ell'$, the collapsing map $\mathcal{B}$, the recursion and its third term, the boundaries, $P(\ell \mid \mathbf{X}) = \alpha_T(S) + \alpha_T(S-1)$, and the exact condition for zero probability, $T < U + r$.
+2. **CTC, with the reason for every step**: why $\ell'$ carries the extra blanks, why $\mathcal{B}$ merges before it deletes, when the recursion's third term appears, why the end is two cells, $P(\ell \mid \mathbf{X}) = \alpha_T(S) + \alpha_T(S-1)$ — and why zero probability means exactly $T < U + r$.
 3. **The gradient is $y^t_k - \gamma_t(k)$**: a per-frame cross-entropy whose target is a soft alignment posterior. That one line explains the link to hybrid training and where peaky outputs come from.
 4. **Conditional independence** — what the encoder sees versus what the outputs share are two different things.
 5. **CTC is an HMM with a special topology**, and the three alignment families differ in inductive bias, not in kind.
 
 # Remedial, in four lines: how do you compute with a variable you never see? {.section-title}
+
+## Two rolls, and you stand on 7: what did you roll?
+
+::: {.ask}
+The piece left START, the die was rolled twice, and now it stands on square 7. **Write down** the two numbers you think came up.
+:::
+
+{{< include assets/w03/dice-board.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=1}
+Six answers fit, and the board cannot tell them apart. **It shows where you stopped, not how you got there.**
+:::
+
+::: {.footer}
+a made-up game: one fair die, a straight board
+:::
+
+## Count the ways, one roll at a time
+
+{{< include assets/w03/dice-table.inline.qmd >}}
+
+::: {.ask .fragment fragment-index=3}
+A lazy player counts only a square's **single best way**. Two rolls: which scores higher, **7 or 12**?
+:::
+
+::: {.claim .fragment fragment-index=4}
+**A tie.** Any one way is 1 in 36. Only adding shows six ways to 7 and one way to 12.
+:::
+
+::: {.footer}
+this table comes back on p24 and p42 · the lazy score comes back on p25 and p27
+:::
+
+## Swap the words: the board becomes a line of text
+
+::: {.ask}
+Before each column appears: if the board were a line of text, what would this be?
+:::
+
+| two rolls on a board | a voice reading a line of text | its name today |
+|:------------------------------|:---------------------------------------|:-----------------------------|
+| one roll | [the next 10 ms of sound]{.fragment fragment-index=1} | [a **frame**, $t$]{.fragment fragment-index=2} |
+| the square you stand on | [how far into the line the voice has got]{.fragment fragment-index=1} | [a **state**, $q_t$]{.fragment fragment-index=2} |
+| 3, then 4 — nobody saw it | [which frame belongs to which letter — nobody wrote it down]{.fragment fragment-index=1} | [an **alignment**]{.fragment fragment-index=2} |
+| add up all six ways | [add up every way of matching them]{.fragment fragment-index=1} | [**marginalise** (p16)]{.fragment fragment-index=2} |
+| fill a column from the last one | [fill a frame from the last one]{.fragment fragment-index=1} | [the **forward** recursion (p24)]{.fragment fragment-index=2} |
+| keep only the single best way | [keep only the single best match]{.fragment fragment-index=1} | [**Viterbi** (p25)]{.fragment fragment-index=2} |
+
+::: {.claim .fragment fragment-index=3}
+Two things the dice hide. Every face is equally likely; a model's numbers are not, so counting becomes **weighing**. And a voice does not jump six squares: it **stays, or moves on** by one or two.
+:::
+
+::: {.footer}
+weighing: p23–p26 · stay or move on: p23, p39 · when you do want the single best way: p55, p64
+:::
 
 ## Marginalisation: sum out what you cannot see
 
@@ -171,7 +226,7 @@ Every equation today has this shape: a probability we want, written as a **sum o
 - The sum has exponentially many terms. Dynamic programming is what makes today possible.
 
 ::: {.small}
-**Example** (the toy on p20). Only three alignments are possible, with joint probabilities $0.0108$, $0.0864$ and $0.1152$. The marginal is their sum, $0.2124$ — and we never had to say which one happened.
+**Example** (the toy on p23). Only three alignments are possible, with joint probabilities $0.0108$, $0.0864$ and $0.1152$. The marginal is their sum, $0.2124$ — and we never had to say which one happened.
 :::
 
 ## Chain rule, then conditional independence
@@ -222,16 +277,16 @@ Logs are $\ln$ throughout · $L$ is not used today: W2 gave it to the window len
 
 # The HMM in forty minutes: the first model to treat the alignment as a variable {.section-title}
 
-## At a glance: the hidden Markov model (HMM)
+## At a glance: do these words explain this sound? (HMM)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | Hidden Markov model. The standard tutorial for speech is Rabiner (1989); Gales & Young (2008) cover the hybrid era. |
 | **The question** | Given the words $W$, how likely is this audio $\mathbf{X}$ — when nobody says which frames belong to which sound? |
 | **The idea** | A chain of hidden states, left to right, a short chain per phone. Each frame is emitted by whichever state the chain is in; moving and emitting are both probabilities. The state sequence $q$ *is* the alignment, summed over — or maximised over — on a lattice. |
 | **What it added** | The alignment as a **variable** instead of an annotation, and one lattice on which three questions are answered by three recursions: forward (sum), Viterbi (max), Baum–Welch (learn). |
-| **What it leaves open** | A state sees one frame and frames are independent given the state, so context must be pushed into the unit (p25). Emissions are generative densities, so a network enters only through a bootstrap (p26). The transitions are a crude duration model — remember that when CTC drops them (p58). |
+| **What it leaves open** | A state sees one frame and frames are independent given the state, so context must be pushed into the unit (p28). Emissions are generative densities, so a network enters only through a bootstrap (p29). The transitions are a crude duration model — remember that when CTC drops them (p61). |
+| **Its name** | The **hidden Markov model (HMM)**. The standard tutorial for speech is Rabiner (1989); Gales & Young (2008) cover the hybrid era. |
 :::
 
 ::: {.footer}
@@ -298,17 +353,27 @@ $$\delta_t(j) = b_j(\mathbf{x}_t)\, \max_{i}\, \delta_{t-1}(i)\, a_{ij}, \qquad 
 :::
 
 ::: {.footer}
-the chain: p20 · grey: cannot start in b, cannot end in a · w03-data.json → hmm_toy
+the chain: p23 · grey: cannot start in b, cannot end in a · w03-data.json → hmm_toy
 :::
 
-## MC 1 — "forward gives the probability of the best alignment"
+## Vote: “a text can win without having the best alignment”
 
-Forward is a **sum** over every alignment, $\sum_q P(\mathbf{X}, q \mid W)$ — how likely is the audio under the *words*. Viterbi is a **max**, $\max_q P(\mathbf{X}, q \mid W)$ — how likely is the audio under the *single best state sequence*.
+::: {.ask}
+Decide first, and show it with your fingers — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment fragment-index=0}
+**True.** Forward adds up *every* alignment of a text; Viterbi looks at the best one only. Many weak alignments can outvote one strong one.
+:::
 
 {{< include assets/w03/strong-vs-weak.inline.qmd >}}
 
-::: {.claim .warn}
-The best single alignment usually carries a **small fraction** of the total. And the argmax over paths need not agree with the argmax over label sequences — many weak paths can outvote one strong one.
+::: {.small .fragment fragment-index=2}
+Two questions, not one number computed two ways. Forward, $\sum_q P(\mathbf{X}, q \mid W)$: how likely is the sound under these *words*? Viterbi, $\max_q P(\mathbf{X}, q \mid W)$: how likely under their *single best alignment*?
+:::
+
+::: {.footer}
+“win”: two candidate texts compete for the same recording
 :::
 
 ## Why triphones, and why tying
@@ -346,14 +411,20 @@ You need a working recogniser before you can train the recogniser. The targets a
 Hybrid DNN–HMM (DNN: deep neural network) · YD Ch 3–6 · the bootstrap is what CTC removes
 :::
 
-## MC 2 — "HMMs are obsolete, skip them"
+## Vote: “the HMM is out of date”
 
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on what you want it for.** As a system to deploy: yes. As the **grammar** alignment algorithms are written in: you will read it for the rest of this course.
+:::
+
+::: {.fragment}
 - **W4** — the RNN-T lattice is a two-dimensional version of today's grid, and its forward is the same recursion.
 - **W7** — prefix beam search for CTC is forward over *label prefixes* instead of paths.
 - **W13** — the finite-state route to full duplex: which state is the conversation in, given only the audio so far? Forward, not Viterbi — the backward pass needs the future.
-
-::: {.claim}
-The HMM is not a system you will deploy. It is the **grammar of every alignment algorithm** you will read for the rest of this course.
 :::
 
 ## Half-time: the alignment is a variable, and it can be summed
@@ -365,25 +436,25 @@ The HMM is not a system you will deploy. It is the **grammar of every alignment 
 :::
 
 ::: {.footer}
-the route: p10 · first half: p12–p27 · second half: p29–p69 · answered: p76
+the route: p10 · first half: p12–p30 · second half: p32–p72 · answered: p79
 :::
 
 # CTC, part 1: can the network's own output be summed over the alignment? {.section-title}
 
-## At a glance: connectionist temporal classification (CTC)
+## At a glance: training on sound and text alone (CTC)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | Connectionist temporal classification. Graves, Fernández, Gomez & Schmidhuber, ICML 2006; this deck follows the derivation in Chapter 7 of Graves (2012). |
 | **The question** | A network emits one output per frame; the data gives one transcript per clip. How do you train it on that — with no alignment, and no earlier model to guess one? |
 | **The idea** | Add one symbol, the blank $\varnothing$. Let the network emit a symbol at every frame; define a map $\mathcal{B}$ that collapses any such path to a transcript; maximise the total probability of every path that collapses to the right one — a sum on an HMM-shaped lattice with no transition probabilities. |
 | **What it added** | Training from audio plus text alone — the bootstrap is gone; a gradient that is a per-frame cross-entropy against the model's own soft alignment; and an output that streams, one frame at a time. |
-| **What it leaves open** | The sum without listing the paths (p31–p43); one number into a gradient at every frame (p45–p52); what a model trained this way does — blanks, spikes, independence (p54–p65); what it is, next to the HMM (p67–p69). |
+| **What it leaves open** | The sum without listing the paths (p34–p46); one number into a gradient at every frame (p48–p55); what a model trained this way does — blanks, spikes, independence (p57–p68); what it is, next to the HMM (p70–p72). |
+| **Its name** | **Connectionist temporal classification (CTC)**: Graves, Fernández, Gomez & Schmidhuber, ICML 2006. This deck follows the derivation in Chapter 7 of Graves (2012). |
 :::
 
 ::: {.footer}
-Graves, Fernández, Gomez & Schmidhuber, ICML 2006, pp. 369–376 · Graves, *Supervised Sequence Labelling with RNNs*, Springer 2012, Ch 7
+ICML 2006, pp. 369–376 · Graves, *Supervised Sequence Labelling with RNNs*, Springer 2012, Ch 7
 :::
 
 ## The trick: one extra symbol, and a collapsing map
@@ -500,28 +571,28 @@ Exponentially many paths, **$O(TS)$ cells**. The same idea as the HMM forward, $
 {{< include assets/w03/ctc-count-table.inline.qmd >}}
 
 ::: {.claim .fragment fragment-index=4}
-The table reaches **15** without listing a single path — the 15 in the last row of p34. With unequal $y$ every "+1" becomes a weighted term; the recursion is the same.
+The table reaches **15** without listing a single path — the 15 in the last row of p37. With unequal $y$ every "+1" becomes a weighted term; the recursion is the same.
 :::
 
 ::: {.footer}
-"ab", $T = 4$, every $y^t_k = 1/3$ · the lit cell $(3, 4)$ is the one on p37 · w03-data.json → count_table
+"ab", $T = 4$, every $y^t_k = 1/3$ · the lit cell $(3, 4)$ is the one on p40 · w03-data.json → count_table
 :::
 
-## MC 3 — "you need $T \geq 2U + 1$ frames"
+## Vote: “hello needs at least 11 frames”
+
+::: {.ask}
+Its $\ell'$ has $2U + 1 = 11$ positions (p39). **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment fragment-index=0}
+**False. Six will do:** h e l $\varnothing$ l o. Eleven is how long $\ell'$ is, not how many steps a path must take. Any blank may be skipped — except the one between the two l's.
+:::
 
 {{< include assets/w03/min-path.inline.qmd >}}
 
 ::: {.fragment fragment-index=3}
-::: {.claim .warn}
-Every path of length 2 collapses to a single a: $P(\text{aa} \mid \mathbf{X}) = 0$, $\mathcal{L}_{\text{CTC}} = \infty$.
-:::
-:::
-
-::: {.small}
-Shortest legal path: $U + r$ frames — one per label, plus one blank inside each repeated pair. $S = 2U + 1$ is the length of $\ell'$, not a bound on $T$.
-:::
-
 $$T < U + r \;\Rightarrow\; \mathcal{B}^{-1}(\ell) = \varnothing \;\Rightarrow\; P(\ell \mid \mathbf{X}) = 0 \;\Rightarrow\; \mathcal{L}_{\text{CTC}} = \infty, \qquad r = \bigl|\{u : \ell_u = \ell_{u+1}\}\bigr|$$
+:::
 
 ## Where the `inf` comes from in practice
 
@@ -602,7 +673,7 @@ Paths through a cell: ways **in** $\times$ ways **out**. The ways in, $\alpha_t(
 $$\beta_t(s) = \beta_{t+1}(s)\, y^{t+1}_{\ell'_s} + \beta_{t+1}(s+1)\, y^{t+1}_{\ell'_{s+1}} + [\,\cdot\,]\; \beta_{t+1}(s+2)\, y^{t+1}_{\ell'_{s+2}}, \qquad \beta_T(S) = \beta_T(S-1) = 1$$
 
 ::: {.small}
-p45's cell, every $y = 1/3$: $\alpha_2(2)\,\beta_2(2) = (2 \cdot 3^{-2})(4 \cdot 3^{-2}) = 8 \cdot 3^{-4}$ — eight paths, each frame counted once.
+p48's cell, every $y = 1/3$: $\alpha_2(2)\,\beta_2(2) = (2 \cdot 3^{-2})(4 \cdot 3^{-2}) = 8 \cdot 3^{-4}$ — eight paths, each frame counted once.
 :::
 
 ::: {.footer}
@@ -636,7 +707,7 @@ With equal $y$ the posterior is a head-count: $\gamma_2 = (8, 4, 3)/15$. The gra
 :::
 
 ::: {.footer}
-p45's cell: "ab", $T = 4$, $y = 1/3$ · unequal $y$: each path votes with its probability
+p48's cell: "ab", $T = 4$, $y = 1/3$ · unequal $y$: each path votes with its probability
 :::
 
 ## Where $y^t_k - \gamma_t(k)$ comes from: three lines
@@ -696,11 +767,11 @@ W7: sequence-discriminative training softens the hybrid target the same way
 {{< include assets/w03/three-uses.inline.qmd >}}
 
 ::: {.claim}
-Only training needs the gradient; only decoding runs without $\ell$ — and without $\ell$ there is no lattice and no $\gamma$. **What you deploy is the per-frame $\mathbf{y}^t$ alone.** Greedy decoding reads its argmax: the best *path*, which need not be the best *labelling* (p24).
+Only training needs the gradient; only decoding runs without $\ell$ — and without $\ell$ there is no lattice and no $\gamma$. **What you deploy is the per-frame $\mathbf{y}^t$ alone.** Greedy decoding reads its argmax: the best *path*, which need not be the best *labelling* (p27).
 :::
 
 ::: {.footer}
-Graves et al., ICML 2006, §3.2: best path decoding · prefix beam search: W7 · word-level forced alignment: p61
+Graves et al., ICML 2006, §3.2: best path decoding · prefix beam search: W7 · word-level forced alignment: p64
 :::
 
 # When CTC goes wrong: what did summing it out cost? {.section-title}
@@ -746,15 +817,21 @@ Demo 3 · code: `demos/w03_d3_blank_heatmap` · the model runs once
 Demo 3 · `facebook/wav2vec2-base-960h` (94.4 M params) via transformers 5.17, CPU · LibriSpeech dev-clean 1272-128104-0000 · measured 2026-09-26
 :::
 
-## MC 4 — "the blank is silence"
+## Vote: “a blank means nobody is speaking”
 
-The blank is the symbol for **"no new label at this frame."** It is bookkeeping, not acoustics.
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
 
-- Inside a vowel that lasts 100 ms, one frame emits the label and the other nine emit $\varnothing$. They are not silent.
-- A silent frame can also be $\varnothing$ — but so can nearly every voiced one. Silence is a *sufficient* reason for blank, never a *necessary* one.
+::: {.claim .warn .fragment}
+**False.** It means **no new label at this frame**: bookkeeping, not acoustics. In the sentence we just saw, the blank wins 4 frames in 10 *inside* speech.
+:::
 
-::: {.claim .warn}
-If you ever find yourself "explaining" a blank-dominated posterior by pauses, look at Demo 3's last row again: **blank wins 4 frames in 10 inside speech.** W1's $\varnothing$ — "say nothing this frame" — is the same kind of object.
+::: {.fragment}
+- A vowel lasts 100 ms: ten frames of 10 ms. One of them emits the label; the other nine emit $\varnothing$. They are not silent; they are loud.
+- A silent frame is usually $\varnothing$ too, and for the same reason: no new label there. Silence is one way to get a blank, not what a blank *means*.
+
+W1's $\varnothing$, “say nothing this frame”, is the same kind of object: a symbol for a frame that has nothing new to hand in.
 :::
 
 ## Peaky: one spike per label, blanks everywhere else
@@ -813,17 +890,23 @@ Zeyer, Schlüter & Ney (2021) give a formal analysis of this as a **convergence 
 arXiv:2105.14849, abstract level · same localisation in full-sum HMM training (2017)
 :::
 
-## MC 5 — "CTC's argmax gives you the boundaries"
+## Vote: “you can read the timing off a CTC model”
 
-**Phone level: no.** The spike is where the model chose to *emit*, not where the sound starts or ends. A peaky output puts the spike somewhere inside the segment, and nothing in the loss says where. For phone boundaries use a hybrid forced alignment or a dedicated aligner.
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
 
-**Word level: yes, routinely.** A CTC forced alignment — Viterbi through $\ell'$ with the known transcript — gives word timestamps good enough for subtitles and for training data:
+::: {.claim .fragment}
+**It depends on how fine you ask.** When was this *word* said? Yes, routinely. Where does this *sound* start and end? No: a spike is where the model chose to emit.
+:::
+
+::: {.fragment}
+**Words.** A CTC forced alignment — Viterbi through $\ell'$ with the known transcript — gives word timestamps good enough for subtitles and for training data:
 
 - **MMS** (Massively Multilingual Speech) ships a CTC forced aligner (the backbone of the `torchaudio` alignment tutorial)
 - **WhisperX** aligns Whisper's output with a wav2vec 2.0 CTC model to get word-level times
 
-::: {.claim .warn}
-"CTC cannot align" overshoots as badly as "CTC alignments are ground truth." The right statement is about **granularity**.
+**Sounds.** Nothing in the loss ties a spike to an edge. For phone boundaries, use a hybrid forced alignment or a dedicated aligner.
 :::
 
 ::: {.footer}
@@ -881,15 +964,21 @@ BiLSTM: bidirectional long short-term memory network · streaming: the encoder s
 The assumption is about **the output layer**, not about the network. Whatever the acoustics can support, the encoder can learn; whatever needs the *previous symbol*, it cannot.
 :::
 
-## MC 6 — "CTC needs no LM" / "CTC has no LM"
+## Vote: “a cleaner recording would let CTC tell 他 from 她”
 
-Both overshoot; the previous slide has the precise version. Here is why it matters more for this room:
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
 
-- In Mandarin, the acoustic form of a syllable underdetermines the character far more often than in English: **homophones are dense** (他, 她 and 它 are all *tā*), and a **tone error is a different character** (買 *mǎi* "buy", 賣 *mài* "sell"), not a mispronunciation.
-- With outputs conditionally independent, a greedy CTC decode picks each character on acoustics alone. The context that would disambiguate is *textual* — exactly what the output layer cannot see.
+::: {.claim .warn .fragment}
+**False.** 他, 她 and 它 are all *tā*: a better recording holds no extra clue. What tells them apart is the **text around them**, and no CTC output can see another.
+:::
 
-::: {.claim}
-**My judgement, not consensus**: the conditional-independence cost bites harder in Mandarin than in English, so the gain from an external LM should be larger. W7 will test this with numbers.
+::: {.fragment}
+- Mandarin is full of these. **Homophones are dense**, and a **tone error is a different character** (買 *mǎi* "buy", 賣 *mài* "sell"), not a mispronunciation.
+- A greedy CTC decode picks each character on acoustics alone. The clue that would settle it is *textual* — exactly what the output layer cannot see.
+
+**My judgement, not consensus**: this cost bites harder in Mandarin than in English, so the gain from an external LM should be larger. W7 will test this with numbers.
 :::
 
 ::: {.footer}
@@ -917,18 +1006,26 @@ Zeyer, Beck, Schlüter & Ney (2017) formulate generalised full-sum hybrid HMM tr
 Zeyer et al., Interspeech 2017 · Raissi et al., IEEE SLT 2022 · abstract level
 :::
 
-## MC 7 — "CTC is a loss, an HMM is a model; you cannot compare them"
+## Vote: “an HMM can be trained without an alignment, too”
 
-The previous table *is* the comparison. Put the two sums side by side once more:
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** Baum–Welch sums over every alignment, exactly as CTC does. It was the *hybrid recipe* that needed one: its network wants a target at every frame.
+:::
+
+::: {.fragment}
+So “CTC is a loss, an HMM is a model” does not separate the two. Put the sums side by side:
 
 $$\sum_{q} \pi_{q_1} b_{q_1}(\mathbf{x}_1) \prod_{t=2}^{T} a_{q_{t-1}q_t}\, b_{q_t}(\mathbf{x}_t) \qquad\text{vs.}\qquad \sum_{\pi \in \mathcal{B}^{-1}(\ell)} \prod_{t=1}^{T} y^t_{\pi_t}$$
 
-::: {.claim}
 Drop the transition probabilities, replace the generative emission by a softmax, fix the topology to $\ell'$, and train full-sum: the left sum **becomes** the right one. A loss that sums over alignments *is* a model of alignments.
-:::
 
-- What CTC removed: the bootstrap, and the duration model.
-- What it kept: the lattice, the recursion, the semiring, the forward–backward gradient.
+- What went: the bootstrap of the hybrid recipe, and the duration model.
+- What stayed: the lattice, the recursion, the semiring, the forward–backward gradient.
+:::
 
 ## Three families of alignment, three inductive biases
 
@@ -993,8 +1090,17 @@ W1's orthography gap for local languages has its first engineering consequence h
 CTC made streaming and alignment-free training almost free. **W4 pays for the output dependency (RNN-T); W7 pays for the language model (fusion).** Nothing today was free — it was deferred.
 :::
 
-## MC 8 — "blank means the same thing in every loss"
+## Vote: “one frame can never give you two letters”
 
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on the loss.** CTC: one symbol per frame, always. RNN-T, next week: as many letters as it likes, then a blank that says **next frame, please**.
+:::
+
+::: {.fragment}
 | | CTC (today) | RNN-T (W4) |
 |:--|:--|:--|
 | what $\varnothing$ means | *this frame emits no new label* | *consume one frame; advance time* |
@@ -1002,8 +1108,7 @@ CTC made streaming and alignment-free training almost free. **W4 pays for the ou
 | the lattice | $T \times S$, one axis is $\ell'$ | $T \times (U+1)$, two independent axes |
 | output dependency | none | yes — a prediction network sees the previous labels |
 
-::: {.claim}
-Same word, same glyph, different semantics. Next week the blank stops meaning "nothing" and starts meaning "next frame, please" — and that change is what buys back the output dependency CTC gave up.
+Same glyph, two meanings. That change is what buys back the output dependency CTC gave up.
 :::
 
 ## What this week put on the three axes
@@ -1029,16 +1134,16 @@ p9: nobody says which frames belong to which symbol. Guess the alignment, or sum
 ::: {.prose}
 | | |
 |:----|:-----------------|
-| **1 · Remedial** | A hidden variable is summed, not guessed. (p13–p15) |
-| **2 · The HMM** | Forward sums over alignments; Viterbi takes the max. (p21–p22) |
-| **3 · The sum** | Yes: one extra symbol and a collapsing map make it a sum over paths — exponentially many, in $O(TS)$ cells. (p31, p38) |
-| **4 · The gradient** | Ways in $\times$ ways out give the posterior $\gamma_t$; the gradient is $y^t_k - \gamma_t(k)$ — cross-entropy against a soft alignment. (p45, p47, p51) |
-| **5 · The cost** | Two refusals. No durations: peaky spikes. No output dependency: nothing that needs the previous symbol. (p58, p64) |
-| **6 · What it is** | An HMM with a fixed topology, no transition probabilities and a softmax emission, trained full-sum. (p67–p68) |
+| **1 · Remedial** | A hidden variable is summed, not guessed. (p16–p18) |
+| **2 · The HMM** | Forward sums over alignments; Viterbi takes the max. (p24–p25) |
+| **3 · The sum** | Yes: one extra symbol and a collapsing map make it a sum over paths — exponentially many, in $O(TS)$ cells. (p34, p41) |
+| **4 · The gradient** | Ways in $\times$ ways out give the posterior $\gamma_t$; the gradient is $y^t_k - \gamma_t(k)$ — cross-entropy against a soft alignment. (p48, p50, p54) |
+| **5 · The cost** | Two refusals. No durations: peaky spikes. No output dependency: nothing that needs the previous symbol. (p61, p67) |
+| **6 · What it is** | An HMM with a fixed topology, no transition probabilities and a softmax emission, trained full-sum. (p70–p71) |
 :::
 
 ::: {.footer}
-the route: p10 · half-time: p28 · the week in one sentence: p75
+the route: p10 · half-time: p31 · the week in one sentence: p78
 :::
 
 ## Reading, and next week
@@ -1060,14 +1165,14 @@ The blank changes meaning, the lattice gains a second axis, and the encoder lear
 
 | | |
 |:----|:----------------|
-| BiLSTM | bidirectional long short-term memory network — one encoder among others (p63) |
-| BPE | byte-pair encoding (p71) |
-| CTC | connectionist temporal classification (p30) |
-| DNN | deep neural network (p26) |
+| BiLSTM | bidirectional long short-term memory network — one encoder among others (p66) |
+| BPE | byte-pair encoding (p74) |
+| CTC | connectionist temporal classification (p33) |
+| DNN | deep neural network (p29) |
 | GMM | Gaussian mixture model (W2) |
-| HMM | hidden Markov model (p18) |
-| LM | language model (p64) |
-| MMS | Massively Multilingual Speech — the project, and its CTC forced aligner (p61) |
-| MPS | Metal Performance Shaders: PyTorch's Apple-GPU backend (p62) |
+| HMM | hidden Markov model (p21) |
+| LM | language model (p67) |
+| MMS | Massively Multilingual Speech — the project, and its CTC forced aligner (p64) |
+| MPS | Metal Performance Shaders: PyTorch's Apple-GPU backend (p65) |
 | RNN-T | recurrent neural network transducer (W1) |
 | STFT | short-time Fourier transform (W2) |

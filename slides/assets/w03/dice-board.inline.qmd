@@ -1,0 +1,109 @@
+<!-- 由 scripts/make_dice_w03.py 產生，勿手改；投影片用 {{< include assets/w03/dice-board.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 286" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<path d="M 80.0 62.0 Q 334.5 -38.0 589.0 62.0" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="272.5" y="2.0" width="124.0" height="48.0" rx="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="286.5" y="4.0" width="42.0" height="42.0" rx="8.4" fill="#fff7ed" stroke="#b45309" stroke-width="2.0" stroke-dasharray="5 4"/>
+<text x="307.5" y="26.0" font-size="22" font-weight="700" fill="#b45309" text-anchor="middle" dominant-baseline="middle">?</text>
+<rect x="340.5" y="4.0" width="42.0" height="42.0" rx="8.4" fill="#dbeafe" stroke="#0b5cad" stroke-width="2.0" stroke-dasharray="5 4"/>
+<text x="361.5" y="26.0" font-size="22" font-weight="700" fill="#0b5cad" text-anchor="middle" dominant-baseline="middle">?</text>
+<text x="595.0" y="32.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">two rolls; nobody saw them</text>
+<rect x="26.0" y="62.0" width="108.0" height="78.0" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="80.0" y="130.0" font-size="19" font-weight="600" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">START</text>
+<rect x="134.0" y="62.0" width="70.0" height="78.0" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="169.0" y="130.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">1</text>
+<rect x="204.0" y="62.0" width="70.0" height="78.0" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="239.0" y="130.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">2</text>
+<rect x="274.0" y="62.0" width="70.0" height="78.0" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="309.0" y="130.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">3</text>
+<rect x="344.0" y="62.0" width="70.0" height="78.0" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="379.0" y="130.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">4</text>
+<rect x="414.0" y="62.0" width="70.0" height="78.0" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="449.0" y="130.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">5</text>
+<rect x="484.0" y="62.0" width="70.0" height="78.0" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="519.0" y="130.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">6</text>
+<rect x="554.0" y="62.0" width="70.0" height="78.0" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="2.0"/>
+<text x="589.0" y="130.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="middle" dominant-baseline="auto">7</text>
+<rect x="624.0" y="62.0" width="70.0" height="78.0" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="659.0" y="130.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">8</text>
+<rect x="694.0" y="62.0" width="70.0" height="78.0" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="729.0" y="130.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">9</text>
+<rect x="764.0" y="62.0" width="70.0" height="78.0" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="799.0" y="130.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">10</text>
+<rect x="834.0" y="62.0" width="70.0" height="78.0" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="869.0" y="130.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">11</text>
+<rect x="904.0" y="62.0" width="70.0" height="78.0" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="939.0" y="130.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">12</text>
+<path d="M 575.2 108.0 L 602.8 108.0 Q 593.1 95.0 593.9 82.9 L 584.1 82.9 Q 584.9 95.0 575.2 108.0 Z" fill="#dc2626"/>
+<circle cx="589.0" cy="78.8" r="9.7" fill="#dc2626" stroke="none" stroke-width="0"/>
+<g class="fragment" data-fragment-index="0">
+<text x="26.0" y="170.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">every one of these stops on 7:</text>
+<rect x="26.0" y="184.0" width="146.0" height="98.0" rx="6" fill="#f8fafc" stroke="#e5e7eb" stroke-width="1.2"/>
+<rect x="47.0" y="196.0" width="46.0" height="46.0" rx="9.200000000000001" fill="#ffffff" stroke="#b45309" stroke-width="2.0"/>
+<circle cx="70.0" cy="219.0" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<rect x="105.0" y="196.0" width="46.0" height="46.0" rx="9.200000000000001" fill="#ffffff" stroke="#0b5cad" stroke-width="2.0"/>
+<circle cx="115.6" cy="206.6" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<circle cx="140.4" cy="206.6" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<circle cx="115.6" cy="219.0" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<circle cx="140.4" cy="219.0" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<circle cx="115.6" cy="231.4" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<circle cx="140.4" cy="231.4" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<text x="99.0" y="270.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">1, then 6</text>
+<rect x="186.4" y="184.0" width="146.0" height="98.0" rx="6" fill="#f8fafc" stroke="#e5e7eb" stroke-width="1.2"/>
+<rect x="207.4" y="196.0" width="46.0" height="46.0" rx="9.200000000000001" fill="#ffffff" stroke="#b45309" stroke-width="2.0"/>
+<circle cx="218.0" cy="206.6" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<circle cx="242.8" cy="231.4" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<rect x="265.4" y="196.0" width="46.0" height="46.0" rx="9.200000000000001" fill="#ffffff" stroke="#0b5cad" stroke-width="2.0"/>
+<circle cx="276.0" cy="206.6" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<circle cx="300.8" cy="206.6" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<circle cx="288.4" cy="219.0" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<circle cx="276.0" cy="231.4" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<circle cx="300.8" cy="231.4" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<text x="259.4" y="270.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">2, then 5</text>
+<rect x="346.8" y="184.0" width="146.0" height="98.0" rx="6" fill="#f8fafc" stroke="#e5e7eb" stroke-width="1.2"/>
+<rect x="367.8" y="196.0" width="46.0" height="46.0" rx="9.200000000000001" fill="#ffffff" stroke="#b45309" stroke-width="2.0"/>
+<circle cx="378.4" cy="206.6" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<circle cx="390.8" cy="219.0" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<circle cx="403.2" cy="231.4" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<rect x="425.8" y="196.0" width="46.0" height="46.0" rx="9.200000000000001" fill="#ffffff" stroke="#0b5cad" stroke-width="2.0"/>
+<circle cx="436.4" cy="206.6" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<circle cx="461.2" cy="206.6" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<circle cx="436.4" cy="231.4" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<circle cx="461.2" cy="231.4" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<text x="419.8" y="270.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">3, then 4</text>
+<rect x="507.2" y="184.0" width="146.0" height="98.0" rx="6" fill="#f8fafc" stroke="#e5e7eb" stroke-width="1.2"/>
+<rect x="528.2" y="196.0" width="46.0" height="46.0" rx="9.200000000000001" fill="#ffffff" stroke="#b45309" stroke-width="2.0"/>
+<circle cx="538.8" cy="206.6" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<circle cx="563.6" cy="206.6" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<circle cx="538.8" cy="231.4" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<circle cx="563.6" cy="231.4" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<rect x="586.2" y="196.0" width="46.0" height="46.0" rx="9.200000000000001" fill="#ffffff" stroke="#0b5cad" stroke-width="2.0"/>
+<circle cx="596.8" cy="206.6" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<circle cx="609.2" cy="219.0" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<circle cx="621.6" cy="231.4" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<text x="580.2" y="270.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">4, then 3</text>
+<rect x="667.6" y="184.0" width="146.0" height="98.0" rx="6" fill="#f8fafc" stroke="#e5e7eb" stroke-width="1.2"/>
+<rect x="688.6" y="196.0" width="46.0" height="46.0" rx="9.200000000000001" fill="#ffffff" stroke="#b45309" stroke-width="2.0"/>
+<circle cx="699.2" cy="206.6" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<circle cx="724.0" cy="206.6" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<circle cx="711.6" cy="219.0" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<circle cx="699.2" cy="231.4" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<circle cx="724.0" cy="231.4" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<rect x="746.6" y="196.0" width="46.0" height="46.0" rx="9.200000000000001" fill="#ffffff" stroke="#0b5cad" stroke-width="2.0"/>
+<circle cx="757.2" cy="206.6" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<circle cx="782.0" cy="231.4" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<text x="740.6" y="270.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">5, then 2</text>
+<rect x="828.0" y="184.0" width="146.0" height="98.0" rx="6" fill="#f8fafc" stroke="#e5e7eb" stroke-width="1.2"/>
+<rect x="849.0" y="196.0" width="46.0" height="46.0" rx="9.200000000000001" fill="#ffffff" stroke="#b45309" stroke-width="2.0"/>
+<circle cx="859.6" cy="206.6" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<circle cx="884.4" cy="206.6" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<circle cx="859.6" cy="219.0" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<circle cx="884.4" cy="219.0" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<circle cx="859.6" cy="231.4" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<circle cx="884.4" cy="231.4" r="4.4" fill="#b45309" stroke="none" stroke-width="0"/>
+<rect x="907.0" y="196.0" width="46.0" height="46.0" rx="9.200000000000001" fill="#ffffff" stroke="#0b5cad" stroke-width="2.0"/>
+<circle cx="930.0" cy="219.0" r="4.4" fill="#0b5cad" stroke="none" stroke-width="0"/>
+<text x="901.0" y="270.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="auto">6, then 1</text>
+</g>
+</svg>
+```
