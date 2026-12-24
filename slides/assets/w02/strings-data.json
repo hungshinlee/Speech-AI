@@ -1,0 +1,57 @@
+{
+  "note": "invented for the slides: two strings almost in tune; the audio is two synthetic pure tones",
+  "strings_hz": [
+    440.0,
+    442.0
+  ],
+  "difference_hz": 2.0,
+  "alone_s": [
+    [
+      0.5,
+      3.0
+    ],
+    [
+      3.5,
+      6.0
+    ]
+  ],
+  "both_s": [
+    6.5,
+    11.5
+  ],
+  "audio_s": 12.0,
+  "beats_in_both": 10,
+  "beats_per_second": 2.0,
+  "one_beat_s": 0.5,
+  "tapes": [
+    {
+      "seconds": 0.1,
+      "beats": 0.2
+    },
+    {
+      "seconds": 0.5,
+      "beats": 1.0
+    },
+    {
+      "seconds": 1.0,
+      "beats": 2.0
+    }
+  ],
+  "cut_from_s": 0.2,
+  "longer_but_not_more": {
+    "ten_times_slower": 0.2,
+    "silence_glued_on": 0.2
+  },
+  "voice": {
+    "harmonics_apart_hz": 100,
+    "one_beat_ms": 10.0,
+    "beats_in_25ms": 2.5,
+    "beats_in_5ms": 0.5,
+    "hann_needs_beats": 2,
+    "p35": {
+      "apart_hz": 60,
+      "beats_in_25ms": 1.5,
+      "beats_in_50ms": 3.0
+    }
+  }
+}

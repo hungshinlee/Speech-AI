@@ -96,7 +96,7 @@ one pipeline, three axes · the route: next slide
 :::
 
 ::: {.footer}
-six stops = the six sections (the first opened at p2) · half-time: p21 · answered: p78
+six stops = the six sections (the first opened at p2) · half-time: p21 · answered: p81
 :::
 
 ## Sampling: a waveform becomes a list of numbers
@@ -125,18 +125,24 @@ So before lowering the sample rate, low-pass first. A good resampler does this f
 Computed: alias $= f_s - f$ for $f_s/2 < f < f_s$ · w02-data.json → aliasing
 :::
 
-## MC 1 — "a higher sample rate is always better"
+## Vote: “a wrong sample rate gives no error”
 
-The right sample rate depends on the task. The **wrong** one is whichever differs from what the model was trained on.
+::: {.ask}
+Decide first, and show it with your fingers — **1** true · **2** false · **3** it depends
+:::
 
+::: {.claim .ok .fragment}
+**True.** To a program, audio is a list of numbers, and nothing in the list says how fast it was read. This is the most common **silent** bug in a speech project.
+:::
+
+::: {.fragment}
 | What you did | What happens |
 |:--|:--|
 | Fed 44.1 kHz audio to a 16 kHz model without resampling | No error. Everything sounds slowed down to the model; accuracy collapses |
 | Upsampled 8 kHz telephone speech to 16 kHz and called it wideband | No error. The top half of the spectrum is empty; the model has never seen that |
 | Downsampled by dropping samples | No error. Aliasing, as on the last slide |
 
-::: {.claim .warn}
-None of these raises an exception. Sample-rate mismatch is the most common **silent** bug in a speech project.
+The right sample rate is not the highest one. It is the one **the model was trained on**.
 :::
 
 # How speech is made: where in the signal is the word? {.section-title}
@@ -302,7 +308,7 @@ It is the core of classical speech codecs (CELP — code-excited linear predicti
 :::
 
 ::: {.footer}
-the route: p6 · first half: p7–p20 · second half: p22–p69 · answered: p78
+the route: p6 · first half: p7–p20 · second half: p22–p72 · answered: p81
 :::
 
 # Seeing speech: what does cutting into frames cost? {.section-title}
@@ -332,16 +338,16 @@ The patterns are orthogonal, $\langle \mathbf{b}_k, \mathbf{b}_l \rangle = N\del
 Computed: $N = 16$, the tone is $\cos(2\pi \cdot 2n/16)$ · w02-data.json → inner_product
 :::
 
-## At a glance: the short-time Fourier transform (STFT)
+## At a glance: a spectrum for every moment (STFT)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | Short-time Fourier transform. Windowed Fourier analysis is old; the analysis–synthesis form used here — frames, overlap, and a way back to the signal — follows Allen & Rabiner, *Proc. IEEE* 65(11), 1977. |
-| **The question** | Speech changes every few tens of milliseconds. One spectrum of a whole utterance says *which* frequencies occurred, not *when*. How do you get a spectrum as a function of time? |
+| **The question** | Speech changes every few tens of milliseconds. One spectrum of a whole utterance says *which* frequencies occurred, not *when*. How do you get a spectrum for every moment? |
 | **The idea** | Multiply the signal by a short window, take a DFT, slide the window by a hop, repeat. Three knobs: window length $L$, hop $H$, FFT size $N$. |
 | **What it added** | A picture of speech — the spectrogram — and, with enough overlap, an inverse: the frames can be added back into the signal. |
-| **What it leaves open** | Every knob costs something: the window trades time against frequency and buys lookahead (p28–p32); the hop sets the clock everything downstream ticks on (p33–p34); and the overlap makes the frames redundant — which is exactly what the phase section will exploit (p47–p55). |
+| **What it leaves open** | Every knob costs something: the window trades time against frequency and buys lookahead (p28–p35); the hop sets the clock everything downstream ticks on (p36–p37); and the overlap makes the frames redundant — which is exactly what the phase section will exploit (p50–p58). |
+| **Its name** | The **short-time Fourier transform (STFT)**. Windowed Fourier analysis is old; the analysis–synthesis form used here — frames, overlap, and a way back to the signal — follows Allen & Rabiner, *Proc. IEEE* 65(11), 1977. |
 :::
 
 ::: {.footer}
@@ -376,6 +382,70 @@ $$X(m,k) = \sum_{n} x(n)\, w(n - mH)\, e^{-j2\pi kn/N}$$
 Three knobs. They control three different things, and most confusion about spectrograms comes from mixing them up.
 :::
 
+## Two strings, almost in tune: what do you hear?
+
+::: {.ask}
+One string alone, the other alone, then both together. While both ring, **count**: how many times does the sound swell?
+:::
+
+<audio controls preload="auto">
+  <source src="assets/w02/strings.m4a" type="audio/mp4">
+  <source src="assets/w02/strings.opus" type="audio/ogg; codecs=opus">
+</audio>
+
+{{< include assets/w02/strings-listen.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=3}
+One string on its own stays flat. **The swell is how you know there are two.**
+:::
+
+::: {.footer}
+synthetic tones, 440 Hz and 442 Hz · one swell = one **beat** · bottom row not to scale
+:::
+
+## How long must you listen? Count the beats
+
+{{< include assets/w02/strings-tape.inline.qmd >}}
+
+::: {.small .fragment fragment-index=3}
+Strings $\delta$ Hz apart need $1/\delta$ seconds of tape: the closer they are, the longer you must listen.
+:::
+
+::: {.ask .fragment fragment-index=3}
+All you have is the first tape. Play it **ten times slower**, or glue 0.9 s of **silence** to its end. Now can you tell: one string, or two?
+:::
+
+::: {.claim .fragment fragment-index=4}
+**No.** The tape got longer. **What is on it did not.**
+:::
+
+::: {.footer}
+the last question comes back on p35
+:::
+
+## Swap the words: the tape becomes the window
+
+::: {.ask}
+Before each column appears: if the tape held a voice instead of two strings, what would this be?
+:::
+
+| two strings on a tape | a voice, cut into pieces | its name today |
+|:-----------------------------|:--------------------------------------|:---------------------------------|
+| two strings, 2 Hz apart | [two neighbouring lines of one voice, $F_0$ apart — 100 Hz, say]{.fragment fragment-index=1} | [two **harmonics**]{.fragment fragment-index=2} |
+| how much is on the tape | [how much sound goes into one spectrum]{.fragment fragment-index=1} | [the **window length**, $L$]{.fragment fragment-index=2} |
+| one whole beat takes 1/2 s | [one whole beat takes 10 ms]{.fragment fragment-index=1} | [one beat per window: the **frequency resolution**, $f_s/L$]{.fragment fragment-index=2} |
+| 1 s: two beats, so two strings | [25 ms: 2.5 beats, so separate lines]{.fragment fragment-index=1} | [**narrowband** (p33)]{.fragment fragment-index=2} |
+| 0.1 s: a piece of one beat | [5 ms: half a beat. No lines: you see the beating itself]{.fragment fragment-index=1} | [**wideband** (p33)]{.fragment fragment-index=2} |
+| slower, or silence at the end | [the same samples, more frequency points]{.fragment fragment-index=1} | [**zero-padding**, $N > L$]{.fragment fragment-index=2} |
+
+::: {.claim .fragment fragment-index=3}
+Two things the strings hide: a window that fades in and out needs **two** beats, not one; and a weak string beside a loud one can still be **drowned**.
+:::
+
+::: {.footer}
+two beats: p31–p32 · drowned: p31 · your ear does not count this way: p42
+:::
+
 ## The window sets the frequency resolution
 
 Cutting out a piece is **multiplying** by a window. Multiplication in time is **convolution in frequency** — our theorem again, the other way round. Every spectral line gets smeared into the shape below.
@@ -383,7 +453,8 @@ Cutting out a piece is **multiplying** by a window. Multiplication in time is **
 {{< include assets/w02/window-mainlobe.inline.qmd >}}
 
 - Main-lobe width $\approx 2f_s/L$ (rectangular) or $4f_s/L$ (Hann): **longer window, finer resolution**
-- Hann pays a main lobe **twice as wide** to push the side lobes from $-13$ dB down to $-31$ dB
+- Two equal tones come apart at about **half** a main lobe: **one** beat in the window, or **two** with Hann
+- Hann pays the second beat for lower side lobes, $-31$ dB instead of $-13$: a weak tone is not drowned
 
 ::: {.footer}
 Computed for a 25 ms window at 16 kHz, $L = 400$ · w02-data.json → window_mainlobe
@@ -395,7 +466,7 @@ A rectangular window of $L$ samples is $L$ ones in a row. Its spectrum is a geom
 
 $$W(f) = \sum_{n=0}^{L-1} e^{-j2\pi f n/f_s} \quad\Longrightarrow\quad |W(f)| = \left|\frac{\sin(\pi f L/f_s)}{\sin(\pi f/f_s)}\right|$$
 
-Zero whenever $fL/f_s \in \{\pm 1, \pm 2, \dots\}$: first zero at $f_s/L$, so the main lobe is $2f_s/L$ wide. Centre the window at $n = 0$ and Hann is $w(n) = \tfrac12 + \tfrac12\cos(2\pi n/L)$: the cosine is two complex exponentials, so its spectrum is **three copies** of $W$ with weights $\tfrac12, \tfrac14, \tfrac14$, shifted by $0$ and $\pm f_s/L$.
+Zero whenever $fL/f_s$, the beats in the window, is $\pm 1, \pm 2, \dots$: first zero at $f_s/L$, so the main lobe is $2f_s/L$ wide. Centre the window at $n = 0$ and Hann is $w(n) = \tfrac12 + \tfrac12\cos(2\pi n/L)$: the cosine is two complex exponentials, so the spectrum is **three copies** of $W$: weights $\tfrac12, \tfrac14, \tfrac14$, shifts $0, \pm f_s/L$.
 
 {{< include assets/w02/hann-lobes.inline.qmd >}}
 
@@ -405,7 +476,7 @@ Zero whenever $fL/f_s \in \{\pm 1, \pm 2, \dots\}$: first zero at $f_s/L$, so th
 
 | | Wideband — 5 ms | Narrowband — 30 ms |
 |:--|:--|:--|
-| Main lobe (Hann) | 800 Hz | 133 Hz |
+| Main lobe (Hann); beats between harmonics | 800 Hz; about **half** a beat | 133 Hz; **three to four** beats |
 | You can see | **glottal pulses** as vertical stripes; **formants** as broad bands | individual **harmonics** as horizontal lines |
 
 ::: {.ask}
@@ -422,7 +493,7 @@ ASR's standard window sits toward the narrowband side, and it gives up something
 
 | Too slow for | Too coarse for |
 |:--|:--|
-| the **burst** of a stop — a few ms | two adjacent **harmonics** of a low voice — only just: 160 Hz main lobe vs. $F_0 \approx 100$ Hz |
+| the **burst** of a stop — a few ms | two adjacent **harmonics** of a low voice, $F_0 \approx 100$ Hz — only just: 2.5 beats, and Hann needs 2 |
 | **VOT** — the cue separating ㄅ from ㄆ | two **speakers** whose $F_0$ are close |
 
 Remember the blue bar under the stop? That was this window.
@@ -431,14 +502,20 @@ Remember the blue bar under the stop? That was this window.
 25 ms is not the right answer. It is a compromise that happens to suit recognising words — and it quietly decides what every later layer is allowed to know.
 :::
 
-## MC 2 — "a bigger `n_fft` gives better resolution"
+## Vote: “more FFT points would split this bump in two”
+
+::: {.ask}
+Two tones, 60 Hz apart, make one bump on the left. **1** true · **2** false · **3** it depends
+:::
 
 {{< include assets/w02/zero-padding.inline.qmd >}}
 
-Two tones 60 Hz apart. **Left → middle:** $N = 400 \to 4096$ — smoother, still one bump. **Middle → right:** $L = 25 \to 50$ ms — two peaks.
+::: {.claim .warn .fragment fragment-index=0}
+**False.** The extra points come from zeros: silence glued to the tape. They sample the **same smeared spectrum** more densely. Only a longer window un-smears it.
+:::
 
-::: {.claim .warn}
-Zero-padding samples the **same smeared spectrum** more densely. Only a longer window un-smears it.
+::: {.small .fragment fragment-index=2}
+In beats: 60 Hz apart is **1.5** beats in 25 ms and **3** in 50 ms. A Hann window needs **2**.
 :::
 
 ::: {.footer}
@@ -476,10 +553,19 @@ Every stride $s_i$ slows the clock, and **nothing downstream can run faster than
 Arithmetic, not measurement · $4\times$ and 12.5 Hz are typical examples (W4, W6)
 :::
 
-## MC 3 — "a spectrogram is just an image"
+## Vote: “a pattern means the same wherever it sits”
 
-It looks like one, and image models do work on it — up to a point.
+A spectrogram looks like an image. Cut a pattern out of it, and paste it somewhere else.
 
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on which way you move it.** Along time: the same sound, later. Along frequency: a different vowel, or a different speaker.
+:::
+
+::: {.fragment}
 | | Natural image | Spectrogram |
 |:--|:--|:--|
 | Shift a pattern **horizontally** | same object, elsewhere | same sound, later — **fine** |
@@ -487,26 +573,25 @@ It looks like one, and image models do work on it — up to a point.
 | The two axes | same kind of quantity | **time** and **frequency** — not interchangeable |
 | Two objects overlap | one hides the other | they **add**; both are still there |
 
-::: {.claim}
-Translation invariance holds along time and **fails** along frequency. An architecture that treats both axes alike is assuming something false.
+An architecture that treats both axes alike is assuming something false.
 :::
 
 # From 257 numbers to 80: what does the ear keep? {.section-title}
 
-## At a glance: log-mel, the front end every later week eats
+## At a glance: 257 numbers become 80, the ear’s way (log-mel)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | Log mel-filterbank energies — "log-mel", "fbank". The mel scale is Stevens, Volkmann & Newman, *JASA* 1937; the mel-filterbank-plus-cepstrum recipe for recognition is Davis & Mermelstein, *IEEE Trans. ASSP* 1980. |
 | **The question** | A frame has 257 magnitudes. What distinguishes words is mostly the spectral envelope, read the way the ear reads frequency. How do you keep that and drop the rest? |
 | **The idea** | Sum the power spectrum into about 80 overlapping triangles, spaced evenly on the mel scale, then take the log: $\mathbf{y}_m = \log(\mathbf{M}\,|\mathbf{X}_m|^2 + \epsilon)$. |
-| **What it added** | 80 numbers per 10 ms that carry nearly everything recognition needs; a log domain in which a microphone or a room becomes an additive constant (p38); and, one DCT later, MFCC (p40). |
-| **What it leaves open** | $\mathbf{M}$ is wide and not invertible — the fine harmonic structure is gone (p56); every step is a human choice, and the choices differ between toolkits (p71); and the ear's other trick, masking, is not in it at all (p42). |
+| **What it added** | 80 numbers per 10 ms that carry nearly everything recognition needs; a log domain in which a microphone or a room becomes an additive constant (p41); and, one DCT later, MFCC (p43). |
+| **What it leaves open** | $\mathbf{M}$ is wide and not invertible — the fine harmonic structure is gone (p59); every step is a human choice, and the choices differ between toolkits (p74); and the ear's other trick, masking, is not in it at all (p45). |
+| **Its name** | **Log-mel**, or "fbank": log mel-filterbank energies. The mel scale is Stevens, Volkmann & Newman, *JASA* 1937; the mel-filterbank-plus-cepstrum recipe for recognition is Davis & Mermelstein, *IEEE Trans. ASSP* 1980. |
 :::
 
 ::: {.footer}
-Stevens, Volkmann & Newman, JASA 8(3), 1937 · Davis & Mermelstein, IEEE Trans. ASSP 28(4), 1980
+Stevens, Volkmann & Newman, JASA, 1937 · Davis & Mermelstein, IEEE Trans. ASSP, 1980
 :::
 
 ## Why take the log
@@ -541,18 +626,24 @@ $$m = 2595 \log_{10}\!\left(1 + \frac{f}{700}\right) \qquad\qquad \mathbf{y}_m =
 Mel scale: Stevens, Volkmann & Newman, JASA 8(3):185–190, 1937 · 20 of 80 filters
 :::
 
-## MC 4 — "MFCC carries more information than log-mel"
+## Vote: “13 numbers instead of 80 make a better feature”
 
-**Mel-frequency cepstral coefficients (MFCC)** are log-mel, plus **one more linear step that throws things away**:
+**Mel-frequency cepstral coefficients (MFCC)** are log-mel, plus one more step:
 
 $$\text{log-mel (80 dims)} \;\xrightarrow{\;\text{DCT}\;}\; \text{keep the first 13 coefficients} \;=\; \text{MFCC}$$
 
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on what reads them.** They never hold *more* than log-mel. MFCC did not lose because it was worse: the classifier changed, and the reason for the last step disappeared.
+:::
+
+::: {.fragment}
 - The DCT (discrete cosine transform) **decorrelates** the dimensions. Truncating it keeps the smooth spectral envelope and drops the fine detail
 - That was exactly right for Gaussian mixture models (GMMs) with **diagonal covariance**, which assume uncorrelated dimensions
 - A neural network does not need decorrelated inputs, and can use the detail MFCC discarded
-
-::: {.claim}
-MFCC did not lose to log-mel because it was worse. The classifier changed, and the reason for the last step disappeared.
 :::
 
 ::: {.footer}
@@ -605,7 +696,7 @@ Demo 2 · code: `demos/w02_d2_phase_mel` · numpy and scipy, no librosa
 {{< include assets/w02/demo2-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 2 · code: `demos/w02_d2_phase_mel` · Griffin–Lim itself: p49–p52
+Demo 2 · code: `demos/w02_d2_phase_mel` · Griffin–Lim itself: p52–p55
 :::
 
 ## Listen first
@@ -646,16 +737,16 @@ For the ISTFT (the inverse STFT) to reconstruct perfectly, window and hop must a
 A real magnitude with a made-up phase is, in general, **not** in $\mathcal{C}$. Convert it to audio and analyse that audio again: you do not get back what you started with.
 :::
 
-## At a glance: Griffin–Lim
+## At a glance: from a magnitude back to a sound (Griffin–Lim)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | The Griffin–Lim algorithm. Griffin & Lim, *Signal Estimation from Modified Short-Time Fourier Transform*, IEEE Trans. ASSP, 1984. |
 | **The question** | You hold a magnitude $\mathbf{A}$ — a spectrogram — and no phase. Which signal has it? Often none does exactly: a spectrogram that has been modified, or had its phase replaced, is usually inconsistent. |
 | **The idea** | Alternate between the two constraints. Make the matrix the STFT of a real signal (ISTFT, then STFT); then put the given magnitude back and keep only the new phase. Repeat. |
 | **What it added** | A proof that the inconsistency never increases, so the iteration converges — and a least-squares inverse STFT that works for any window and hop. |
-| **What it leaves open** | Convergence is not to a *consistent* spectrogram — the magnitude constraint is not convex — so a metallic residue stays (p51–p54). And it knows nothing about speech, so it cannot invent what mel threw away (p56–p59). |
+| **What it leaves open** | Convergence is not to a *consistent* spectrogram — the magnitude constraint is not convex — so a metallic residue stays (p54–p57). And it knows nothing about speech, so it cannot invent what mel threw away (p59–p62). |
+| **Its name** | The **Griffin–Lim algorithm**: Griffin & Lim, *Signal Estimation from Modified Short-Time Fourier Transform*, IEEE Trans. ASSP, 1984. |
 :::
 
 ::: {.footer}
@@ -829,18 +920,26 @@ SNR compares waveforms sample by sample; the ear does not. A metric can be preci
 Same utterance · w02-data.json → demo2.lin_lsd_db, demo2.lin_snr_db
 :::
 
-## MC 5 — "a vocoder exists to put the phase back"
+## Vote: “fix the phase, and mel gives the voice back”
 
-That is one third of the job. A neural vocoder that takes a **predicted mel-spectrogram** has to do three things at once:
+::: {.ask}
+Think of key `4`: mel-80 with the original phase. **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** That phase was *perfect*, and the fine structure up high was still gone. Phase is one of **three** jobs. Griffin–Lim does only that one, and only partly.
+:::
+
+::: {.fragment}
+What a neural vocoder has to do when it is handed a **predicted** mel-spectrogram:
 
 | | What is wrong with the input | Kind of loss |
-|:--|:--|:--|
+|:--|:-------------------------------|:-------------------------------|
 | **1** | no phase | **algorithmic** — the information is mostly there; finding it is hard |
 | **2** | mel, not linear: fine structure above a few kHz is gone | **informational** — it must be *invented* plausibly |
 | **3** | the mel was **predicted**, so it is over-smoothed — an average of many plausible outputs | **statistical** — it must be *sharpened* (W8) |
 
-::: {.claim}
-Griffin–Lim addresses only the first, and only partly. That is why it sounds metallic even on a perfect magnitude, and why it was replaced — not because phase is unrecoverable.
+That is why Griffin–Lim was replaced — not because phase is unrecoverable.
 :::
 
 ## The same idea, twice more this semester
@@ -869,17 +968,23 @@ Everything so far described **segments**: this vowel, that stop. Some properties
 When a later week says "prosody" — controlling it (W9), or using it to predict the end of a turn (W12) — it means these three curves and nothing more mysterious.
 :::
 
-## MC 6 — "$F_0$ and pitch are the same thing"
+## Vote: “a sound with no $F_0$ can still have a pitch” {#vote-no-f0}
 
+::: {.ask}
+First, **whisper** a question to the person next to you. Then: **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** A whisper has no $F_0$ at all, and a question still sounds like a question. $F_0$ is in the **signal**; pitch is in the **listener**.
+:::
+
+::: {.fragment}
 | | $F_0$ | pitch |
 |:--|:--|:--|
 | What it is | a **physical** quantity: the rate at which the vocal folds open and close | a **perceptual** quantity: how high a sound seems to a listener |
 | Where it lives | in the signal | in the listener |
 | When there is no voicing | **undefined** — there is nothing to measure | can still be perceived |
 
-Whisper has no $F_0$ at all. Listeners still hear a question as a question.
-
-::: {.claim}
 Algorithms estimate $F_0$. Papers often call the result "pitch". When the two come apart — whisper, creaky voice, a missing fundamental on a telephone line — it matters which one was meant.
 :::
 
@@ -933,17 +1038,23 @@ In English, $F_0$ is almost entirely free to carry **intonation** — statement 
 Schematic · left: Chao tone numerals (Mandarin) · right: a cartoon, not data
 :::
 
-## MC 7 — "the source is the speaker, the filter is the content"
+## Vote: “the source says who, the filter says what”
 
-Two counter-examples, one in each direction. You have now seen both on screen.
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
 
+::: {.claim .warn .fragment}
+**False, in both directions.** Source and filter are separate **mechanisms**. They are not separate **kinds of information**.
+:::
+
+::: {.fragment}
 | Claim | Counter-example | Where you saw it |
 |:--|:--|:--|
 | "The filter carries **what** is said" | Vocal-tract **length** scales every formant — and it belongs to the **speaker** | Demo 1: a different speaker's dot lands elsewhere for the same vowel |
 | "The source carries **who** and **how**" | **Lexical tone** lives in $F_0$ — and it is **content** | Demo 1: mā / má / mǎ / mà |
 
-::: {.claim .warn}
-Source and filter are separate **mechanisms**. They are not separate **kinds of information**. Any method that "disentangles content from speaker" by splitting along this line is making an assumption — check it against your language.
+Any method that "disentangles content from speaker" by splitting along this line is making an assumption — check it against your language.
 :::
 
 ## Three predictions for later weeks
@@ -995,7 +1106,7 @@ Demo 3 · code: `demos/w02_d3_frontend_mismatch` · Whisper small via `transform
 {{< include assets/w02/demo3-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 3 · code: `demos/w02_d3_frontend_mismatch` · the seven knobs are the seven places on p71
+Demo 3 · code: `demos/w02_d3_frontend_mismatch` · the seven knobs are the seven places on p74
 :::
 
 ## Demo 3 — same name, different features
@@ -1078,14 +1189,14 @@ p5: the front end decides what every later layer is allowed to know. What does i
 |:----|:-----------------|
 | **1 · Sampling** | Everything below half the sampling rate survives. What lies above does not vanish — it folds back. (p7–p8) |
 | **2 · Production** | In three places: the tube's shape (formants), the folds' period (harmonics), the few milliseconds of a stop. (p11–p19) |
-| **3 · Frames** | The window sets the frequency resolution and the lookahead; the hop sets the clock for everything downstream. (p28, p33–p34) |
-| **4 · Mel** | A log, then a filterbank sketched from the ear: 257 numbers become 80, and **not one number in the chain is learned**. (p38–p39, p41) |
-| **5 · Losses** | Two kinds of loss: the phase is still in the magnitude — an algorithm's problem; what mel drops is gone. (p55–p57) |
-| **6 · Prosody** | Three acoustic handles; tone and intonation share one $F_0$ curve. Source and filter are mechanisms, not kinds of information. (p62, p67–p68) |
+| **3 · Frames** | The window sets the frequency resolution and the lookahead; the hop sets the clock for everything downstream. (p31, p36–p37) |
+| **4 · Mel** | A log, then a filterbank sketched from the ear: 257 numbers become 80, and **not one number in the chain is learned**. (p41–p42, p44) |
+| **5 · Losses** | Two kinds of loss: the phase is still in the magnitude — an algorithm's problem; what mel drops is gone. (p58–p60) |
+| **6 · Prosody** | Three acoustic handles; tone and intonation share one $F_0$ curve. Source and filter are mechanisms, not kinds of information. (p65, p70–p71) |
 :::
 
 ::: {.footer}
-the route: p6 · half-time: p21 · the week in one sentence: p77
+the route: p6 · half-time: p21 · the week in one sentence: p80
 :::
 
 ## Reading, and next week
@@ -1109,27 +1220,27 @@ We have 100 frames per second. A sentence has perhaps a dozen phonemes per secon
 |:----|:----------------|
 | ASR | automatic speech recognition (W1) |
 | CELP | code-excited linear prediction (p20) |
-| CMVN | cepstral mean and variance normalisation (p38) |
-| COLA | constant overlap-add (p48) |
-| DCT | discrete cosine transform (p40) |
+| CMVN | cepstral mean and variance normalisation (p41) |
+| COLA | constant overlap-add (p51) |
+| DCT | discrete cosine transform (p43) |
 | DFT | discrete Fourier transform (p23) |
 | FFT | fast Fourier transform (p27) |
-| GMM | Gaussian mixture model (p40) |
-| HTK | the Hidden Markov Model Toolkit — here, its mel formula (p71) |
-| ISTFT | inverse short-time Fourier transform (p48) |
+| GMM | Gaussian mixture model (p43) |
+| HTK | the Hidden Markov Model Toolkit — here, its mel formula (p74) |
+| ISTFT | inverse short-time Fourier transform (p51) |
 | LLM | large language model (W1) |
 | LPC | linear predictive coding (p20) |
-| LSD | log-spectral distance (p57) |
+| LSD | log-spectral distance (p60) |
 
 ## Acronyms in this deck, M–W
 
 | | |
 |:----|:----------------|
-| MFCC | mel-frequency cepstral coefficients (p40) |
+| MFCC | mel-frequency cepstral coefficients (p43) |
 | RTF | real-time factor (W1) |
-| SI-SDR | scale-invariant signal-to-distortion ratio (p75) |
-| SNR | signal-to-noise ratio (p58) |
-| SPL | sound pressure level — the dB SPL axis (p42) |
+| SI-SDR | scale-invariant signal-to-distortion ratio (p78) |
+| SNR | signal-to-noise ratio (p61) |
+| SPL | sound pressure level — the dB SPL axis (p45) |
 | SSL | self-supervised learning (W1) |
 | STFT | short-time Fourier transform (p25) |
 | TTS | text-to-speech (W1) |
