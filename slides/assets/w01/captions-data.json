@@ -1,0 +1,70 @@
+{
+  "note": "invented for the slides: one character per beat (= per second in the recording); the voice is synthetic",
+  "rules": {
+    "characters_per_line": 4,
+    "characters_to_hear_first": 2
+  },
+  "said": "我再看看明天回你不用擔心",
+  "beats": 14,
+  "lines": [
+    {
+      "text": "我再看看",
+      "said": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "full": 4,
+      "up": 6
+    },
+    {
+      "text": "明天回你",
+      "said": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "full": 8,
+      "up": 10
+    },
+    {
+      "text": "不用擔心",
+      "said": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "full": 12,
+      "up": 14
+    }
+  ],
+  "wait": [
+    5,
+    4,
+    3,
+    2
+  ],
+  "wait_look": [
+    2,
+    2,
+    2,
+    2
+  ],
+  "wait_fill": [
+    3,
+    2,
+    1,
+    0
+  ],
+  "mean": 3.5,
+  "slowest": 5,
+  "mean_fill": 1.5,
+  "voice": {
+    "model": "Kokoro-82M v1.1-zh (Apache-2.0), sherpa-onnx package kokoro-multi-lang-v1_1",
+    "speaker": 93,
+    "speed": 1.0
+  }
+}

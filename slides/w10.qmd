@@ -191,7 +191,7 @@ Every endpoint is late by $T_{\text{hang}}\,\Delta$ — **a setting, not a compu
 :::
 
 ::: {.footer}
-W1 p43: the response budget · W1 p50: Demo 2 measured this cell · full refill: p93
+W1 p46: the response budget · W1 p53: Demo 2 measured this cell · full refill: p93
 :::
 
 ## A learned VAD is the same test
@@ -227,7 +227,7 @@ It detects **something that looks like speech** — the television, a bystander,
 :::
 
 ::: {.footer}
-MC: misconception · the loudest "speech" in the mic is the echo: stop 2 · W1 p35: MC 3
+MC: misconception · the loudest "speech" in the mic is the echo: stop 2 · W1 p35: the silence timer
 :::
 
 # Removing our own voice {.section-title}
@@ -464,7 +464,7 @@ In a phone call, perhaps. In full-duplex dialogue, **barge-in and backchannels a
 | answers after the system stops | the user only | nothing to cancel |
 
 ::: {.footer}
-W1 p25: MC 1 · W1 p57: the stop budget · backchannels: W12
+W1 p25: interruptible ≠ full duplex · W1 p60: the stop budget · backchannels: W12
 :::
 
 ## The linear ceiling: what no linear filter can subtract
@@ -1399,7 +1399,7 @@ A VAD knows whether there is sound **now**. "Has the user finished?" is a predic
 | is there speech? is it the user? is it for me? — **detection**: about the present | should I speak **now**? — **prediction**: about the next few hundred milliseconds |
 
 ::: {.footer}
-p14: the hangover · p16: MC 1 · W1 p35: "just make the VAD faster" · W12: turn-taking
+p14: the hangover · p16: MC 1 · W1 p35: no silence threshold gets both right · W12: turn-taking
 :::
 
 # Back to the three axes {.section-title}
@@ -1422,7 +1422,7 @@ $$
 :::
 
 ::: {.footer}
-W1 p38, p43: the response budget · W1 p57: the stop budget · W2 p33: window and look-ahead
+W1 p38, p46: the response budget · W1 p60: the stop budget · W2 p33: window and look-ahead
 :::
 
 ## The three axes this week

@@ -25,7 +25,7 @@ thresholds_ms = [300, 700, 1000, 1500]  # endpoint 子命令列出的比較（Mi
 repeats = 10                        # 每格跑幾遍，報 p50 與 p95（大綱：每段跑 10 次）
 
 [playout]
-buffer_ms = 100                     # 設定值不是量測；投影片 p43 的 D_buf。改了要在課堂上說
+buffer_ms = 100                     # 設定值不是量測；投影片 p46 的 D_buf。改了要在課堂上說
 
 [asr]
 backend = "whispercpp"              # whispercpp | mlx_whisper | fake

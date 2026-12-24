@@ -1,20 +1,16 @@
 ---
 title: "W12｜Full-Duplex I: Has the User Finished? Turn-Taking from Detection to Prediction"
 subtitle: "Part III — Dialogue Systems · 全雙工 I：他講完了沒——Turn-Taking 從偵測到預測"
-toc-depth: 3
+toc-depth: 2
 ---
 
 <!-- 此檔由 scripts/build_weeks.py 從課程大綱過濾產生，請勿直接編輯。大綱正本在 private repo（$COURSE_OUTLINE），改完請重跑腳本。 -->
 
 ::: {.callout-note appearance="minimal"}
 [**▶ Slides for this week**](../slides/w12.qmd)
+
+[**▶ 中文導讀**](../guides/w12.qmd)
 :::
-
-## 中文導讀：他講完了沒？ {#guide}
-
-[A guide to this week in Chinese, to read before the slides; the answers are folded. The rest of this page is in English, starting at [Where This Fits](#where-this-fits).]{.guide-note}
-
-{{< include ../_includes/guides/w12.md >}}
 
 ## Where This Fits
 **Week 11 joined recognition, a language model and synthesis into one model, yet the largest cell of the latency budget did not move: the model still waits for an outside module to say that the user has finished.** Week 1 measured that cell at about seventy per cent of the response time, and Week 10 showed why a voice activity detector cannot fill it — it knows only whether there is sound now. **This week asks one question: the user has stopped — have they finished, or not? On what evidence is that decided, when, and where in the system?**

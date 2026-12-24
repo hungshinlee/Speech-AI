@@ -273,7 +273,7 @@ White $= 0$ (read), grey $= -\infty$ (blocked). Added before the softmax, so a b
 :::
 
 ::: {.footer}
-$T = 12$, $C = 4$, $R = 1$, $H = 4$ · row $i$ reads white columns · W1 p45: $H$ costs too
+$T = 12$, $C = 4$, $R = 1$, $H = 4$ · row $i$ reads white columns · W1 p48: $H$ costs too
 :::
 
 ## Two delays, one picture: what stacks and what does not
@@ -281,14 +281,14 @@ $T = 12$, $C = 4$, $R = 1$, $H = 4$ · row $i$ reads white columns · W1 p45: $H
 {{< include assets/w04/receptive-spread.inline.qmd >}}
 
 ::: {.footer}
-Left: W1 p41 in encoder frames · right: W1 p42's chunk wait, seen through the layers
+Left: W1 p44 in encoder frames · right: W1 p45's chunk wait, seen through the layers
 :::
 
 ## The two derivations, one line each
 
 **(a) Right context stacks.** Layer $k$'s output at $t$ needs layer $k-1$'s output up to $t + r_k$. Apply it $n_{\text{layer}}$ times — four layers of $r_k = 1$ reach $t + 4$, the left panel of the last slide:
 
-$$t^{(k)} = t^{(k-1)} + r_k \quad\Longrightarrow\quad t^{(n_{\text{layer}})} = t + \sum_{k=1}^{n_{\text{layer}}} r_k = t + m \qquad\text{(W1 p41, now in encoder frames)}$$
+$$t^{(k)} = t^{(k-1)} + r_k \quad\Longrightarrow\quad t^{(n_{\text{layer}})} = t + \sum_{k=1}^{n_{\text{layer}}} r_k = t + m \qquad\text{(W1 p44, now in encoder frames)}$$
 
 **(b) The chunk wait does not.** *Claim:* if every layer reads only up to the end of the current chunk, then layer $n_{\text{layer}}$'s output anywhere in chunk $c$ depends on the input only up to the end of chunk $c$. *Induction:* true for layer 1 by the mask; if true for layer $k-1$, then layer $k$ reads layer $k-1$ only within chunk $c$, whose values depend on input only up to the end of chunk $c$. $\square$
 
