@@ -1,11 +1,11 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W12 · Demo 2 — The same recordings, three kinds of evidence (slides p45–p47)
+# W12 · Demo 2 — The same recordings, three kinds of evidence (slides p48–p50)
 
 Demo 1 showed that a system which only waits for silence is stuck on one curve: a short wait cuts into pauses, a long wait is slow. This demo asks whether cues that arrive *before* the silence is long can move a system off that curve. Three "readers" go through Demo 1's recordings, and each one gives a probability over time that the speaker has finished.
 
 Nothing is trained here. All four models are used as released.
 
-**Status (1 December 2026): not rehearsed yet.** The code has been run end to end on test recordings, but the lecturer's recordings have not been through it, so there is no `runs/rehearsal/` and the table on slide p47 is empty. `./present.sh replay` has nothing to read until you run `rehearse` on recordings of your own.
+**Status (1 December 2026): not rehearsed yet.** The code has been run end to end on test recordings, but the lecturer's recordings have not been through it, so there is no `runs/rehearsal/` and the table on slide p50 is empty. `./present.sh replay` has nothing to read until you run `rehearse` on recordings of your own.
 
 **The readers**
 

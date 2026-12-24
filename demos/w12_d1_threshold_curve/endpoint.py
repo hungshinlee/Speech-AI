@@ -2,11 +2,11 @@
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
 """W12 demo 1 的算術：靜音門檻式的 endpointing，只用 numpy。
 
-記號照投影片（p20、p25、p27）：
+記號照投影片（p23、p28、p30）：
   a_t          一格一個 0／1：這一格有沒有語音（frame t 涵蓋 [tΔ, (t+1)Δ)，判斷在 (t+1)Δ 才有）
   Δ            frame shift = hop ÷ fs 秒
   T_sil        門檻，以格數計；時間是 T_sil·Δ
-  規則          a 連續 T_sil 格是 0 就開口（p20）
+  規則          a 連續 T_sil 格是 0 就開口（p23）
   IPU          同一個人連續有聲音的一段；pause = 兩個 IPU 之間的沉默
   P_cut(T)     句中的停頓被這條規則開口的比例
   S_pause(d)   停頓長度的存活函數：長度 ≥ d 的停頓佔多少
@@ -34,7 +34,7 @@ def frames_for(T_ms: float, hop: int, fs: int) -> int:
 
 
 def rule(a, n: int, start: int = 0) -> list[int]:
-    """p20 的規則，逐格、因果地跑：語音出現過之後，連續 n 格沒有語音就開口一次。
+    """p23 的規則，逐格、因果地跑：語音出現過之後，連續 n 格沒有語音就開口一次。
     回傳每一次開口的格（開口的時刻 = 回傳值 × Δ）。同一段沉默只開口一次。"""
     fires, heard, c = [], False, 0
     for i in range(start, len(a)):
@@ -100,5 +100,5 @@ def survival(durations_ms, T_ms) -> np.ndarray:
 
 
 def cut_at_least_once(S: float, n_pause: int) -> float:
-    """p27：一輪有 n_pause 次停頓、各次獨立時，至少被開口一次的機率。"""
+    """p30：一輪有 n_pause 次停頓、各次獨立時，至少被開口一次的機率。"""
     return 1.0 - (1.0 - S) ** n_pause

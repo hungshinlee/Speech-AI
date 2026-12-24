@@ -65,6 +65,7 @@
 | `docs/course-map-en.md` | 英文課程地圖，保留備查；首頁上的那份是產生的 |
 | `weeks/w01.qmd` … `w14.qmd` | ⚙︎ 每週頁面，由 `scripts/build_weeks.py` 從 private 大綱過濾產生 |
 | `_includes/*.md` | ⚙︎ 產生的片段：課程地圖、週次表、閱讀表、延遲預算、教科書、工具鏈 |
+| `_includes/guides/*.md` | ⚙︎ 每週的中文導讀，從 private 正本刪掉 private 區塊後發佈；`build_weeks.py` 把它放進那一週的頁面、投影片連結的下面 |
 | `slides.qmd`、`supplements.qmd`、`special-topics.qmd` | ⚙︎ 投影片索引、補充教材索引與專題索引（專題的說明頁是 `supplements/Special_SN_*.md`） |
 | `slides/wNN.qmd`、`slides/sNN.qmd`、`slides/theme.scss`、`slides/assets/` | ⚙︎ **剝除講稿**後的投影片，從 private 正本發佈；`assets/wNN/` 放圖，以及投影片上每個數字的來源 `wNN-data.json`／`wNN-metrics.json` |
 | `slides/scripts/` | ⚙︎ W1 投影片引用的分析腳本（雙聲道錄音的 energy VAD 與 overlap／response／stop latency、雙軌時間軸圖） |
@@ -89,7 +90,7 @@
 
 1. 從投影片正本重抽講稿（授課者的可列印講稿才不會與 deck 漂移）；
 2. 發佈**剝除講稿**的投影片，連同 `theme.scss` 與 `assets/`；
-3. 走四條白名單通道複製，名單都在 private 的 `sites.json`：demo 資料夾（`public_demos`，授課者的錄音擋掉、彩排紀錄裡的絕對路徑換掉）、補充教材（`public_supplements`，刪掉 private 區塊）、報告範本（`public_report_template`，打包成 ZIP 加一頁說明），以及課程若有講義 PDF 也在這一步；
+3. 走五條白名單通道複製，名單都在 private 的 `sites.json`：demo 資料夾（`public_demos`，授課者的錄音擋掉、彩排紀錄裡的絕對路徑換掉）、補充教材（`public_supplements`，刪掉 private 區塊）、每週的中文導讀（`public_guides`，刪掉 private 區塊，並檢查每一張圖與投影片連結都在）、報告範本（`public_report_template`，打包成 ZIP 加一頁說明），以及課程若有講義 PDF 也在這一步；
 4. 用 `course-outline.md` 跑每週頁面與 `_includes/` 片段的過濾建置；
 5. 對 `weeks/`、`_includes/`、`slides/`、`demos/`、`supplements/` 做洩漏檢查——只要殘留一個 `::: {.notes}` 區塊就中止發佈。
 
@@ -116,4 +117,4 @@ Push 到 `main` 觸發 GitHub Actions，但 CI **不重建**每週頁面（它�
 
 ## 語言
 
-站台骨架與已公開每週頁的內文都是英文。每週的英文版寫在大綱裡與中文並列，建置時抽出；沒有英文區塊的週次退回中文而不會壞掉，建置結束會印出尚待翻譯的週次清單。兩處刻意保留中文：每週頁的 `subtitle`（中文週次標題，供對照）與 `supplements/` 的五份指南，後者對齊授課語言（同一個資料夾裡的專題說明頁是英文）。報告範本是英文，跟你要寫的論文一樣。
+站台骨架與已公開每週頁的內文都是英文。每週的英文版寫在大綱裡與中文並列，建置時抽出；沒有英文區塊的週次退回中文而不會壞掉，建置結束會印出尚待翻譯的週次清單。三處刻意保留中文：每週頁的 `subtitle`（中文週次標題，供對照）、每週頁最上面的導讀（一週一週補，W12 先有）、`supplements/` 的五份指南；後兩者對齊授課語言（同一個資料夾裡的專題說明頁是英文）。報告範本是英文，跟你要寫的論文一樣。

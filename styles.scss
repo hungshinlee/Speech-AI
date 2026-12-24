@@ -65,6 +65,12 @@ a.nowrap { white-space: nowrap; }
   line-height: 1.5;
 }
 
+// 每週頁的中文導讀（build_weeks.py 的 guide_block 產生）：標題下面那一行英文說明
+.guide-note { display: block; margin-bottom: 1.1rem; color: #57606a; font-size: .92rem; line-height: 1.5; }
+// 導讀的範圍用 H2 的 id（#guide）框，不包一層 div：Quarto 的頁內目錄看不進 div，包了整份目錄只剩第一行（2026-12-24 試過）。
+// 圖是另外排的 640 寬版本，導讀裡寫 width="560"；手機上自己縮到欄寬。
+#guide img { display: block; margin: .4rem auto 1.1rem; }
+
 // ── 長行 display math 在手機上可橫捲，不溢出頁面 ───────────
 .katex-display {
   overflow-x: auto;
@@ -137,6 +143,9 @@ code:not(pre code) {
     // 兩欄表（誤解／破解）不需要 nowrap 的表頭
     th { white-space: normal; }
   }
+
+  // 導讀裡的表是短語對照：三欄在手機上排得下，不要橫捲（橫捲會把最後一欄——那一週的名字——藏起來）
+  #guide table { th, td, th:last-child, td:last-child { min-width: 0; padding-inline: .45rem; } }
 
   // 可橫捲的元素給一個視覺提示
   main table, pre { box-shadow: inset -8px 0 8px -8px rgba(0,0,0,.18); }

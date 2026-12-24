@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W12 demo 2：同一批錄音，三種線索（投影片 p45–p47）。
+"""W12 demo 2：同一批錄音，三種線索（投影片 p48–p50）。
 
 Demo 1 的每一句（它的 audio/ 與 data/labels.json）交給三個「讀者」，各自隨時間給一個機率：
   a  Smart Turn v3.2   只聽聲音；沉默開始之後被叫起來問一次：這一輪完整了沒
@@ -18,7 +18,7 @@ Demo 1 的每一句（它的 audio/ 與 data/labels.json）交給三個「讀者
   selftest   不需要模型、麥克風、錄音：字的時間、對齊、決策規則與 Demo 1 的規則互對、整條流程走一遍
   export     runs/rehearsal/rehearsal.json 的摘要 → slides/assets/w12/w12-metrics.json（鍵 demo2）
 
-視窗裡的鍵（順序照投影片 p47 講稿的【操作】）：
+視窗裡的鍵（順序照投影片 p50 講稿的【操作】）：
   1  一句話：播，畫波形與三條軌跡（c 用手打的逐字稿），終端機印每一個沉默起點上三個讀者各給多少
   2  同一句：c 多一條——辨識器即時吐的字；終端機印每一個 partial（什麼時候有、寫了什麼、逐字稿裡沒有的字）
   3  回到 Demo 1 的平面：每一個讀者掃過它的門檻 θ 得到一條線，疊在 Demo 1 掃沉默門檻的那條曲線上
@@ -26,7 +26,7 @@ Demo 1 的每一句（它的 audio/ 與 data/labels.json）交給三個「讀者
   5  台語那四句：跳到第一句（再按一次：四個讀者依語言的長條圖）
   ]  [  下一句／上一句    w  W1 Demo 2 的那一句    p  再播    f  播壓平音高的版本
   g  現場重算目前這一句（要模型；印每一步花多久、與彩排差多少）
-  t  表（p47 的五列）    h  選單    q  離開
+  t  表（p50 的五列）    h  選單    q  離開
 
 數字的定義（都在 policy.py；Demo 1 的在它的 endpoint.py）：
   沉默起點            Demo 1 用 Silero VAD 切出來的每一段語音的結束（句中停頓的起點，與最後一段的結束）
@@ -764,7 +764,7 @@ class Demo:
 
     def table(self) -> None:
         o, sm, pol = self.out, self.store["summary"], self.store["policy"]
-        o.banner("t  the table on p47", C.AMBER)
+        o.banner("t  the table on p50", C.AMBER)
         if "one" in sm:
             for e in sm["one"]["events"]:
                 if e["asked"]:
@@ -1390,7 +1390,7 @@ def main() -> None:
         d.save(folder, "rehearsal", wv)
         if not args.only:
             export()
-            print("\n下一步：./present.sh 自己按一遍 1 2 3 4 4 5 5 t；runs/rehearsal/*.png 看過；數字回填 p47 的表。")
+            print("\n下一步：./present.sh 自己按一遍 1 2 3 4 4 5 5 t；runs/rehearsal/*.png 看過；數字回填 p50 的表。")
         return
     d.menu()
     if args.no_plot:

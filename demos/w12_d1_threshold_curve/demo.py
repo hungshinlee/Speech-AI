@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W12 demo 1：一個門檻、一條曲線（投影片 p22–p24；p25–p27 用它的數字）。
+"""W12 demo 1：一個門檻、一條曲線（投影片 p25–p27；p28–p30 用它的數字）。
 
   show       課堂：讀 audio/*.wav 與 data/labels.json，Silero VAD 逐格跑過每一句，算好全部，視窗裡單鍵操作。離開時存 runs/live/<時間>/（不進版控）
   rehearse   課前：不互動，同樣算一遍，表、圖、數字存 runs/rehearsal/（進版控 = 現場的退路），並匯出到投影片的 json
@@ -14,7 +14,7 @@
   selftest   不需要模型、麥克風、錄音：規則與存活函數的恆等式、切分、整條流程走一遍
   export     runs/rehearsal/rehearsal.json 的摘要 → slides/assets/w12/w12-metrics.json（鍵 demo1；投影片數字進版控的出處）
 
-視窗裡的鍵（順序照投影片 p24 講稿的【操作】）：
+視窗裡的鍵（順序照投影片 p27 講稿的【操作】）：
   1  一句話：播，畫波形、手標的語音段、VAD 逐格的機率。再按一次：三個門檻（300／700／1500 ms）各在哪裡開口
   ]  [  下一句／上一句        w  跳到 W1 Demo 2 的那一句        p  再播一次
   2  所有句子：掃 20 個門檻的曲線（每個門檻一個點）。再按一次：疊上「停頓長度的統計」
@@ -22,7 +22,7 @@
   x  橫軸在「門檻的設定值」與「句尾之後實際多等的時間」之間切換
   4  一輪話至少被開口一次的比例，依這一輪有幾次停頓分組
   l  依語言分開的停頓統計
-  t  表（p24 的五列）        h  選單        q  離開
+  t  表（p27 的五列）        h  選單        q  離開
 
 數字的定義（都在 endpoint.py）：
   一格                Silero VAD：512 個樣本 = 32 ms；手標：邊界取到 10 ms
@@ -493,7 +493,7 @@ class Demo:
 
     def table(self) -> None:
         o, sm = self.out, self.store["summary"]
-        o.banner("t  the table on p24", C.AMBER)
+        o.banner("t  the table on p27", C.AMBER)
         if "one" in sm:
             cuts = [f"{T} ms {'cuts in' if m['cut'] else 'does not'}" for T, m in sm["one"]["marks"].items()]
             o(f"  one sentence ({sm['one']['id']}; pauses {', '.join(f'{d:.0f}' for d in sm['one']['pauses_ms']) or 'none'} ms):  " + " · ".join(cuts))
@@ -1162,7 +1162,7 @@ def selftest() -> None:
     # 3. 存活函數
     S = E.survival([200, 500, 500, 900], [100, 200, 201, 500, 900, 901])
     chk("survival()：長度 ≥ T 的比例", np.allclose(S, [1, 1, 0.75, 0.75, 0.25, 0]))
-    chk("cut_at_least_once(0.1, 5) = 0.41（p27 的表）", abs(E.cut_at_least_once(0.1, 5) - 0.40951) < 1e-9)
+    chk("cut_at_least_once(0.1, 5) = 0.41（p30 的表）", abs(E.cut_at_least_once(0.1, 5) - 0.40951) < 1e-9)
     # 4. 整條流程：合成的句子＋替身偵測器
     items = fake_items(n=24, seed=5)
     st = analyse(items, StandIn(), out=lambda s: None)
@@ -1274,7 +1274,7 @@ def main() -> None:
         d.run_all(REHEARSAL)
         d.save(REHEARSAL, "rehearsal")
         export()
-        print("\n下一步：./present.sh 自己按一遍 1 1 ] w 1 2 2 3 x x 4 l t；runs/rehearsal/*.png 看過；數字回填 p24 的表。")
+        print("\n下一步：./present.sh 自己按一遍 1 1 ] w 1 2 2 3 x x 4 l t；runs/rehearsal/*.png 看過；數字回填 p27 的表。")
         return
     d.menu()
     if args.no_plot:

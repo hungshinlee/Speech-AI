@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W12 · Demo 3 — Four moments, measured on recordings (slides p76–p78)
+# W12 · Demo 3 — Four moments, measured on recordings (slides p79–p81)
 
 When turn-taking is decided inside a full-duplex model, there is no threshold left to inspect. What can still be done is to look at what the model did. This demo runs no model. It takes two-channel recordings released with a 2026 paper — a pre-recorded input on the left channel, a full-duplex model's output on the right — finds where each side is speaking, and measures what the model did at four kinds of moment. Each input was given to two models of one family: a base model, and the same model after reinforcement-learning post-training.
 
@@ -83,5 +83,5 @@ Press `f` for Moshi.
 - The paper reports this benchmark with its official pipeline, which uses a transcript: a stretch of model speech counts as a backchannel only if it is shorter than one second *and* has fewer than two words. This demo sees length only, so its "long segment" rate is not the paper's take-over rate, and the levels differ. Key `n` prints both; compare directions, not values.
 - "Short" does not mean "backchannel". A short segment can be "mm-hm" or the first half-second of an answer; the detector cannot tell.
 - The inputs of the pause and interruption sets are synthetic speech with pauses inserted; the long-turn inputs are recordings of people. None of it is a live conversation: the input does not react to what the model does.
-- The recordings contain no moment at which the *user* backchannels while the model is speaking, so "does the model stop for a backchannel" (the fourth quantity on slide p79) cannot be measured from them. Key `4` shows the mirror image: the user holds the floor, and the model is the listener.
+- The recordings contain no moment at which the *user* backchannels while the model is speaking, so "does the model stop for a backchannel" (the fourth quantity on slide p82) cannot be measured from them. Key `4` shows the mirror image: the user holds the floor, and the model is the listener.
 - Two families, two input conditions: do not put a PersonaPlex number next to a Moshi number.

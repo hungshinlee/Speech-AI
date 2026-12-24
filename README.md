@@ -65,6 +65,7 @@ Most of this repository is *generated*. Files marked ⚙︎ are overwritten on t
 | `docs/course-map-en.md` | The course map in English, kept for reference; the one on the home page is generated |
 | `weeks/w01.qmd` … `w14.qmd` | ⚙︎ Week pages, filtered from the private course outline by `scripts/build_weeks.py` |
 | `_includes/*.md` | ⚙︎ Generated fragments: course map, weekly schedule, reading table, latency budget, textbooks, toolchain |
+| `_includes/guides/*.md` | ⚙︎ Weekly guides in Chinese, published from the private originals with their private blocks removed; `build_weeks.py` places each one on its week page, below the slides link |
 | `slides.qmd`, `supplements.qmd`, `special-topics.qmd` | ⚙︎ Slide index, Supplements index and Special Topics index (the companion pages of special topics are `supplements/Special_SN_*.md`) |
 | `slides/wNN.qmd`, `slides/sNN.qmd`, `slides/theme.scss`, `slides/assets/` | ⚙︎ Slides with speaker notes **stripped**, published from the private originals; `assets/wNN/` holds the figures and the `wNN-data.json` / `wNN-metrics.json` every number on the slides is read from |
 | `slides/scripts/` | ⚙︎ Analysis scripts referenced on the W1 slides (energy VAD and overlap / response / stop latency on a two-channel recording, two-track timeline figure) |
@@ -89,7 +90,7 @@ The normal entry point is `bin/publish.py` in the private repository. One run do
 
 1. re-extracts the speaker notes from the slide originals (so the lecturer's printable notes never drift from the decks);
 2. publishes the slides **with the notes stripped**, together with `theme.scss` and `assets/`;
-3. copies through four whitelist channels, each listed in the private `sites.json`: the demo folders (`public_demos`, with the lecturer's recordings excluded and absolute paths in rehearsal records redacted), the supplementary guides (`public_supplements`, private blocks removed), the report template (`public_report_template`, packed into the ZIP plus its one-page guide), and handout PDFs when a course has them;
+3. copies through five whitelist channels, each listed in the private `sites.json`: the demo folders (`public_demos`, with the lecturer's recordings excluded and absolute paths in rehearsal records redacted), the supplementary guides (`public_supplements`, private blocks removed), the weekly guides in Chinese (`public_guides`, private blocks removed, every picture and slide link checked), the report template (`public_report_template`, packed into the ZIP plus its one-page guide), and handout PDFs when a course has them;
 4. runs the filtered build of the week pages and the `_includes/` fragments from `course-outline.md`;
 5. checks that nothing teacher-only leaked across `weeks/`, `_includes/`, `slides/`, `demos/` and `supplements/` — a single surviving `::: {.notes}` block aborts the publish.
 
@@ -116,4 +117,4 @@ Supplementary guides are written in the private repository and listed in `sites.
 
 ## Language
 
-The site skeleton and the body of every published week page are in English. The English for each week is written in the outline alongside the Chinese and extracted at build time; a week without an English block falls back to Chinese rather than breaking, and the build prints the list of weeks still to be translated. Two things stay Chinese on purpose: each week page's `subtitle` (the Chinese week title, kept for cross-reference) and the five guides in `supplements/`, which match the language of instruction (the special-topic companion pages in the same folder are in English). The report template is in English, like the papers it is for.
+The site skeleton and the body of every published week page are in English. The English for each week is written in the outline alongside the Chinese and extracted at build time; a week without an English block falls back to Chinese rather than breaking, and the build prints the list of weeks still to be translated. Three things stay Chinese on purpose: each week page's `subtitle` (the Chinese week title, kept for cross-reference), the guide at the top of a week page (one week at a time, starting with W12), and the five guides in `supplements/`, which match the language of instruction (the special-topic companion pages in the same folder are in English). The report template is in English, like the papers it is for.

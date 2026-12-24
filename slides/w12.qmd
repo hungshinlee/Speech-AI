@@ -88,7 +88,7 @@ W1 p36: one sentence, two thresholds · W10 p91
 :::
 
 ::: {.footer}
-six stops = the six section pages · half-time: p50 · answered: p85
+six stops = the six section pages · half-time: p53 · answered: p88
 :::
 
 ## Notation for today
@@ -216,17 +216,23 @@ Indefrey & Levelt 2004 · Levinson & Torreira 2015 · W1 p33–p34
 from here on: usr = the user, sys = the system
 :::
 
-## MC 1 — "turn-taking is a downstream use of VAD"
+## Vote: “a perfect VAD cannot tell a pause from the end”
 
-::: {.claim .warn}
-It is the other way round. A VAD **detects**: is there speech now? Turn-taking **predicts**: whose is the silence that follows?
+::: {.ask}
+Decide first, and show it with your fingers — **1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .ok .fragment}
+**True.** A VAD **detects**: is there speech now? Turn-taking **predicts**: whose is the silence that follows?
+:::
+
+::: {.fragment}
 | | a VAD (W10) | "has the user finished?" |
 |:------|:-----------|:-----------|
 | the question | speech or not, in this frame | pause or gap, for this silence |
 | the answer exists | now | only once someone speaks next |
 | a perfect one gives | exact speech boundaries | — still the same question |
+:::
 
 ::: {.footer}
 W10 p12, W10 p16, W10 p91 · Shannon et al. 2017: silence detection ≠ end-of-query detection
@@ -255,6 +261,66 @@ Levow 2005 (SIGHAN) · pauses longer than gaps: as reported in Ekstedt & Skantze
 :::
 
 # Why is a silence threshold not enough? {.section-title}
+
+## A bag of popcorn: when do you press stop?
+
+::: {.ask}
+Eyes closed. Raise your hand — at home, hit pause — when **you** would press stop.
+:::
+
+<audio controls preload="auto">
+  <source src="assets/w12/popcorn.m4a" type="audio/mp4">
+  <source src="assets/w12/popcorn.opus" type="audio/ogg; codecs=opus">
+</audio>
+
+{{< include assets/w12/popcorn-bag.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=4}
+One setting, two ways to lose: **hard** kernels, or **burnt** ones.
+:::
+
+::: {.footer}
+makers' rules: 2–3 s between pops (Orville Redenbacher's), 1–2 s (Trail's End) · invented times
+:::
+
+## How risky is each wait? Count the longer gaps
+
+{{< include assets/w12/popcorn-count.inline.qmd >}}
+
+::: {.ask .fragment fragment-index=4}
+Now your hearing becomes perfect. Which of these three numbers changes?
+:::
+
+::: {.claim .fragment fragment-index=5}
+**None of them.** Better ears time the last pop exactly. When the next one comes is up to the corn.
+:::
+
+::: {.footer}
+the ten gaps of p19, longest at the bottom · remember this staircase: it returns on p28
+:::
+
+## Swap the words: the bag becomes a conversation
+
+::: {.ask}
+Before each column appears: if the bag were a person talking, what would this be?
+:::
+
+| in the bag | in a conversation | its name today |
+|:-------------------------------|:--------------------------------------|:---------------------------|
+| one pop | [one stretch of the user's speech]{.fragment fragment-index=1} | [an IPU (p11)]{.fragment fragment-index=2} |
+| the gap before the next pop | [a silence inside the same turn]{.fragment fragment-index=1} | [a **pause** (p11)]{.fragment fragment-index=2} |
+| your ears | [the part that reports sound, or no sound]{.fragment fragment-index=1} | [the **VAD** (W10)]{.fragment fragment-index=2} |
+| how long you wait, then press stop | [how long the system waits, then speaks]{.fragment fragment-index=1} | [the **threshold**, $T_{\text{sil}}$]{.fragment fragment-index=2} |
+| stopped too early: hard kernels | [it speaks — and the user was not done]{.fragment fragment-index=1} | [a **cut-in**]{.fragment fragment-index=2} |
+| stopped too late: burnt | [the user was done — and sits waiting]{.fragment fragment-index=1} | [the **endpoint delay**, $D_{\text{ep}}$]{.fragment fragment-index=2} |
+
+::: {.claim .fragment fragment-index=3}
+Two things corn never does: **warn** you that it is about to finish, and **mind** being cut off. People do both.
+:::
+
+::: {.footer}
+they warn us: stop 3 · they mind: stop 4 · the rule as a whole is called endpointing (p23)
+:::
 
 ## The machine's version: two channels in, one action out
 
@@ -351,22 +417,28 @@ One setting, two costs, **one distribution**. Moving the threshold moves **along
 :::
 
 ::: {.footer}
-latency against accuracy: Shannon et al. 2017
+the staircase of p20, for speech · latency against accuracy: Shannon et al. 2017
 :::
 
-## MC 2 — "a better VAD gives better endpointing"
+## Vote: “a better VAD gives better endpointing”
 
-::: {.claim .warn}
-The swept curve belongs to the **speaker**. A perfect VAD measures the same curve more exactly — it does not move it.
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .warn .fragment}
+**False.** The swept curve belongs to the **speaker**. A perfect VAD measures the same curve more exactly — it does not move it.
+:::
+
+::: {.fragment}
 | two curves, not to be confused | its axes | what improves it |
 |:-----------|:-----------|:-----------|
 | W10's ROC of a VAD | misses against false alarms: speech or non-speech | a better detector |
 | today's curve | waiting against cutting in: pause or end | **evidence other than silence** |
+:::
 
 ::: {.footer}
-W10 p12: the VAD's ROC · Demo 1, step 3
+W10 p12: the VAD's ROC · perfect ears: p20 · Demo 1, step 3
 :::
 
 ## The longer the turn, the more likely the cut
@@ -389,20 +461,26 @@ The users who are cut off most are the ones saying something **long and difficul
 arithmetic, assuming independent pauses → w12-data.json · Ferrer et al. 2002
 :::
 
-## MC 3 — "silence that is long enough means finished"
+## Vote: “no length of silence proves the user has finished”
 
-::: {.claim .warn}
-Silence is **evidence** that grows with time — not a definition. And every millisecond of it is paid for by a user who is waiting.
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .ok .fragment}
+**True.** Silence is **evidence** that grows with time — not a proof. And every millisecond of it is paid for by a user who is waiting.
+:::
+
+::: {.fragment}
 | | |
 |:-----|:--------------------------|
 | W1's sentence | a pause of **1040 ms** in the middle — longer than three of the four thresholds |
 | people | pauses inside a turn are often longer than the gaps between turns |
 | so | no length of silence separates the two; a longer wait only makes the bet safer |
+:::
 
 ::: {.footer}
-p21 · p17 · how fast the evidence grows: p32
+p24 · p17 · how fast the evidence grows: p35
 :::
 
 # What can a prediction rest on? {.section-title}
@@ -432,7 +510,7 @@ Words carry most of the projection. Intonation decides the cases the words leave
 :::
 
 ::: {.footer}
-*Language* 82(3) · *Journal of Phonetics* 52 · the same design, run on a model: p40
+*Language* 82(3) · *Journal of Phonetics* 52 · the same design, run on a model: p43
 :::
 
 ## Every cue is a likelihood ratio — silence too
@@ -456,22 +534,28 @@ Silence is the only cue that **grows by waiting** — and the only one bought wi
 :::
 
 ::: {.footer}
-our reading, assuming independent cues · likelihood ratios: W10 p12 · $S_{\text{pause}}$: p25
+our reading, assuming independent cues · likelihood ratios: W10 p12 · $S_{\text{pause}}$: p28
 :::
 
-## MC 4 — "the words are enough" · "the intonation is enough"
+## Vote: “the words are enough to tell that a turn is over”
 
-::: {.claim .warn}
-Both sides have an experiment. In engineering the difference is **what each must wait for** and **what breaks it**.
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .fragment}
+**It depends.** Where the words allow two endings, the voice decides. In a system the two differ in **what they wait for** and in **what breaks them**.
+:::
+
+::: {.fragment}
 | reads | cannot see | must wait for | breaks when |
 |:------|:-----------|:-----------|:-----------|
 | the words | "我想訂一張" followed by a full stop or by "……": the same characters | the recogniser's partial output | the recogniser is wrong, late, or inventing words |
 | the sound | whether "嗯" is a listener's noise or the start of a turn | nothing — it is there already | noise; another language; a synthetic voice |
+:::
 
 ::: {.footer}
-p31 · models use both and fall back on either: Russell et al. 2026 · p48
+p34 · models use both and fall back on either: Russell et al. 2026 · p51
 :::
 
 ## From text: the probability of one token
@@ -486,16 +570,16 @@ No new loss: W4's next-token prediction on dialogue transcripts with a **turn-sh
 TurnGPT: Ekstedt & Skantze 2020 · the same idea on a small chat LLM: LiveKit's model card
 :::
 
-## At a glance: Voice Activity Projection (VAP)
+## At a glance: predict the next two seconds (VAP)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Voice Activity Projection (VAP)**: Ekstedt & Skantze, Interspeech 2022. The real-time, two-tower version used today: Inoue et al. 2024. |
 | **The question** | Turn-taking events are rare and hard to label. Can a model learn them **without anyone labelling an event**? |
 | **The idea** | At every frame, predict who will be speaking over the **next two seconds** — the future of the recording itself is the label. |
 | **What it added** | One self-supervised objective from which shifts, holds and backchannels can all be read — and a model that provably uses prosody. |
-| **What it leaves open** | The label (p36) · why 256 classes (p37) · the architecture and its readouts (p38) · what changes when it is used (p39). |
+| **What it leaves open** | The label (p39) · why 256 classes (p40) · the architecture and its readouts (p41) · what changes when it is used (p42). |
+| **Its name** | **Voice Activity Projection (VAP)**: Ekstedt & Skantze, Interspeech 2022. The real-time, two-tower version used today: Inoue et al. 2024. |
 :::
 
 ::: {.footer}
@@ -552,15 +636,20 @@ synthetic prosody: W8–W9
 | add a language model to an acoustic model | the fusion beats either alone on Switchboard | Wang et al. 2024 |
 
 ::: {.footer}
-the human version of row 2: p31 · all four probes are on English data
+the human version of row 2: p34 · all four probes are on English data
 :::
 
-## MC 5 — "a trained turn-taking model works in any language"
+## Vote: “a model trained on English works on Mandarin”
 
-::: {.claim .warn}
-A VAP trained on one language degrades on the others; a jointly trained one recovers. "Supports 23 languages" describes the training data — it is not a guarantee.
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .warn .fragment}
+**False.** A VAP trained on one language degrades on the others; a jointly trained one recovers. "Supports 23 languages" describes the training data — it is not a guarantee.
+:::
+
+::: {.fragment}
 | flatten the pitch of the input (balanced accuracy, shift against hold) | English | Mandarin | Japanese |
 |:-----------|:---:|:---:|:---:|
 | monolingual model | $+0.09$ | $-2.02$ | $-1.37$ |
@@ -569,37 +658,44 @@ A VAP trained on one language degrades on the others; a jointly trained one reco
 ::: {.small}
 Mandarin here is **HKUST telephone speech**, not Taiwan Mandarin. Backchannels differ as well: share of utterances — Japanese 34.4%, English 28.4%, Mandarin 27.5% (Inoue et al. 2025). **Taiwanese Hokkien is on no model's list.**
 :::
+:::
 
 ::: {.footer}
 Inoue et al. 2024 (LREC-COLING), Table 5: percentage points · Inoue et al. 2025, Table 1
 :::
 
-## MC 6 — "in a tone language, tone hides the turn-final fall"
+## Vote: “in a tone language, pitch still marks a turn's end”
 
-::: {.claim .warn}
-This was **our own prediction in W2**. In Taiwan Mandarin the final lowering sits **on top of** the tones — and can be told apart from them.
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .ok .fragment}
+**True in Taiwan Mandarin** — and in W2 we predicted the opposite. The final lowering sits **on top of** the tones, and can be told apart from them.
+:::
+
+::: {.fragment}
 | | finding | strength |
 |:------|:-----------|:-----------|
 | Taiwan Mandarin (Levow 2005) | final syllables of turn units are lower in pitch and intensity than initial ones; all four tones drop together, relative heights largely kept | five dialogues, one corpus |
 | Mandarin, HKUST (Inoue et al. 2024) | the model leans on pitch **more** than the English one does | one model family |
 | Taiwanese Hokkien, Hakka | no turn-taking corpus study or model found | **no evidence** — still a prediction |
+:::
 
 ::: {.footer}
 W2 p69: the prediction · today's demos have no Taiwanese sentences
 :::
 
-## At a glance: Easy Turn — an acoustic–linguistic turn detector
+## At a glance: a module that hears and reads (Easy Turn)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Easy Turn**: Li et al. 2025 (a preprint). One of a family of 2025–2026: Smart Turn, Phoenix-VAD, FastTurn, JAL-Turn. |
 | **The question** | Sound alone does not know the content; text alone does not hear the voice. Can one small module read **both**, at the moment the user pauses? |
 | **The idea** | An audio encoder, an adaptor and a small LLM: first write the transcript, then emit one of **four states** — complete, incomplete, backchannel, wait. |
 | **What it added** | An open model and an open recipe: a 1,145-hour training set, with text labelled by an LLM and spoken by a synthesiser. |
-| **What it leaves open** | Semantics need recognition, and recognition takes time (FastTurn: streaming CTC; JAL-Turn: a shared ASR encoder) · its training and use (p44) · Demo 2 runs its smaller cousin, **Smart Turn**. |
+| **What it leaves open** | Semantics need recognition, and recognition takes time (FastTurn: streaming CTC; JAL-Turn: a shared ASR encoder) · its training and use (p47) · Demo 2 runs its smaller cousin, **Smart Turn**. |
+| **Its name** | **Easy Turn**: Li et al. 2025 (a preprint). One of a family of 2025–2026: Smart Turn, Phoenix-VAD, FastTurn, JAL-Turn. |
 :::
 
 ::: {.footer}
@@ -611,11 +707,11 @@ arXiv:2509.23938 · Smart Turn v3: a model card — Whisper Tiny's encoder, abou
 {{< include assets/w12/detector-train-vs-use.inline.qmd >}}
 
 ::: {.claim .fragment fragment-index=2}
-VAP, the detectors, control tokens (p73): **timing is taught only by real two-channel conversation — and each method is a way of using less of it.**
+VAP, the detectors, control tokens (p76): **timing is taught only by real two-channel conversation — and each method is a way of using less of it.**
 :::
 
 ::: {.footer}
-Easy Turn §3 · the third shape: p73, then W13
+Easy Turn §3 · the third shape: p76, then W13
 :::
 
 ## Before Demo 2: the same recordings, three kinds of evidence
@@ -656,7 +752,7 @@ Demo 2 · demos/w12_d2_three_cues · Smart Turn, MaAI: model cards, not papers
 :::
 
 ::: {.footer}
-Demo 2 · demos/w12_d2_three_cues · predictions only, not yet rehearsed · Inoue et al. 2024: p41
+Demo 2 · demos/w12_d2_three_cues · predictions only, not yet rehearsed · Inoue et al. 2024: p44
 :::
 
 ## What each one cannot see
@@ -674,17 +770,23 @@ Demo 2 · demos/w12_d2_three_cues · predictions only, not yet rehearsed · Inou
 W7 p31, W7 p36: hallucination · W4 p62: when a streamed word appears
 :::
 
-## MC 7 — "turn-detector accuracies can be compared"
+## Vote: “a 97% detector is better than a 94% one”
 
-::: {.claim .warn}
-One number hides three things: the **class balance**, the **operating point**, and the **exchange rate** between two kinds of error.
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .fragment}
+**It depends** — on three things the number hides: the **class balance**, the **operating point**, and the **exchange rate** between two kinds of error.
+:::
+
+::: {.fragment}
 | hidden in "97% accurate" | why it matters |
 |:-----------|:-----------------|
 | the share of "end of turn" among the test items | in real conversation it is small: W9's base rate — a high accuracy does not mean that most triggers are right |
 | where the threshold was set | every detector is a curve; one accuracy is one point on it |
 | what a cut-in is worth against a late reply | not stated — yet it decides which point is "best" |
+:::
 
 ::: {.footer}
 W9 p81: the base rate · same family as MOS, SIM, DER, WER · the honest plot: Demo 2, step 3
@@ -699,7 +801,7 @@ W9 p81: the base rate · same family as MOS, SIM, DER, WER · the honest plot: D
 :::
 
 ::: {.footer}
-the route: p6 · first half: p10–p49 · second half: p52–p79 · answered: p85
+the route: p6 · first half: p10–p52 · second half: p55–p82 · answered: p88
 :::
 
 # When to act — and who sets the price? {.section-title}
@@ -734,7 +836,7 @@ $$
 :::
 
 ::: {.small .fragment}
-**With p52's numbers** — $h_{\text{pause}} = 2\ \text{s}^{-1}$ (assumed). One cut-in worth 2 s of waiting: the line is $2 \times 2 = 4$ — wait while the odds are below 4, that is $\pi(d) < 0.8$. Worth only 0.5 s: $0.5 \times 2 = 1$ — wait while $\pi(d) < 0.5$.
+**With p55's numbers** — $h_{\text{pause}} = 2\ \text{s}^{-1}$ (assumed). One cut-in worth 2 s of waiting: the line is $2 \times 2 = 4$ — wait while the odds are below 4, that is $\pi(d) < 0.8$. Worth only 0.5 s: $0.5 \times 2 = 1$ — wait while $\pi(d) < 0.5$.
 :::
 
 ::: {.claim .fragment}
@@ -754,7 +856,7 @@ our derivation (Bayes, one step) · same family, another formula: Raux & Eskenaz
 | c | a silence threshold is the special case in which $\pi_0$ is the **same for every sentence** | the old rule is this rule with the estimator switched off |
 
 ::: {.footer}
-the curve: p25 · the line: p52
+the curve: p28 · the line: p55
 :::
 
 ## Discussion: what should the price ratio be?
@@ -787,33 +889,45 @@ no right answer on this slide · the ratio is a product decision, made per situa
 $D_{\text{rest}} = D_{\text{prefill}} + (U_{\text{lead}} + n_{\text{first}}N_{\text{step}})\,D_{\text{token}} + D_{\text{voc}} + D_{\text{buf}}$: W11 p76 · Schlangen & Skantze 2011
 :::
 
-## MC 8 — "a predictor lets the system speak the instant the user ends"
+## Vote: “to reply in 200 ms, it must start before the end”
 
-::: {.claim .warn}
-It lets the system **prepare** early; it rarely dares to **speak** early. "Negative latency" is about preparing — not about sound.
+::: {.ask}
+W1's system needs **388 ms** after the endpoint to make its first sound. We want a reply **200 ms** after the user ends. Decide first — **1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .ok .fragment}
+**True:** 200 − 388 = **−188 ms**. What starts early is the **preparing**, not the sound — that is all "negative latency" means.
+:::
+
+::: {.fragment}
 | in practice a predictor is used to … | because |
 |:-----------|:-----------------|
 | **shorten** the threshold when confidence is high | the error becomes a cut-in, not a delay |
 | start **preparing** before the end | a wrong guess is discarded unheard |
 | almost never: speak at zero silence | even people overlap and back off — a machine's overlap is forgiven less |
+:::
 
 ::: {.footer}
-p56 · p48 · in a deployed system: Skantze & Irfan 2025
+p59 · p51 · 388 ms: W1 Demo 2 · in a deployed system: Skantze & Irfan 2025
 :::
 
-## MC 9 — "the lower the latency, the more natural"
+## Vote: “the lower the latency, the more natural”
 
-::: {.claim .warn}
-The target is a **distribution**, not zero. And lowering latency by shortening the threshold only **slides along** the curve — it buys speed with cut-ins.
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .warn .fragment}
+**False.** The target is a **distribution**, not zero. And lowering latency by shortening the threshold only **slides along** the curve — it buys speed with cut-ins.
+:::
+
+::: {.fragment}
 | the reply arrives … | it is heard as |
 |:-----------|:-----------------|
 | before the end ($g < 0$) | an overlap — a cut-in, unless it is a backchannel |
 | within about $\pm 120$ ms | a seamless transition |
 | after 600–700 ms and more | reluctance, trouble, "something is wrong" |
+:::
 
 ::: {.footer}
 p13 · W1 p31–p32 · Roberts & Francis 2013 · Kendrick & Torreira 2015
@@ -823,7 +937,7 @@ p13 · W1 p31–p32 · Roberts & Francis 2013 · Kendrick & Torreira 2015
 
 | a way of reporting | what it shows | what it hides |
 |:------|:-----------|:-----------|
-| one accuracy | nothing you can act on | balance, operating point, exchange rate (p49) |
+| one accuracy | nothing you can act on | balance, operating point, exchange rate (p52) |
 | a curve or a point: waiting against cut-ins | both errors, as they are | nothing — but two systems' curves may cross |
 | one number in **seconds**: Average Penalty Time (Xia et al. 2026) | a ranking | **an exchange rate, chosen for you**: each error converted to seconds, then averaged |
 
@@ -841,27 +955,37 @@ Xia et al., ICME 2026
 Lu et al. 2026: timing × intent × response · Easy Turn's four states
 :::
 
-## MC 10 — "a backchannel is a short turn"
+## Vote: “an ‘嗯’ is just a very short turn”
 
-::: {.claim .warn}
-A backchannel — "嗯", "對", "mm-hm" — **does not ask for the floor**. Its timing matters more than its content. Treat it as a turn, and the system stops — or hands over.
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .warn .fragment}
+**False.** "嗯", "對", "mm-hm" — a **backchannel** — **does not ask for the floor**. Treat it as a turn, and the system stops — or hands over.
+:::
+
+::: {.fragment}
 | | a turn | a backchannel |
 |:------|:-----------|:-----------|
 | asks for the floor | yes | **no** |
 | what the speaker should do | yield, or compete | **carry on** |
 | what matters | what is said | **when** it is said |
 | across languages | — | how often, and after which cues, differs: English, Japanese, Mandarin |
+:::
 
 ::: {.footer}
 Ward & Tsukahara 2000 · Clancy et al. 1996 · predicting them frame by frame: Inoue et al. 2025
 :::
 
-## MC 11 — "the less overlap, the better"
+## Vote: “the less overlap, the better”
+
+::: {.ask}
+Decide, listen to both, then decide again — **1** true · **2** false · **3** it depends
+:::
 
 ::: {.audio-label}
-An interruption the model ignored: 2.90 s of simultaneous speech — the failure
+A — both voices at once for 2.90 s
 :::
 <audio controls preload="auto">
   <source src="assets/w01/interruption-moshi-base.m4a" type="audio/mp4">
@@ -869,15 +993,22 @@ An interruption the model ignored: 2.90 s of simultaneous speech — the failure
 </audio>
 
 ::: {.audio-label}
-Backchannels after post-training: 0.88 → 4.20 s of simultaneous speech — the requirement
+B — both voices at once for 4.20 s
 :::
 <audio controls preload="auto">
   <source src="assets/w01/backchannel-ppx-fisher.m4a" type="audio/mp4">
   <source src="assets/w01/backchannel-ppx-fisher.opus" type="audio/ogg; codecs=opus">
 </audio>
 
-::: {.claim .warn}
-The same quantity has opposite signs in the two situations. A system with zero overlap is not polite — it **cannot backchannel**.
+::: {.claim .fragment}
+**It depends on who overlaps, and why.** A system with zero overlap is not polite — it **cannot backchannel**.
+:::
+
+::: {.fragment}
+| | what is happening | so the overlap is |
+|:-|:---------------------------|:------|
+| A | the user interrupts; the model talks on | **the failure** |
+| B | the user talks; the model says "mm-hm" — after post-training: 0.88 → 4.20 s | **the requirement** |
 :::
 
 ::: {.footer}
@@ -908,33 +1039,45 @@ The same structure again: a curve, an operating point, **a price**. Waiting only
 the two axes, named: Xia et al. 2026 · no measured values on this plot
 :::
 
-## MC 12 — "the user should always win an interruption"
+## Vote: “if the user makes a sound, the system should stop”
 
-::: {.claim .warn}
-Always yield, and every "mm-hm" is an interruption: the system never finishes a sentence. Never yield, and it talks over people. It is an **operating point**, set by a price — not a matter of manners.
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .fragment}
+**It depends.** Always yield, and every "mm-hm" is an interruption; never yield, and it talks over people. It is an **operating point**, set by a price — not a matter of manners.
+:::
+
+::: {.fragment}
 | policy | where it sits on the second curve | what users experience |
 |:------|:-----------|:-----------|
 | stop at any sound | far left | a system that cannot be backchannelled |
 | stop only on clear content | far right | a system that talks over them |
 | decide by content **and** context | below the curve | — this is what the estimator is for |
+:::
 
 ::: {.footer}
-W1 p58: the same misconception, first pass · p65
+W1 p58: the same question, first pass · p68
 :::
 
-## MC 13 — "it can be interrupted, so it is full duplex"
+## Vote: “a system you can interrupt may still be half duplex”
 
-::: {.claim .warn}
-Cutting playback when a VAD fires is not listening while speaking. On the second curve such a system has **one** operating point: the fastest stop, and the most false stops.
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .ok .fragment}
+**True.** Cutting playback when a VAD fires is not listening while speaking. On the second curve such a system has **one** operating point: the fastest stop, and the most false stops.
+:::
+
+::: {.fragment}
 | | VAD-cut playback | full duplex |
 |:------|:-----------|:-----------|
 | while it speaks, the input is | watched for energy | **processed**, frame by frame |
 | "嗯" against an interruption | cannot tell | can, in principle |
 | it can backchannel | no | yes |
+:::
 
 ::: {.footer}
 W1 p25 · W11 p83: three things half duplex cannot do · W13: the architecture
@@ -986,16 +1129,16 @@ Going down, decisions get **denser**, knobs **disappear**, and everything depend
 Lu et al. 2026 (a survey; a preprint): L0–L3 · a state machine is W3's HMM over $q_t$ — W13
 :::
 
-## At a glance: the neural FSM
+## At a glance: “listen” and “speak” as tokens (neural FSM)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | A **neural finite-state machine (FSM)**: Wang et al., *A Full-duplex Speech Dialogue Scheme Based On Large Language Models*, NeurIPS 2024. |
 | **The question** | An LLM already predicts the next token. Can "listen" and "speak" be **tokens it predicts** — instead of a module beside it? |
 | **The idea** | Two states, SPEAK and LISTEN. The LLM's vocabulary gains a few **control tokens**; emitting one moves the machine between the states. |
 | **What it added** | Turn-taking as next-token prediction: the same model that writes the reply decides when to give it and when to stop. |
-| **What it leaves open** | Who wrote the timing it learned from (p73) · what such models actually do (p74, Demo 3) · the architecture: W13. |
+| **What it leaves open** | Who wrote the timing it learned from (p76) · what such models actually do (p77, Demo 3) · the architecture: W13. |
+| **Its name** | A **neural finite-state machine (FSM)**: Wang et al., *A Full-duplex Speech Dialogue Scheme Based On Large Language Models*, NeurIPS 2024. |
 :::
 
 ::: {.footer}
@@ -1028,21 +1171,27 @@ A full-duplex architecture gives the **ability** to listen and speak at once. It
 ICLR 2025 · EMNLP 2026 · Full-Duplex-Bench: Lin et al. 2025 · Riera et al. 2026
 :::
 
-## MC 14 — "an end-to-end model needs no turn-taking model"
+## Vote: “an end-to-end model makes no turn-taking decisions”
 
-::: {.claim .warn}
-It needs no turn-taking **module**. It still makes every turn-taking **decision** — 12.5 times a second, with nothing to tune.
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .warn .fragment}
+**False.** It needs no turn-taking **module** — but it still makes every turn-taking **decision**, 12.5 times a second, with nothing to tune.
+:::
+
+::: {.fragment}
 | | a module outside (L0) | inside the tokens (L2) |
 |:------|:-----------|:-----------|
 | the decision is | an event you can log | a change in the output |
 | to change the behaviour | turn a threshold | change the data, or post-train |
 | typical failure | slow, or cuts in at pauses | cuts in at pauses, or will not stop |
 | what teaches the timing | a person, by setting it | **real two-channel conversation** — the scarcest data |
+:::
 
 ::: {.footer}
-p71 · p74 · controllability falls as the decision moves inward
+p74 · p77 · controllability falls as the decision moves inward
 :::
 
 ## Before Demo 3: what did full-duplex models actually do?
@@ -1097,8 +1246,8 @@ Audio: Ohashi et al., EMNLP 2026 · CC BY-NC 4.0 · energy gate, length only: es
 |:------|:-----------|:-----------|
 | **response latency** | $g$ at each user → system transition | a **distribution**: look at its tail, not its mean |
 | **take-over rate at pauses** | share of the user's mid-turn pauses in which the system starts | cut-ins — Demo 1's vertical axis |
-| **stopping latency** | user starts → system silent | the second budget (p64) |
-| **false stops at backchannels** | share of backchannels after which the system stops | the second curve (p65) |
+| **stopping latency** | user starts → system silent | the second budget (p67) |
+| **false stops at backchannels** | share of backchannels after which the system stops | the second curve (p68) |
 
 ::: {.small}
 Demo 3 measured the first three. Its recordings hold no user backchannel, so for the fourth it showed the mirror image: the model as the listener.
@@ -1121,7 +1270,7 @@ A threshold: the cell is a **setting**. A predictor: a **distribution** that dep
 :::
 
 ::: {.footer}
-W1 p38: the budget · W11 p77 · row 1: W1 Demo 2 · the stop budget: p64
+W1 p38: the budget · W11 p77 · row 1: W1 Demo 2 · the stop budget: p67
 :::
 
 ## The three axes this week
@@ -1151,7 +1300,7 @@ each move inward trades a hand-written rule for a distribution to learn
 :::
 
 ::: {.footer}
-p41 · p42 · today's demos: no Taiwanese sentences — nothing was measured
+p44 · p45 · today's demos: no Taiwanese sentences — nothing was measured
 :::
 
 ## Outside today's frame: three things
@@ -1184,7 +1333,7 @@ p5: the user has stopped — finished, or not? On what evidence, when, and where
 :::
 
 ::: {.footer}
-1: p14, p15 · 2: p25 · 3: p30, p48 · 4: p53 · 5: p64, p65 · 6: p71, p74
+1: p14, p15 · 2: p20, p28 · 3: p33, p51 · 4: p56 · 5: p67, p68 · 6: p74, p77
 :::
 
 ## Reading, and next week
@@ -1207,26 +1356,25 @@ The decision is inside the model. What must the model look like to listen and sp
 
 | | |
 |:----|:----------------|
-| APT | Average Penalty Time: both kinds of error converted to seconds (p59) |
+| APT | Average Penalty Time: both kinds of error converted to seconds (p62) |
 | ASR, TTS | automatic speech recognition; text-to-speech (W1) |
 | CPC | Contrastive Predictive Coding (W5) |
 | CTC | connectionist temporal classification (W3) |
 | DER | diarization error rate (W10) |
-| FSM | finite-state machine (p72) |
+| FSM | finite-state machine (p75) |
 | HMM | hidden Markov model (W3) |
 | IPU | inter-pausal unit: one speaker's stretch of sound without a break (p11) |
 | LLM | large language model (W1) |
-| LR | likelihood ratio (W10; p32) |
+| LR | likelihood ratio (W10; p35) |
 
 ## Acronyms in this deck, M–W
 
 | | |
 |:----|:----------------|
-| MC | misconception (p16) |
 | MOS, SIM | mean opinion score; speaker similarity (W9) |
 | ROC | receiver operating characteristic: a detector's two error rates as its threshold moves (W10) |
 | TCU | turn-constructional unit (p12) |
 | TRP | transition-relevance place (p12) |
 | VAD | voice activity detection (W10) |
-| VAP | Voice Activity Projection (p35) |
+| VAP | Voice Activity Projection (p38) |
 | WER | word error rate (W7) |

@@ -9,6 +9,7 @@
   supplements.qmd           補充教材索引頁
   special-topics.qmd        專題（Special Topics）索引頁（來源是 supplements/Special_S*.md 與 slides/s*.qmd）
   _includes/*.md            首頁／課程資訊／資源頁引用的片段
+（_includes/guides/wNN.md 是中文導讀，由 private repo 的 bin/publish_guides.py 寫入，這支腳本只讀不寫）
 
 用法：python3 scripts/build_weeks.py
 改完 docs/course-outline.md 後務必重跑，否則網站與大綱會漂移。
@@ -29,6 +30,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.expanduser(os.environ.get("COURSE_OUTLINE", ""))
 WEEKS_DIR = os.path.join(ROOT, "weeks")
 INC_DIR = os.path.join(ROOT, "_includes")
+
+# 每週的中文導讀（2026-12-24 起）：內容由 private repo 的 bin/publish_guides.py 照 sites.json 的
+# `public_guides` 名單過濾後寫到這裡——檔案在就是已公開。有檔的那一週，導讀放在投影片連結的下面、
+# Where This Fits 的上面；頁面其餘部分照舊是英文。
+GUIDE_DIR = os.path.join(INC_DIR, "guides")
+GUIDE_TITLE_RE = re.compile(r"^<!--\s*title:\s*(.+?)\s*-->$")
 
 BANNER = ("<!-- 此檔由 scripts/build_weeks.py 從課程大綱過濾產生，請勿直接編輯。"
           "大綱正本在 private repo（$COURSE_OUTLINE），改完請重跑腳本。 -->")
@@ -387,6 +394,27 @@ def read_site_en():
     return dict((k, "\n".join(trim(v))) for k, v in out.items())
 
 
+def guide_block(n):
+    """那一週的中文導讀：回傳接在投影片連結下面的幾行；沒有導讀就回空串列。"""
+    name = "w%02d.md" % n
+    path = os.path.join(GUIDE_DIR, name)
+    if not os.path.isfile(path):
+        return []
+    with io.open(path, encoding="utf-8") as f:
+        m = GUIDE_TITLE_RE.match(f.readline().strip())
+    if not m:
+        sys.exit("%s 第一行要是 <!-- title: … -->（由 private repo 的 bin/publish_guides.py 產生）" % path)
+    first = SECTION_EN["定位"]          # 英文部分的第一節；id 照 Pandoc 的規則是小寫加連字號
+    return ["## 中文導讀：%s {#guide}" % m.group(1),
+            "",
+            "[A guide to this week in Chinese, to read before the slides; the answers are folded. "
+            "The rest of this page is in English, starting at [%s](#%s).]{.guide-note}"
+            % (first, first.lower().replace(" ", "-")),
+            "",
+            "{{< include ../_includes/guides/%s >}}" % name,
+            ""]
+
+
 def write(path, content):
     d = os.path.dirname(path)
     if d and not os.path.isdir(d):
@@ -448,12 +476,13 @@ def main():
                      "請檢查 visibility.PUBLIC_SECTIONS 或該週的區塊標題。" % wnum)
         prev_link = ("weeks/w%02d.qmd" % week_heads[idx - 1][1]) if idx > 0 else None
         next_link = ("weeks/w%02d.qmd" % week_heads[idx + 1][1]) if idx + 1 < len(week_heads) else None
+        guide = guide_block(wnum)
         fm = [
             "---",
             # 側欄的項目直接取自 title，所以英文標題放 title、中文降為 subtitle
             'title: "W%d｜%s"' % (wnum, yaml_escape(en_title)),
             'subtitle: "%s · %s"' % (PART_OF[wnum], yaml_escape(title)),
-            "toc-depth: 2",
+            "toc-depth: %d" % (3 if guide else 2),      # 導讀的小節（###）也進頁內目錄
             "---",
             "",
             BANNER,
@@ -464,6 +493,7 @@ def main():
                    "[**▶ Slides for this week**](../slides/w%02d.qmd)" % wnum,
                    ":::",
                    ""]
+        fm += guide
         _ = (prev_link, next_link)  # page-navigation 由 Quarto 依 sidebar 順序處理
         out = "\n".join(fm + body) + "\n"
         assert_no_leak(out, "W%d" % wnum)

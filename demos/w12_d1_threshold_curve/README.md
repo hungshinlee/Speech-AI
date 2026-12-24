@@ -1,11 +1,11 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W12 · Demo 1 — One threshold, one curve (slides p22–p24)
+# W12 · Demo 1 — One threshold, one curve (slides p25–p27)
 
 The simplest way for a machine to decide that you have finished speaking is to wait for silence: if nothing has been heard for some fixed time, start answering. This demo applies that rule, at twenty different thresholds, to a small set of recorded sentences that have pauses in the middle, and counts two things for each threshold: how long the system waits after the speaker has really finished, and how many mid-sentence pauses it speaks into.
 
 No model is trained and nothing is tuned. The only neural network is the voice activity detector.
 
-**Status (1 December 2026).** `runs/rehearsal/` holds a first rehearsal on the lecturer's 17 recordings, made before the hand marks were corrected: the boundaries in it are still the energy-gate proposals, and the program says so on every screen that uses them. What is computed from the detector's own segmentation — the sweep of key `2` and the first three rows of the table on slide p24 — is usable. Key `3` (the sweep on hand-marked boundaries) and the last row of that table compare the detector with the proposals, not with a person, and are marked "not available".
+**Status (1 December 2026).** `runs/rehearsal/` holds a first rehearsal on the lecturer's 17 recordings, made before the hand marks were corrected: the boundaries in it are still the energy-gate proposals, and the program says so on every screen that uses them. What is computed from the detector's own segmentation — the sweep of key `2` and the first three rows of the table on slide p27 — is usable. Key `3` (the sweep on hand-marked boundaries) and the last row of that table compare the detector with the proposals, not with a person, and are marked "not available".
 
 **The material**
 
