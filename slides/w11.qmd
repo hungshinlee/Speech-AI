@@ -293,7 +293,7 @@ Demo 1 · demos/w11_d1_speech_continuation · model: llm-jp/Llama-Mimi-1.3B
 {{< include assets/w11/demo1-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 1 · Mimi: W6 p36 · Whisper small: W7 · the text LLM: W1 Demo 2
+Demo 1 · Mimi: W6 p39 · Whisper small: W7 · the text LLM: W1 Demo 2
 :::
 
 ## Demo 1 — continue a three-second prompt
@@ -326,7 +326,7 @@ The words of a sentence sit **one to two orders of magnitude further apart** in 
 :::
 
 ::: {.footer}
-W6 p51: the bill · W6 p57: MC 9 · Demo 1's model: 50 tokens/s, about 15$\times$ English text
+W6 p54: the bill · W6 p60: the same word, twice · Demo 1's model: 50 tokens/s, about 15$\times$ English text
 :::
 
 ## Where the loss goes
@@ -408,7 +408,7 @@ What matters is **what the token keeps**, not only how many there are per second
 | training a single-level tokenizer with **ASR supervision**, at 12.5 Hz | workable — the basis of a speech-to-speech system (Zeng et al. 2025) |
 
 ::: {.footer}
-W6 p52: MC 6, "lower bitrate is always better" · W6 p53: frame rate
+W6 p56: fewer tokens a second, better for whom? · W6 p55: one frame is a wait
 :::
 
 ## MC 4 — "textless is a dead end"
@@ -789,7 +789,7 @@ derived in this course, not taken from a paper · rates: W6 Demo 2
 :::
 
 ::: {.footer}
-place 3c · W6 p36: Mimi, Moshi's codec · only §3.4.4 and Table 8 are used this week
+place 3c · W6 p39: Mimi, Moshi's codec · only §3.4.4 and Table 8 are used this week
 :::
 
 ## A text stream aligned to frames — mostly padding
@@ -893,7 +893,7 @@ More levels: better sound, worse language (p25). Today only the bill: $N_{\text{
 :::
 
 ::: {.footer}
-W6 p51 · Moshi: a full delay pattern at 12.5 Hz, 8 levels, is 640 ms · architectures: W13
+W6 p54 · Moshi: a full delay pattern at 12.5 Hz, 8 levels, is 640 ms · architectures: W13
 :::
 
 ## Before Demo 3: how far ahead is the text, on this machine?
@@ -1180,7 +1180,7 @@ VoiceBench (Chen et al. 2024): real recordings · W5: domain shift · W10 p45: s
 :::
 
 ::: {.footer}
-arithmetic: w11-data.json; each side speaks half the time · rates: W6 p51 · KV cache: W4 p78
+arithmetic: w11-data.json; each side speaks half the time · rates: W6 p54 · KV cache: W4 p78
 :::
 
 ## Six systems of 2025–2026, one table

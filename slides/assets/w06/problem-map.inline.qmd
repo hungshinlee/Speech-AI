@@ -43,24 +43,24 @@
 <rect x="20.0" y="160.0" width="960.0" height="44.0" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
 <text x="36.0" y="182.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="middle">1  quantiser</text>
 <text x="190.0" y="182.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">VQ / RVQ / FSQ — how many codebooks, how large</text>
-<text x="964.0" y="182.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="middle">collapse lives here</text>
+<text x="964.0" y="182.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="middle">is every letter used?</text>
 </g>
 <g class="fragment" data-fragment-index="2">
 <rect x="20.0" y="212.0" width="960.0" height="44.0" rx="6" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
 <text x="36.0" y="234.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="start" dominant-baseline="middle">2  objective</text>
-<text x="190.0" y="234.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">discriminators, distillation: what a token holds</text>
-<text x="964.0" y="234.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="middle">semantics lives here</text>
+<text x="190.0" y="234.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">what counts as good: a spectrum, a critic, a teacher</text>
+<text x="964.0" y="234.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="middle">what do they hold?</text>
 </g>
 <g class="fragment" data-fragment-index="3">
 <rect x="20.0" y="264.0" width="960.0" height="44.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
 <text x="36.0" y="286.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="middle">3  frame rate</text>
-<text x="190.0" y="286.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">75 Hz … 12.5 Hz: kind to the LM, unkind to quality</text>
-<text x="964.0" y="286.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="middle">latency lives here</text>
+<text x="190.0" y="286.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">how many letters a second: 75 … 12.5</text>
+<text x="964.0" y="286.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="middle">the fewer, the better?</text>
 </g>
 <g class="fragment" data-fragment-index="4">
 <rect x="20.0" y="316.0" width="960.0" height="44.0" rx="6" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.2"/>
 <text x="36.0" y="338.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="middle">the bill</text>
-<text x="190.0" y="338.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">bitrate · token rate · context · steps per second · floor</text>
+<text x="190.0" y="338.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">bitrate · token rate · context · steps per second · wait</text>
 <text x="964.0" y="338.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="middle">every design pays it</text>
 </g>
 </svg>

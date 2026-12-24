@@ -1,0 +1,120 @@
+{
+  "note": "an invented price; every number is by enumeration. pieces > 0: you hand them over; < 0: they come back",
+  "price": 87,
+  "kinds": [
+    100,
+    10,
+    1
+  ],
+  "at_most": 5,
+  "choices_per_kind": 11,
+  "steps": [
+    {
+      "face": 100,
+      "pieces": 1,
+      "still_off": -13
+    },
+    {
+      "face": 10,
+      "pieces": -1,
+      "still_off": -3
+    },
+    {
+      "face": 1,
+      "pieces": -3,
+      "still_off": 0
+    }
+  ],
+  "ways_to_settle_87": 1,
+  "every_price_up_to": 555,
+  "kinds_if_every_price_had_its_own_note": 555,
+  "the_twice": {
+    "sentence": "1272-128104-0000",
+    "times_s": [
+      [
+        1.4,
+        1.52
+      ],
+      [
+        2.27,
+        2.35
+      ]
+    ],
+    "followed_by": [
+      "APOSTLE",
+      "MIDDLE"
+    ],
+    "phones": [
+      [
+        "DH",
+        "IY"
+      ],
+      [
+        "DH",
+        "AH"
+      ]
+    ],
+    "stage_1": {
+      "mimi": [
+        [
+          1251,
+          1530
+        ],
+        [
+          597
+        ]
+      ],
+      "encodec": [
+        [
+          148,
+          373,
+          373,
+          136,
+          991,
+          840,
+          765,
+          407,
+          303
+        ],
+        [
+          339,
+          53,
+          935,
+          164,
+          131,
+          629
+        ]
+      ],
+      "dac": [
+        [
+          418,
+          642,
+          259,
+          967,
+          181,
+          360,
+          927,
+          966,
+          456
+        ],
+        [
+          110,
+          224,
+          492,
+          509,
+          335,
+          20
+        ]
+      ]
+    },
+    "shared_stages_1_to_8": {
+      "mimi": {},
+      "encodec": {
+        "6": [
+          315
+        ]
+      },
+      "dac": {}
+    }
+  }
+}

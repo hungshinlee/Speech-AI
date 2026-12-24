@@ -88,7 +88,7 @@ Route: quantiser → stacking + objective → listen, count → voice and words 
 :::
 
 ::: {.footer}
-five stops = the five section pages · half-time: p34 · answered: p61
+five stops = the five section pages · half-time: p37 · answered: p64
 :::
 
 ## Notation for today
@@ -110,11 +110,11 @@ $\log_2$ for bits, $\ln$ otherwise · vectors bold, scalars italic, functions up
 
 ## Five things to leave with today
 
-1. **The VQ-VAE loss has three terms and each moves one group of parameters.** Straight-through copies a gradient from $\mathbf{q}_t$ to $\mathbf{z}_t$ — biased by the gap $\lVert \mathbf{z}_t - \mathbf{e}_{k_t} \rVert$ — and the commitment term shrinks that gap. The EMA update is online k-means.
-2. **Residual VQ and its bill**: $B = f_r N_q \log_2 V$; residual energy decays stage by stage, so the first stages buy the most, quantizer dropout makes one model serve many bitrates — and *most energy* in stage 1 is not *the semantics*.
-3. **Codebook collapse has two causes and five remedies**, and FSQ removes it by construction at the price of a low-dimensional bottleneck.
-4. **Two kinds of token**, acoustic and semantic, each missing half; three ways to unify them (distillation, split RVQ, one big codebook) — and why AudioLM stacked them.
-5. **The arithmetic**: token rate, 30 minutes of context, decoding steps per second, and a latency floor of $1/f_r$ — the cell of W1's budget we fill today.
+1. **Why picking a letter takes three losses and a copied gradient**: which parameters each term moves, where the copied gradient is wrong, and why updating the codebook is W5's k-means, online.
+2. **Why stack several small codebooks**, each one on what the one before left over — and what the first of them holds. The bill: $B = f_r N_q \log_2 V$.
+3. **Why a codebook collapses**: two causes, five remedies, and what the last one — no codebook at all — costs.
+4. **Two kinds of token**, acoustic and semantic: what each one is missing, three ways to have both, and why AudioLM simply stacked them.
+5. **The arithmetic**: tokens a second, 30 minutes of context, decoding steps a second — and the cell of W1's latency budget we fill today.
 
 # VQ-VAE: inventing the alphabet {.section-title}
 
@@ -130,16 +130,16 @@ The decoder never sees $\mathbf{z}_t$. Everything downstream — W8's TTS, W11's
 SoundStream / EnCodec: 75 Hz at 24 kHz, strides $(2, 4, 5, 8)$ · Mimi: 12.5 Hz
 :::
 
-## At a glance: Vector-Quantised VAE (VQ-VAE)
+## At a glance: swap each vector for the nearest letter (VQ-VAE)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Vector Quantised-Variational AutoEncoder** (VQ-VAE), van den Oord, Vinyals & Kavukcuoglu, NeurIPS 2017. Three years before wav2vec 2.0's Gumbel quantiser (W5 p27), and without its softmax. |
 | **The question** | An autoencoder whose bottleneck is a choice among $V$ codewords: how do you train through a choice that has no gradient? |
 | **The idea** | Snap each $\mathbf{z}_t$ to its nearest codeword, copy the decoder's gradient straight through the snap, and add two terms that pull the codebook and the encoder toward each other. |
 | **What it added** | A **discrete** code with a separately learned prior. The abstract: the encoder "outputs discrete, rather than continuous, codes; and the prior is learnt rather than static." Every codec today keeps that split. |
-| **What it leaves open** | The copied gradient is biased (p14); a codeword nobody picks never moves (p17); one codebook is far too small for a waveform (p24). |
+| **What it leaves open** | The copied gradient is biased (p14); what becomes of a codeword nobody picks (p17)? And one codebook is far too small for a waveform (p27). |
+| **Its name** | **Vector Quantised-Variational AutoEncoder** (VQ-VAE), van den Oord, Vinyals & Kavukcuoglu, NeurIPS 2017. Three years before wav2vec 2.0's Gumbel quantiser (W5 p27), and without its softmax. |
 :::
 
 ::: {.footer}
@@ -230,18 +230,25 @@ Made-up numbers, in 1-D, $\mu = 0.99$: a code at $e_v = 2$ ($c_v = 4$, $m_v = 8$
 VQ-VAE App. A.1, eqs. 6–8 · VQ-VAE-2 §2.1 · "online k-means" is our reading
 :::
 
-## MC 1 — "a bigger codebook is a better codebook"
+## Vote: “a codebook of 1,024 entries gives you 1,024 letters”
 
-| | what you set | what you get, if nothing is done about it |
-|:---|:----------|:---------------|
-| **init** | $V = 1024$, $d = 1024$, random | most codewords start **far from the data** and are never the nearest neighbour |
-| **update** | the codebook loss, or EMA | moves **only the codeword that was chosen** — an unchosen code never moves |
-| **size** | a bigger $V$ | more codes that are never chosen; the *effective* alphabet is the number of codes in use |
-| **W5's fix** | the diversity loss | an entropy on soft selection probabilities, which a nearest-neighbour lookup does not have; we know of no codec that uses it |
-
-::: {.claim}
-**Codebook collapse has two causes**: an initialisation outside the data's support, and an update rule that only touches winners. Capacity is the alphabet you *use*, not $V$.
+::: {.ask}
+Decide first, and show it with your fingers — **1** true · **2** false · **3** it depends
 :::
+
+::: {.claim .fragment}
+**It depends on how many are ever picked.** Your alphabet is the entries **in use**, not $V$. An entry nobody picks is not a letter, only a row in a table.
+:::
+
+:::: {.fragment}
+| | what you set | what happens, if nothing is done about it |
+|:---|:----------|:---------------|
+| **start** | $V = 1024$, $d = 1024$, random | most entries start **far from the data**, and are never the nearest one |
+| **update** | the codebook loss | moves **only the entry that was picked** — the others stay where they are, and stay unpicked |
+| **W5's fix** | the diversity loss | needs a probability for every entry; a nearest-neighbour lookup has none. We know of no codec that uses it |
+
+**Codebook collapse has two causes**: a start outside the data's support, and an update that only touches winners. A bigger $V$ mostly adds rows that nobody picks.
+::::
 
 ::: {.footer}
 DAC (Descript Audio Codec) §3.2: 8-d $\ell_2$ lookups "significantly improve codebook usage"
@@ -319,23 +326,83 @@ Mentzer §5.3: 99% usage · TAAE (Transformer Audio AutoEncoder): FSQ, 400 / 700
 
 # Stacking the letters, and what the objective puts in them {.section-title}
 
-## At a glance: Residual Vector Quantisation (RVQ)
+## It costs 87. What do you hand over?
+
+::: {.ask}
+You and the shopkeeper both have **100s, 10s and 1s**, and nothing else. Each kind changes hands **once**, at most five pieces of it, in either direction. Settle the 87.
+:::
+
+{{< include assets/w06/pay-87.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=1}
+Nobody prints an 87-dollar note. One note for every price up to 555 would take **555 kinds** of money. Three kinds, at most five pieces of each, settle them all.
+:::
+
+::: {.footer}
+an invented price · checked by trying every combination: there is one way to settle 87
+:::
+
+## Each time, look only at what is still off
+
+::: {.ask}
+Biggest kind first. With only **one** hand-over, how close can you get? And with **two**?
+:::
+
+{{< include assets/w06/pay-off.inline.qmd >}}
+
+::: {.ask .fragment fragment-index=3}
+Somebody walks past and sees only the first hand-over: one 100. Does she know what you bought?
+:::
+
+::: {.claim .fragment fragment-index=4}
+Only **roughly what it cost**. The first hand-over covers most of the amount, and says nothing about what was bought.
+:::
+
+::: {.footer}
+to do it again tomorrow, write down three small numbers: $+1$, $-1$, $-3$
+:::
+
+## Swap the words: one frame of sound, three codebooks
+
+::: {.ask}
+Before each column appears: if what you had to pay were **one frame of sound**, what would this be?
+:::
+
+| paying 87 | one frame of sound | its name today |
+|:------------------------------|:------------------------------------------|:------------------------------|
+| the price | [what the encoder wrote: 128 numbers]{.fragment fragment-index=1} | [the **latent**, $\mathbf{z}_t$]{.fragment fragment-index=2} |
+| three kinds of money | [three short lists, used one after another]{.fragment fragment-index=1} | [three **stages**: $N_q = 3$ codebooks]{.fragment fragment-index=2} |
+| the closest you get with one kind | [the nearest entry on that list]{.fragment fragment-index=1} | [$\mathbf{q}_{t,i}$, for stage $i$]{.fragment fragment-index=2} |
+| still off: 13, then 3 | [what that entry did not cover]{.fragment fragment-index=1} | [the **residual**, $\mathbf{r}_{t,i}$]{.fragment fragment-index=2} |
+| written down: $+1, -1, -3$ | [which entry was picked from each list]{.fragment fragment-index=1} | [$N_q$ integers, the frame's **tokens**]{.fragment fragment-index=2} |
+| everything handed over, added up | [the picked entries, added up]{.fragment fragment-index=1} | [the **reconstruction**, $\hat{\mathbf{z}}_t$]{.fragment fragment-index=2} |
+| stopping after once, or twice | [using only the first lists]{.fragment fragment-index=1} | [fewer bits a second (p30)]{.fragment fragment-index=2} |
+
+::: {.claim .fragment fragment-index=3}
+Money hides two things. **Sound is never settled** (p29). And **nobody chose the coins**: each list is learned from what the one before left over (p28).
+:::
+
+::: {.footer}
+128 numbers: EnCodec's latent · the whole procedure has a name: next slide
+:::
+
+## At a glance: pay, see what is still off, pay again (RVQ)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Residual vector quantisation** (RVQ), SoundStream's "a.k.a. multi-stage vector quantizer": Juang & Gray built it for speech coding (ICASSP 1982); SoundStream put it in a neural codec (TASLP 2022). |
-| **The question** | 6 kbps at 75 frames a second is 80 bits a frame. One codebook would need $2^{80}$ codewords — "obviously unfeasible". How else can 80 bits be spent? |
+| **The question** | 6 kbps at 75 frames a second is 80 bits a frame. One codebook would need $2^{80}$ codewords, one note for every price: "obviously unfeasible". How else can 80 bits be spent? |
 | **The idea** | Quantise, subtract, quantise what is left: $N_q$ small codebooks in a chain, each on the residual of the stage before; the decoder sums the stages. |
-| **What it added** | $V^{N_q}$ effective codewords for $N_q V d$ parameters — eight stages of 1024 are exactly those 80 bits — and coarse-to-fine stages, so one model can stop at any $n_q$ (p27). |
-| **What it leaves open** | $N_q$ tokens per step, dependent by construction: the LM's problem (W13). And the stage with the most energy need not carry the meaning (MC 2, p28). |
+| **What it added** | $V^{N_q}$ effective codewords for $N_q V d$ parameters: eight stages of 1024 are exactly those 80 bits. And one model can stop after any $n_q$ of them (p30). |
+| **What it leaves open** | $N_q$ tokens per step, each depending on the ones before it: the LM's problem (W13). And what does the first stage hold (p31)? |
+| **Its name** | **Residual vector quantisation** (RVQ), SoundStream's "a.k.a. multi-stage vector quantizer": Juang & Gray built it for speech coding (ICASSP 1982); SoundStream put it in a neural codec (TASLP 2022). |
 :::
 
 ::: {.footer}
-SoundStream §III-C · Juang & Gray, ICASSP 1982 · the mechanism: p25–p27
+SoundStream §III-C · Juang & Gray, ICASSP 1982 · the mechanism: p28–p30
 :::
 
-## Residual VQ: big letters first, then the corrections
+## Residual VQ: choose the nearest, subtract, go again
 
 {{< include assets/w06/rvq-recursion.inline.qmd >}}
 
@@ -343,7 +410,7 @@ SoundStream §III-C · Juang & Gray, ICASSP 1982 · the mechanism: p25–p27
 $$\mathbf{r}_{t,0} = \mathbf{z}_t,\qquad \mathbf{q}_{t,i} = \mathrm{VQ}_i(\mathbf{r}_{t,i-1}),\qquad \mathbf{r}_{t,i} = \mathbf{r}_{t,i-1} - \mathbf{q}_{t,i},\qquad \hat{\mathbf{z}}_t = \sum_{i=1}^{n_q} \mathbf{q}_{t,i},\qquad B = f_r\, N_q \log_2 V$$
 
 ::: {.small}
-Made-up numbers, in 1-D, three stages with grids of 0.5, 0.1 and 0.02: $0.873 \to 1.0$, residual $-0.127 \to -0.1$, residual $-0.027 \to -0.02$. Sum 0.88, error $-0.007$.
+Made-up numbers, in 1-D, three stages with grids of 0.5, 0.1 and 0.02: $0.873 \to 1.0$, residual $-0.127 \to -0.1$, residual $-0.027 \to -0.02$. Sum 0.88, error $-0.007$: close, not settled.
 
 The bill, EnCodec at 6 kbps: $75 \times 8 \times \log_2 1024 = 6{,}000$ bit/s.
 :::
@@ -353,7 +420,7 @@ The bill, EnCodec at 6 kbps: $75 \times 8 \times \log_2 1024 = 6{,}000$ bit/s.
 Juang & Gray, ICASSP 1982 · SoundStream §III-C · $V^{N_q}$ codewords, $N_q V d$ parameters
 :::
 
-## The residual shrinks: making change, and where it fails
+## What is still off keeps shrinking, and never reaches zero
 
 {{< include assets/w06/residual-decay.inline.qmd >}}
 
@@ -387,19 +454,27 @@ Because the late residual is nearly noise, **dropping the late stages costs litt
 SoundStream §III-C · EnCodec §3.2: codebooks a multiple of 4 · DAC: $p = 0.5$
 :::
 
-## MC 2 — "the first codebook carries the semantics"
+## Vote: “stage 1 takes most of the energy, so it holds most of the meaning”
 
-| | what the residual curve shows | what it does *not* show |
-|:---|:----------|:---------------|
-| **stage 1** | carries the most **energy** — the coarse spectral envelope and pitch | that it carries the **content** |
-| **later stages** | carry less, and the late ones look like noise | that they are "detail" in any linguistic sense |
-
-::: {.claim}
-**Most energy $\neq$ the semantics.** AudioLM had to put w2v-BERT's semantic tokens *on top of* SoundStream's 12 acoustic stages because the first acoustic stage was not semantic enough; and from semantic tokens alone the speaker was gone — speaker classification 3.2%. "Stage 1 = semantics" becomes true only through **distillation** (p46).
+::: {.ask}
+**1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .warn .fragment}
+**False.** Energy says how much of the signal is covered, not what was said. The first 100 told you roughly what it cost, not what was bought.
+:::
+
+:::: {.fragment}
+| | what the residual curve shows | what it does *not* show |
+|:---|:----------|:---------------|
+| **stage 1** | the most **energy**: the coarse spectral envelope and pitch | that it carries the **words** |
+| **later stages** | less and less, and the late ones look like noise | that they are "detail" in any linguistic sense |
+
+**AudioLM** had to put w2v-BERT's *semantic* tokens on top of SoundStream's 12 acoustic stages: the first acoustic stage was not semantic enough. And from the semantic tokens alone the speaker was gone: speaker classification 3.2%.
+::::
+
 ::: {.footer}
-AudioLM §IV-B, §IV-D Table III
+AudioLM §IV-B, §IV-D Table III · a codec *trained* to put meaning in stage 1: p49
 :::
 
 ## SoundStream, EnCodec, DAC: three codecs, one table
@@ -433,32 +508,31 @@ $$\mathcal{L}_{\text{adv}} = \sum_j \mathbb{E}\max\big(0,\, 1 - \Phi_j(\hat{\mat
 $$\mathcal{L} = \lambda_{\text{spec}}\mathcal{L}_{\text{spec}} + \lambda_{\text{adv}}\mathcal{L}_{\text{adv}} + \lambda_{\text{feat}}\mathcal{L}_{\text{feat}} + \mathcal{L}_{\text{VQ}}\ (+\ \mathcal{L}_{\text{dist}})$$
 :::
 
-::: {.fragment fragment-index=3}
-::: {.ask}
-**What the adversary changes is not only the sound.** Take the discriminators away, same bitrate: do the tokens carry more information, or less?
-:::
-:::
-
 ::: {.footer}
 SoundStream §III-E · MelGAN · HiFi-GAN · W2 p62: the three reasons a vocoder exists
 :::
 
-## MC 3 — "the discriminator is just for sound quality"
+## Vote: “the discriminator never sees a token, so it cannot change what a token holds”
 
 ::: {.ask}
-**Before the answer:** take the discriminators away and train the same codec with $\mathcal{L}_{\text{spec}}$ alone, at the same bitrate. Do the tokens now carry **more** information or **less**?
+**1** true · **2** false · **3** it depends
 :::
 
-::: {.fragment}
-| | with the adversary | without it |
-|:---|:----------|:---------------|
-| **phase, fine structure** | the decoder invents them; tokens only **condition** them | the decoder must reproduce them; tokens must **encode** them |
-| **at a fixed bitrate** | tokens are more abstract, the output is crisp | bits go to detail, and the output is still over-smoothed (W2) |
-| **Mimi's extreme** | an experiment with **only** the feature and discriminator losses: "a remarkable boost in audio quality", MUSHRA 81.0 vs 58.8 | — |
+::: {.claim .warn .fragment}
+**False.** It hears only sound, that part is right. But its verdict travels back: through the decoder, over the quantiser, into the encoder. And the encoder is what fills the tokens.
 :::
+
+:::: {.fragment}
+| | trained with the adversary | spectral loss only |
+|:---|:----------|:---------------|
+| **a detail no token carries** | the decoder makes one up, and it sounds real | comes out averaged: over-smoothed (W2) |
+| **so to get a detail right** | tell the decoder only what it could not guess | a token must carry it |
+
+**Measured, on Mimi.** Trained with the adversarial and feature losses *only*, listeners gave it **81.0** out of 100. With the spectral losses added back: 58.8.
+::::
 
 ::: {.footer}
-Moshi §3.3.1, Table 4 · whether the released Mimi is that variant: not stated · W2 p62
+table: our reading · Moshi §3.3.1, Table 4 · is the released Mimi the 81.0 one? Not stated
 :::
 
 ## Training and use: the losses leave, both halves stay — apart
@@ -473,25 +547,32 @@ Moshi §3.3.1, Table 4 · whether the released Mimi is that variant: not stated 
 SoundStream Fig. 2: transmitter / receiver · W5 p49 · W8, W11
 :::
 
-## MC 4 — "neural codecs beat Opus — their tables say so"
+## Vote: “at 3 kbps, a neural codec beats Opus at 12”
 
-| | the sentence | what it actually claims |
-|:--|:--------------|:--------------|
-| **SoundStream**, abstract | 3 kbps "outperforms Opus at 12 kbps and approaches EVS at 9.6 kbps" | **a quarter of the bitrate**, in their own listening test |
-| **EnCodec** §4.5 | 3 kbps "better … on average than Lyra-v2 using 6 kbps and Opus at 12 kbps" | an average; on clean speech Opus 12 kbps still beats EnCodec 3 kbps |
-| **RFC 6716** §2 | Opus: frames 2.5–60 ms, algorithmic delay 5–65.2 ms | Opus's edge is **delay**, compute and a standard — not contested |
-| **the scores** | MUSHRA, each paper's own listeners, anchors and grid; the same EVS scored twice | **re-anchored every time**: compare only inside one table, or one shared benchmark |
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on what is playing**, and you may look only inside one table. Scores from two papers are not on the same ruler.
+:::
+
+:::: {.fragment}
+| one listening test, scored out of 100 | clean speech | noisy speech | music, set 1 | music, set 2 |
+|:--------------------------|------:|------:|------:|------:|
+| the original recording | 95.5 | 93.9 | 93.2 | 97.1 |
+| Opus, 12 kbps | **76.5** | 61.9 | 77.8 | 65.4 |
+| EnCodec, 3 kbps | 67.0 | 62.5 | **89.6** | **87.8** |
 
 ::: {.small}
-MUSHRA = Multi Stimulus test with Hidden Reference and Anchor (ITU-R BS.1534) · shared benchmarks: Codec-SUPERB (Findings of ACL 2024), ESPnet-Codec (SLT 2024), DASB = Discrete Audio and Speech Benchmark (TMLR 2026)
-:::
+**One table only.** MUSHRA (Multi Stimulus test with Hidden Reference and Anchor, ITU-R BS.1534): every paper brings its own listeners, anchors and clips. SoundStream and EnCodec both scored the same EVS at 9.6 kbps, on two rulers: one test had an anchor, the other had none. To compare codecs, run them all on one shared benchmark: Codec-SUPERB, ESPnet-Codec, or DASB (Discrete Audio and Speech Benchmark).
 
-::: {.claim}
-Neural codecs win on **quality per bit at low bitrates**, in tests that do not cross papers — "better" needs a bitrate, a latency budget and one table.
+**What the table leaves out.** Opus needs only 5 to 65.2 ms of algorithmic delay, little computing, and is a standard.
 :::
+::::
 
 ::: {.footer}
-SoundStream abstract · EnCodec §4.5, Table 1 · RFC 6716 · EVS = Enhanced Voice Services (3GPP)
+EnCodec Table 1 · SoundStream abstract · RFC 6716 §2 · EVS = Enhanced Voice Services (3GPP)
 :::
 
 ## Half-time: the alphabet is built — what does each stage hold?
@@ -503,25 +584,25 @@ SoundStream abstract · EnCodec §4.5, Table 1 · RFC 6716 · EVS = Enhanced Voi
 :::
 
 ::: {.footer}
-the route: p6 · first half: p9–p33 · second half: p35–p54 · answered: p61
+the route: p6 · first half: p9–p36 · second half: p38–p57 · answered: p64
 :::
 
 # What each stage holds: listen, then count {.section-title}
 
-## At a glance: Mimi
+## At a glance: few tokens, words and voice, live (Mimi)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Mimi**, Kyutai's streaming codec: the tokenizer inside Moshi (Défossez et al., technical report, 2024, §3.3). Moshi itself is W11 and W13. |
 | **The question** | Can one tokenizer give an LM few tokens a second, hold the words, rebuild the voice — and stream? |
 | **The idea** | 24 kHz in, 12.5 Hz out; every convolution causal, a Transformer on each side of the bottleneck. Each 80 ms frame gets a plain VQ distilled toward WavLM (W5 p40), beside a 7-stage acoustic RVQ: 8 tokens, $V = 2048$. |
 | **What it added** | A frame rate six times below EnCodec's — 1.1 kbps, 100 tokens a second — with a *semantic* and an *acoustic* stream from one model. Moshi is trained on these tokens. |
-| **What it leaves open** | Does the distilled codebook alone hold the words? Demo 1, next. Why split, instead of distilling into stage 1 of one RVQ? p46. |
+| **What it leaves open** | Does the distilled codebook alone hold the words? Demo 1, next. Why split, instead of distilling into stage 1 of one RVQ? p49. |
+| **Its name** | **Mimi**, Kyutai's streaming codec: the tokenizer inside Moshi (Défossez et al., technical report, 2024, §3.3). Moshi itself is W11 and W13. |
 :::
 
 ::: {.footer}
-Moshi §3.3.1–3.3.2: $D = 512$, $N_q = 8$, $V = 2048$, causal · the bill at 12.5 Hz: p51
+Moshi §3.3.1–3.3.2: $D = 512$, $N_q = 8$, $V = 2048$, causal · the bill at 12.5 Hz: p54
 :::
 
 ## Before Demo 1: adding the letters back, one stage at a time
@@ -529,7 +610,7 @@ Moshi §3.3.1–3.3.2: $D = 512$, $N_q = 8$, $V = 2048$, causal · the bill at 1
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | Every claim so far about what the stages carry — energy first, detail later, content only through distillation — can be heard. Reconstruct the same sentence with more and more stages, and with stage 1 alone. |
+| **Why** | Every claim so far about what the stages carry can be heard: energy first, the late ones nearly noise, and in Mimi a first codebook *trained* toward content. Reconstruct the same sentence with more and more stages, and with stage 1 alone. |
 | **What runs** | Three codecs through `transformers`: Mimi at $n_q = 1, 2, 4, 8$; EnCodec 24 kHz at 1.5 / 3 / 6 / 12 / 24 kbps; DAC at $n_q = 1, 2, 4, 8$. Two inputs: the W3 LibriSpeech sentence, and one Mandarin sentence recorded by me. One key per setting; the next slide draws how a setting is made. |
 | **Watch for** | With Mimi's stage 1 alone: is the content intelligible, and what happens to the voice? For the Mandarin sentence: are the four tones still there? |
 :::
@@ -583,7 +664,7 @@ $F_0$ is a physical quantity, pitch is a percept (W2 p66): the plot is a referen
 :::
 
 ::: {.footer}
-prediction from the design · heard: rehearsal 2026-10-19, one sentence, one listener · W2 p66, p72 · W5 p63 · unit-level evidence: p49
+prediction from the design · heard: rehearsal 2026-10-19, one sentence, one listener · W2 p66, p72 · W5 p63 · unit-level evidence: p52
 :::
 
 ## Before Demo 2: what the letters look like
@@ -591,13 +672,13 @@ prediction from the design · heard: rehearsal 2026-10-19, one sentence, one lis
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | We have heard what the stages carry; now look at the tokens themselves. Three claims so far rest on a picture or a sentence — the residual curve (p26), "stage 1 is the most language-like", and how many codes are actually used — and all three are measured on real codecs here: the curve on p26 already came from this demo. |
+| **Why** | We have heard what the stages carry; now look at the tokens themselves. Three claims so far rest on a picture or a sentence — the residual curve (p29), "stage 1 is the most language-like", and how many codes are actually used — and all three are measured on real codecs here: the curve on p29 already came from this demo. |
 | **What runs** | The same sentence through Mimi, EnCodec and DAC: the $N_q \times T$ matrix printed in the terminal. Then, on the W5 dev-clean subset (40 speakers $\times$ 10 sentences, cached), three counts per stage: the unigram entropy over $\log_2 V$ and the number of codes used; residual energy $\mathbb{E}\lVert \mathbf{r}_{t,i} \rVert^2 / \mathbb{E}\lVert \mathbf{z}_t \rVert^2$; the bigram conditional entropy against the unigram one. The next slide draws the order. |
 | **Watch for** | Which stage has the longest runs of repeated tokens. Whether the usage and entropy ratios fall with the stage — and what that says about the late residual. Where Mimi's semantic path sits relative to its acoustic path. |
 :::
 
 ::: {.footer}
-Demo 2 · code: `demos/w06_d2_token_matrix` · the arithmetic half comes at p51
+Demo 2 · code: `demos/w06_d2_token_matrix` · the arithmetic half comes at p54
 :::
 
 ## Demo 2: how it runs
@@ -605,7 +686,7 @@ Demo 2 · code: `demos/w06_d2_token_matrix` · the arithmetic half comes at p51
 {{< include assets/w06/demo2-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 2 · code: `demos/w06_d2_token_matrix` · stage 3: only an example · key 5: p51
+Demo 2 · code: `demos/w06_d2_token_matrix` · stage 3: only an example · key 5: p54
 :::
 
 ## Demo 2 — token matrix, codebook usage, residual curve
@@ -652,19 +733,30 @@ W5 p63 · AudioLM, TASLP 2023 · the alphabet's second failure: letters hold onl
 SpeechTokenizer §3.2, App. E · Moshi §3.3.2 · $\mathcal{L}_{\text{dist}}$: a cosine distance
 :::
 
-## MC 5 — "a semantic token is a phoneme"
+## Vote: “in Mimi, the words are in codebook 1 and the voice is in the other seven”
 
-| | W5 measured | this week adds |
-|:---|:----------|:---------------|
-| **the unit** | HuBERT units are not phonemes: one id per 20 ms, context-dependent, redundant (W5 p60) | Mimi's first codebook is a VQ trained to be **cosine-close to WavLM**, not a phone classifier |
-| **the probe** | purity was measured, not assumed (Demo 2) | on TIMIT, segmental information is **not confined to codebook 1**, and its tokens correspond to **allophones**, not phonemes |
-
-::: {.claim}
-Demo 1 did **not** go as predicted: stage 1 alone kept neither the words nor the voice. "Semantic" names what the codebook was trained *towards*, not what the ear gets back from it alone — and the tone answer is on p40.
+::: {.ask}
+**1** true · **2** false · **3** it depends
 :::
 
+::: {.claim .warn .fragment}
+**False.** Played alone, codebook 1 gave back **neither** the words **nor** the voice (p42). “Semantic” names what it was trained *towards*, not what is in it.
+:::
+
+:::: {.fragment}
+| | the name suggests | measured |
+|:---|:----------|:---------------|
+| **where the sounds are** | all in codebook 1 | probed on TIMIT: **not confined** to codebook 1 |
+| **what one token stands for** | a phoneme | an **allophone**: the *t* of *top* and the *t* of *stop* are one phoneme, two sounds |
+| **W5's units, same family** | a phoneme | one id per 20 ms, and it follows the neighbours |
+
+::: {.small}
+Demo 1 is one sentence and one listener. The probe is a paper. Its tokens were trained to be cosine-close to WavLM; nobody trained them to be phones.
+:::
+::::
+
 ::: {.footer}
-Saloev et al., ICNLSP 2026 (TIMIT) · W5 p59–p62 · "semantic" names a target, not a claim
+Saloev et al., ICNLSP 2026 (English, TIMIT) · Moshi §3.3.2 · W5 p59–p62
 :::
 
 ## One codebook, no residual: WavTokenizer, BigCodec, TAAE
@@ -694,7 +786,7 @@ Ji et al. · Xin et al. · Parker et al. · Vocos, ICLR 2024 · other frame rate
 {{< include assets/w06/tone-layers.inline.qmd >}}
 
 ::: {.claim .fragment fragment-index=2}
-At the unit level this is **measured**; at the codec level it is a **prediction** — and p40 is where we listened. For Mandarin, Taiwanese and Hakka, a token that drops tone drops the word.
+At the unit level this is **measured**; at the codec level it is a **prediction** — and p43 is where we listened. For Mandarin, Taiwanese and Hakka, a token that drops tone drops the word.
 :::
 
 ::: {.footer}
@@ -703,14 +795,14 @@ Osakuade & King, Speech Prosody 2026 · Saloev et al. 2026 · W2 p72 · W5 p63
 
 # How many letters per second, and who pays {.section-title}
 
-## Demo 2 — the bill: token rate, context, steps, and the floor
+## Demo 2 — the bill: token rate, context, steps, and one frame
 
 ::: {.ask}
 **Demo 2, second half.** A 30-minute conversation. Before the table: how many Mimi tokens — and how many text tokens?
 :::
 
 ::: {.fragment}
-| | $f_r$ | $N_q$ | $R_{\text{tok}} = f_r N_q$ | context, 30 min | steps / s, flatten | steps / s, RQ-Transformer | $1/f_r$ |
+| | $f_r$ | $N_q$ | $R_{\text{tok}} = f_r N_q$ | context, 30 min | steps / s, flatten | steps / s, RQ-Transformer | one frame, $1/f_r$ |
 |:--|--:|--:|--:|--:|--:|--:|--:|
 | EnCodec 24 kHz, 6 kbps | 75 Hz | 8 | 600 /s | 1.08 M | 600 | 75 | 13 ms |
 | SpeechTokenizer | 50 Hz | 8 | 400 /s | 720 k | 400 | 50 | 20 ms |
@@ -719,43 +811,53 @@ Osakuade & King, Speech Prosody 2026 · Saloev et al. 2026 · W2 p72 · W5 p63
 :::
 
 ::: {.claim .fragment}
-Every column is a function of the three freedoms. **Speech tokens outnumber text tokens by one to two orders of magnitude** — the other half of W11's modality gap — and the floor rises exactly as the token rate falls.
+Every column is a function of the three freedoms. **Speech tokens outnumber text tokens by one to two orders of magnitude**: the other half of W11's modality gap.
 :::
 
 ::: {.footer}
 Demo 2 · codecs: arithmetic · text: one sentence $\times$ 30 min, 2026-10-18 · RQ = residual-quantized
 :::
 
-## MC 6 — "lower bitrate is always better"
+## Vote: “a faster computer would not cut Mimi's 80 ms”
 
 ::: {.ask}
-**Stop and ask:** Mimi chose 12.5 Hz for the LM's sake. Why not 6.25 Hz?
+**1** true · **2** false · **3** it depends
 :::
 
-| | a lower $f_r$ (or fewer stages) buys | and costs |
-|:---|:----------|:---------------|
-| **tokens** | fewer per second, shorter context, fewer decoding steps | intelligibility and quality: one 80 ms frame may hold a whole short syllable, which one codebook cannot carry alone |
-| **latency** | a cheaper LM | a higher floor $1/f_r$: 80 ms at 12.5 Hz, 160 ms at 6.25 Hz — before anything else in the budget |
-| **reaction** | — | coarser: W13's model decides once per frame |
-
-::: {.claim}
-Three goals pull against each other — feed the LM, keep the voice, react fast — and **that conflict is why split RVQ and semantic / acoustic streams exist at all.**
+::: {.claim .ok .fragment fragment-index=0}
+**True.** Those 80 ms are spent **waiting**, not computing. One token stands for one frame, and a frame is not over until it has been said.
 :::
 
-::: {.footer}
-Moshi §3.3.1 · Gichamba & Busogi 2026 on the 6.25 Hz cliff
-:::
-
-## MC 7 — "frame rate is an implementation detail"
-
-{{< include assets/w06/frame-rate.inline.qmd >}}
+{{< include assets/w06/one-frame.inline.qmd >}}
 
 ::: {.fragment fragment-index=2}
 $$D_{\text{codec}} \geq 1/f_r + \text{lookahead}$$
+
+::: {.small}
+W13's full-duplex model decides **once per frame**, so $1/f_r$ is also how often it may change its mind.
+:::
 :::
 
-::: {.claim .fragment fragment-index=2}
-**Frame rate is a first-order design choice** — context, step count, latency floor and reaction granularity, all at once. Mimi chose it *for the LM*, not for the signal.
+::: {.footer}
+Moshi §3.3.1: an 80 ms frame in, one latent step out · blue: to scale · purple: drawn, not measured
+:::
+
+## Vote: “the fewer tokens a second, the better”
+
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment fragment-index=0}
+**It depends on who you ask.** The language model wants fewer. The ear wants more. And whoever is waiting for an answer wants short frames.
+:::
+
+{{< include assets/w06/frame-rate.inline.qmd >}}
+
+::: {.fragment fragment-index=3}
+::: {.small}
+**Why not 6.25 Hz?** One frame would be 160 ms: everybody waits twice as long. The quality drop may be fixable (p57).
+:::
 :::
 
 ::: {.footer}
@@ -775,42 +877,64 @@ arithmetic (w06-data.json) · W2: the hop · W4 / W5: the stride · W6: somebody
 Li et al. · Wang et al. · Della Libera et al. · Gichamba & Busogi · all 2026
 :::
 
-# Two last misconceptions, then back to the three axes {.section-title}
+# Two last votes, then back to the three axes {.section-title}
 
-## MC 8 — "a good PESQ makes a good LM input"
+## Vote: “the codec that sounds best can be the worst one to learn from”
 
-| | reconstruction metrics | LM-friendliness |
-|:---|:----------|:---------------|
-| **what is measured** | the **decoder's output**: PESQ, ViSQOL, MUSHRA, UTMOS | the **token sequence**: its entropy, long-range structure, drift across speakers |
-| **so** | a high-fidelity codec can score top here | and still give tokens that are high-entropy and weakly structured — hard to model |
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** How it sounds is about what comes **out** of the decoder. Learning is about the string of tokens that goes **in**. The two are scored apart, and they disagree.
+:::
+
+:::: {.fragment}
+| the same tokens, two jobs | rebuilt, how it sounds (UTMOS; real speech 4.09) | a recogniser trained on the tokens (WER) |
+|:---------------------------------|---------------------:|---------------------:|
+| DAC, 32 codebooks | **4.05**, the best of any token | 98.40%, **the worst** of any token |
+| DAC, 8 codebooks | 3.83 | 16.29% |
+| WavLM + k-means, W5's kind of unit | 3.31 | 4.32%, the best of any token |
 
 ::: {.small}
-PESQ: Perceptual Evaluation of Speech Quality (ITU-T P.862) · ViSQOL: Virtual Speech Quality Objective Listener · UTMOS: a learned MOS predictor (W9)
-:::
+DASB, English read speech. For tasks about **who** is speaking it turns around: there the best tokens come from acoustic codecs. And no token catches the continuous features (WER 2.26%).
 
-::: {.claim}
-Benchmarks that measure the two **separately** exist for this reason: Codec-SUPERB and DASB report reconstruction and downstream tasks apart; DASB's abstract: *"semantic tokens generally outperform acoustic tokens, but a gap remains between discrete tokens and continuous features."* Park et al. measure the tokens' own language statistics — Zipf, Heaps, entropy — and their correlation with WER and UTMOS.
+PESQ (Perceptual Evaluation of Speech Quality, ITU-T P.862) and ViSQOL (Virtual Speech Quality Objective Listener) compare the rebuilt sound with the original; UTMOS is a learned MOS predictor (W9). None of them ever looks at a token.
 :::
+::::
 
 ::: {.footer}
-Codec-SUPERB 2024 · DASB, TMLR 2026, §5 · Park et al., ASRU 2025
+DASB, TMLR 2026, Tables 2 and 13, §5 · Codec-SUPERB 2024 · Park et al., ASRU 2025
 :::
 
-## MC 9 — "a codec token is like a text token"
+## Vote: “a codec spells the same word differently each time”
 
-| | text token | codec token |
+::: {.ask}
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** It writes down the **sound**, not the word. And nobody says a word the same way twice.
+:::
+
+:::: {.fragment}
+| *the*, twice in Demo 2's sentence | “**the** apostle” | “**the** middle” |
+|:-----------------------------|:----------------------------------------|:------------------------------|
+| Mimi, codebook 1 | 1251 1530 | 597 |
+| EnCodec, codebook 1 | 148 373 373 136 991 840 765 407 303 | 339 53 935 164 131 629 |
+::::
+
+:::: {.fragment style="margin-top: .9em"}
+| | a text token | a codec token |
 |:---|:----------|:---------------|
-| **rate** | ~2–3 per second of speech, read aloud | **10–100$\times$ more**: 100 to 600 per second |
-| **per step** | one token | **$N_q$ tokens** — and the LM must decide how to order them |
-| **dependence** | independent symbols | stage $i$ is the residual of stages $1 \dots i-1$: **dependent by construction** |
-| **drift** | the same word is the same token for everyone | the distribution **drifts** with speaker, room and microphone |
-
-::: {.claim}
-Four differences, and the next two Parts are built on them: W11's modality gap comes from the first and the last; W13's multi-stream, RQ-Transformer and delay-pattern architectures are three answers to the second and third.
-:::
+| **the same word** | the same token for everyone | moves with speaker, room, microphone, neighbours |
+| **how many** | 2–3 for a second of speech | 100 to 600 |
+| **at one step** | one | $N_q$ of them, and somebody must decide the order |
+| **on its own** | means something | stage $i$: “what is still off” after stages $1 \dots i-1$ |
+::::
 
 ::: {.footer}
-W11 modality gap · W13: RQ-Transformer (Lee et al. 2022), delay pattern (MusicGen), Moshi
+row 1, row 2: W11's modality gap · row 3, row 4: W13, multi-stream, RQ-Transformer, delay pattern
 :::
 
 ## Representation: the rightmost slot, and a chosen clock
@@ -822,7 +946,7 @@ W11 modality gap · W13: RQ-Transformer (Lee et al. 2022), delay pattern (MusicG
 | **discrete token (W6)** | **a design choice**: 75 Hz for quality, 12.5 Hz for the LM | an integer matrix $N_q \times T$; what it carries depends on the objective |
 
 ::: {.claim}
-The rightmost slot is filled — and for the first time the clock was **chosen**, not inherited. W5's unit came back as the first codebook; the other seven carry what it left out.
+The rightmost slot is filled, and for the first time the clock was **chosen**, not inherited. W5's unit came back, as the target for the first codebook — but that codebook alone does not give the sentence back.
 :::
 
 ::: {.footer}
@@ -865,21 +989,21 @@ p5: a codec invents an alphabet for speech. How is it made, what does it hold �
 | | |
 |:----|:-----------------|
 | **1 · The quantiser** | By k-means on the latents. It collapses for two reasons: a start outside the data, and updates that touch only winners. (p16, p17) |
-| **2 · Stacking** | Most energy first — not the semantics. The adversary changes what a token carries. Scores do not cross papers. (p28, p31, p33) |
-| **3 · Listen, then count** | Stage 1 alone kept neither the words nor the voice: "semantic" names what a codebook was trained *towards*. (p39–p40, p47) |
-| **4 · Voice and words** | Acoustic tokens rebuild the voice; semantic tokens keep *what* and lose it. Tone: measured for units, a prediction for codecs. (p45, p49) |
-| **5 · Frame rate** | A first-order choice: context, steps, latency floor. Speech tokens outnumber text tokens by one to two orders of magnitude. (p51, p53) |
+| **2 · Stacking** | Most energy first — not the semantics. The adversary changes what a token carries. Scores do not cross papers. (p31, p34, p36) |
+| **3 · Listen, then count** | Stage 1 alone kept neither the words nor the voice: "semantic" names what a codebook was trained *towards*. (p42–p43, p50) |
+| **4 · Voice and words** | Acoustic tokens rebuild the voice; semantic tokens keep *what* and lose it. Tone: measured for units, a prediction for codecs. (p48, p52) |
+| **5 · Frame rate** | A first-order choice: context, steps, latency floor. Speech tokens outnumber text tokens by one to two orders of magnitude. (p54–p56) |
 :::
 
 ::: {.footer}
-the route: p6 · half-time: p34 · the week in one sentence: p60
+the route: p6 · half-time: p37 · the week in one sentence: p63
 :::
 
 ## Reading, and next week
 
 **Read this week**
 
-- Zeghidour et al., *SoundStream*, IEEE/ACM TASLP 2022 — §III for the recipe (RVQ, quantizer dropout, k-means init and dead-code reset, the three losses); the abstract's sentence about Opus, read with p33 in mind
+- Zeghidour et al., *SoundStream*, IEEE/ACM TASLP 2022 — §III for the recipe (RVQ, quantizer dropout, k-means init and dead-code reset, the three losses); the abstract's sentence about Opus, read with p36 in mind
 - Défossez et al., *Moshi*, 2024 (a technical report) — **§3.3 only**: Mimi — the split RVQ, the WavLM distillation, 12.5 Hz; keep §3.4 and §5 for W13
 - van den Oord et al., *Neural Discrete Representation Learning*, NeurIPS 2017 — §3.2 and Appendix A.1: the three terms and the EMA update you derived today
 
@@ -900,9 +1024,9 @@ Back to a world with transcripts. The encoder is W5's; the input may be W2's log
 | BPE | byte-pair encoding: a text tokenizer (W3) |
 | CNN | convolutional neural network (W5) |
 | DAC | Descript Audio Codec: the release name of "Improved RVQGAN" (p17) |
-| DASB | Discrete Audio and Speech Benchmark (p33) |
+| DASB | Discrete Audio and Speech Benchmark (p36) |
 | EMA | exponential moving average (p16) |
-| EVS | Enhanced Voice Services: 3GPP's speech codec for LTE (p33) |
+| EVS | Enhanced Voice Services: 3GPP's speech codec for LTE (p36) |
 | FSQ | finite scalar quantization (p21) |
 | HuBERT | Hidden-Unit BERT (W5) |
 
@@ -911,26 +1035,24 @@ Back to a world with transcripts. The encoder is W5's; the input may be W2's log
 | | |
 |:----|:----------------|
 | LLM, LM | large language model (W1); language model (W3) |
-| MC | misconception: a belief that sounds right, and what breaks it (p17) |
 | MOS | mean opinion score (W1) |
-| MS-STFT | multi-scale STFT: EnCodec's discriminator (p29) |
+| MS-STFT | multi-scale STFT: EnCodec's discriminator (p32) |
 | MSE, RMSE | mean squared error; its square root |
-| MUSHRA | Multi Stimulus test with Hidden Reference and Anchor (p33) |
-| PESQ | Perceptual Evaluation of Speech Quality (p56) |
-| RFC | Request for Comments: the Internet's standards documents; RFC 6716 is Opus (p33) |
-| RQ-Transformer | residual-quantized Transformer (p51) |
-| RVQ | residual vector quantisation (p24) |
+| MUSHRA | Multi Stimulus test with Hidden Reference and Anchor (p36) |
+| PESQ | Perceptual Evaluation of Speech Quality (p59) |
+| RFC | Request for Comments: the Internet's standards documents; RFC 6716 is Opus (p36) |
+| RQ-Transformer | residual-quantized Transformer (p54) |
+| RVQ | residual vector quantisation (p27) |
 
 ## Acronyms in this deck, S–W
 
 | | |
 |:----|:----------------|
 | SSL | self-supervised learning (W1) |
-| ST | SpeechTokenizer, in the p32 and p53 figures |
 | STFT, iSTFT | short-time Fourier transform (W2); its inverse |
 | TAAE | Transformer Audio AutoEncoder (p22) |
 | TTS | text-to-speech (W1) |
-| UTMOS | a learned MOS predictor, from UTokyo-SaruLab (p56) |
-| ViSQOL | Virtual Speech Quality Objective Listener (p56) |
+| UTMOS | a learned MOS predictor, from UTokyo-SaruLab (p59) |
+| ViSQOL | Virtual Speech Quality Objective Listener (p59) |
 | VQ, VQ-VAE | vector quantisation (W5); Vector Quantised-Variational AutoEncoder (p11) |
 | WER | word error rate (W1) |

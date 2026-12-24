@@ -1,12 +1,11 @@
 <!-- 由 scripts/make_figs_w06.py 產生，勿手改；投影片用 {{< include assets/w06/frame-rate.inline.qmd >}} 貼入 -->
 ```{=html}
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 322" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
-<text x="984.0" y="16.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end" dominant-baseline="auto">arithmetic from w06-data.json → budget — not measured</text>
-<g class="fragment" data-fragment-index="0">
-<line x1="120.0" y1="204.0" x2="880.0" y2="204.0" stroke="#94a3b8" stroke-width="2.0"/>
-<line x1="880.0" y1="204.0" x2="900.0" y2="204.0" stroke="#94a3b8" stroke-width="2.0"/>
-<polygon points="910.0,204.0 900.0,209.0 900.0,199.0" fill="#94a3b8"/>
-<svg x="920" y="192.722" width="19.836" height="22.0661" viewBox="0 0 19.836 22.066125"><defs>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 304" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<g class="fragment" data-fragment-index="1">
+<line x1="120.0" y1="186.0" x2="880.0" y2="186.0" stroke="#94a3b8" stroke-width="2.0"/>
+<line x1="880.0" y1="186.0" x2="900.0" y2="186.0" stroke="#94a3b8" stroke-width="2.0"/>
+<polygon points="910.0,186.0 900.0,191.0 900.0,181.0" fill="#94a3b8"/>
+<svg x="920" y="174.722" width="19.836" height="22.0661" viewBox="0 0 19.836 22.066125"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
  <g id="w6t61-figure_1">
@@ -117,42 +116,43 @@ z
   </g>
  </g>
 </svg>
-<circle cx="820.0" cy="204.0" r="7.0" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
-<text x="930.0" y="186.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="end" dominant-baseline="auto">EnCodec · 75 Hz</text>
-<circle cx="675.2" cy="204.0" r="7.0" fill="#b45309" stroke="#b45309" stroke-width="1"/>
-<text x="693.2" y="186.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="end" dominant-baseline="auto">SpeechTokenizer · 50 Hz</text>
-<circle cx="180.0" cy="204.0" r="7.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1"/>
-<text x="180.0" y="186.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="auto">Mimi · 12.5 Hz</text>
-<text x="120.0" y="236.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="auto">← kind to the LM</text>
-<text x="910.0" y="236.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="end" dominant-baseline="auto">kind to quality and reaction →</text>
+<circle cx="820.0" cy="186.0" r="7.0" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<text x="930.0" y="168.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="end" dominant-baseline="auto">EnCodec · 75 Hz</text>
+<circle cx="675.2" cy="186.0" r="7.0" fill="#b45309" stroke="#b45309" stroke-width="1"/>
+<text x="693.2" y="168.0" font-size="19" font-weight="700" fill="#b45309" text-anchor="end" dominant-baseline="auto">SpeechTokenizer · 50 Hz</text>
+<circle cx="180.0" cy="186.0" r="7.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1"/>
+<text x="180.0" y="168.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="middle" dominant-baseline="auto">Mimi · 12.5 Hz</text>
+<text x="120.0" y="218.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="auto">← kind to the LM</text>
+<text x="910.0" y="218.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="end" dominant-baseline="auto">kind to quality and reaction →</text>
 </g>
-<g class="fragment" data-fragment-index="1">
-<rect x="20.0" y="26.0" width="960.0" height="124.0" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.0"/>
-<text x="36.0" y="46.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="middle">the LM side</text>
-<text x="230.0" y="46.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="middle">tokens/s</text>
-<text x="400.0" y="46.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="middle">30-min context</text>
-<text x="590.0" y="46.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="middle">steps/s: flatten</text>
-<text x="790.0" y="46.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="middle">RQ-Transformer</text>
-<text x="36.0" y="74.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">EnCodec</text>
-<text x="230.0" y="74.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">600</text>
-<text x="400.0" y="74.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">1.08 M</text>
-<text x="590.0" y="74.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">600</text>
-<text x="790.0" y="74.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">75</text>
-<text x="36.0" y="100.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">SpeechTokenizer</text>
-<text x="230.0" y="100.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">400</text>
-<text x="400.0" y="100.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">720 k</text>
-<text x="590.0" y="100.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">400</text>
-<text x="790.0" y="100.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">50</text>
-<text x="36.0" y="126.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="middle">Mimi</text>
-<text x="230.0" y="126.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="middle">100</text>
-<text x="400.0" y="126.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="middle">180 k</text>
-<text x="590.0" y="126.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="middle">100</text>
-<text x="790.0" y="126.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="middle">12.5</text>
-</g>
+<text x="440.0" y="218.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">arithmetic — w06-data.json</text>
 <g class="fragment" data-fragment-index="2">
-<rect x="20.0" y="252.0" width="960.0" height="64.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.0"/>
-<text x="36.0" y="270.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="middle">the latency side: the floor is one frame plus any lookahead</text>
-<text x="36.0" y="297.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">floor: EnCodec 13 ms · SpeechTokenizer 20 ms · Mimi 80 ms — it cannot react faster</text>
+<rect x="20.0" y="8.0" width="960.0" height="124.0" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.0"/>
+<text x="36.0" y="28.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="middle">the LM side</text>
+<text x="230.0" y="28.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="middle">tokens/s</text>
+<text x="400.0" y="28.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="middle">30-min context</text>
+<text x="590.0" y="28.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="middle">steps/s: flatten</text>
+<text x="790.0" y="28.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="middle">RQ-Transformer</text>
+<text x="36.0" y="56.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">EnCodec</text>
+<text x="230.0" y="56.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">600</text>
+<text x="400.0" y="56.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">1.08 M</text>
+<text x="590.0" y="56.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">600</text>
+<text x="790.0" y="56.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">75</text>
+<text x="36.0" y="82.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">SpeechTokenizer</text>
+<text x="230.0" y="82.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">400</text>
+<text x="400.0" y="82.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">720 k</text>
+<text x="590.0" y="82.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">400</text>
+<text x="790.0" y="82.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">50</text>
+<text x="36.0" y="108.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="middle">Mimi</text>
+<text x="230.0" y="108.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="middle">100</text>
+<text x="400.0" y="108.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="middle">180 k</text>
+<text x="590.0" y="108.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="middle">100</text>
+<text x="790.0" y="108.0" font-size="19" font-weight="700" fill="#7c3aed" text-anchor="start" dominant-baseline="middle">12.5</text>
+</g>
+<g class="fragment" data-fragment-index="3">
+<rect x="20.0" y="234.0" width="960.0" height="64.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.0"/>
+<text x="36.0" y="252.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="middle">the latency side: the floor is one frame plus any lookahead</text>
+<text x="36.0" y="279.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="middle">one frame: EnCodec 13 ms · SpeechTokenizer 20 ms · Mimi 80 ms — waiting, not computing</text>
 </g>
 </svg>
 ```

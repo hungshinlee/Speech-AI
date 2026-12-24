@@ -278,7 +278,7 @@ Nguyen et al. 2023, Tables 2 and 5 · ratings: 95% intervals of ±0.3 to ±0.6
 :::
 
 ::: {.footer}
-W6 p36: Mimi, its codec · W11 p55: Inner Monologue, its text stream
+W6 p39: Mimi, its codec · W11 p55: Inner Monologue, its text stream
 :::
 
 ## The whole model: two streams in, one frame of tokens out
@@ -423,7 +423,7 @@ Demo 1 · demos/w13_d1_seventeen_streams · sample: Ohashi et al. 2026, CC BY-NC
 {{< include assets/w13/demo1-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 1 · Mimi: W6 p36 · word times: W7's recogniser · what is shown is a reconstruction
+Demo 1 · Mimi: W6 p39 · word times: W7's recogniser · what is shown is a reconstruction
 :::
 
 ## Demo 1 — a conversation laid out in seventeen streams
@@ -477,7 +477,7 @@ Consequence: you cannot find "not speaking" by looking for one token id — and 
 :::
 
 ::: {.footer}
-Moshi, "Inference of Moshi": natural silence · W6 p36: Mimi
+Moshi, "Inference of Moshi": natural silence · W6 p39: Mimi
 :::
 
 # Must it be wired that way — and wake that often? {.section-title}
@@ -497,7 +497,7 @@ The "routes" in the literature are common **combinations** of these answers. W7:
 :::
 
 ::: {.footer}
-W6 p53: the frame rate is the granularity of reaction
+W6 p55: the frame rate is the granularity of reaction
 :::
 
 ## At a glance: SyncLLM — a synchronous LLM
@@ -896,7 +896,7 @@ A lower frame rate saves steps and context. It **costs** reaction granularity �
 | information per frame | doubled — a harder job for each token (W6) |
 
 ::: {.footer}
-W6 p53: "the frame rate is an implementation detail" · W6: a lower bitrate is not better
+W6 p55: one frame is a wait · W6 p56: fewer tokens a second, better for whom?
 :::
 
 # "When to speak" is learned from data. Whose data? {.section-title}
