@@ -10,7 +10,7 @@ min_tail_s = 2.3       # 句尾之後至少要有這麼久的安靜（最長的�
 countdown_s = 1        # 按 Enter 之後幾秒開始錄
 
 [vad]
-# Silero VAD（W10 p35 的那一個；權重在 pip 套件裡）。逐格的機率 ≥ threshold 就是 a_t = 1。
+# Silero VAD（W10 p38 的那一個；權重在 pip 套件裡）。逐格的機率 ≥ threshold 就是 a_t = 1。
 # 只用它逐格的機率：它自己的「靜音多久算一段結束」不開——那就是這個 demo 要掃的門檻。
 threshold = 0.5
 hop = 512              # 一格 512 個樣本 = 32 ms（這個模型在 16 kHz 下固定的格長）

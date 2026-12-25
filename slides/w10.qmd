@@ -89,7 +89,7 @@ the four terms return on p9, one row each
 :::
 
 ::: {.footer}
-seven stops = the seven section pages · half-time: p46 · answered: p96
+seven stops = the seven section pages · half-time: p49 · answered: p99
 :::
 
 ## Notation for today
@@ -110,13 +110,13 @@ vectors and matrices bold, scalars italic, functions upright
 
 ## Seven things to leave with today
 
-1. **One sum, four terms** — and, for each term, the side information that lets us remove it; what happens with none (a permutation).
-2. **VAD as a hypothesis test**: its two errors, what the hangover costs, where that lands in W1's budget — and why a VAD cannot say "the user has finished".
-3. **AEC as system identification**: NLMS from one "minimal disturbance" step, why $0 < \mu < 2$, why double-talk breaks it, and what no linear filter can remove.
-4. **The Wiener gain and three masks**; how discriminative and generative enhancement each fail; and **why SNR can rise while WER gets worse** — the target / noise / artifact split, and observation adding.
-5. **MVDR from a constrained minimisation**; what "distortionless" has to do with artifacts; who does what in mask-based beamforming.
-6. **What PIT solves and what it does not** — the outputs have no identity — and when blind separation, target speaker extraction or a personal VAD fits.
-7. **Speaker verification and diarization**: two errors again; DER and its two switches; latency online; and why "is this addressed to me?" is not an acoustic question.
+1. **One sum, four terms**: for each term that is not the user, what tells us it can go?
+2. **Is anyone speaking?** Why the answer is a test with two kinds of error, and what it costs to make one of them rarer.
+3. **Our own voice**: what has to be subtracted, how it is learned while it is being used, where $0 < \mu < 2$ comes from, and when the learning goes wrong.
+4. **The noise**: with no copy of it, how to decide what to keep in each time–frequency cell — and whether the model that comes next agrees that the result is cleaner.
+5. **A second microphone**: what it lets us subtract that one microphone cannot, and what that leaves behind.
+6. **Two voices at once**: why they can be pulled apart, and what we still do not know afterwards.
+7. **Who, and when**: what a speaker score compares, how one output gets three different error rates, and why "is this addressed to me?" is not an acoustic question.
 
 ::: {.footer}
 derivations stay on the slides, revealed step by step
@@ -191,7 +191,7 @@ Every endpoint is late by $T_{\text{hang}}\,\Delta$ — **a setting, not a compu
 :::
 
 ::: {.footer}
-W1 p46: the response budget · W1 p53: Demo 2 measured this cell · full refill: p93
+W1 p46: the response budget · W1 p53: Demo 2 measured this cell · full refill: p96
 :::
 
 ## A learned VAD is the same test
@@ -210,36 +210,104 @@ A network changes **where the score comes from** — not the two errors, not the
 Ding et al. 2020 · Bredin & Laurent 2021 · Silero VAD: software, not a peer-reviewed paper
 :::
 
-## MC 1 — "a VAD detects the user speaking"
+## Vote: “a system can be interrupted by its own voice”
 
 ::: {.ask}
-The system is in the middle of a sentence; the user is silent. **What does this VAD output right now?**
+The rule: when the VAD fires, the system stops talking. It is mid-sentence; the user is silent.\
+Decide first, and show it with your fingers — **1** true · **2** false · **3** it depends
 :::
 
-::: {.fragment}
-::: {.claim .warn}
-It detects **something that looks like speech** — the television, a bystander, **the system's own voice coming back**. A barge-in trigger built on it is interrupted by itself.
+::: {.claim .ok .fragment}
+**True.** A VAD never asks **who**. The clearest speech in that microphone right now is the system's own.
 :::
 
-- "Is it **the user**?" — add a speaker condition (p74, p81).
-- "Is it **meant for me**?" — add meaning: not an acoustic question (p90).
-- "Has the user **finished**?" — a prediction, not a detection (W12).
+:::: {.fragment}
+| what reaches the microphone | does the VAD fire? | is it the user? |
+|:-----------------------------------------------|:-----------------|:------------|
+| the user says "wait" | yes | yes |
+| the television | yes | no |
+| a colleague at the next desk | yes | no |
+| **the system itself, back from the room** | **yes** | **no** |
+| the air conditioner | it should not | no |
+
+::: {.small}
+A VAD detects **what sounds like speech**. "Is it the user?" needs one more thing: knowing the user's voice (p78, p84).
 :::
+::::
 
 ::: {.footer}
-MC: misconception · the loudest "speech" in the mic is the echo: stop 2 · W1 p35: the silence timer
+tried on a real recording in Demo 1: p38 · the rule: W1 p25, W1 p35
 :::
 
 # Removing our own voice {.section-title}
+
+## One number at closing time
+
+::: {.ask}
+You run a lunch-box shop. Some people walk in; the rest order on a delivery platform. Everything lands in one account. **How much did the people in the shop pay today?**
+:::
+
+{{< include assets/w10/shop-total.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=1}
+What the platform **sells** is not what it **pays you today**: it keeps a cut, and part of the money comes a day late.
+:::
+
+::: {.footer}
+numbers invented
+:::
+
+## Four days of the same ledger
+
+::: {.ask}
+The contract: **60%** of a day's sales arrives that day, **20%** the day after; the platform keeps the rest. What did the people in the shop pay on Tuesday? On Thursday?
+:::
+
+{{< include assets/w10/shop-ledger.inline.qmd >}}
+
+::: {.ask .fragment fragment-index=2}
+Now **take the contract away**. Only this ledger is left: which days would you use to work it out?
+:::
+
+::: {.claim .fragment fragment-index=3}
+The days the shop was **closed**: out come 60% and 20%. Swap Tuesday for Thursday, and the platform pays **127%** today, minus 13% tomorrow.
+:::
+
+::: {.footer}
+numbers invented · in units of NT$10,000 · which moment to learn from: p31
+:::
+
+## Swap the words: the shop becomes a microphone
+
+::: {.ask}
+Before each column appears: a machine is **listening while it talks**. What would each of these be?
+:::
+
+| your shop | a machine that listens while it talks | its name today |
+|:----------------------------------|:-----------------------------------|:---------------------------------|
+| what the platform sold, day by day | [each sample sent to the loudspeaker]{.fragment fragment-index=1} | [the **reference**, $x(n)$ (p10)]{.fragment fragment-index=2} |
+| one number at closing time | [one number per sample]{.fragment fragment-index=1} | [the microphone, $y(n)$]{.fragment fragment-index=2} |
+| 60% today, 20% tomorrow | [how much now, how much later]{.fragment fragment-index=1} | [the **echo path**, $\mathbf{h}$ (p26)]{.fragment fragment-index=2} |
+| what the people in the shop paid | [the user's voice, left over whole]{.fragment fragment-index=1} | [the user, $s(n)$ (p27)]{.fragment fragment-index=2} |
+| working out the contract from the ledger | [learning the path while using it]{.fragment fragment-index=1} | [**system identification** (p25)]{.fragment fragment-index=2} |
+| a day when the shop is open | [the user talks while the machine talks]{.fragment fragment-index=1} | [**double-talk** (p32)]{.fragment fragment-index=2} |
+
+::: {.claim .fragment fragment-index=3}
+You can see the sign on your own door. The machine has no such sign: it has to **guess** when nobody else is talking (p33).
+:::
+
+::: {.footer}
+a real path has hundreds to thousands of numbers, some of them negative: p26
+:::
 
 ## Before Demo 1: can the system subtract what it just said?
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | Of the three terms to remove, the echo is the one we know most about: **we played it.** So the obvious move is to subtract it. The demo starts with the obvious move, and with why it fails. |
+| **Why** | Of the three terms to remove, the echo is the one we know most about: **we played it.** So the obvious move is to subtract it. In the shop that move gave $-0.6$. What does it give in a room? |
 | **What runs** | This laptop plays a sentence from W8's TTS through its own loudspeaker and records with its own microphone, at the same time: $x(n)$ out, $y(n)$ in — three recordings of it. Everything after that is a few dozen lines of `numpy`. The next slide draws it. |
-| **Watch for** | Step one today: subtract $x$ from $y$ — as played, then shifted to line up. **How much of the echo is gone?** The rest of the demo (p34–p35) returns once the method is on the slides. |
+| **Watch for** | Step one today: subtract $x$ from $y$ — as played, then shifted to line up. **How much of the echo is gone?** The rest of the demo (p37–p38) returns once the method is on the slides. |
 :::
 
 ::: {.footer}
@@ -251,7 +319,7 @@ Demo 1 · demos/w10_d1_echo_nlms · no neural network is trained this week
 {{< include assets/w10/demo1-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 1 · demos/w10_d1_echo_nlms · today: step one · the rest: p34–p35
+Demo 1 · demos/w10_d1_echo_nlms · today: step one · the rest: p37–p38
 :::
 
 ## Demo 1 — step one: $y - x$
@@ -272,32 +340,43 @@ Demo 1 · demos/w10_d1_echo_nlms · today: step one · the rest: p34–p35
 Demo 1 · demos/w10_d1_echo_nlms · measured 2026-11-23, this laptop, one room → w10-metrics.json → demo1
 :::
 
-## MC 2 — "AEC subtracts the played signal from the microphone"
+## Vote: “measure the room once, and the echo is solved”
 
-::: {.claim .warn}
-It subtracts $\hat{\mathbf{h}}^{\top}\mathbf{x}(n)$ — the played signal **after** the loudspeaker, the room and the microphone have delayed, filtered and reverberated it. What has to be learned is **the path** — and the path moves.
+::: {.ask}
+Before the call, the laptop plays a test sound, works out the path from its loudspeaker to its microphone, and keeps it.\
+**1** true · **2** false · **3** it depends
 :::
 
-| | what is subtracted | what has to be known |
-|:---|:------|:---------|
-| the misconception | $x(n)$ | nothing |
-| a fixed delay | $x(n - \text{delay})$ | one number |
-| AEC | $\hat{\mathbf{h}}^{\top}\mathbf{x}(n)$: a weighted sum of the last $L_h$ samples played | $L_h$ numbers — re-learned whenever someone moves |
+::: {.claim .warn .fragment}
+**False.** A contract stays as it was signed. A path changes whenever someone walks past, tilts the screen or opens the door.
+:::
+
+:::: {.fragment}
+| what is subtracted from $y(n)$ | what has to be known | in the shop |
+|:-----------------------|:--------------------------|:----------------------------------------|
+| $x(n)$, as played | nothing | everything the platform sold: $-0.6$ |
+| $g\,x(n - D)$, shifted and scaled | two numbers | 70% of today's sales: right on Tuesday, $0.3$ off on Wednesday |
+| $\hat{\mathbf{h}}^{\top}\mathbf{x}(n)$: a weighted sum of the last $L_h$ samples | $L_h$ numbers, **learned again and again** | 60% of today's, 20% of yesterday's |
+
+::: {.small}
+**AEC**, acoustic echo cancellation, subtracts the last row — and never stops learning it.
+:::
+::::
 
 ::: {.footer}
-Demo 1, step one (p20) · the path as a list of numbers: p23
+rows 1 and 2: Demo 1, step one (p23) · the path as a list of numbers: p26
 :::
 
-## At a glance: normalised least mean squares (NLMS)
+## At a glance: learn the path while using it (NLMS)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Normalised least mean squares (NLMS)**: an adaptive filter — a filter whose weights are corrected at every sample. One commonly cited origin: Nagumo & Noda, *A Learning Method for System Identification*, IEEE Trans. Automatic Control, 1967. |
 | **The question** | We know what we played, $x$, and we hear $y$. The path between them is unknown and keeps moving. Can it be learned **while it is being used**? |
 | **The idea** | Guess the path. Use the guess to predict the echo; subtract. Whatever is left says how wrong the guess was — so correct the guess, by the **smallest change** that would have got this sample right. Repeat, every sample. |
 | **What it added** | No training data and no training phase; it follows a path that changes; the cost per sample is a few thousand multiplications. |
-| **What it leaves open** | The user speaking at the same time (p28–p30) · what no linear path can model (p31) · whether a full-duplex model can do without it (p36). The derivation is the next four slides (p23–p26). |
+| **What it leaves open** | What happens when the user talks at the same time (p31–p33)? What can no such filter remove (p34)? Can a full-duplex model do without it (p39)? The derivation is the next four slides (p26–p29). |
+| **Its name** | **Normalised least mean squares (NLMS)**: an adaptive filter — a filter whose weights are corrected at every sample. One commonly cited origin: Nagumo & Noda, *A Learning Method for System Identification*, IEEE Trans. Automatic Control, 1967. |
 :::
 
 ::: {.footer}
@@ -313,7 +392,7 @@ Each number in $\mathbf{h}$ says how much of the sample played $i$ steps ago arr
 :::
 
 ::: {.small .fragment fragment-index=2}
-**With numbers:** a two-sample path, $\mathbf{h} = (0.6,\ 0.2)$. We played $1$, then $2$; the echo now is $0.6 \times 2 + 0.2 \times 1 = 1.4$.
+**Tuesday in the shop.** A two-sample path, $\mathbf{h} = (0.6,\ 0.2)$. We played $1$, then $2$; the echo now is $0.6 \times 2 + 0.2 \times 1 = 1.4$.
 :::
 
 ::: {.footer}
@@ -340,6 +419,10 @@ $$
 ::: {.claim}
 The best filter is the true path — **and nothing else.** The user's voice has nothing in common with what we played, so no filter of $x$ can cancel it: **it stays in the residual.**
 :::
+
+::: {.small}
+**In the shop:** who walks in has nothing to do with what the platform sells that day. Over many days, their money cannot push the 60% or the 20% either way.
+:::
 :::
 
 ::: {.footer}
@@ -358,7 +441,7 @@ $$
 $$
 
 ::: {.small}
-**p23's numbers, one step.** Our guess: $\hat{\mathbf{h}} = (0.2,\ 0.6)$. With $\mathbf{x} = (2,\ 1)$ it predicts $1.0$; the microphone hears $1.4$, so $e = 0.4$. The step: $0.4 \times (2,\ 1)/5 = (0.16,\ 0.08)$. The new guess $(0.36,\ 0.68)$ gives $1.4$ exactly — and is still not $(0.6,\ 0.2)$.
+**Tuesday again.** Our guess, swapped: $\hat{\mathbf{h}} = (0.2,\ 0.6)$. With $\mathbf{x} = (2,\ 1)$ it predicts $1.0$; the mic hears $1.4$: ${e = 0.4}$. The step: $0.4 \times (2,\ 1)/5 = (0.16,\ 0.08)$. The new guess $(0.36,\ 0.68)$ gives $1.4$ exactly — and is still not $(0.6,\ 0.2)$.
 :::
 
 ::: {.footer}
@@ -382,7 +465,7 @@ $$
 | | $\mu = 0.5$ | $\mu = 1$ | $\mu = 2$ | $\mu > 2$ |
 |:---|:---|:---|:---|:---|
 | the same sample, recomputed | half the error | zero | the same size, sign flipped | **larger** — diverges |
-| p25's sample: $e = 0.4$ becomes | $0.2$ | $0$ | $-0.4$ | $\mu = 3$: $-0.8$ |
+| p28's sample: $e = 0.4$ becomes | $0.2$ | $0$ | $-0.4$ | $\mu = 3$: $-0.8$ |
 
 ::: {.small}
 **Why divide by $\lVert\mathbf{x}\rVert^2$:** speech power moves by tens of dB within tens of milliseconds. Without the division, one step size is too large in the loud parts and too small in the quiet ones.
@@ -405,6 +488,34 @@ $$
 ERLE: echo return loss enhancement — valid only while the user is silent · w10-data.json → nlms
 :::
 
+## Vote: “it gets worse just when you interrupt”
+
+::: {.ask}
+The echo canceller has been learning for a minute, fits this room well, and never stops learning. The system is talking — and you cut in.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** What is left over is now **you** — and the filter reads whatever is left over as its own mistake. It starts to "repair" a path that was right.
+:::
+
+:::: {.fragment}
+| what the user does | who is speaking | in the shop | the filter |
+|:---------------------------------|:----------------|:----------------|:----------------|
+| listens quietly | the system only | door closed | learns |
+| **cuts in** — "no, wait" | both | door open | is taught wrong |
+| **says "mm-hm"**, and lets it go on | both | door open | is taught wrong |
+| answers after the system stops | the user only | nothing sold | has nothing to do |
+
+::: {.small}
+In a phone call with polite turns, the middle rows are rare. In full-duplex dialogue they are **the point**: the moment the system most needs to hear.
+:::
+::::
+
+::: {.footer}
+W1 p25: interruptible ≠ full duplex · W1 p60: the stop budget · "mm-hm" is a backchannel: W12
+:::
+
 ## Double-talk: the error has three parts
 
 $$
@@ -422,11 +533,11 @@ What each part does to the update:
 
 ::: {.fragment}
 ::: {.claim .warn}
-**Double-talk**: user and system speak at once. The filter takes the user's voice for echo it has not yet cancelled — and "corrects" a path that was not wrong.
+**Double-talk**: user and system speak at once. The update is driven by the **whole** $e(n)$ — the filter never sees which of the three parts it came from.
 :::
 
 ::: {.small}
-**p25's numbers.** The filter is already right: $\hat{\mathbf{h}} = \mathbf{h} = (0.6,\ 0.2)$, so $e_u = 0$. The user speaks, $s = 1$: now $e = 1$, and with $\mu = 0.5$ the update moves the filter to $(0.8,\ 0.3)$. The same $\mathbf{x}$ then leaves $-0.5$ of echo where there was none.
+**Thursday in the shop.** The filter is already right: $\hat{\mathbf{h}} = \mathbf{h} = (0.6,\ 0.2)$, so $e_u = 0$. The user speaks, $s = 1$: now $e = 1$, and with $\mu = 0.5$ the update moves the filter to $(0.8,\ 0.3)$ — 110% of the sales. The same $\mathbf{x}$ then leaves $-0.5$ of echo where there was none.
 :::
 :::
 
@@ -450,50 +561,40 @@ $$
 Valin, IEEE TASLP 15(3), 2007, Eq. 9 · toy simulation: w10-data.json → nlms · lower is better
 :::
 
-## MC 3 — "double-talk is a corner case"
-
-::: {.claim .warn}
-In a phone call, perhaps. In full-duplex dialogue, **barge-in and backchannels are double-talk**: the moment the system most needs to hear is the moment its adaptive filter is easiest to mis-teach.
-:::
-
-| what the user does | who is speaking | for the echo canceller |
-|:------|:------|:---------|
-| listens quietly | the system only | the easy case: it adapts |
-| **barges in** — "no, wait" | both | double-talk |
-| **backchannels** — "mm-hm" | both | double-talk |
-| answers after the system stops | the user only | nothing to cancel |
-
-::: {.footer}
-W1 p25: interruptible ≠ full duplex · W1 p60: the stop budget · backchannels: W12
-:::
-
 ## The linear ceiling: what no linear filter can subtract
 
 {{< include assets/w10/linear-ceiling.inline.qmd >}}
 
 ::: {.fragment fragment-index=2}
 ::: {.small}
-**What breaks "the echo is a linear, slowly changing function of $x$":** a small loudspeaker driven hard · the device's own automatic gain control (AGC) · delay jitter and clock drift between playback and capture. **So, after the linear filter:** a non-linear residual-echo suppressor — today a neural network — or one model for echo, noise and reverberation together (DeepVQE, 2023).
+**What breaks "the echo is a linear, slowly changing function of $x$":** a small loudspeaker driven hard · the device's own automatic gain control (AGC) · delay jitter and clock drift between playback and capture. **In the shop:** a platform that takes a bigger cut the more it sells. No pair of shares fits that.
 :::
 :::
 
 ::: {.footer}
-AEC Challenge: Sridhar et al. 2021; Cutler et al. 2024 · DeepVQE: Indenbom et al. 2023
+$g(x)$: what the loudspeaker really plays · the shadow is a projection, as in Week 2
 :::
 
-## MC 4 — "with neural networks, AEC needs no linear filter"
+## Vote: “with a good network, drop the linear filter”
 
-::: {.claim .warn}
-Both designs have strong results. On devices, most systems **keep the linear stage**: it adds nothing of its own to the signal, and it adapts to each device. Neither has replaced the other.
+::: {.ask}
+A neural network can take out what the linear filter cannot. So let it do the whole job, from the start.\
+**1** true · **2** false · **3** it depends
 :::
 
-| | linear filter + neural post-filter | one network for everything |
-|:---|:---------|:---------|
-| **an example** | LMPAN (2026): reference, linear-AEC output and microphone, aligned, then fused | DeepVQE (2023): echo, noise and reverberation in one model |
-| **the argument for it** | the linear stage is the one with the answer sheet; the network only handles what is left | no hand-built stage to tune; strong results on the challenge test sets |
+::: {.claim .fragment}
+**It depends.** Both designs have strong results. On devices, most keep the linear stage: it knows what was played, and learns **this** room by itself.
+:::
+
+:::: {.fragment}
+| | a linear filter, then a network | one network for everything |
+|:------------------|:----------------------------------------|:---------------------------------------|
+| **an example** | LMPAN (2026): the reference, the linear stage's output and the microphone, aligned, then fused | DeepVQE (2023): echo, noise and reverberation in one model |
+| **the argument for it** | what it subtracts is **worked out**, not guessed; it adds nothing of its own; the network only gets what is left | no hand-built stage to tune; strong results on the challenge test sets |
+::::
 
 ::: {.footer}
-LMPAN: Liu et al., Interspeech 2026 · "most keep the linear stage": this course's reading
+LMPAN: Liu et al. 2026 · DeepVQE: Indenbom et al. 2023 · "most keep it": this course's reading
 :::
 
 ## Training and use: there is no training phase
@@ -505,7 +606,7 @@ The only module in this course whose weights move **at inference** — which is 
 :::
 
 ::: {.footer}
-W5 p49 · W6 p35 · W7 p73 · W8 p64 · W9 p49–p50 · today's other shapes: p45, p75, p82
+W5 p49 · W6 p35 · W7 p73 · W8 p64 · W9 p49–p50 · today's other shapes: p48, p79, p86
 :::
 
 ## Demo 1 — convergence, double-talk, the ceiling
@@ -525,7 +626,7 @@ W5 p49 · W6 p35 · W7 p73 · W8 p64 · W9 p49–p50 · today's other shapes: p4
 :::
 
 ::: {.footer}
-Demo 1 · measured 2026-11-23, one room → w10-metrics.json → demo1 · the method: p25–p26, p29
+Demo 1 · measured 2026-11-23, one room → w10-metrics.json → demo1 · the method: p28–p29, p33
 :::
 
 ## Demo 1 — what the next model hears: VAD and Whisper
@@ -551,31 +652,46 @@ p16's question, on real audio: a barge-in trigger placed **before** the echo can
 Demo 1 · demos/w10_d1_echo_nlms · Silero VAD: open-source software (p15) · Whisper small: W7
 :::
 
-## The full-duplex model's side: headphones, or two answers
+## Vote: “an end-to-end model has no echo problem”
 
-| | what it does about its own echo | status |
-|:----|:-----------|:------|
-| **a model trained on clean two-channel data** | nothing: it has never heard itself. Moshi's own instructions: no echo cancellation — **wear headphones** | the official README |
-| **answer 1: a front end, tuned for what follows** | an AEC whose post-processing is set separately for the VAD and for the ASR (Jiang & Biao 2025); LMPAN (2026) | ICASSP 2025; Interspeech 2026 |
-| **answer 2: let the model learn to ignore it** | SALMONN-omni reports echo cancellation as a learned ability of the model itself | **the authors' own report**, in a preprint; not independently verified |
-
-::: {.footer}
-Jiang & Biao, arXiv:2508.07561 · SALMONN-omni: Yu et al., arXiv:2505.17060 · W13
+::: {.ask}
+Moshi (Week 1): speech in, speech out, listening while it talks. One model — no chain of modules.\
+**1** true · **2** false · **3** it depends
 :::
 
-## MC 5 — "a full-duplex model is end-to-end; it needs no front end"
-
-::: {.claim .warn}
-A model trained on clean two-channel recordings has never heard its own echo, or a bystander. Whether the front end stays **outside** the model or is learned **inside** it is open — but the term $\mathbf{h}^{\top}\mathbf{x}(n)$ is in the microphone either way.
+::: {.claim .warn .fragment}
+**False.** "End-to-end" says how the model is built. It says nothing about what the microphone hears: $\mathbf{h}^{\top}\mathbf{x}(n)$ is in there either way.
 :::
 
-| where the fix sits | 2025–2026 examples |
-|:------|:-----------|
-| in front of the model | an AEC tuned for the downstream (p36) · a reliability gate on the user's audio (IRAF) · token repair from lip video (AV-STE) |
-| inside the model | "learned" echo cancellation — so far, an author's claim (p36) |
+:::: {.fragment .wrap1}
+| what Moshi's own makers did about it | where they say so |
+|:----------------------------------------------------------------------|:--------------------|
+| recommend the browser client, because it cancels the echo first — "that helps the overall model quality". The command-line client does not. | the README |
+| in the last stage of training, mixed a made-up echo of Moshi into the user's side: turned down, 100–500 ms late, in 30% of the examples | the paper, §4.4 |
+
+::: {.small}
+**Why it had to be made up:** the real conversations it learned from were recorded with each person on a channel of their own. Nobody's voice leaks into the other side.
+:::
+::::
 
 ::: {.footer}
-IRAF: Zhong et al., arXiv:2606.06559 (preprint) · AV-STE: Godiva, Kim & Ro, EMNLP 2026
+kyutai-labs/moshi README, read 2026-12-25: not a paper · Défossez et al., arXiv:2410.00037
+:::
+
+## The full-duplex model's side: three places for the fix
+
+| where | what is done there | what kind of source |
+|:------------------|:------------------------------------------------------|:------------------------|
+| **outside the machine** | headphones: the echo never reaches the microphone | what we do when we run Moshi in class (W13) |
+| **in front of the model** | an AEC tuned twice, once for the VAD and once for the ASR (Jiang & Biao 2025) · an AEC built for on-device dialogue (LMPAN) · a gate that lets unreliable frames in less (IRAF) · damaged speech tokens repaired from lip video (AV-STE) | ICASSP 2025 · Interspeech 2026 · a preprint, 2026 · EMNLP 2026 |
+| **inside the model** | learn to ignore yourself: Moshi's made-up echo; SALMONN-omni reports echo cancellation as an ability the model learned | **the authors' own reports**; not independently verified |
+
+::: {.claim .fragment}
+Which place is right is still open. What is not open: the echo is in the microphone, and something has to deal with it.
+:::
+
+::: {.footer}
+Jiang & Biao, arXiv:2508.07561 · IRAF: Zhong et al., arXiv:2606.06559 · AV-STE: Godiva, Kim & Ro 2026 · SALMONN-omni: Yu et al., arXiv:2505.17060
 :::
 
 # Removing the noise {.section-title}
@@ -590,9 +706,9 @@ $$
 
 What stands in for the missing reference:
 
-- a **statistical assumption** about speech and noise — $G$ from a formula (p40–p41)
-- a **learned mask** — a network trained on (noisy, clean) pairs predicts $G$ (p42–p43)
-- a **generative model** of clean speech — draw $\hat{S}$ from $P(S \mid Y)$: no mask at all (p44)
+- a **statistical assumption** about speech and noise — $G$ from a formula (p43–p44)
+- a **learned mask** — a network trained on (noisy, clean) pairs predicts $G$ (p45–p46)
+- a **generative model** of clean speech — draw $\hat{S}$ from $P(S \mid Y)$: no mask at all (p47)
 
 ::: {.claim .fragment}
 With no reference, all that is left is **a prior** about what speech looks like. Each step trusts it more than the one before.
@@ -647,7 +763,7 @@ Ephraim & Malah, IEEE TASSP 1984 · Cappé, IEEE TSAP 1994 · spectral subtracti
 
 ::: {.fragment fragment-index=3}
 ::: {.small}
-**"Ideal"**: computed from the clean speech — available only in training, where we made the mixture ourselves (p45). The network learns to predict the mask from $Y$ alone.
+**"Ideal"**: computed from the clean speech — available only in training, where we made the mixture ourselves (p48). The network learns to predict the mask from $Y$ alone.
 :::
 :::
 
@@ -715,7 +831,7 @@ DNS: the Deep Noise Suppression Challenge, Reddy et al. 2020 · W5 p67: domain s
 :::
 
 ::: {.footer}
-the route: p6 · first half: p11–p45 · second half: p47–p91 · answered: p96
+the route: p6 · first half: p11–p48 · second half: p50–p94 · answered: p99
 :::
 
 # What removal leaves behind {.section-title}
@@ -757,7 +873,7 @@ Demo 2 · demos/w10_d2_enhance_wer · no model is trained: inference only
 {{< include assets/w10/demo2-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 2 · demos/w10_d2_enhance_wer · computed at rehearsal, read back today · keys 5–7: p57
+Demo 2 · demos/w10_d2_enhance_wer · computed at rehearsal, read back today · keys 5–7: p60
 :::
 
 ## Demo 2 — WER against SNR, with and without enhancement
@@ -812,7 +928,7 @@ $$
 - after single-channel enhancement: SNR **higher**; SAR finite
 
 ::: {.small}
-**In numbers** — a made-up output, $0.9\,\mathbf{s} + 0.2\,\mathbf{v} + 0.3\,\mathbf{a}$, with $\mathbf{a}$ off the plane (p56 uses it again): SNR $0 \to 13.1$ dB · SAR $\infty \to 9.8$ dB · SDR $0 \to 7.9$ dB. Swap the two errors, $0.3\,\mathbf{v} + 0.2\,\mathbf{a}$: SDR is still $7.9$ dB.
+**In numbers** — a made-up output, $0.9\,\mathbf{s} + 0.2\,\mathbf{v} + 0.3\,\mathbf{a}$, with $\mathbf{a}$ off the plane (p59 uses it again): SNR $0 \to 13.1$ dB · SAR $\infty \to 9.8$ dB · SDR $0 \to 7.9$ dB. Swap the two errors, $0.3\,\mathbf{v} + 0.2\,\mathbf{a}$: SDR is still $7.9$ dB.
 :::
 :::
 
@@ -826,20 +942,33 @@ Enhancement **buys SNR and pays in SAR.** A recogniser turns out to be far more 
 in dB · SAR: signal-to-artifacts ratio; SDR: signal-to-distortion ratio · Iwamoto et al. 2022
 :::
 
-## MC 6 — "SNR and PESQ went up, so ASR will improve"
+## Vote: “clean the audio first, then recognise it”
 
-::: {.claim .warn}
-The metric and the WER can move in **opposite directions.** The mechanism is the artifact: SAR is spent to buy SNR, and the recogniser minds the artifact more. But it is **not** "enhancement hurts ASR" either — it depends on the front end, on what the back end was trained on, and on the SNR.
+::: {.ask}
+A voice assistant in a noisy café. Put enhancement in front, and the words come out better.\
+**1** true · **2** false · **3** it depends
 :::
 
-| three ways to repair it | where |
-|:------|:-----|
-| mix a little of the unprocessed signal back in | p55–p56 |
-| retrain the back end on enhanced speech, or train the two jointly | Kinoshita et al. 2020: a time-domain front end that **does** help a strong back end |
-| use a front end that makes no artifacts — a linear one | stop 5 |
+::: {.claim .fragment}
+**It depends** — on the front end, on what the recogniser heard in training, and on how loud the noise is. "It sounds cleaner" does not settle it.
+:::
+
+:::: {.fragment}
+| one microphone, real recordings, one recogniser | SDR (dB) | WER (%) | WER (%), retrained |
+|:---------------------------------------------|:----------|:----------|:---------------|
+| as recorded | $5.1$ | $12.2$ | — |
+| network A, on the spectrogram | $12.0$ | $12.9$ | $11.1$ |
+| network B, on the spectrogram | $13.5$ | $18.3$ | $13.3$ |
+| network C, on the spectrogram | $12.7$ | $24.3$ | $16.5$ |
+| network D, on the waveform | $14.2$ | **9.8** | **8.2** |
+
+::: {.small}
+**SDR went up four times. WER got better once.** Three ways out: mix some of the input back (p58–p59) · retrain the recogniser on enhanced audio (last column) · a front end that leaves no artifact — is there one? (stop 5)
+:::
+::::
 
 ::: {.footer}
-Kinoshita et al., ICASSP 2020 · Whisper-class back ends: single studies only (Islam et al. 2026)
+Kinoshita et al., ICASSP 2020, Table 2: CHiME-4, SDR measured on its simulated set
 :::
 
 ## Observation adding: mix a little of the input back
@@ -865,7 +994,7 @@ OA: observation adding · Iwamoto et al. 2022, Eq. 8, Prop. 1 · journal: Ochiai
 {{< include assets/w10/oa-sweep.inline.qmd >}}
 
 ::: {.claim .fragment fragment-index=2}
-Mixing the input back **buys SAR with SNR** — the trade of p53, run in reverse. Where to stop is decided by the next model's WER, not by either curve.
+Mixing the input back **buys SAR with SNR** — the trade of p56, run in reverse. Where to stop is decided by the next model's WER, not by either curve.
 :::
 
 ::: {.footer}
@@ -896,7 +1025,34 @@ And W9's spoofing detector (AASIST, W9 Demo 3) on the same 40 real sentences **w
 :::
 
 ::: {.footer}
-Demo 2 · white noise · 40 sentences · measured 2026-11-23 · SNR, SAR as on p53, no delays
+Demo 2 · white noise · 40 sentences · measured 2026-11-23 · SNR, SAR as on p56, no delays
+:::
+
+## Vote: “if it sounds clean, the words are right”
+
+::: {.ask}
+Stop 3's last method **draws** a clean version. No hiss, no tinkling, nothing odd: a clear voice, saying a clear word.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** It sounds clean because the model knows what clean speech sounds like — not because it heard the word.
+:::
+
+:::: {.fragment}
+| the output | how it sounds | what the user said |
+|:-------------------------------------|:-------------------------------|:-----------------------------|
+| the noisy original | unpleasant | all there, under the noise |
+| a mask, or a mapping (discriminative) | cleaner, perhaps a little odd | there, plus artifacts |
+| a draw (generative) | **the cleanest** | **possibly replaced** |
+
+::: {.small}
+The better a method is at sounding clean, the harder its mistakes are to hear. For repairing an old recording, that may be exactly what you want. For a system that acts on **what was said**, it is not.
+:::
+::::
+
+::: {.footer}
+p47: draw the clean speech · the three rows are the ladder of p42: each trusts the prior more
 :::
 
 ## Generative enhancement: when the evidence is flat
@@ -914,22 +1070,6 @@ W7's formula, at the front end: when the evidence is flat, the output falls to t
 W7 p34: flat evidence → the prior · Lemercier et al., IEEE Signal Processing Magazine, 2024
 :::
 
-## MC 7 — "generative enhancement sounds cleanest, so it is best"
-
-::: {.claim .warn}
-**Sounding clean and being correct are two different things.** With weak evidence a generative model fills in from its prior; the phoneme it fills in may not be the one that was spoken — and neither a reference-based metric nor a listener is sure to catch it.
-:::
-
-| the output | a listener says | a metric of energy says | what was said |
-|:-----|:-----|:-----|:-----|
-| noisy, untouched | unpleasant | poor | all there |
-| discriminative enhancement | cleaner, perhaps a little odd | better | there, plus artifacts |
-| generative enhancement | **cleanest** | — | **possibly replaced** |
-
-::: {.footer}
-p44, p58 · the three rows are the ladder of p39: each trusts the prior more
-:::
-
 # Subtracting with space {.section-title}
 
 ## What a second microphone gives
@@ -944,16 +1084,16 @@ A second microphone adds a dimension that has nothing to do with the spectrum: *
 steering vector $\mathbf{d}(k)$: one direction's delays, as a phase per bin · Vincent, Virtanen & Gannot (2018)
 :::
 
-## At a glance: the MVDR beamformer
+## At a glance: keep one direction, lower the rest (MVDR)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Minimum-variance distortionless response (MVDR)**: a beamformer — one weight per microphone, per frequency bin. Capon, *High-Resolution Frequency-Wavenumber Spectrum Analysis*, Proceedings of the IEEE, 1969. |
 | **The question** | Several microphones hear the same scene with different delays. How should they be combined so that the user's direction is kept and everything else is turned down? |
 | **The idea** | Take a weighted sum of the microphones. Among all weightings that pass the target direction **unchanged**, choose the one that lets the **least power** through from everywhere else. |
 | **What it added** | The output is **linear in what the microphones heard** — nothing is drawn in. A closed form: it needs two statistics, not a trained model. |
-| **What it leaves open** | Where the direction and the noise statistics come from (p65) · a scene that moves; two talkers in one direction (p66). Derivation: p63. |
+| **What it leaves open** | Where the direction and the noise statistics come from (p68–p69) · a scene that moves; two talkers in one direction (p70). Derivation: p66. |
+| **Its name** | **Minimum-variance distortionless response (MVDR)**: a beamformer — one weight per microphone, per frequency bin. Capon, *High-Resolution Frequency-Wavenumber Spectrum Analysis*, Proceedings of the IEEE, 1969. |
 :::
 
 ::: {.footer}
@@ -987,7 +1127,7 @@ Delay-and-sum, $\mathbf{w} = \mathbf{d}/2$: gain 1 for the user; that noise keep
 :::
 
 ::: {.footer}
-$^{H}$: conjugate transpose · Capon (1969) · the same shape as p25: a constraint, then a minimum
+$^{H}$: conjugate transpose · Capon (1969) · the same shape as p28: a constraint, then a minimum
 :::
 
 ## Distortionless, read through the decomposition
@@ -1000,6 +1140,33 @@ A beamformer's output is a weighted sum of what the microphones heard — it **c
 
 ::: {.footer}
 Iwamoto et al. 2022, fn. 1 · the plane: speech and noise as each microphone heard them
+:::
+
+## Vote: “a 1969 method still does the subtracting”
+
+::: {.ask}
+A meeting-room device, built today: several microphones, and a neural network in its front end.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** The network says **where** the noise is. Taking it out is still the linear filter's job — on purpose.
+:::
+
+:::: {.fragment}
+| | then | now |
+|:----------------------------|:---------------------------------------|:--------------------------------|
+| who says where the noise is | geometry: the shape of the array, a direction estimate | **a network's mask** |
+| who subtracts | a linear filter, $\mathbf{w}^{H}\mathbf{y}$ | **the same linear filter** |
+| what that step leaves behind | almost nothing off the plane | almost nothing off the plane |
+
+::: {.small}
+One half was replaced; the other half was **kept**. The same division of labour as in echo cancellation (p35): the linear part subtracts, the network does the part that has to be learned.
+:::
+::::
+
+::: {.footer}
+MVDR: 1969 · the neural mask estimator: 2016 · why the linear half is kept: p67
 :::
 
 ## Mask-based beamforming: who does what
@@ -1028,27 +1195,12 @@ Heymann et al., ICASSP 2016 · Erdogan et al., Interspeech 2016 · right: Souden
 ::: {.small}
 **The knob:** $\mathbf{R}_{vv}$ is an average over a stretch of time. A long window is accurate and slow to follow; a short one follows and is noisy — another trade between latency and accuracy.
 
-**Training and use:** the mask network is trained on synthetic mixtures, as on p45; the statistics and the weights are computed **in use**, from the scene in front of it.
+**Training and use:** the mask network is trained on synthetic mixtures, as on p48; the statistics and the weights are computed **in use**, from the scene in front of it.
 :::
 :::
 
 ::: {.footer}
 overview: Gannot, Vincent, Markovich-Golan & Ozerov, IEEE/ACM TASLP 25(4), 2017
-:::
-
-## MC 8 — "beamforming is old technology, replaced by neural networks"
-
-::: {.claim .warn}
-What was replaced is the half that **found the direction by geometry**. The half that subtracts is still linear — on purpose: **the network estimates the mask, the linear filter does the subtracting**, because that step leaves no artifact.
-:::
-
-| | then | now |
-|:----|:------|:------|
-| who says where the noise is | geometry: array shape, a direction estimate | a network's mask → $\hat{\mathbf{R}}_{vv}$, $\hat{\mathbf{R}}_{ss}$ |
-| who subtracts | a linear filter, $\mathbf{w}^{H}\mathbf{y}$ | **the same linear filter** |
-
-::: {.footer}
-MVDR: 1969 · the neural mask estimator: 2016 · the same division of labour as p32
 :::
 
 # Pulling voices apart — and finding the one {.section-title}
@@ -1065,20 +1217,46 @@ With no side information a network can pull two voices apart — but nothing say
 the cocktail-party problem: Cherry, JASA 25(5), 1953 · the number of sources is $J$; here $J = 2$
 :::
 
-## At a glance: permutation-invariant training (PIT)
+## At a glance: score the best pairing (PIT)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Permutation-invariant training (PIT)** — Yu, Kolbæk, Tan & Jensen, ICASSP 2017. One pairing for a whole utterance (uPIT): Kolbæk, Yu, Tan & Jensen, 2017. |
 | **The question** | A network has $J$ outputs and there are $J$ target voices. Any assignment of outputs to targets is as good as another. Which one should the loss use? |
 | **The idea** | **Do not choose.** Compute the loss under every pairing; keep the smallest; back-propagate through that one. The network decides which output takes which voice, example by example. |
 | **What it added** | Any separation network can be trained end to end on a signal-level loss — time-domain models followed: Conv-TasNet, DPRNN, SepFormer, TF-GridNet. |
-| **What it leaves open** | Three things (p71) — above all, **the outputs still have no identity.** PIT returns in diarization (p85), and in W13's multi-stream models. |
+| **What it leaves open** | What do we still not know, once the network is trained? Three things (p74–p75). PIT returns in diarization (p89), and in W13's multi-stream models. |
+| **Its name** | **Permutation-invariant training (PIT)** — Yu, Kolbæk, Tan & Jensen, ICASSP 2017. One pairing for a whole utterance (uPIT): Kolbæk, Yu, Tan & Jensen, 2017. |
 :::
 
 ::: {.footer}
 an earlier answer, by clustering: Hershey et al., ICASSP 2016 · $\mathcal{S}_J$: the $J!$ permutations
+:::
+
+## Vote: “after PIT, track 1 is always the same person”
+
+::: {.ask}
+The network is trained, and separates well. A long recording goes in, a few seconds at a time; two tracks come out each time.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** It was trained **not to care** which voice goes on which track. So it does not care.
+:::
+
+:::: {.fragment}
+| the same few seconds | track 1 | track 2 | the loss in training |
+|:----------------------------|:----------|:----------|:-----------------------------|
+| as they came out | Ann | Bob | the better of two pairings |
+| with the tracks swapped | Bob | Ann | **exactly the same number** |
+
+::: {.small}
+Nothing in training ever preferred one order. So nothing stops the order from changing in the next few seconds — and nothing in the output says which track is the user.
+:::
+::::
+
+::: {.footer}
+"permutation-invariant": swap the outputs, same loss · tried on a real model: Demo 3 (p82)
 :::
 
 ## PIT: the loss — and three things it leaves unsolved
@@ -1107,6 +1285,30 @@ PIT solves the pairing **in training**. In use, the question "which track is the
 $\varphi$: a permutation of $\{1, \dots, J\}$ · SI-SDR: W2 p78
 :::
 
+## Vote: “a real conversation is easier for it”
+
+::: {.ask}
+It learned on mixtures where two people talk over each other from start to end. In a real conversation, most of the time only one person is talking.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** It learned that there are **always two voices**. Give it one, and it still hands back two tracks.
+:::
+
+:::: {.fragment}
+| what the training data fixed | in a conversation |
+|:--------------------------------------|:-----------------------------------------------------|
+| two speakers, always | unknown, and changing |
+| overlap from start to end | brief: at a change of turn, or a "mm-hm" |
+| a few seconds, cut to length | minutes, in pieces — and the order can change in between |
+| scored by SI-SDR | scored by what the next model does with it |
+::::
+
+::: {.footer}
+the two kinds of data, drawn: the next slide · what it does with one voice: Demo 3 (p82)
+:::
+
 ## Benchmarks are not conversations
 
 {{< include assets/w10/overlap-timelines.inline.qmd >}}
@@ -1119,23 +1321,6 @@ $\varphi$: a permutation of $\{1, \dots, J\}$ · SI-SDR: W2 p78
 
 ::: {.footer}
 LibriMix: arXiv:2005.11262 · LibriCSS: Chen et al. 2020 · CSS: continuous speech separation
-:::
-
-## MC 9 — "two-speaker benchmarks are nearly solved, so separation is solved"
-
-::: {.claim .warn}
-That benchmark is **fully overlapped, pre-cut, with the number of speakers given.** Change the dataset and the score drops; a real conversation has one talker most of the time; and the score is not the recogniser's opinion.
-:::
-
-| what the benchmark fixes | in a conversation |
-|:------|:---------|
-| two speakers, always | unknown, and changing |
-| overlap from start to end | brief, at turn changes and backchannels |
-| a few seconds, cut to length | minutes, processed chunk by chunk — the order can swap |
-| scored by SI-SDR | scored by what the next model does with it |
-
-::: {.footer}
-p71–p72 · the third row is Demo 3's first half (p78)
 :::
 
 ## Target speaker extraction: the enrolment is the condition
@@ -1185,7 +1370,7 @@ Demo 3 · demos/w10_d3_whose_track · public-corpus voices only · no model is t
 {{< include assets/w10/demo3-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 3 · demos/w10_d3_whose_track · first half: p78 · second half: p87
+Demo 3 · demos/w10_d3_whose_track · first half: p82 · second half: p91
 :::
 
 ## Demo 3 — first half: separate, swap, pick by enrolment
@@ -1208,22 +1393,6 @@ Demo 3 · demos/w10_d3_whose_track · first half: p78 · second half: p87
 Demo 3 · measured 2026-11-23 → w10-metrics.json → demo3 · 5 of 10 chunks shown · SIM: W9 p20
 :::
 
-## MC 10 — "track 1 of a separation model is the user"
-
-::: {.claim .warn}
-A model trained with PIT was taught **not to care** about the order of its outputs — so it does not. The index is arbitrary, and can swap from one chunk to the next. An identity has to come from somewhere else: **an enrolment, or space.**
-:::
-
-| to know which track is the user | it costs |
-|:------|:---------|
-| an enrolment + a speaker encoder | a sign-up step; a threshold; errors when the channel changes |
-| a direction (an array) | hardware; fails when two talkers share a direction |
-| nothing — hope | — |
-
-::: {.footer}
-p71 · Demo 3 (p78) · the speaker encoder itself: stop 7
-:::
-
 # Who is who — and is it addressed to me? {.section-title}
 
 ## Speaker verification is another hypothesis test
@@ -1242,6 +1411,33 @@ $$
 p12's picture, with new labels · W9 p85: the same picture for a spoofing detector · W9 p20: SIM
 :::
 
+## Vote: “same person, new microphone, lower score”
+
+::: {.ask}
+You enrolled on your phone. Today you talk to a laptop from across the room. Nobody else is there.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** The score compares two **recordings**, not two people. Whatever differs between the recordings can move it.
+:::
+
+:::: {.fragment}
+| what moved the score | where it was seen |
+|:-----------------------------------|:----------------------------------------------------------------|
+| the channel | W9 Demo 1 (W9 p17): the prompt's noise and bandwidth passed through an x-vector |
+| the kind of recording | CN-Celeb: systems that do well on VoxCeleb degrade clearly on Mandarin interviews, singing, live streams, films |
+| the encoder itself | Demo 3 today (p82): two encoders, two numbers for the same pair of voices |
+
+::: {.small}
+So "SIM 0.8" means nothing until you know which encoder, and what kind of recording. A threshold cannot be carried over.
+:::
+::::
+
+::: {.footer}
+CN-Celeb: Fan et al., ICASSP 2020 — a genre and channel mismatch, not evidence about language
+:::
+
 ## The speaker encoder: training and use
 
 {{< include assets/w10/spk-train-vs-use.inline.qmd >}}
@@ -1252,22 +1448,6 @@ Trained to **classify** thousands of known speakers; used to **compare** speaker
 
 ::: {.footer}
 x-vector: W9 p11 · ECAPA-TDNN: Desplanques et al. 2020 · GE2E: Wan et al. 2018 · VoxCeleb
-:::
-
-## MC 11 — "a speaker embedding contains only the speaker"
-
-::: {.claim .warn}
-W9's Demo 1 measured it: the embedding carried the prompt's **noise and bandwidth** along. The score moves with channel, noise, duration and language — and **a different encoder gives a different SIM**: a threshold cannot be carried over.
-:::
-
-| what moved the score | where it was seen |
-|:------|:---------|
-| the recording channel | W9 Demo 1 (W9 p17): noise and bandwidth passed through an x-vector |
-| the dataset | CN-Celeb: systems that do well on VoxCeleb degrade clearly on multi-genre Mandarin data |
-| the encoder itself | Demo 3 today (p78): two encoders, two numbers for the same pair |
-
-::: {.footer}
-CN-Celeb: Fan et al., ICASSP 2020 — a genre and channel mismatch, not evidence about language
 :::
 
 ## Judge it together with the detector: three kinds of trial
@@ -1284,6 +1464,30 @@ Cloning is built to make exactly this score high. So the two are scored **as one
 
 ::: {.footer}
 t-DCF: Kinnunen et al. 2020 (W9) · SASV 2022: Jung et al., Interspeech 2022
+:::
+
+## Vote: “who spoke when can be worked out afterwards”
+
+::: {.ask}
+A conversation goes in; out comes a list — who was talking, from when to when. Do it once the recording is over.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on who is waiting.** The minutes of a meeting can wait until tomorrow. A system inside the conversation has to know **while** the person is still talking.
+:::
+
+:::: {.fragment}
+| | afterwards | as it happens |
+|:-----------------------|:----------------------------|:-------------------------------------------------|
+| it can listen to | the whole recording | the past, and a little further on |
+| how many people? | decided at the very end | decided each time a new voice appears |
+| what it pays with | the answer comes late | more errors — the less it waits, the more |
+| the error rate, one test set | $19.3\%$ | waiting 5 s: $25.0\%$ · waiting 1 s: $27.6\%$ |
+::::
+
+::: {.footer}
+Coria et al. 2021, Table 1, DIHARD III (“afterwards”: another system) · Streaming Sortformer, 2025
 :::
 
 ## Diarization: who spoke when
@@ -1332,44 +1536,36 @@ DER: diarization error rate · toy: w10-data.json → der · last column: DIHARD
 |:------|:---|:---|:---|
 | DER | $3.5\%$ | $4.0\%$ | $12.7\%$ |
 | of which: false alarm · missed · wrong speaker, s | $0.00$ · $0.08$ · $0.68$ | $0.00$ · $0.31$ · $0.68$ | $1.93$ · $1.55$ · $1.20$ |
-| DER of a home-made clustering, one speaker per frame | $0.7\%$ | $8.1\%$ | $15.4\%$ |
 :::
 
 ::: {.footer}
 Demo 3 · rehearsed 2026-11-28 → w10-metrics.json → demo3 · pyannote community-1 (Bredin et al. 2020), 2 speakers found
 :::
 
-## MC 12 — "DER can be compared across papers"
+## Vote: “0.7% beats 3.5%: the home-made one is better”
 
-::: {.claim .warn}
-Ask first: **how wide was the collar? Was overlap scored? Was the number of speakers given?** One output can be given very different numbers.
+::: {.ask}
+The same 40 seconds, the most lenient scoring. pyannote: 3.5%. A home-made clustering, which can only ever mark **one** speaker at a time: 0.7%.\
+**1** true · **2** false · **3** it depends
 :::
 
-| the number | cannot be compared until you know… | where |
-|:-----|:---------|:---|
-| WER | the text normalisation | W7 |
-| MOS | the listeners, the instructions, the other systems in the test | W9 |
-| SIM | which speaker encoder | W9 · p83 |
-| **DER** | the collar · whether overlap counts · whether $J$ was given | p86 |
+::: {.claim .fragment}
+**It depends on what the scoring skips.** This one skips every moment when two people talk — the only part the home-made one cannot do.
+:::
+
+:::: {.fragment}
+| DER, one recording | collar 0.25 s, overlap skipped | collar 0.25 s, overlap scored | no collar, overlap scored |
+|:-------------------------|:--------------|:--------------|:--------------|
+| the home-made clustering | **0.7%** | $8.1\%$ | $15.4\%$ |
+| pyannote | $3.5\%$ | **4.0%** | **12.7%** |
+
+::: {.small}
+Before comparing two DERs, ask: how wide was the collar? Was overlap scored? Was the number of speakers given? The same habit as **WER** (how the text was normalised, W7), **MOS** (who listened, next to what, W9) and **SIM** (which encoder, p85).
+:::
+::::
 
 ::: {.footer}
-p86–p87 · Park et al., *A Review of Speaker Diarization*, Computer Speech & Language 72, 2022
-:::
-
-## MC 13 — "diarization is an offline task"
-
-::: {.claim .warn}
-For meeting minutes, yes. A dialogue system needs it **online, with low latency, and aware of overlap** — and there, latency is traded directly for error.
-:::
-
-| | offline | online |
-|:----|:------|:------|
-| sees | the whole recording | only the past, and a little look-ahead |
-| the number of speakers | decided at the end | must be decided as it goes |
-| the trade | — | Coria et al. (2021): latency adjustable from 500 ms to 5 s, with its cost in error rate measured |
-
-::: {.footer}
-Coria et al., ASRU 2021, arXiv:2109.06483 · Streaming Sortformer, Interspeech 2025
+Demo 3 (p91), one recording, one pair of voices · Park et al., *A Review of Speaker Diarization*, 2022
 :::
 
 ## "Is this addressed to me?" is not an acoustic question
@@ -1388,18 +1584,30 @@ The audio can be clean and the speaker can be right — and the sentence still w
 Shriberg et al. 2012 · Mallidi et al. 2018 · Cocktail-Talker: Jiang et al., arXiv:2607.27756
 :::
 
-## MC 14 — "a VAD can decide when to respond"
+## Vote: “now it knows when to start talking”
 
-::: {.claim .warn}
-A VAD knows whether there is sound **now**. "Has the user finished?" is a prediction about what comes **next** — a pause and an ending sound alike. Shortening the hangover only turns mid-sentence pauses into endings.
+::: {.ask}
+Suppose everything today worked. There is speech; it is the user; it is meant for the system. And now it goes quiet.\
+**1** true · **2** false · **3** it depends
 :::
 
-| everything today | the question W12 asks |
-|:------|:---------|
-| is there speech? is it the user? is it for me? — **detection**: about the present | should I speak **now**? — **prediction**: about the next few hundred milliseconds |
+::: {.claim .warn .fragment}
+**False.** All of that is about **now**. "Has the user finished?" is about what comes **next**.
+:::
+
+:::: {.fragment}
+| the user says | then, for half a second | the system should |
+|:----------------------------------------------|:------------------------|:------------------|
+| "I'd like a ticket to …" | silence | wait |
+| "I'd like a ticket to Kaohsiung." | silence | answer |
+
+::: {.small}
+The same silence, twice. Every module today **detects** something about the present; this one is a **prediction** about the next few hundred milliseconds — Week 12. Shortening the hangover only turns the first row into the second.
+:::
+::::
 
 ::: {.footer}
-p14: the hangover · p16: MC 1 · W1 p35: no silence threshold gets both right · W12: turn-taking
+p14: the hangover · W1 p35: no silence threshold gets both right · W12: turn-taking
 :::
 
 # Back to the three axes {.section-title}
@@ -1429,9 +1637,9 @@ W1 p38, p46: the response budget · W1 p60: the stop budget · W2 p36: window an
 
 | axis | where this week sits |
 |:----|:-----------------|
-| **representation** | the only week that stays **before the token** from start to end: waveforms and the complex STFT. Phase is back (p42–p43). |
-| **latency** | two cells refilled (p93): the endpoint cell is a hangover; the barge-in cell is an echo canceller plus a VAD. |
-| **supervision** | two kinds not seen as leads before: an adaptive filter with **no training phase** (p33); and **synthetic pairs** — free labels, paid for in the gap to real recordings (p45). |
+| **representation** | the only week that stays **before the token** from start to end: waveforms and the complex STFT. Phase is back (p45–p46). |
+| **latency** | two cells refilled (p96): the endpoint cell is a hangover; the barge-in cell is an echo canceller plus a VAD. |
+| **supervision** | two kinds not seen as leads before: an adaptive filter with **no training phase** (p36); and **synthetic pairs** — free labels, paid for in the gap to real recordings (p48). |
 
 ::: {.claim}
 Each term is removed **on the strength of some evidence** — and what removal leaves behind is judged by the next model, not by the ear.
@@ -1472,20 +1680,20 @@ p5: for each term that is not the user — by what right do we remove it, what i
 :::
 
 ::: {.footer}
-p6 · p46 · p94 · drawn from p16, p24, p30, p39, p53, p64, p66, p71, p75, p81, p86, p91
+p6 · p49 · p97 · drawn from p16, p27, p31, p42, p56, p67, p70, p75, p79, p84, p90, p94
 :::
 
 ## Reading, and next week
 
 **Read this week**
 
-- Iwamoto et al., *How Bad Are Artifacts?*, Interspeech 2022 — four pages plus references: the decomposition (Eq. 1, 4–6), observation adding (Eq. 8), and the experiment behind p53; the week's "if you read one paper"
+- Iwamoto et al., *How Bad Are Artifacts?*, Interspeech 2022 — four pages plus references: the decomposition (Eq. 1, 4–6), observation adding (Eq. 8), and the experiment behind p56; the week's "if you read one paper"
 - Haeb-Umbach et al., *Far-Field Automatic Speech Recognition*, Proceedings of the IEEE, 2021 — how dereverberation, beamforming and separation connect to a recogniser
 - Vincent, Virtanen & Gannot (eds.), *Audio Source Separation and Speech Enhancement*, 2018 — Ch 5 (spectral masking and filtering), Ch 10 (spatial filtering)
 
 **If one thing today was new to you, make it this one**
 
-- Valin, *On Adjusting the Learning Rate in Frequency Domain Echo Cancellation With Double-Talk*, 2007 — five pages; read Eq. 8–9 with p28–p29 open
+- Valin, *On Adjusting the Learning Rate in Frequency Domain Echo Cancellation With Double-Talk*, 2007 — five pages; read Eq. 8–9 with p32–p33 open
 
 **Next week — Part III begins: audio-native language models**
 
@@ -1496,51 +1704,50 @@ Listening, speaking and today's front end are separate modules. Next: put them i
 | | |
 |:----|:----------------|
 | AASIST | Audio Anti-Spoofing using Integrated Spectro-Temporal graph attention networks: a detector (W9) |
-| AEC | acoustic echo cancellation (p22) |
-| AGC | automatic gain control (p31) |
+| AEC | acoustic echo cancellation (p24) |
+| AGC | automatic gain control (p34) |
 | ASR, TTS | automatic speech recognition; text-to-speech (W1) |
-| AV-STE | audio-visual speech token enhancement: a system (p37) |
-| cIRM | complex ideal ratio mask (p42) |
-| CSS | continuous speech separation (p72) |
+| AV-STE | audio-visual speech token enhancement: a system (p40) |
+| cIRM | complex ideal ratio mask (p45) |
+| CSS | continuous speech separation (p77) |
 | CTC | connectionist temporal classification (W3) |
 | DCF, EER, t-DCF | detection cost function; equal error rate; tandem DCF (W9) |
-| DeepVQE | Deep Voice Quality Enhancement: a model (p31) |
-| DER | diarization error rate (p86) |
-| DNS | deep noise suppression, as in the DNS Challenge (p45) |
-| DNSMOS | a MOS predictor from the DNS Challenge (p48) |
+| DeepVQE | Deep Voice Quality Enhancement: a model (p35) |
+| DER | diarization error rate (p90) |
+| DNS | deep noise suppression, as in the DNS Challenge (p48) |
+| DNSMOS | a MOS predictor from the DNS Challenge (p51) |
 
 ## Acronyms in this deck, E–O
 
 | | |
 |:----|:----------------|
-| ECAPA-TDNN | Emphasized Channel Attention, Propagation and Aggregation in a time-delay neural network: a speaker encoder (p82) |
-| EEND | end-to-end neural diarization (p85) |
-| ERLE | echo return loss enhancement (p27) |
-| GE2E | generalized end-to-end loss, for speaker verification (p82) |
+| ECAPA-TDNN | Emphasized Channel Attention, Propagation and Aggregation in a time-delay neural network: a speaker encoder (p86) |
+| EEND | end-to-end neural diarization (p89) |
+| ERLE | echo return loss enhancement (p30) |
+| GE2E | generalized end-to-end loss, for speaker verification (p86) |
 | GRPO | Group Relative Policy Optimization (W9) |
-| IRAF | Interference-Resilient Adaptive Fusion: a system (p37) |
-| IRM | ideal ratio mask (p42) |
-| LMPAN | Lightweight Multi-Path Alignment Network: a model (p32) |
-| LMS, NLMS | least mean squares; normalised LMS (p22) |
-| MC | misconception (p16) |
+| IRAF | Interference-Resilient Adaptive Fusion: a system (p40) |
+| IRM | ideal ratio mask (p45) |
+| LMPAN | Lightweight Multi-Path Alignment Network: a model (p35) |
+| LMS, NLMS | least mean squares; normalised LMS (p25) |
 | MOS | mean opinion score (W9) |
-| MVDR | minimum-variance distortionless response (p62) |
-| OA | observation adding (p55) |
+| MVDR | minimum-variance distortionless response (p65) |
+| OA | observation adding (p58) |
 
 ## Acronyms in this deck, P–W
 
 | | |
 |:----|:----------------|
-| PESQ | perceptual evaluation of speech quality (p48) |
-| PIT, uPIT | permutation-invariant training; utterance-level PIT (p70) |
-| PSM | phase-sensitive mask (p42) |
-| SAR, SDR | signal-to-artifacts ratio; signal-to-distortion ratio (p53) |
-| SASV | spoofing-aware speaker verification (p84) |
-| SGMSE+ | score-based generative model for speech enhancement: a diffusion model (p44) |
+| PESQ | perceptual evaluation of speech quality (p51) |
+| PIT, uPIT | permutation-invariant training; utterance-level PIT (p73) |
+| PSM | phase-sensitive mask (p45) |
+| SAR, SDR | signal-to-artifacts ratio; signal-to-distortion ratio (p56) |
+| SASV | spoofing-aware speaker verification (p87) |
+| SGMSE+ | score-based generative model for speech enhancement: a diffusion model (p47) |
 | SI-SDR, SNR | scale-invariant SDR; signal-to-noise ratio (W2) |
 | SIM | speaker similarity: a cosine between two speaker embeddings (W9) |
 | STFT | short-time Fourier transform (W2) |
-| STOI | short-time objective intelligibility (p48) |
-| TSE | target speaker extraction (p74) |
+| STOI | short-time objective intelligibility (p51) |
+| TSE | target speaker extraction (p78) |
 | VAD | voice activity detection (p12) |
 | WER | word error rate (W7) |

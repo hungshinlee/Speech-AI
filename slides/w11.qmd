@@ -241,7 +241,7 @@ Stopping playback when a voice-activity detector fires is still **half duplex**:
 | a full-duplex model (W13) | the model itself, hearing the user, chooses to stop — or to keep going | yes |
 
 ::: {.footer}
-first seen: W1 p25 · W10 p16: a VAD detects speech, not the user · all of today's models: row 1
+first seen: W1 p25 · W10 p16: interrupted by its own voice · all of today's models: row 1
 :::
 
 # Take the text away {.section-title}
@@ -968,7 +968,7 @@ They did not disappear. They **moved into the training pipeline** — and one of
 | the front end (W10) | still in front: a half-duplex model hears noise and bystanders, and does not hear itself |
 
 ::: {.footer}
-ability from other models: p85 · W8 p90: the first packet · W10 p36
+ability from other models: p85 · W8 p90: the first packet · W10 p40
 :::
 
 # Thinking: text that is never spoken {.section-title}
@@ -1106,7 +1106,7 @@ GLM-4-Voice itemises the same sum: prefill, $13 + 10$ tokens, decode 10
 {{< include assets/w11/budget.inline.qmd >}}
 
 ::: {.footer}
-W1 p38 · W7 p89 and W8 p96 predicted two of these changes · W10 p93: the endpoint's floor
+W1 p38 · W7 p89 and W8 p96 predicted two of these changes · W10 p96: the endpoint's floor
 :::
 
 ## MC 13 — "latency figures compare across papers"
@@ -1159,7 +1159,7 @@ A real voice — its accent, age, noise and disfluencies — is **out of distrib
 | our own Demo 2, rows c and d | row c′: nine questions in my own voice — and a second TTS voice alone cost six (p35) |
 
 ::: {.footer}
-VoiceBench (Chen et al. 2024): real recordings · W5: domain shift · W10 p45: synthetic pairs
+VoiceBench (Chen et al. 2024): real recordings · W5: domain shift · W10 p48: synthetic pairs
 :::
 
 ## Thirty minutes of conversation: what the context holds
@@ -1233,7 +1233,7 @@ The week in one sentence: **the text retreats, it does not leave** — and every
 :::
 
 ::: {.footer}
-W10 p94 · W9 p98 · W8 p99 · Part III begins here
+W10 p97 · W9 p98 · W8 p99 · Part III begins here
 :::
 
 ## Local languages: three things, three strengths of evidence

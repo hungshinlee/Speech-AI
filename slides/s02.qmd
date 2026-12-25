@@ -624,7 +624,7 @@ With speech and noise Gaussian in each cell, the best estimate in the mean-squar
 :::
 
 ::: {.footer}
-$Y = S + V$ in one cell, and this gain as a recipe: W10 p39–p40 · Ephraim & Malah 1984
+$Y = S + V$ in one cell, and this gain as a recipe: W10 p42–p43 · Ephraim & Malah 1984
 :::
 
 ## Twenty years of estimating two ratios
@@ -640,7 +640,7 @@ The model fixes the gain; the work is in **estimating its two inputs**. A networ
 :::
 
 ::: {.footer}
-SNR: signal-to-noise ratio · Ephraim & Malah 1984, Eq. 51, with $a = 0.98$ · W10 p41–p42
+SNR: signal-to-noise ratio · Ephraim & Malah 1984, Eq. 51, with $a = 0.98$ · W10 p44–p45
 :::
 
 ## Wiener and MMSE-STSA: one model, two things to estimate
@@ -655,7 +655,7 @@ SNR: signal-to-noise ratio · Ephraim & Malah 1984, Eq. 51, with $a = 0.98$ · W
 
 ::: {.fragment fragment-index=1}
 ::: {.small}
-The Gaussian model was not claimed to be true: the authors say the real distribution is unknown, and judge the model by its results. The **musical noise** came from how the SNR was estimated, cell by cell; the decision-directed rule is its patch (W10 p41).
+The Gaussian model was not claimed to be true: the authors say the real distribution is unknown, and judge the model by its results. The **musical noise** came from how the SNR was estimated, cell by cell; the decision-directed rule is its patch (W10 p44).
 :::
 :::
 
@@ -786,12 +786,12 @@ Zen et al. 2007 · Zen, Senior & Schuster 2013 · Yamagishi et al. 2009 (constra
 
 | | the estimate | what was heard | the patch of its day | today's answer |
 |:----|:------|:------|:------|:------|
-| **enhancement** | $\mathbb{E}[S \mid Y]$, cell by cell | less energy than the speech had; musical noise from the SNR estimate | decision-directed smoothing — it mends the second, not the first | draw a clean signal (W10 p44) |
+| **enhancement** | $\mathbb{E}[S \mid Y]$, cell by cell | less energy than the speech had; musical noise from the SNR estimate | decision-directed smoothing — it mends the second, not the first | draw a clean signal (W10 p47) |
 | **synthesis** | the most likely trajectory (MLPG) | muffled | global variance | sample (W8 p11) |
 | **conversion** | $\mathbb{E}[\mathbf{y} \mid \mathbf{x}]$ under a joint GMM | muffled | a trajectory, plus global variance | generate from a prompt (W9 p12) |
 
 ::: {.claim .fragment fragment-index=1}
-Three fields met the wall one after another, and each mended **one statistic**. Weeks 8 to 10 give one answer for all three: **do not output the mean — output a sample.** A sample can be wrong in a new way: it can invent (W10 p58).
+Three fields met the wall one after another, and each mended **one statistic**. Weeks 8 to 10 give one answer for all three: **do not output the mean — output a sample.** A sample can be wrong in a new way: it can invent (W10 p62).
 :::
 
 ::: {.footer}
@@ -1339,7 +1339,7 @@ Model the output as Gaussian with **its own variance in every cell**: maximum li
 :::
 
 ::: {.footer}
-Nakatani et al. 2010, §IV (there $\rho^2_{n,f}$, with a floor) · $^{H}$: conjugate transpose (W10 p63)
+Nakatani et al. 2010, §IV (there $\rho^2_{n,f}$, with a floor) · $^{H}$: conjugate transpose (W10 p66)
 :::
 
 ## The loop, and the one box a network took
@@ -1363,11 +1363,11 @@ $$\min_{\mathbf{w}}\; \mathbf{w}^{H}\mathbf{R}_{vv}\,\mathbf{w} \quad \text{s.t.
 :::
 
 ::: {.claim .fragment fragment-index=2}
-Derived in W10 p63. The point today: the formula needs **two things from outside** — the talker's direction $\mathbf{d}$, and the noise's spatial covariance $\mathbf{R}_{vv}$.
+Derived in W10 p66. The point today: the formula needs **two things from outside** — the talker's direction $\mathbf{d}$, and the noise's spatial covariance $\mathbf{R}_{vv}$.
 :::
 
 ::: {.footer}
-MVDR: minimum-variance distortionless response, Capon 1969 · derivation: W10 p62–p63
+MVDR: minimum-variance distortionless response, Capon 1969 · derivation: W10 p65–p66
 :::
 
 ## Mask-based MVDR: the network enters through one average
@@ -1379,11 +1379,11 @@ $$\hat{\mathbf{R}}_{vv}(k) \;=\; \frac{\sum_t G_v(t,k)\; \mathbf{y}(t,k)\,\mathb
 :::
 
 ::: {.claim .fragment fragment-index=2}
-The masks are used **only as weights in an average**. A mask that is a little wrong moves a matrix a little: its errors are "averaged out" (Kinoshita et al. 2017). And the filter, being linear, draws nothing in (W10 p64).
+The masks are used **only as weights in an average**. A mask that is a little wrong moves a matrix a little: its errors are "averaged out" (Kinoshita et al. 2017). And the filter, being linear, draws nothing in (W10 p67).
 :::
 
 ::: {.footer}
-as on W10 p65 · Heymann et al. 2016 · Souden et al. 2010, Eq. 24 · $\mathbf{u}_{\text{ref}}$: a reference mic
+as on W10 p69 · Heymann et al. 2016 · Souden et al. 2010, Eq. 24 · $\mathbf{u}_{\text{ref}}$: a reference mic
 :::
 
 ## A VAD was a likelihood ratio from the start
@@ -1407,7 +1407,7 @@ Sohn, Kim & Sung 1999, Eq. 3–4, 11 · W10 p12–p14 · the curves are drawn
 {{< include assets/s02/one-box.inline.qmd >}}
 
 ::: {.claim .fragment fragment-index=1}
-"Signal processing at the front end was replaced by neural networks" — count the boxes. **The network estimates one quantity.** The filters are still closed-form and linear (W10 p67); the VAD keeps its threshold and its hangover.
+"Signal processing at the front end was replaced by neural networks" — count the boxes. **The network estimates one quantity.** The filters are still closed-form and linear (W10 p68); the VAD keeps its threshold and its hangover.
 :::
 
 ::: {.footer}
@@ -1433,7 +1433,7 @@ Where this reading is weakest: WPE's weighting also comes from a Gaussian model.
 :::
 
 ::: {.footer}
-our reading throughout · a linear filter adds no artifact of its own: W10 p64 (Iwamoto et al. 2022)
+our reading throughout · a linear filter adds no artifact of its own: W10 p67 (Iwamoto et al. 2022)
 :::
 
 # The ledger: what lost to data — and does the reason still hold? {.section-title}

@@ -1,0 +1,74 @@
+{
+  "note": "數字是編的；單位是一萬元。與 w10-data.json → worked 的 h、x、y 同一組",
+  "rule": {
+    "same_day": 0.6,
+    "next_day": 0.2,
+    "kept": 0.2
+  },
+  "days": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu"
+  ],
+  "platform_sold": [
+    1.0,
+    2.0,
+    1.0,
+    2.0
+  ],
+  "shop_open": [
+    true,
+    false,
+    false,
+    true
+  ],
+  "platform_paid": [
+    null,
+    1.4,
+    1.0,
+    1.4
+  ],
+  "walk_in": [
+    null,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "total": [
+    null,
+    1.4,
+    1.0,
+    2.4
+  ],
+  "subtract_the_sales": {
+    "day": "Tue",
+    "left": -0.6
+  },
+  "work_out_the_rule": {
+    "Tue+Wed": [
+      0.6,
+      0.2
+    ],
+    "Wed+Thu": [
+      1.267,
+      -0.133
+    ]
+  },
+  "one_discount": {
+    "from": "Tue",
+    "factor": 0.7,
+    "left_on_Wed": 0.3
+  },
+  "half_a_step_on_Thursday": {
+    "from": [
+      0.6,
+      0.2
+    ],
+    "to": [
+      0.8,
+      0.3
+    ],
+    "note": "p32 的那一步（mu = 0.5）；兩成加起來超過 1，平台付的比它賣的還多"
+  }
+}

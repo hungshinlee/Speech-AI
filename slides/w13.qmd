@@ -564,7 +564,7 @@ Summed: the backbone's input at step $t$ is $\sum_j \mathrm{Emb}_j(k_{t-1,j})$ �
 :::
 
 ::: {.footer}
-W10 p69: the permutation problem returns — which track is "self"? (NTPP, ICML 2025)
+W10 p72: the permutation problem returns — which track is "self"? (NTPP, ICML 2025)
 :::
 
 ## MC 5 — "the same codec on both sides, or it is not really end-to-end"
@@ -749,7 +749,7 @@ p24: the two Transformers ($N_{\text{dep}} = 8$) · W8 p91: the same constraint,
 :::
 
 ::: {.footer}
-Demo 2 · demos/w13_d2_frame_clock · headphones: W10 p36
+Demo 2 · demos/w13_d2_frame_clock · headphones: W10 p40
 :::
 
 ## Demo 2: how it runs
@@ -862,7 +862,7 @@ $$
 :::
 
 ::: {.footer}
-W12 p84, W12 p67: the two budgets · W10 p93 · comparing $g_\theta$ with $g$: W14
+W12 p84, W12 p67: the two budgets · W10 p96 · comparing $g_\theta$ with $g$: W14
 :::
 
 ## MC 10 — "160 ms of latency, so it answers faster than people"
@@ -1023,7 +1023,7 @@ W10's separation and its **permutation problem** return — as the quality of tr
 :::
 
 ::: {.footer}
-DuplexChat · DialogueSidon (SIGDIAL 2026) · Kezek · Chen et al. 2026 — W10 p69–p71
+DuplexChat · DialogueSidon (SIGDIAL 2026) · Kezek · Chen et al. 2026 — W10 p72–p75
 :::
 
 ## MC 13 — "a high separation score means the tracks are usable as data"
@@ -1039,7 +1039,7 @@ A separation score averages over the signal. Dialogue data live or die by **even
 | each segment separated well | the **same** speaker on the same track for the whole recording |
 
 ::: {.footer}
-W10 p51: SNR up, WER not — the same gap between a signal score and a downstream use
+W10 p54: SNR up, WER not — the same gap between a signal score and a downstream use
 :::
 
 ## Almost every frame is "nothing": the imbalance, in the loss
@@ -1124,7 +1124,7 @@ The picture **every** design shares. Its last line has a name — **exposure bia
 :::
 
 ::: {.footer}
-W10 p36: the full-duplex model's side · the other three pictures: p27, p38, p46
+W10 p40: the full-duplex model's side · the other three pictures: p27, p38, p46
 :::
 
 ## Echo: three responses — and no number from a real loudspeaker
@@ -1142,7 +1142,7 @@ We found **no** report of a full-duplex model measured through a real loudspeake
 :::
 
 ::: {.footer}
-Moshi §4 (last stage) · SALMONN-omni: an "echo factor" in its tests · W10 p36, W10 p37
+Moshi §4 (last stage) · SALMONN-omni: an "echo factor" in its tests · W10 p40, W10 p39
 :::
 
 ## MC 14 — "an end-to-end full-duplex model needs no echo cancellation"
@@ -1157,7 +1157,7 @@ The model never heard its own echo in training — only two clean tracks, or a s
 | every frame in which the system speaks | do this continuously, not once |
 
 ::: {.footer}
-W10 p37: "a full-duplex model is end-to-end; it needs no front end" · W10 p30: double-talk
+W10 p39: "an end-to-end model has no echo problem" · W10 p31, W10 p32: double-talk
 :::
 
 ## Knowledge outside the model: names, tools, fresh facts
