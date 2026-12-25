@@ -84,7 +84,7 @@ Budget, formulas and the $\ell = 30$ example are all Week 1's — nothing here i
 :::
 
 ::: {.footer}
-one pipeline, three axes · the route: next slide
+one pipeline, three axes, only questions for now · answers: p84–p85
 :::
 
 ## Today's route: six stops, in two halves
@@ -96,7 +96,7 @@ one pipeline, three axes · the route: next slide
 :::
 
 ::: {.footer}
-six stops = the six sections (the first opened at p2) · half-time: p21 · answered: p81
+six stops = the six sections (the first opened at p2) · half-time: p22 · answered: p85
 :::
 
 ## Sampling: a waveform becomes a list of numbers
@@ -113,13 +113,17 @@ A sampled signal can represent frequencies only up to $f_s/2$ — the **Nyquist 
 - 16 kHz sampling → 8 kHz bandwidth: what most ASR models were trained on
 - 24 or 48 kHz sampling: what TTS and audio-quality evaluation need
 
-## Energy above $f_s/2$ does not disappear. It folds back.
+## What happens to a sound above $f_s/2$? {#above-half-the-sampling-rate}
+
+::: {.ask}
+The computer never sees the grey line. It only gets the **dots**. Which tone do they come from?
+:::
 
 {{< include assets/w02/aliasing.inline.qmd >}}
 
-A 7 kHz tone sampled at 8 kHz produces **exactly the same samples** as a 1 kHz tone — one line says why: at the sample instants $n$, $\cos\!\bigl(2\pi \tfrac{f}{f_s} n\bigr) = \cos\!\bigl(2\pi n - 2\pi \tfrac{f}{f_s} n\bigr) = \cos\!\bigl(2\pi \tfrac{f_s - f}{f_s} n\bigr)$. Nothing downstream can tell them apart.
-
-So before lowering the sample rate, low-pass first. A good resampler does this for you; dropping every other sample does not.
+::: {.fragment fragment-index=1}
+**It does not disappear. It folds back.** A 7 kHz tone sampled at 8 kHz gives **exactly the same samples** as a 1 kHz tone: at the sample instants $n$, $\cos\!\bigl(2\pi \tfrac{f}{f_s} n\bigr) = \cos\!\bigl(2\pi n - 2\pi \tfrac{f}{f_s} n\bigr) = \cos\!\bigl(2\pi \tfrac{f_s - f}{f_s} n\bigr)$. So before lowering the sampling rate, low-pass first. A good resampler does this for you; dropping every other sample does not.
+:::
 
 ::: {.footer}
 Computed: alias $= f_s - f$ for $f_s/2 < f < f_s$ · w02-data.json → aliasing
@@ -128,21 +132,40 @@ Computed: alias $= f_s - f$ for $f_s/2 < f < f_s$ · w02-data.json → aliasing
 ## Vote: “a wrong sample rate gives no error”
 
 ::: {.ask}
-Decide first, and show it with your fingers — **1** true · **2** false · **3** it depends
+A program expects 16 kHz. You hand it a file recorded at some other rate, and do not mention it.\
+Show it with your fingers: **1** true · **2** false · **3** it depends
 :::
 
 ::: {.claim .ok .fragment}
-**True.** To a program, audio is a list of numbers, and nothing in the list says how fast it was read. This is the most common **silent** bug in a speech project.
+**True.** Audio is a list of numbers, and nothing in the list says how fast to read it. Harmless or fatal, the mistake makes no sound.
 :::
 
-::: {.fragment}
-| What you did | What happens |
-|:--|:--|
-| Fed 44.1 kHz audio to a 16 kHz model without resampling | No error. Everything sounds slowed down to the model; accuracy collapses |
-| Upsampled 8 kHz telephone speech to 16 kHz and called it wideband | No error. The top half of the spectrum is empty; the model has never seen that |
-| Downsampled by dropping samples | No error. Aliasing, as on the last slide |
+:::: {.fragment}
+| 40 sentences into one recogniser that expects 16 kHz | error message | words wrong |
+|:--------------------------------------------------|:-------------:|-----------:|
+| recorded at 16 kHz, as it should be | — | 3.3% |
+| the same, but nothing above 4 kHz, as on a telephone | none | 3.2% |
+| 24 kHz audio, read as 16 kHz | none | 3.9% |
+| 8 kHz audio, read as 16 kHz | none | **18.6%** |
+| 44.1 kHz audio, read as 16 kHz | none | **134%** |
 
-The right sample rate is not the highest one. It is the one **the model was trained on**.
+```{=html}
+<div style="display:flex;align-items:center;gap:22px">
+<audio controls preload="auto" style="flex:0 0 380px;height:40px">
+  <source src="assets/w02/wrong-rate.m4a" type="audio/mp4">
+  <source src="assets/w02/wrong-rate.opus" type="audio/ogg; codecs=opus">
+</audio>
+<div class="small">“We were so deep in the grass …”, then as the last row hears it. It wrote “There was so much that I lost …”</div>
+</div>
+```
+
+::: {.small}
+The right rate is not the highest one. It is the one **the model was trained on**.
+:::
+::::
+
+::: {.footer}
+Our measurement: Whisper small, 786 words · speech: LibriSpeech, CC BY 4.0
 :::
 
 # How speech is made: where in the signal is the word? {.section-title}
@@ -153,10 +176,10 @@ The vocal tract is a **tube whose shape you can change**, driven by a **periodic
 
 {{< include assets/w02/tube-buzzer.inline.qmd >}}
 
-We will stretch this picture all semester: a vocoder models the two parts separately (W8); voice cloning has to copy both (W9).
+We will stretch this picture all semester: vocoders (W8), voice cloning (W9).
 
 ::: {.ask}
-Every metaphor breaks somewhere. Keep a list of where this one does — we collect it in ten minutes.
+Every metaphor breaks somewhere. Keep a list of where this one does. We collect it soon.
 :::
 
 ::: {.footer}
@@ -196,7 +219,7 @@ Demo 1 · code: `demos/w02_d1_spectrogram` · microphone, numpy, scipy, matplotl
 {{< include assets/w02/demo1-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 1 · code: `demos/w02_d1_spectrogram` · LPC itself: p20
+Demo 1 · code: `demos/w02_d1_spectrogram` · LPC itself: p21
 :::
 
 ## Two formants are enough to tell vowels apart
@@ -220,7 +243,7 @@ Vowels live in a two-dimensional space:
 :::
 
 ::: {.footer}
-Reference points: Peterson & Barney, JASA 24:175–184, 1952
+Reference points: averages of 33 American men, Peterson & Barney, JASA 24:175–184, 1952
 :::
 
 ## The minimum phonetics you need for the next three weeks
@@ -271,15 +294,42 @@ Schematic, synthetic signal · durations are illustrative, not measurements
 
 ## Where the tube-and-buzzer picture breaks
 
-1. **Fricatives and bursts have no periodic source.** /s/ is turbulence, not buzzing. Whisper has no $F_0$ at all
-2. **The length of the tube belongs to the speaker.** A shorter vocal tract scales every formant up. So the filter carries *who*, not only *what*
-3. **In a tone language, the source carries words.** Mandarin *mā / má / mǎ / mà* differ only in $F_0$
-
-::: {.claim .warn}
-"The source is who is speaking, the filter is what they say" is a simplification that quietly assumes English. For Mandarin, Taiwanese and Hakka it is wrong in both directions.
+::: {.ask}
+You have been keeping a list. What is on it?
 :::
 
-Points 2 and 3 matter more than point 1, and they come back in W6, W9 and W12.
+::: {.fragment}
+**Some sounds have no buzzer.** /s/ is air rushing through a narrow gap. So is the burst of a stop.
+
+**A whisper has none at all.** The vocal folds never vibrate, so there is no $F_0$ anywhere — and you still understand the sentence.
+:::
+
+::: {.claim .fragment}
+Then the tube can deliver a whole sentence by itself. **So what is the buzzer for?**
+:::
+
+::: {.footer}
+your list may have more on it: hold on to the rest for one more slide
+:::
+
+## Vote: “the buzzer says who is talking, the tube says what”
+
+::: {.ask}
+The tidy version you will meet in textbooks.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment fragment-index=0}
+**False, in both directions.** Buzzer and tube are two **mechanisms**. They are not two **kinds of information**: each of them carries some of who, and some of what.
+:::
+
+::: {.fragment fragment-index=1}
+{{< include assets/w02/who-what.inline.qmd >}}
+:::
+
+::: {.footer}
+left: 33 men, 28 women, 15 children, 1952 (Peterson & Barney) · right: Demo 1, the lecturer, 媽麻馬罵
+:::
 
 ## LPC: the source–filter model you can actually compute
 
@@ -308,7 +358,7 @@ It is the core of classical speech codecs (CELP — code-excited linear predicti
 :::
 
 ::: {.footer}
-the route: p6 · first half: p7–p20 · second half: p22–p72 · answered: p81
+the route: p6 · first half: p7–p21 · second half: p23–p76 · answered: p85
 :::
 
 # Seeing speech: what does cutting into frames cost? {.section-title}
@@ -346,7 +396,7 @@ Computed: $N = 16$, the tone is $\cos(2\pi \cdot 2n/16)$ · w02-data.json → in
 | **The question** | Speech changes every few tens of milliseconds. One spectrum of a whole utterance says *which* frequencies occurred, not *when*. How do you get a spectrum for every moment? |
 | **The idea** | Multiply the signal by a short window, take a DFT, slide the window by a hop, repeat. Three knobs: window length $L$, hop $H$, FFT size $N$. |
 | **What it added** | A picture of speech — the spectrogram — and, with enough overlap, an inverse: the frames can be added back into the signal. |
-| **What it leaves open** | Every knob costs something: the window trades time against frequency and buys lookahead (p28–p35); the hop sets the clock everything downstream ticks on (p36–p37); and the overlap makes the frames redundant — which is exactly what the phase section will exploit (p50–p58). |
+| **What it leaves open** | How long must a piece be (p29–p36)? How often should you take one, and what hangs on that (p37–p39)? And the pieces overlap, so the same sound is described twice: is that a waste (p52–p61)? |
 | **Its name** | The **short-time Fourier transform (STFT)**. Windowed Fourier analysis is old; the analysis–synthesis form used here — frames, overlap, and a way back to the signal — follows Allen & Rabiner, *Proc. IEEE* 65(11), 1977. |
 :::
 
@@ -434,8 +484,8 @@ Before each column appears: if the tape held a voice instead of two strings, wha
 | two strings, 2 Hz apart | [two neighbouring lines of one voice, $F_0$ apart — 100 Hz, say]{.fragment fragment-index=1} | [two **harmonics**]{.fragment fragment-index=2} |
 | how much is on the tape | [how much sound goes into one spectrum]{.fragment fragment-index=1} | [the **window length**, $L$]{.fragment fragment-index=2} |
 | one whole beat takes 1/2 s | [one whole beat takes 10 ms]{.fragment fragment-index=1} | [one beat per window: the **frequency resolution**, $f_s/L$]{.fragment fragment-index=2} |
-| 1 s: two beats, so two strings | [25 ms: 2.5 beats, so separate lines]{.fragment fragment-index=1} | [**narrowband** (p33)]{.fragment fragment-index=2} |
-| 0.1 s: a piece of one beat | [5 ms: half a beat. No lines: you see the beating itself]{.fragment fragment-index=1} | [**wideband** (p33)]{.fragment fragment-index=2} |
+| 1 s: two beats, so two strings | [25 ms: 2.5 beats, so separate lines]{.fragment fragment-index=1} | [**narrowband** (p34)]{.fragment fragment-index=2} |
+| 0.1 s: a piece of one beat | [5 ms: half a beat. No lines: you see the beating itself]{.fragment fragment-index=1} | [**wideband** (p34)]{.fragment fragment-index=2} |
 | slower, or silence at the end | [the same samples, more frequency points]{.fragment fragment-index=1} | [**zero-padding**, $N > L$]{.fragment fragment-index=2} |
 
 ::: {.claim .fragment fragment-index=3}
@@ -443,7 +493,7 @@ Two things the strings hide: a window that fades in and out needs **two** beats,
 :::
 
 ::: {.footer}
-two beats: p31–p32 · drowned: p31 · your ear does not count this way: p42
+two beats: p32–p33 · drowned: p32 · your ear does not count this way: p44
 :::
 
 ## The window sets the frequency resolution
@@ -487,6 +537,26 @@ Zero whenever $fL/f_s$, the beats in the window, is $\pm 1, \pm 2, \dots$: first
 Computed: synthetic /a/ → /i/, $F_0 = 105 \to 150$ Hz · w02-data.json → wide_narrow
 :::
 
+## Would more FFT points split this bump in two? {#more-fft-points}
+
+::: {.ask}
+You answered this one on tape (p30). So what will the middle picture look like?
+:::
+
+{{< include assets/w02/zero-padding.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=1}
+The extra points come from zeros: **silence glued to the tape**. They sample the **same smeared spectrum** more densely.
+:::
+
+::: {.small .fragment fragment-index=2}
+Only a longer window un-smears it. In beats: 60 Hz apart is **1.5** beats in 25 ms and **3** in 50 ms. A Hann window needs **2**.
+:::
+
+::: {.footer}
+Computed: 1000 and 1060 Hz, in phase at mid-window, Hann · w02-data.json
+:::
+
 ## What a 25 ms window cannot see
 
 ASR's standard window sits toward the narrowband side, and it gives up something at **both** ends.
@@ -502,24 +572,24 @@ Remember the blue bar under the stop? That was this window.
 25 ms is not the right answer. It is a compromise that happens to suit recognising words — and it quietly decides what every later layer is allowed to know.
 :::
 
-## Vote: “more FFT points would split this bump in two”
+## Vote: “a frame every millisecond would catch the burst”
 
 ::: {.ask}
-Two tones, 60 Hz apart, make one bump on the left. **1** true · **2** false · **3** it depends
+A burst lasts 6 ms. Our frames are 25 ms long, one every 10 ms. Keep them 25 ms long, but take one **every millisecond**. — **1** true · **2** false · **3** it depends
 :::
 
-{{< include assets/w02/zero-padding.inline.qmd >}}
+{{< include assets/w02/hop-burst.inline.qmd >}}
 
 ::: {.claim .warn .fragment fragment-index=0}
-**False.** The extra points come from zeros: silence glued to the tape. They sample the **same smeared spectrum** more densely. Only a longer window un-smears it.
+**False.** You get ten times as many pictures of the **same smear**. Only a shorter window un-smears it, and that one can no longer tell two harmonics apart.
 :::
 
 ::: {.small .fragment fragment-index=2}
-In beats: 60 Hz apart is **1.5** beats in 25 ms and **3** in 50 ms. A Hann window needs **2**.
+Any 25 ms window that touches the burst has it inside: 25 + 6 = **31 ms**, however often you look. With 5 ms: **11 ms**.
 :::
 
 ::: {.footer}
-Computed: 1000 and 1060 Hz, in phase at mid-window, Hann · w02-data.json
+Computed: pink, a 6 ms burst in silence; blue, energy above 2 kHz · w02-data.json
 :::
 
 ## Hop sets the clock. The window sets the lookahead.
@@ -553,27 +623,27 @@ Every stride $s_i$ slows the clock, and **nothing downstream can run faster than
 Arithmetic, not measurement · $4\times$ and 12.5 Hz are typical examples (W4, W6)
 :::
 
-## Vote: “a pattern means the same wherever it sits”
-
-A spectrogram looks like an image. Cut a pattern out of it, and paste it somewhere else.
+## Vote: “move the whole picture, and it means the same”
 
 ::: {.ask}
-**1** true · **2** false · **3** it depends
+A cat in a photo is a cat wherever it sits. This is a sentence, as a recogniser gets it: 80 bands high. Slide all of it. — **1** true · **2** false · **3** it depends
 :::
 
-::: {.claim .fragment}
-**It depends on which way you move it.** Along time: the same sound, later. Along frequency: a different vowel, or a different speaker.
+{{< include assets/w02/move-picture.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=0}
+**It depends on which way you slide it, and how far.**
 :::
 
-::: {.fragment}
-| | Natural image | Spectrogram |
-|:--|:--|:--|
-| Shift a pattern **horizontally** | same object, elsewhere | same sound, later — **fine** |
-| Shift a pattern **vertically** | same object, elsewhere | a **different** vowel, or a different speaker |
-| The two axes | same kind of quantity | **time** and **frequency** — not interchangeable |
-| Two objects overlap | one hides the other | they **add**; both are still there |
+:::: {.fragment fragment-index=1}
+| slide it by | nothing | 5 s | 4 bands | 8 bands | 12 bands | 20 bands |
+|:----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+| the distance from a man to … | — | — | a woman | a child | nobody | nobody |
+| words wrong | 3.3% | 3.4% | 3.3% | 4.2% | **12.3%** | **55%** |
+::::
 
-An architecture that treats both axes alike is assuming something false.
+::: {.footer}
+Our measurement: Whisper small, 40 sentences · man, woman, child: the triangles on p20
 :::
 
 # From 257 numbers to 80: what does the ear keep? {.section-title}
@@ -585,8 +655,8 @@ An architecture that treats both axes alike is assuming something false.
 |:---|:-----------------|
 | **The question** | A frame has 257 magnitudes. What distinguishes words is mostly the spectral envelope, read the way the ear reads frequency. How do you keep that and drop the rest? |
 | **The idea** | Sum the power spectrum into about 80 overlapping triangles, spaced evenly on the mel scale, then take the log: $\mathbf{y}_m = \log(\mathbf{M}\,|\mathbf{X}_m|^2 + \epsilon)$. |
-| **What it added** | 80 numbers per 10 ms that carry nearly everything recognition needs; a log domain in which a microphone or a room becomes an additive constant (p41); and, one DCT later, MFCC (p43). |
-| **What it leaves open** | $\mathbf{M}$ is wide and not invertible — the fine harmonic structure is gone (p59); every step is a human choice, and the choices differ between toolkits (p74); and the ear's other trick, masking, is not in it at all (p45). |
+| **What it added** | 80 numbers every 10 ms instead of 257, and a log domain in which a microphone or a room becomes a constant you can subtract (p43). |
+| **What it leaves open** | Is 80 the right number — why not 13 (p45), why not 20 (p62)? What did the other 177 say, and can you get it back (p63)? And are two things called log-mel the same thing (p78)? |
 | **Its name** | **Log-mel**, or "fbank": log mel-filterbank energies. The mel scale is Stevens, Volkmann & Newman, *JASA* 1937; the mel-filterbank-plus-cepstrum recipe for recognition is Davis & Mermelstein, *IEEE Trans. ASSP* 1980. |
 :::
 
@@ -628,26 +698,32 @@ Mel scale: Stevens, Volkmann & Newman, JASA 8(3):185–190, 1937 · 20 of 80 fil
 
 ## Vote: “13 numbers instead of 80 make a better feature”
 
-**Mel-frequency cepstral coefficients (MFCC)** are log-mel, plus one more step:
+**Mel-frequency cepstral coefficients (MFCC)**: log-mel, then a **discrete cosine transform (DCT)**.
 
-$$\text{log-mel (80 dims)} \;\xrightarrow{\;\text{DCT}\;}\; \text{keep the first 13 coefficients} \;=\; \text{MFCC}$$
+$$\text{log-mel (80 numbers)} \;\xrightarrow{\;\text{DCT}\;}\; \text{keep the first 13} \;=\; \text{MFCC}$$
 
 ::: {.ask}
 **1** true · **2** false · **3** it depends
 :::
 
 ::: {.claim .fragment}
-**It depends on what reads them.** They never hold *more* than log-mel. MFCC did not lose because it was worse: the classifier changed, and the reason for the last step disappeared.
+**It depends on what reads them.** They never hold *more* than log-mel. Yet for one kind of reader, being told less was a real help.
 :::
 
-::: {.fragment}
-- The DCT (discrete cosine transform) **decorrelates** the dimensions. Truncating it keeps the smooth spectral envelope and drops the fine detail
-- That was exactly right for Gaussian mixture models (GMMs) with **diagonal covariance**, which assume uncorrelated dimensions
-- A neural network does not need decorrelated inputs, and can use the detail MFCC discarded
+:::: {.fragment}
+| what reads the numbers, and what it gets wrong | 13 (MFCC) | log-mel |
+|:----------------------------------------------------|----------:|-----------:|
+| a Gaussian mixture model (GMM): which phone is this frame? | **67.1%** | 74.9% |
+| a small neural network: the same question | 65.1% | 65.2% |
+| a whole recogniser with a deep network, 2012: words | 31.6% | **29.9%** |
+
+::: {.small}
+Neighbouring bands say almost the same thing. A GMM counts each one as fresh evidence; a network learns to discount it. The reader changed, and the reason for the last step went with it.
 :::
+::::
 
 ::: {.footer}
-MFCC: Davis & Mermelstein, IEEE Trans. ASSP 28(4):357–366, 1980
+Rows 1–2: our measurement, 227,396 frames, 40 speakers · row 3: Li et al., SLT 2012, 40 bands
 :::
 
 ## The log-mel front end, block by block
@@ -668,7 +744,7 @@ Schematic · dashed box: MFCC, the recipe one step longer · the settings are th
 
 A strong component raises the hearing threshold around it: a weaker one nearby can be **present and inaudible**.
 
-- **MP3, AAC, Opus** spend no bits on what is masked — a psychoacoustic model written by hand
+- **MP3, AAC, Opus** spend few bits, or none, on what is masked — a psychoacoustic model written by hand
 - **Neural codecs (W6)** have no such model; their losses push them there **indirectly**
 
 ::: {.footer}
@@ -696,7 +772,7 @@ Demo 2 · code: `demos/w02_d2_phase_mel` · numpy and scipy, no librosa
 {{< include assets/w02/demo2-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 2 · code: `demos/w02_d2_phase_mel` · Griffin–Lim itself: p52–p55
+Demo 2 · code: `demos/w02_d2_phase_mel` · Griffin–Lim itself: p54–p57
 :::
 
 ## Listen first
@@ -745,7 +821,7 @@ A real magnitude with a made-up phase is, in general, **not** in $\mathcal{C}$. 
 | **The question** | You hold a magnitude $\mathbf{A}$ — a spectrogram — and no phase. Which signal has it? Often none does exactly: a spectrogram that has been modified, or had its phase replaced, is usually inconsistent. |
 | **The idea** | Alternate between the two constraints. Make the matrix the STFT of a real signal (ISTFT, then STFT); then put the given magnitude back and keep only the new phase. Repeat. |
 | **What it added** | A proof that the inconsistency never increases, so the iteration converges — and a least-squares inverse STFT that works for any window and hop. |
-| **What it leaves open** | Convergence is not to a *consistent* spectrogram — the magnitude constraint is not convex — so a metallic residue stays (p54–p57). And it knows nothing about speech, so it cannot invent what mel threw away (p59–p62). |
+| **What it leaves open** | Does it always arrive (p56–p59)? If it does not: is the answer gone for good, or only hard to find (p60–p61)? And what can it do about the numbers mel threw away (p62–p66)? |
 | **Its name** | The **Griffin–Lim algorithm**: Griffin & Lim, *Signal Estimation from Modified Short-Time Fourier Transform*, IEEE Trans. ASSP, 1984. |
 :::
 
@@ -851,9 +927,30 @@ Then press `c`: the curve you just saw, computed live.
 After 256 iterations you can still tell it from the original on laptop speakers. The remaining error is small in the numbers and audible in the room.
 :::
 
+## Vote: “the phase is gone, so the sound is gone with it”
+
+::: {.ask}
+Keep the size of every number in the STFT, and throw every angle away.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment fragment-index=0}
+**False.** Overlapping frames describe the same samples, so their sizes pin each other down. Four numbers are enough to see it.
+:::
+
+{{< include assets/w02/phase-toy.inline.qmd >}}
+
+::: {.small .fragment fragment-index=3}
+3, 1, 4, 1 and its mirror image: to your ear, one sound. Cut the same four numbers **without overlap**, and 16 signals fit.
+:::
+
+::: {.footer}
+A toy: two samples a frame, so the DFT is a sum and a difference, and an angle is only a sign
+:::
+
 ## The information was there all along
 
-If throwing away phase destroyed information, no algorithm could recover it. But the overlap that makes the STFT redundant also means the magnitudes of neighbouring frames **constrain each other**.
+The same holds for real speech, with thousands of numbers instead of four:
 
 ::: {.claim}
 With enough overlap, and under mild conditions on the signal, the STFT magnitude **determines the signal uniquely — up to a global sign.**
@@ -867,6 +964,32 @@ That distinction matters: an information-theoretic loss cannot be fixed. An algo
 Nawab, Quatieri & Lim, IEEE Trans. ASSP 31(4):986–998, 1983
 :::
 
+## Vote: “with 20 numbers a frame, you still get the words”
+
+::: {.ask}
+257 numbers a frame, squeezed into **20**. Nothing else is kept. Vote first, then we play it.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** The voice goes first; the words go last. Somewhere below 20 they go too, and then all at once.
+:::
+
+:::: {.fragment}
+| numbers kept per frame | 257 | 80 | 40 | **20** | 10 | 5 |
+|:------------------------------------------|----:|----:|----:|----:|----:|----:|
+| words wrong, original phase | 3.3% | 3.3% | 3.2% | **3.6%** | 11.7% | 123% |
+| words wrong, phase guessed as well | 3.3% | 3.3% | 3.3% | **4.8%** | 21.6% | 148% |
+
+::: {.small}
+In the second row, 20 numbers every 10 ms are all that is left of the sound. People need even less: in 1995, listeners followed simple sentences through **three** bands of noise.
+:::
+::::
+
+::: {.footer}
+Our measurement: Whisper small, 40 sentences · Shannon et al., *Science* 270:303–304, 1995
+:::
+
 ## The second loss: mel is a wide matrix
 
 $$\underbrace{\mathbf{y}_m}_{80} = \underbrace{\mathbf{M}}_{80 \times 257}\; \underbrace{|\mathbf{X}_m|^2}_{257}$$
@@ -876,7 +999,7 @@ $$\underbrace{\mathbf{y}_m}_{80} = \underbrace{\mathbf{M}}_{80 \times 257}\; \un
 {{< include assets/w02/mel-sweep.inline.qmd >}}
 
 ::: {.ask}
-**Demo 2.** Keys `4`, then `a` `s` `d` `f`. The phase is the **original**, so phase did not do it.
+**Demo 2.** Key `0`, then `4`: 80 bands, the **original** phase. Phase did not do this. What did?
 :::
 
 ::: {.footer}
@@ -896,7 +1019,7 @@ Log-spectral distance (LSD) from the original, in dB. Same utterance throughout.
 
 - Read **across** a row: that is what phase costs
 - Read **down** a column: that is what mel costs
-- The old three-way demo — original, Griffin–Lim, random — only ever showed you the top row
+- The three versions you heard first were all in the **top row**: they never touched mel
 
 ::: {.claim}
 A TTS system that predicts a mel-spectrogram and then runs Griffin–Lim lives in the **bottom-middle cell**. It pays both costs at once, and you cannot tell which one you are hearing.
@@ -906,40 +1029,47 @@ A TTS system that predicts a mel-spectrogram and then runs Griffin–Lim lives i
 One utterance · LSD compares magnitudes only, so it understates the cost of phase
 :::
 
-## A free preview: waveform SNR does not track what you hear
+## Vote: “the version that sounds better scores a better SNR”
 
+::: {.ask}
+**SNR**, the signal-to-noise ratio: subtract the original, sample by sample, and call the rest noise.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment fragment-index=0}
+**False.** It sounds closer every round, and the SNR stays **below 0 dB**.
+:::
+
+::: {.fragment fragment-index=0}
 {{< include assets/w02/snr-vs-lsd.inline.qmd >}}
+:::
 
-As Griffin–Lim iterates, the spectrum approaches the original and the sound improves. The **waveform SNR (signal-to-noise ratio) stays below 0 dB throughout**: the "noise" outweighs the signal.
-
-::: {.claim .warn}
-SNR compares waveforms sample by sample; the ear does not. A metric can be precise, well-defined — and measuring the wrong thing.
+::: {.small .fragment fragment-index=2}
+40 sentences: 256 rounds, −3.1 dB, 3.3% of words wrong. **Ten bands**, original phase: **+6.2 dB**, 11.7% wrong.
 :::
 
 ::: {.footer}
-Same utterance · w02-data.json → demo2.lin_lsd_db, demo2.lin_snr_db
+Figure: the sentence you heard · 40 sentences: our measurement, Whisper small
 :::
 
-## Vote: “fix the phase, and mel gives the voice back”
+## From a mel back to a voice: three jobs, not one {#three-jobs-of-a-vocoder}
 
-::: {.ask}
-Think of key `4`: mel-80 with the original phase. **1** true · **2** false · **3** it depends
-:::
+What a neural vocoder has to do when a model hands it a mel-spectrogram:
 
-::: {.claim .warn .fragment}
-**False.** That phase was *perfect*, and the fine structure up high was still gone. Phase is one of **three** jobs. Griffin–Lim does only that one, and only partly.
-:::
-
-::: {.fragment}
-What a neural vocoder has to do when it is handed a **predicted** mel-spectrogram:
-
+::: {.prose}
 | | What is wrong with the input | Kind of loss |
 |:--|:-------------------------------|:-------------------------------|
 | **1** | no phase | **algorithmic** — the information is mostly there; finding it is hard |
 | **2** | mel, not linear: fine structure above a few kHz is gone | **informational** — it must be *invented* plausibly |
 | **3** | the mel was **predicted**, so it is over-smoothed — an average of many plausible outputs | **statistical** — it must be *sharpened* (W8) |
+:::
 
-That is why Griffin–Lim was replaced — not because phase is unrecoverable.
+::: {.claim .warn}
+“The vocoder puts the phase back” is a third of the story. With key `4` the phase was **perfect**, and the voice was still not back. Griffin–Lim does the first job only, and only partly.
+:::
+
+::: {.footer}
+That is why Griffin–Lim was replaced — not because phase cannot be recovered
 :::
 
 ## The same idea, twice more this semester
@@ -968,24 +1098,31 @@ Everything so far described **segments**: this vowel, that stop. Some properties
 When a later week says "prosody" — controlling it (W9), or using it to predict the end of a turn (W12) — it means these three curves and nothing more mysterious.
 :::
 
-## Vote: “a sound with no $F_0$ can still have a pitch” {#vote-no-f0}
+## Vote: “whispered, 媽 麻 馬 罵 are still four words” {#vote-whisper}
 
 ::: {.ask}
-First, **whisper** a question to the person next to you. Then: **1** true · **2** false · **3** it depends
+Whisper **one** of them to the person next to you. Which one was it? Now swap.\
+**1** true · **2** false · **3** it depends
 :::
 
-::: {.claim .ok .fragment}
-**True.** A whisper has no $F_0$ at all, and a question still sounds like a question. $F_0$ is in the **signal**; pitch is in the **listener**.
+::: {.claim .fragment}
+**It depends on which one.** A whisper has no $F_0$. What is left is how long the syllable lasts and how its loudness moves: enough for 馬, useless for 媽.
 :::
 
-::: {.fragment}
-| | $F_0$ | pitch |
-|:--|:--|:--|
-| What it is | a **physical** quantity: the rate at which the vocal folds open and close | a **perceptual** quantity: how high a sound seems to a listener |
-| Where it lives | in the signal | in the listener |
-| When there is no voicing | **undefined** — there is nothing to measure | can still be perceived |
+:::: {.fragment}
+| 22 listeners: how often they named the right one | 媽 mā | 麻 má | 馬 mǎ | 罵 mà |
+|:----------------------------------------------------|----:|----:|----:|----:|
+| spoken aloud | 99% | 99% | 92% | 96% |
+| whispered | **24%** | 31% | **85%** | 60% |
+| guessing | 25% | 25% | 25% | 25% |
 
-Algorithms estimate $F_0$. Papers often call the result "pitch". When the two come apart — whisper, creaky voice, a missing fundamental on a telephone line — it matters which one was meant.
+::: {.small}
+**$F_0$** is in the signal: how fast the vocal folds vibrate. In a whisper it is not zero, it is **undefined**. **Pitch** is in the listener, who can build some of it from other clues, though not all. Papers often write “pitch” when they mean $F_0$.
+:::
+::::
+
+::: {.footer}
+Whispered Mandarin syllables, one female speaker: Jiao & Xu, *Lingua* 218:24–37, 2019
 :::
 
 ## Cepstrum: pulling source and filter apart
@@ -1038,23 +1175,32 @@ In English, $F_0$ is almost entirely free to carry **intonation** — statement 
 Schematic · left: Chao tone numerals (Mandarin) · right: a cartoon, not data
 :::
 
-## Vote: “the source says who, the filter says what”
+## Vote: “press the pitch flat, and Mandarin falls apart”
 
 ::: {.ask}
+A computer takes a whole Mandarin sentence and sets its $F_0$ to one flat line. Nothing else is touched.\
 **1** true · **2** false · **3** it depends
 :::
 
-::: {.claim .warn .fragment}
-**False, in both directions.** Source and filter are separate **mechanisms**. They are not separate **kinds of information**.
+::: {.claim .fragment}
+**It depends on how noisy it is.** In a quiet room it costs next to nothing: the rest of the sentence fills the tones in. In noise, the words start to go.
 :::
 
-::: {.fragment}
-| Claim | Counter-example | Where you saw it |
-|:--|:--|:--|
-| "The filter carries **what** is said" | Vocal-tract **length** scales every formant — and it belongs to the **speaker** | Demo 1: a different speaker's dot lands elsewhere for the same vowel |
-| "The source carries **who** and **how**" | **Lexical tone** lives in $F_0$ — and it is **content** | Demo 1: mā / má / mǎ / mà |
+:::: {.fragment}
+| 24 listeners, 40 sentences: syllables they got right | natural | flat $F_0$ |
+|:----------------------------------------------------|--------:|--------:|
+| quiet | 95% | **94%** |
+| other people talking, softer than the voice (+5 dB) | 92% | 84% |
+| other people talking, just as loud (0 dB) | 80% | **60%** |
+| other people talking, louder (−5 dB) | 25% | 16% |
 
-Any method that "disentangles content from speaker" by splitting along this line is making an assumption — check it against your language.
+::: {.small}
+Test a system in a quiet room, and you may never notice that it has thrown the tones away.
+:::
+::::
+
+::: {.footer}
+Patel, Xu & Wang, *Speech Prosody*, 2010 · news-style sentences · noise: six people talking at once
 :::
 
 ## Three predictions for later weeks
@@ -1062,8 +1208,8 @@ Any method that "disentangles content from speaker" by splitting along this line
 If $F_0$ carries words, methods that grew up on English may behave differently on Mandarin, Taiwanese and Hakka:
 
 | Week | The English-default statement | What it might mean for a tone language |
-|:--|:--|:--|
-| **W6** | "Semantic tokens flatten the intonation; content survives" | Flattening $F_0$ may remove **lexical content**, not just expressiveness |
+|:----|:----------------------|:----------------------------------|
+| **W6** | "Semantic tokens flatten the intonation; content survives" | Flattening $F_0$ may remove **lexical content**, not just expressiveness — and a test in a quiet room will not show it (p75) |
 | **W9** | "Prosody control: move $F_0$ freely" | $F_0$ cannot move freely without **changing the words** |
 | **W12** | "Falling pitch signals the end of a turn" | The final syllable's own tone is **mixed into** that cue — checked since, for Mandarin: **mixed in, but separable** (W12); Taiwanese untested |
 
@@ -1106,7 +1252,7 @@ Demo 3 · code: `demos/w02_d3_frontend_mismatch` · Whisper small via `transform
 {{< include assets/w02/demo3-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 3 · code: `demos/w02_d3_frontend_mismatch` · the seven knobs are the seven places on p74
+Demo 3 · code: `demos/w02_d3_frontend_mismatch` · the seven knobs are the seven places on p78
 :::
 
 ## Demo 3 — same name, different features
@@ -1147,7 +1293,7 @@ $$\mathrm{SI\text{-}SDR} = 10\log_{10}\frac{\lVert \alpha\mathbf{s} \rVert^2}{\l
 $\alpha\mathbf{s}$ is the **projection** of the estimate onto the reference: the $\alpha$ that minimises $\lVert \alpha\mathbf{s} - \hat{\mathbf{s}} \rVert^2$ satisfies $\alpha \lVert \mathbf{s} \rVert^2 = \hat{\mathbf{s}}^{\top}\mathbf{s}$. Inner products and projections — for the third time today.
 
 ::: {.claim}
-None of these predicts word error rate, and you have already heard why: they compare waveforms, and neither ears nor recognisers do.
+None of these predicts word error rate, and you have already heard why (p65): they compare waveforms, and neither ears nor recognisers do.
 :::
 
 ## Three ways to represent the same half second
@@ -1188,15 +1334,15 @@ p5: the front end decides what every later layer is allowed to know. What does i
 | | |
 |:----|:-----------------|
 | **1 · Sampling** | Everything below half the sampling rate survives. What lies above does not vanish — it folds back. (p7–p8) |
-| **2 · Production** | In three places: the tube's shape (formants), the folds' period (harmonics), the few milliseconds of a stop. (p11–p19) |
-| **3 · Frames** | The window sets the frequency resolution and the lookahead; the hop sets the clock for everything downstream. (p31, p36–p37) |
-| **4 · Mel** | A log, then a filterbank sketched from the ear: 257 numbers become 80, and **not one number in the chain is learned**. (p41–p42, p44) |
-| **5 · Losses** | Two kinds of loss: the phase is still in the magnitude — an algorithm's problem; what mel drops is gone. (p58–p60) |
-| **6 · Prosody** | Three acoustic handles; tone and intonation share one $F_0$ curve. Source and filter are mechanisms, not kinds of information. (p65, p70–p71) |
+| **2 · Production** | In three places: the tube's shape, the folds' period, the few milliseconds of a stop. Tube and buzzer both carry *who* and *what*. (p11–p20) |
+| **3 · Frames** | The window sets the blur, in frequency and in time, and the lookahead; the hop sets the clock for everything downstream. (p32–p39) |
+| **4 · Mel** | A log, then a filterbank sketched from the ear: 257 numbers become 80, and **not one number in the chain is learned**. (p43–p44, p46) |
+| **5 · Losses** | Two kinds of loss: the phase is still in the magnitude — an algorithm's problem; what mel drops is gone. The voice goes first, the words last. (p60–p64) |
+| **6 · Prosody** | Three acoustic handles; tone and intonation share one $F_0$ curve — and in a quiet room, the sentence hides its loss. (p69, p74–p75) |
 :::
 
 ::: {.footer}
-the route: p6 · half-time: p21 · the week in one sentence: p80
+the route: p6 · half-time: p22 · the week in one sentence: p84
 :::
 
 ## Reading, and next week
@@ -1219,30 +1365,30 @@ We have 100 frames per second. A sentence has perhaps a dozen phonemes per secon
 | | |
 |:----|:----------------|
 | ASR | automatic speech recognition (W1) |
-| CELP | code-excited linear prediction (p20) |
-| CMVN | cepstral mean and variance normalisation (p41) |
-| COLA | constant overlap-add (p51) |
-| DCT | discrete cosine transform (p43) |
-| DFT | discrete Fourier transform (p23) |
-| FFT | fast Fourier transform (p27) |
-| GMM | Gaussian mixture model (p43) |
-| HTK | the Hidden Markov Model Toolkit — here, its mel formula (p74) |
-| ISTFT | inverse short-time Fourier transform (p51) |
+| CELP | code-excited linear prediction (p21) |
+| CMVN | cepstral mean and variance normalisation (p43) |
+| COLA | constant overlap-add (p53) |
+| DCT | discrete cosine transform (p45) |
+| DFT | discrete Fourier transform (p24) |
+| FFT | fast Fourier transform (p28) |
+| GMM | Gaussian mixture model (p45) |
+| HTK | the Hidden Markov Model Toolkit — here, its mel formula (p78) |
+| ISTFT | inverse short-time Fourier transform (p53) |
 | LLM | large language model (W1) |
-| LPC | linear predictive coding (p20) |
-| LSD | log-spectral distance (p60) |
+| LPC | linear predictive coding (p21) |
+| LSD | log-spectral distance (p64) |
 
 ## Acronyms in this deck, M–W
 
 | | |
 |:----|:----------------|
-| MFCC | mel-frequency cepstral coefficients (p43) |
+| MFCC | mel-frequency cepstral coefficients (p45) |
 | RTF | real-time factor (W1) |
-| SI-SDR | scale-invariant signal-to-distortion ratio (p78) |
-| SNR | signal-to-noise ratio (p61) |
-| SPL | sound pressure level — the dB SPL axis (p45) |
+| SI-SDR | scale-invariant signal-to-distortion ratio (p82) |
+| SNR | signal-to-noise ratio (p65) |
+| SPL | sound pressure level — the dB SPL axis (p47) |
 | SSL | self-supervised learning (W1) |
-| STFT | short-time Fourier transform (p25) |
+| STFT | short-time Fourier transform (p26) |
 | TTS | text-to-speech (W1) |
 | VOT | voice onset time (p18) |
 | WER | word error rate (W1) |

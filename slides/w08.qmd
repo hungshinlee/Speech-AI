@@ -161,7 +161,7 @@ Two distant modes: their mean **is not a legitimate sample** — harmonics at di
 :::
 
 ::: {.footer}
-L1 gives the conditional median, same problem · W2 p59, p62 · W6 p33
+L1 gives the conditional median, same problem · W2 p63, p66 · W6 p33
 :::
 
 ## Two exits: discretise and sample, or carry noise to a sample
@@ -1241,10 +1241,10 @@ Demo 2 · demos/w08_d2_nfe_cfg_first_packet · rehearsed 2026-11-30 (M5 Max, MPS
 
 ## A vocoder does three things
 
-| W2 p62 said a vocoder must | because | this week |
+| W2 p66 said a vocoder must | because | this week |
 |:---|:---------|:---------|
-| **1** put the phase back | the mel kept only magnitudes; Griffin-Lim showed the phase is largely recoverable but the algorithm is slow and buzzy (W2 p53–p55) | a GAN (generative adversarial network) generator learns it; or Vocos predicts it directly (p82) |
-| **2** undo the mel compression | 80 bins from 513: the pseudo-inverse is minimum-norm, not the original (W2 p59) | learned from data — the generator has seen what real spectra look like |
+| **1** put the phase back | the mel kept only magnitudes; Griffin-Lim showed the phase is largely recoverable but the algorithm is slow and buzzy (W2 p55–p57) | a GAN (generative adversarial network) generator learns it; or Vocos predicts it directly (p82) |
+| **2** undo the mel compression | 80 bins from 513: the pseudo-inverse is minimum-norm, not the original (W2 p63) | learned from data — the generator has seen what real spectra look like |
 | **3** sharpen a *predicted* mel | the acoustic model regressed: its mel is an average (p11) — the third job, promised in W2, delivered today | discriminators (W6 p33) push the output toward real speech, not toward the blurred input |
 
 ::: {.claim}
@@ -1252,7 +1252,7 @@ $\hat{\mathbf{x}} = G(\mathbf{X})$, trained against W6's $\Phi_j$. A codec decod
 :::
 
 ::: {.footer}
-W2 p62 · W2 p53–p55, p59 · W6 p33, p35 · Demo 3 (p84–p87) plays all three
+W2 p66 · W2 p55–p57, p63 · W6 p33, p35 · Demo 3 (p84–p87) plays all three
 :::
 
 ## HiFi-GAN: a generator and two families of discriminators
@@ -1366,7 +1366,7 @@ Vocos never leaves the frame rate: it predicts a full STFT and lets the **invers
 
 ::: {.fragment fragment-index=1}
 ::: {.small}
-HiFi-GAN's $G$ ends at the sample rate; Vocos's network stays at the frame rate — at 24 kHz with hop 256, about 94 positions a second, not 24,000 — and one inverse FFT per frame does the rest: $\approx$ 13$\times$ faster than HiFi-GAN on an A100, $\approx$ 29$\times$ on CPU (§4.3, Table 6). The price: a predicted STFT need not be consistent (W2 p51).
+HiFi-GAN's $G$ ends at the sample rate; Vocos's network stays at the frame rate — at 24 kHz with hop 256, about 94 positions a second, not 24,000 — and one inverse FFT per frame does the rest: $\approx$ 13$\times$ faster than HiFi-GAN on an A100, $\approx$ 29$\times$ on CPU (§4.3, Table 6). The price: a predicted STFT need not be consistent (W2 p53).
 :::
 :::
 
@@ -1620,7 +1620,7 @@ Every representation of W2–W6 has now been a TTS **output**. The clock: W2 the
 :::
 
 ::: {.footer}
-W2 p79 · W5 p73 · W6 p61 · W7 p88 · W6 p54: $R_{\text{tok}}$
+W2 p83 · W5 p73 · W6 p61 · W7 p88 · W6 p54: $R_{\text{tok}}$
 :::
 
 ## Supervision: three data scales, and the three axes

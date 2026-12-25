@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W2 · Demo 2 — phase × magnitude: taking a "spectrogram → waveform" reconstruction apart (slides p47–p49, p57, p59)
+# W2 · Demo 2 — phase × magnitude: taking a "spectrogram → waveform" reconstruction apart (slides p49–p51, p59, p62–p63)
 
 One five-second sentence is analysed with the usual ASR front-end (25 ms Hann window, 10 ms hop, `n_fft = 512`) and re-synthesised under a 2 × 3 factorial design, so that the different sources of distortion can be *heard one at a time*:
 
@@ -13,7 +13,7 @@ One five-second sentence is analysed with the usual ASR front-end (25 ms Hann wi
 - `a` `s` `d` `f`: original phase with mel-80 / 40 / 20 / 10 — how the mel loss grows as the number of bands shrinks.
 - `c` opens the convergence curve (inconsistency vs. iterations, semi-log); `g` the six spectrograms side by side; `0` the original; `q` quits.
 
-The order used in class is: `3` first (random phase — the broken one), then `[` down to 0 iterations and `]` up one step at a time listening to `2`, then `c`, then `4` and `a s d f`.
+The order used in class is: `3` first (random phase — the broken one), then `[` down to 0 iterations and `]` up one step at a time listening to `2`, then `c`, then `d` and `f` (are the words still there with 20 or 10 bands?), then `0` against `4`, and `g` to see what went missing.
 
 ## The numbers on screen
 
