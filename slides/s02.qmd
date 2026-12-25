@@ -1170,14 +1170,14 @@ Droppo, Acero & Deng 2002, Eq. 1 · Liao & Gales 2005, Eq. 8 · word posteriors:
 
 1. Could an enhancement model output **"how unsure I am about this frame"**, so that the recogniser trusts that frame less? (Week 10's artifact problem, asked differently.)
 2. Should a speaker embedding of a **three-second** utterance come with a covariance? The i-vector had one (p36).
-3. An audio LM "answers from its prior when it cannot hear" (W11 p44). **Is there anywhere to measure how much acoustic evidence went into this answer?**
+3. An audio LM "answers from its prior when it cannot hear" (W11 p46). **Is there anywhere to measure how much acoustic evidence went into this answer?**
 
 ::: {.claim .fragment fragment-index=1}
 **Our reading** throughout: these are questions. Calibration and MC dropout grew on the neural side on their own — not from this line.
 :::
 
 ::: {.footer}
-calibration: W14 p12 · Gal & Ghahramani 2016 · "it answered, so it listened": W11 p45
+calibration: W14 p12 · Gal & Ghahramani 2016 · the model that says yes to everything: W11 p45
 :::
 
 # 8 · How large a model: how many speakers, units, Gaussians — and who decides? {.section-title}

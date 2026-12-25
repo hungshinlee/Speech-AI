@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W11 · Demo 2 — The same question, typed and spoken (slides p33–p35, p46)
+# W11 · Demo 2 — The same question, typed and spoken (slides p35–p37, p47)
 
 A text language model has been taught to hear. Did its ability to *answer* come across? One number cannot say where a loss comes from, so this demo measures four. Nothing is trained; every model is used for inference only.
 
@@ -46,16 +46,16 @@ No option found counts as wrong and is reported separately (`no pick`). A reply 
 
 | Key | What happens | Slide |
 |---|---|---|
-| `q` `n` | one question, live, asked four ways; the replies and what Whisper wrote down | p35 |
-| `a` `b` `c` `d` | one row at a time from the rehearsal run; `t` the whole table | p35 |
-| `f` | the ten format questions | p35 |
-| `m` | row c′: questions read by the lecturer (ten, nine in Mandarin after `k10` was left out), against the same ones in the TTS voice | p35 |
-| `i` | the three differences and the identity, with intervals | p36 |
-| `x` | an extra row **e**: the same speech, written down by Whisper, then *read* by $\theta$ — so $b - c = (b - e) + (e - c)$ | p37 |
-| `w` | "heard correctly, answered wrongly": $\theta$ transcribes each question itself (`task="asr"`); among the questions it transcribed correctly, how many did it get wrong when it heard them? | p37 |
-| `z` | rows c and d again with babble added at 5 dB (six other question recordings summed) | p46 |
-| `s` | probe: five seconds of silence, then of white noise — alone, and with the typed question "What did I just say?" | p46 |
-| `e` | probe: one sentence said happily and said flatly (recordings are not distributed) — the reply to each, then "How do I sound?" | p46 |
+| `q` `n` | one question, live, asked four ways; the replies and what Whisper wrote down | p37 |
+| `a` `b` `c` `d` | one row at a time from the rehearsal run; `t` the whole table | p37 |
+| `f` | the ten format questions | p37 |
+| `m` | row c′: questions read by the lecturer (ten, nine in Mandarin after `k10` was left out), against the same ones in the TTS voice | p37 |
+| `i` | the three differences and the identity, with intervals | p38 |
+| `x` | an extra row **e**: the same speech, written down by Whisper, then *read* by $\theta$ — so $b - c = (b - e) + (e - c)$ | p39 |
+| `w` | "heard correctly, answered wrongly": $\theta$ transcribes each question itself (`task="asr"`); among the questions it transcribed correctly, how many did it get wrong when it heard them? | p39 |
+| `z` | rows c and d again with babble added at 5 dB (six other question recordings summed) | p47 |
+| `s` | probe: five seconds of silence, then of white noise — alone, and with the typed question "What did I just say?" | p47 |
+| `e` | probe: one sentence said happily and said flatly (recordings are not distributed) — the reply to each, then "How do I sound?" | p47 |
 | `v` | the Talker reads the last reply aloud | |
 | `k` `2` `l` | by category; the second TTS voice; switch language | |
 

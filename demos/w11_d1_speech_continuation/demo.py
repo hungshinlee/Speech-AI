@@ -17,7 +17,7 @@
   selftest   token 的排法、解析、長度的算術、重複的量法、fake 整條流程；有彩排紀錄時對 w11-metrics.json
   export     只重寫 slides/assets/w11/w11-metrics.json → demo1
 
-畫面上的鍵（順序照投影片 p23 講稿的【操作】）：
+畫面上的鍵（順序照投影片 p25 講稿的【操作】）：
   p  播開頭              1 2 3 4  播一段續寫（開頭接著續寫，同一次 Mimi 解碼）      c  切換：只播續寫的部分
   t  三欄的字：開頭、語音 LM 接的（Whisper 轉的）、文字 LLM 接的                     n  數字
   w  Whisper 對每一段有多少把握      r  這位說話人實際上接著說的      m  開頭只過 Mimi 的 4 層（codec 的上限）
@@ -583,7 +583,7 @@ def compute(folder: Path, lm=None, judge=None, text=None, draws: list | None = N
 
 
 def summary(rec: dict) -> dict:
-    """投影片 p23 那張表用的數字（→ w11-metrics.json 的 demo1）。"""
+    """投影片 p25 那張表用的數字（→ w11-metrics.json 的 demo1）。"""
     dr, p = rec["draws"], rec["prompt"]
     med = lambda v: float(np.median(v)) if v else None  # noqa: E731
     n_txt = p.get("text_tokens_text_lm") or p.get("text_tokens_llama")

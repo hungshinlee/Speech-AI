@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W11 · Demo 1 — A language model with no text in its sequence (slides p21–p23)
+# W11 · Demo 1 — A language model with no text in its sequence (slides p23–p25)
 
 A cascade passes only text between its modules, so everything that is not text — the voice, the tone, the timing — is lost at the first arrow. One way out is to drop the text and build the language model directly on speech tokens. This demo asks what such a model actually produces. Nothing is trained; every model is used for inference only.
 

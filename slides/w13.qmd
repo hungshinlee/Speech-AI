@@ -138,7 +138,7 @@ Suppose a rule: the model **must** emit something every 80 ms. While the user is
 :::
 
 ::: {.footer}
-W11 p14: five places for the text, one equation · W12 p84: the first cell
+W11 p16: five places for the text, one equation · W12 p84: the first cell
 :::
 
 ## Every frame emits: one joint distribution
@@ -202,7 +202,7 @@ Interruption is a **behaviour**. Full duplex is a property of the **computation*
 | a frame-by-frame model | $\mathbf{k}^{\text{usr}}_{<t}$, at every frame | yes |
 
 ::: {.footer}
-W1 p25 · W11 p17 · W12 p70 — the same misconception, now read off an equation
+W1 p25 · W11 p19 · W12 p70 — the same misconception, now read off an equation
 :::
 
 ## At a glance: dGSLM — Generative Spoken Dialogue Language Modeling
@@ -218,7 +218,7 @@ W1 p25 · W11 p17 · W12 p70 — the same misconception, now read off an equatio
 :::
 
 ::: {.footer}
-W11 p19: GSLM · trained on about 2,000 h of telephone conversation (Fisher)
+W11 p21: GSLM · trained on about 2,000 h of telephone conversation (Fisher)
 :::
 
 ## Two towers, shared weights, cross-attention
@@ -278,7 +278,7 @@ Nguyen et al. 2023, Tables 2 and 5 · ratings: 95% intervals of ±0.3 to ±0.6
 :::
 
 ::: {.footer}
-W6 p39: Mimi, its codec · W11 p55: Inner Monologue, its text stream
+W6 p39: Mimi, its codec · W11 p59: Inner Monologue, its text stream
 :::
 
 ## The whole model: two streams in, one frame of tokens out
@@ -323,7 +323,7 @@ $$
 :::
 
 ::: {.footer}
-W11 p62: $N_q$ tokens in every frame, three answers · this is the first of them, priced
+W11 p67: $N_q$ tokens in every frame, three answers · this is the first of them, priced
 :::
 
 ## Two Transformers: one step across time, eight inside a frame
@@ -347,7 +347,7 @@ Delaying the acoustic levels by $n_{\text{dly}}$ frames hands the hardest depend
 :::
 
 ::: {.footer}
-Moshi §3.4.2, Table 1: $n_{\text{dly}} = 2$ in pre-training, 1 afterwards · W11 p62
+Moshi §3.4.2, Table 1: $n_{\text{dly}} = 2$ in pre-training, 1 afterwards · W11 p67
 :::
 
 ## The text stream: a word, then padding — and three weights
@@ -370,7 +370,7 @@ Moshi §3.4.2, Table 1: $n_{\text{dly}} = 2$ in pre-training, 1 afterwards · W1
 :::
 
 ::: {.footer}
-Moshi §3.4.4, Eq. 7 · W11 p56: mostly padding · the imbalance returns on p74
+Moshi §3.4.4, Eq. 7 · W11 p60: mostly padding · the imbalance returns on p74
 :::
 
 ## Moshi: training and use are two different pictures
@@ -792,7 +792,7 @@ $$
 :::
 
 ::: {.footer}
-Moshi Table 1: context 3000 steps · W11 p81: thirty minutes of conversation
+Moshi Table 1: context 3000 steps · W11 p84: thirty minutes of conversation
 :::
 
 ## MC 9 — "it listens and speaks at once, so it can talk for as long as you like"
@@ -839,7 +839,7 @@ The table **cannot be filled in** — and that failure is the definition of full
 :::
 
 ::: {.footer}
-W1 p38: the budget we refill every week · W11 p77 · W12 p84
+W1 p38: the budget we refill every week · W11 p81 · W12 p84
 :::
 
 ## The response time: a wait the model chooses, plus a floor

@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W11 · Demo 3 — How far ahead is the text? (slides p63–p65, p73)
+# W11 · Demo 3 — How far ahead is the text? (slides p68–p70, p77)
 
 Every speech-to-speech model in this week's survey still writes text; what differs is *where* the text sits relative to the speech. In an interleaved model the text and the speech tokens share one output sequence, with the text a little ahead. "A little ahead" has been a symbol all week, $U_{\text{lead}}$. This demo puts a stopwatch on it. Nothing is trained; every model is used for inference only.
 

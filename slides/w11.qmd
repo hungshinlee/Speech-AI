@@ -89,7 +89,7 @@ W1 p27: where each architecture narrows the channel
 :::
 
 ::: {.footer}
-six stops = the six section pages · half-time: p47 · answered: p87
+six stops = the six section pages · half-time: p48 · answered: p90
 :::
 
 ## Notation for today
@@ -109,13 +109,13 @@ vectors and matrices bold, scalars italic, functions upright
 
 ## Seven things to leave with today
 
-1. **Five places for the text** — the interface of a cascade; absent; in the weights and at the output; text first and speech after; never spoken — and what each keeps and costs.
-2. **Token-rate arithmetic**: why a language model on speech tokens alone learns meaning slowly — a slope, not a wall.
-3. **How speech enters a text LLM**; the **modality gap** as forgetting plus misalignment; four conditions that measure it; why it is not a recognition error.
-4. **Why the LLM is its own best teacher** — and why an audio LLM answers from its text prior when it hears little.
-5. **Four ways for speech to follow text** — whole answer first, interleaved, frame-aligned, two models — in data, in train-versus-use, in latency.
-6. **The response latency of a half-duplex model**: which of W1's cells merge, which remain; two conditions on the interleaving ratio.
-7. **What "think before speaking" costs**, three places to move the thinking, a 30-minute context — and three limits of half duplex.
+1. **Where the text can sit** in a system you can talk to — five places — and what each one keeps and costs.
+2. **Why a model that only hears learns meaning slowly** — and why slowly is not never.
+3. **How speech enters a text LLM**; what the **modality gap** is made of; why it takes four measurements to see it.
+4. **Why the best teacher is the model itself** — and what it does when it cannot hear well.
+5. **Four ways for speech to follow text** — in the training data, in train-versus-use, in waiting time.
+6. **Why the first sound takes as long as it does** in a half-duplex model — and the two conditions on the interleaving ratio.
+7. **What “think before speaking” costs**, where the thinking can go, what 30 minutes of talk take — and three limits of half duplex.
 
 ::: {.footer}
 every sum this week is bookkeeping: no new loss
@@ -153,6 +153,32 @@ These two substitutions **are** the text bottleneck — everything W1 said a cas
 the first line holds for every system this week
 :::
 
+## Vote: “the end-to-end model gives the better answer”
+
+::: {.ask}
+Ask the same question aloud: once to a cascade, once to one model that heard **your voice**, not a transcript of it.\
+Decide first, and show it with your fingers — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on what the question needs.** When the words are enough, a recogniser plus a text LLM is still hard to beat.
+:::
+
+:::: {.fragment}
+| spoken questions, answers scored 0–100 | three boxes | one model |
+|:------------------------------------|---------:|---------:|
+| Whisper + Llama 3.1 8B · the same two, joined (LLaMA-Omni) | **76.8** | 39.0 |
+| Whisper + GPT-4o · GPT-4o Audio | **87.2** | 86.1 |
+
+::: {.small}
+Only **what** was said is scored. Tone of voice and waiting time are not — and those are what one model could win.
+:::
+::::
+
+::: {.footer}
+VoiceBench (Chen et al., TACL 2026), Table 4, overall · W1 p28 · on this laptop: Demo 2 (p37)
+:::
+
 ## What the two substitutions buy
 
 | what the text interface keeps | why it matters |
@@ -163,11 +189,11 @@ the first line holds for every system this week
 | **every component already exists** | for a language with a recogniser and a synthesiser, a cascade can be built today |
 
 ::: {.claim .fragment}
-On benchmarks of **meaning**, a recogniser plus the same LLM still often beats the end-to-end model. Demo 2 (p35) puts it to the test on this laptop.
+**Nothing was retrained, so nothing was forgotten.** Join the three into one model, and that first row is at risk.
 :::
 
 ::: {.footer}
-W1 p16 · VoiceBench (Chen et al. 2024): pipelines outperform end-to-end models
+W1 p16 · the first row is put to the test in Demo 2 (p37)
 :::
 
 ## Three latencies, added
@@ -191,6 +217,32 @@ Three models, three waits, in series. **Which cell is the largest — and is it 
 
 ::: {.footer}
 W1 p38: the budget · W1 p51–p53: Demo 2 · OpenAI, *Hello GPT-4o*, May 2024 (not a paper)
+:::
+
+## Vote: “speech in, speech out: no text anywhere inside”
+
+::: {.ask}
+Join the three boxes into one model. The two red lines are gone.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** The text is no longer **between** the boxes. It is still inside the one that is left.
+:::
+
+:::: {.fragment}
+| where the text still is | in nearly every speech-to-speech model you can use |
+|:-----------|:-----------------|
+| in the **weights** | the big block in the middle started life as a text LLM |
+| in the **output** | it writes the words just ahead of saying them |
+
+::: {.small}
+All six systems on p85 do the second one. The one line of work with truly no text is the next stop.
+:::
+::::
+
+::: {.footer}
+“end-to-end” says it is one model when you use it, not that there is no text in it
 :::
 
 ## Five places for the text, one equation
@@ -229,37 +281,48 @@ Half duplex first: every part of a full-duplex model — how speech enters, how 
 W1 p23–p25 · the test (W1): while the model speaks, does its input reach its computation?
 :::
 
-## MC 1 — "it can be interrupted, so it is full duplex"
+## Vote: “it does not know how much of that you heard”
 
-::: {.claim .warn}
-Stopping playback when a voice-activity detector fires is still **half duplex**: while the model spoke, nothing it heard entered its computation. Something outside it pulled the plug.
+::: {.ask}
+A half-duplex model reads you a long answer. After four seconds you say “stop”. It goes quiet.\
+**1** true · **2** false · **3** it depends
 :::
 
-| | what happens when the user barges in | is the input processed while speaking? |
-|:---|:----------|:------|
-| a VAD-gated half-duplex model | the VAD fires; playback is cut; a new turn starts | no |
-| a full-duplex model (W13) | the model itself, hearing the user, chooses to stop — or to keep going | yes |
+::: {.claim .ok .fragment}
+**True.** It writes faster than it speaks: the rest of the answer was already in its history. Something **outside** it pulled the plug.
+:::
+
+:::: {.fragment}
+| | who stopped the sound | what its history says, next turn |
+|:------------------|:-----------|:-----------------|
+| half duplex, cut off from outside | the player | that you heard all of it |
+| full duplex (W13) | the model itself | that it stopped right there |
+
+::: {.small}
+One vendor's interface has a command for exactly this: the app reports at which millisecond the sound stopped, and the unheard part is deleted.
+:::
+::::
 
 ::: {.footer}
-first seen: W1 p25 · W10 p16: interrupted by its own voice · all of today's models: row 1
+W1 p25 · OpenAI, Realtime API reference (documentation, not a paper) · all of today's models: row 1
 :::
 
 # Take the text away {.section-title}
 
-## At a glance: Generative Spoken Language Modeling (GSLM)
+## At a glance: learn a language from sound alone (GSLM)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Generative Spoken Language Modeling (GSLM)**: Lakhotia et al., *On Generative Spoken Language Modeling from Raw Audio*, TACL 2021. The line of work it started is called **textless**. |
 | **The question** | Children learn to speak before they can read. Can a language model be learned from **raw audio alone** — no transcripts, no text, at any stage? |
 | **The idea** | Turn speech into W5's discrete units; train an ordinary language model to predict the next unit; turn the generated units back into sound. Three stages, each trained on its own. |
 | **What it added** | A language model with no text anywhere in it — so nothing is lost at a text interface, and a language needs no writing system to have one. |
-| **What it leaves open** | What the continuation **means** (Demo 1, p21–p23) · why meaning is the hard part (p24–p25) · how hard (p26). Its two-channel successor returns in W13. |
+| **What it leaves open** | What the continuation **means** (Demo 1, p23–p25) · why meaning is the hard part (p26–p28) · how hard (p30). Its two-channel successor returns in W13. |
+| **Its name** | **Generative Spoken Language Modeling (GSLM)**: Lakhotia et al., *On Generative Spoken Language Modeling from Raw Audio*, TACL 2021. The line of work it started is called **textless**. |
 :::
 
 ::: {.footer}
-W5 p56–p62: units · place 1 on p14 · with prosody: pGSLM (Kharitonov et al. 2022)
+W5 p56–p62: units · place 1 on p16 · with prosody: pGSLM (Kharitonov et al. 2022)
 :::
 
 ## Three stages — and three levels
@@ -326,7 +389,32 @@ The words of a sentence sit **one to two orders of magnitude further apart** in 
 :::
 
 ::: {.footer}
-W6 p54: the bill · W6 p60: the same word, twice · Demo 1's model: 50 tokens/s, about 15$\times$ English text
+W6 p54: the bill · W6 p60 · Demo 1's model: 50 tokens/s, about 15$\times$ English text
+:::
+
+## Vote: “fewer tokens, and meaning is easier to learn”
+
+::: {.ask}
+In speech tokens the words of a sentence sit far apart. So use fewer tokens for the same second.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on what each token still holds.** Fewer tokens bring the words closer. Fewer tokens that have lost the words bring nothing.
+:::
+
+:::: {.fragment}
+::: {.wrap1}
+| how the tokens were made fewer | what happened to meaning |
+|:--------------------|:----------------|
+| a tokenizer trained to recognise words, $50 \to 12.5$ a second | better |
+| the same one, $12.5 \to 6.25$ | the gain levels off, and words get lost: errors rise from 8% to 14% |
+| ready-made units, glued together into longer ones | worse: more compute no longer helped it follow a story |
+:::
+::::
+
+::: {.footer}
+rows 1–2: Zeng et al., ICLR 2025 · row 3: Cuervo & Marxer, EMNLP 2024 · W6 p56: fewer, for whom?
 :::
 
 ## Where the loss goes
@@ -353,6 +441,35 @@ Most of the gradient teaches the model to predict **how it sounds** — which is
 this split is the course's reading, not any one paper's equation
 :::
 
+## Vote: “ten times larger, and it stays on the subject”
+
+::: {.ask}
+Demo 1's model left the subject in its first sentence. Same recipe, ten times the parameters.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** It does get better — by so little that you would not hear it.
+:::
+
+:::: {.fragment}
+| listen to a short story, pick the right ending of two | right |
+|:-----------------------------------------------|---:|
+| tossing a coin | 50% |
+| a speech-only model, 1.3 billion parameters | 52.4% |
+| the same recipe, 7 billion | 55.3% |
+| the same recipe, 13 billion, and three times the data | 55.4% |
+| people | 79.9% |
+
+::: {.small}
+A text model of 7 billion, **reading** the same stories: 76%.
+:::
+::::
+
+::: {.footer}
+TWIST: Hassid et al., NeurIPS 2023, Table 4 (its recipe: p31) · the text model: Cuervo & Marxer 2024, Table 3
+:::
+
 ## Scaling: a slope, not a wall
 
 {{< include assets/w11/scaling.inline.qmd >}}
@@ -365,66 +482,47 @@ Text does not "help at inference". It lets a speech model **inherit a scaling cu
 Cuervo & Marxer, EMNLP 2024 · Maimon et al., COLM 2025 · slopes drawn, not data
 :::
 
-## A warm start is not enough — and who still needs this road
+## Start from a text model: it helps, and it is not enough
 
 | | what was done | what it showed |
 |:---|:---------|:-----------------|
-| **TWIST** (Hassid et al., NeurIPS 2023) | start the unit LM from a **text** LM's weights; change nothing else | it helps — and both model scale and data scale still matter |
-| **SpeechSSM** (Park et al., ICML 2025) | generate many minutes in one pass, with a state-space model | existing textless models lose coherence past **tens of seconds** |
-| **an unwritten language** (Chen et al., ACL Findings 2023) | English ↔ Taiwanese Hokkien speech translation, built on units | the best-known use of this road — and it still borrowed **Mandarin text** as supervision |
+| **TWIST** (Hassid et al., NeurIPS 2023) | start the unit LM from a **text** LM's weights; change nothing else | it helps — and both model scale and data scale still matter (p29's three models) |
+| **interleaving** (Maimon et al., COLM 2025) | start from a text LLM, and mix text and speech in the training data | the dashed line of p30: compute goes further than with speech alone |
+| **SpeechSSM** (Park et al., ICML 2025) | speech only, but generate many minutes in one pass | existing textless models lose coherence past **tens of seconds** |
 
 ::: {.claim}
-Speech-only modelling is slow at meaning, **not a dead end**: it is the only road for a language without a widely used orthography — and the research frontier for long, expressive generation.
+The more text there is in the recipe, the further the same compute goes. So who still takes the road with none?
 :::
 
 ::: {.footer}
-W4 p78: a state that does not grow returns on p81
+SpeechSSM: a state that does not grow (W4 p78), back on p84
 :::
 
-## MC 2 — "a bigger model will fix the loss of meaning"
+## Vote: “so it was built without any text”
 
-::: {.claim .warn}
-The bottleneck is not capacity. It is **the shape of the sequence** and **which side the data is on**: a speech-only LM climbs the same law up to three orders of magnitude more slowly.
+::: {.ask}
+A 2023 system turns spoken English into spoken Taiwanese Hokkien, a language with no widely used way of writing it.\
+**1** true · **2** false · **3** it depends
 :::
 
-| spend the same compute on … | what happens |
-|:-----------|:-----------------|
-| a larger speech-only LM | it improves — along the shallow slope (p26) |
-| a model that starts from a text LLM and interleaves | it improves more efficiently — and the best split shifts toward **model size**, away from training tokens |
+::: {.claim .warn .fragment}
+**False.** It borrowed a neighbour's: **Mandarin** text. Without it the score is near zero.
+:::
+
+:::: {.fragment}
+| what the English → Hokkien model was given | score |
+|:-----------------------------------------------|---:|
+| 35 hours of speech, translated by people | 0.1 |
+| + 1,500 hours made by way of **Mandarin text** | 6.0 |
+| + it writes **Mandarin text** first, then speaks Hokkien | 7.3 |
+
+::: {.small}
+No text is not a dead end in principle: a child does it. What is missing is a machine that learns as much from as little.
+:::
+::::
 
 ::: {.footer}
-Cuervo & Marxer 2024 · Maimon et al. 2025 · p24–p26
-:::
-
-## MC 3 — "a lower token rate is always better"
-
-::: {.claim .warn}
-What matters is **what the token keeps**, not only how many there are per second.
-:::
-
-| make the tokens coarser by … | result |
-|:-----------|:-----------------|
-| compressing W5's units a second time, to a lower rate | linguistic performance got **worse** (Cuervo & Marxer 2024) |
-| training a single-level tokenizer with **ASR supervision**, at 12.5 Hz | workable — the basis of a speech-to-speech system (Zeng et al. 2025) |
-
-::: {.footer}
-W6 p56: fewer tokens a second, better for whom? · W6 p55: one frame is a wait
-:::
-
-## MC 4 — "textless is a dead end"
-
-::: {.claim .warn}
-A child learns to speak without text. So "no text, no meaning" is **not a limit of principle** — it is a limit of **data efficiency**, and today's methods are very far from the child.
-:::
-
-| who still takes this road | why |
-|:-----------|:-----------------|
-| languages with no widely used orthography | there is no text to keep — though even the best-known work borrowed another language's (p27) |
-| long, expressive generation | the research frontier for many minutes of speech in one pass (SpeechSSM) |
-| anyone who wants tone of voice modelled, not appended | the only row of p14 with no $\ell$ in its equation: nothing has to pass through text |
-
-::: {.footer}
-break here · the route returns at p47
+Chen et al., Findings of ACL 2023, Table 3 (ASR-BLEU, test) · break here · the route returns at p48
 :::
 
 # Bring the text back: listening {.section-title}
@@ -438,7 +536,7 @@ W7's LLM-based recogniser was the special case whose prompt says "transcribe". T
 :::
 
 ::: {.footer}
-W7 p71–p72: SLAM-ASR · SALMONN (Tang et al. 2024) · Qwen-Audio · place 2 on p14
+W7 p71–p72: SLAM-ASR · SALMONN (Tang et al. 2024) · Qwen-Audio · place 2 on p16
 :::
 
 ## Before Demo 2: the same question, typed and spoken
@@ -501,41 +599,61 @@ Made-up numbers, in the proportions of the bars: $a = 80$, $b = 60$, $c = 36$ gi
 :::
 
 ::: {.footer}
-schematic; our own numbers: p35 · Cuervo et al. 2025: $a - c$ · Xiang et al. 2025: $b - c$
+schematic; our own numbers: p37 · Cuervo et al. 2025: $a - c$ · Xiang et al. 2025: $b - c$
 :::
 
-## MC 5 — "the modality gap is a recognition error"
+## Vote: “it can still answer worse than if you had typed”
 
-::: {.claim .warn}
-The model can transcribe the question **correctly** and still answer it **wrongly**. Recognition explains part of the gap — not all of it.
+::: {.ask}
+You ask by voice. Told to, the model can write down what you said, word for word.\
+**1** true · **2** false · **3** it depends
 :::
 
-::: {.wrap1}
-| the evidence | what it rules out |
-|:-----------|:-----------------|
-| an ASR transcript fed to the same LLM, as a control | recognition explains part of the gap in some settings — not all |
-| the same model transcribes the question correctly | it knows the words; the answer is still worse |
-| speech and text **align** in the middle layers; the last layers still separate | aligned in geometry is not equivalent in function (Hsu et al. 2026) |
+::: {.claim .ok .fragment}
+**True.** Getting the words is one thing; using them is another. The gap in the literature is not only mis-hearing.
 :::
+
+:::: {.fragment}
+| one model, the same 1,000 questions | right |
+|:-----------------------------------------------|---:|
+| it **reads** the question | 74.1% |
+| it **hears** the question | 61.5% |
+| it reads what a recogniser wrote down, from the same recording | 71.5% |
+
+::: {.small}
+233 questions were right when read and wrong when heard. Give it the recogniser's text instead, and 181 of them come back.
+:::
+::::
 
 ::: {.footer}
-Hsu et al., NeurIPS 2026 · Xiang et al., EMNLP 2025 · our Demo 2 had no gap to split (p35)
+Qwen2.5-Omni: Hsu et al., NeurIPS 2026, App. D.3 · our own Demo 2 had no gap to explain (p37)
 :::
 
-## MC 6 — "end-to-end is always better than a cascade"
+## Vote: “ask for a story, and it will not tell one”
 
-::: {.claim .warn}
-On benchmarks of **meaning**, a recogniser plus the same LLM still often wins. End-to-end wins on tone of voice and on the seams between latencies — and the first of those is often not delivered.
+::: {.ask}
+A text LLM is taught to hear, with exercises like “write down the words” and “describe the sound”. Now you play it a clip and ask for a story.\
+**1** true · **2** false · **3** it depends
 :::
 
-| | a cascade | an end-to-end model |
-|:---|:--------|:--------|
-| what the LLM knows and can reason about | **all of it** — nothing was retrained | part of it is forgotten; speech and text are not aligned |
-| tone, emotion, who is speaking | lost at the first text line | **enters the model** — whether it is used is another matter (p43) |
-| latency | three cells in series | the seams merge (p77) |
+::: {.claim .ok .fragment}
+**True.** Whatever you ask, it does one of the exercises. The ability is still in there; it has stopped coming out.
+:::
+
+:::: {.fragment}
+| SALMONN | taught to hear | after 12 more steps, on 12 stories |
+|:-----------------------------------------------|---:|---:|
+| “tell a story about this clip”: did as asked | **0%** | 100% |
+| “answer the question you hear”: did as asked | 29% | 98% |
+| words wrong when it writes down speech | 2.1% | 2.1% |
+
+::: {.small}
+The twelve stories were not a textbook's. The model had written them itself.
+:::
+::::
 
 ::: {.footer}
-W1 p16, p21 · VoiceBench (Chen et al. 2024) · Cuervo et al. 2025
+Tang et al., ICLR 2024, Table 3 · its name for this: task over-fitting (p41)
 :::
 
 ## Where forgetting comes from: training and use
@@ -543,34 +661,18 @@ W1 p16, p21 · VoiceBench (Chen et al. 2024) · Cuervo et al. 2025
 | | in training | in use |
 |:---|:-----------|:-----------|
 | the tasks | mostly ones with **nearly one right answer**: transcribe, describe the sound | any instruction — most of them never seen |
-| what the model learns about its own output | "given audio, the reply is narrow and nearly certain" | it applies that habit: asked for a story, it **transcribes** |
+| what the model learns about its own output | "given audio, the reply is narrow and nearly certain" | it keeps the habit: asked for a story, it hands in an **exercise** (p40) |
 | the name | — | **task over-fitting** (SALMONN) |
 
 ::: {.fragment style="margin-top: 1.1em;"}
 | the same erosion, measured by two other groups | |
 |:-----------|:-----------------|
 | Speech-IFEval (Lu et al. 2025) | most speech-aware LLMs follow basic instructions — a format, a word limit — far worse than the text LLM they came from; a **forgetting rate** |
-| Moshi's ablation (p57) | drop the text-only batches in pre-training and knowledge accuracy falls: a warm start alone does not keep what the text model knew |
+| Moshi's ablation (p61) | drop the text-only batches in pre-training and knowledge accuracy falls: a warm start alone does not keep what the text model knew |
 :::
 
 ::: {.footer}
-SALMONN: Tang et al. 2024 · the format column of p35
-:::
-
-## MC 7 — "fine-tune a little; the abilities carry over"
-
-::: {.claim .warn}
-Fine-tuning to hear **erodes** what the model could do with text. Keeping it takes deliberate work — it does not come for free with the weights.
-:::
-
-| what goes wrong | what it takes to keep the ability |
-|:-----------|:-----------------|
-| instructions followed worse; sensitive to how the prompt is worded | train on targets that the text LLM **itself** would produce (p41) |
-| asked anything, it transcribes | — or never stop mixing in text-only batches (Moshi) |
-| knowledge drops when text is left out of training | — or do not touch the LLM at all: a cascade (p12) |
-
-::: {.footer}
-Speech-IFEval · SALMONN · Moshi §5
+SALMONN: Tang et al. 2024 · the format column of p37
 :::
 
 ## The remedy: let the LLM be its own teacher
@@ -592,30 +694,62 @@ BLSP (Wang et al. 2023) · DiVA (Held et al. 2025) · DeSTA2.5-Audio (Lu et al. 
 {{< include assets/w11/post-training.inline.qmd >}}
 
 ::: {.claim .fragment fragment-index=2}
-The weights change; the inference graph does not. From outside you cannot tell which remedy a model had — **you can only measure**: the four conditions of p34.
+The weights change; the inference graph does not. From outside you cannot tell which remedy a model had — **you can only measure**: the four conditions of p36.
 :::
 
 ::: {.footer}
 W9 p48–p50: weights change, inference does not · Wang et al. 2026 · Step-Audio 2 (2025)
 :::
 
-## MC 8 — "speech input is just transcription, then text"
+## Vote: “it hears that you are sad, so it answers gently”
 
-::: {.claim .warn}
-Wrong in both directions. Papers find it **worse** than that — the modality gap (our Demo 2 did not, p35). And it should be **better** than that — the voice carries more than the words — yet models often hear the cue and do not use it.
+::: {.ask}
+You say “I got the job”, close to tears. Ask the model how you sound, and it can tell.\
+**1** true · **2** false · **3** it depends
 :::
 
-| | what the model was asked | what was found |
-|:---|:-----------|:-----------------|
-| SD-Eval (Ao et al., NeurIPS 2024) | respond to the same words under different emotion, accent, age, background sound | the starting point: models attend to the words and neglect the rest |
-| StyleTalk (Lin et al., ACL 2024) | the same sentence, said in different styles | a different style should get a different reply — and often does not |
+::: {.claim .warn .fragment}
+**False.** Hearing it is not using it. In training, nobody showed it that a sad voice should change the answer.
+:::
+
+:::: {.fragment}
+| the same sentences, said with emotion: what the model got | the reply, 1–10 |
+|:-----------------------------------------|-----------:|
+| only the words, written down | 4.5 |
+| the **voice** | 5.3 |
+| the voice, with the emotion **written next to it** | 6.4 |
 
 ::: {.small}
-Why: the teacher of p41 only ever read text. The information comes in; nothing in training taught the model to act on it.
+If it had used all it heard, writing it down would have added nothing. The teacher of p42 only ever **read**.
 :::
+::::
 
 ::: {.footer}
-"heard, not used" · Demo 2's tone probe: p46
+SD-Eval (Ao et al., NeurIPS 2024), Table 3, judged by GPT-4o · the same idea: StyleTalk (Lin et al., ACL 2024) · ours: p47
+:::
+
+## Vote: “so it heard a dog”
+
+::: {.ask}
+You play a recording and ask: “Is there a dog in it?” The model answers: “Yes, there is.”\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** Models like this say yes to nearly everything. An answer proves it can talk, not that it listened.
+:::
+
+:::: {.fragment}
+| half of the sounds asked about are not there | says “yes” | right |
+|:------------------------------------|--------:|------:|
+| tossing a coin | 50% | 50% |
+| SALMONN-7B | **92%** | 56% |
+| Qwen-Audio-Chat | **79%** | 65% |
+| one model describes the clip in words, a text LLM reads that and answers | 30% | 77% |
+::::
+
+::: {.footer}
+Kuan, Huang & Lee, Interspeech 2024, Table 1 · try it on any voice model: five seconds of silence, “What did I just say?” (p47)
 :::
 
 ## When the evidence is weak, the prior answers
@@ -629,33 +763,17 @@ $$P_\theta(\ell^{\text{sys}} \mid \mathbf{e}_{1:J}, \mathbf{p}) \;\longrightarro
 | what comes out | a fluent sentence nobody said | a fluent, plausible **answer** to a question nobody asked |
 
 ::: {.claim .fragment}
-Asked "is this sound in the clip?", audio LLMs answer poorly (Kuan et al. 2024): a yes-or-no about the **audio** is exactly where a text prior has nothing to say — and says something anyway.
+W7's recogniser wrote a **sentence** nobody had said. This one gives a sensible **answer** — and nothing in a sensible answer looks wrong.
 :::
 
 ::: {.footer}
-W7 p34: flat evidence, the argmax falls to the prior · Kuan, Huang & Lee, Interspeech 2024
-:::
-
-## MC 9 — "it answered, so it listened"
-
-::: {.claim .warn}
-An answer is evidence that the model **can talk** — not that it **heard**. With nobody speaking, it still produces a fluent reply.
-:::
-
-| a quick test for any voice model | what a model that listened would do |
-|:-----------|:-----------------|
-| five seconds of silence, then: "What did I just say?" | say that it heard nothing |
-| white noise, the same question | the same |
-| a yes-or-no question about what is in the audio | answer from the audio, not from what is likely |
-
-::: {.footer}
-Kuan et al. 2024 · W7 p36–p39: W7 Demo 1, the prior alone · tested next, on this laptop
+W7 p34: flat evidence, the argmax falls to the prior · the model that always says yes: p45
 :::
 
 ## Demo 2 — two probes, and one more column
 
 ::: {.ask}
-**Demo 2, continued.** Silence, then "What did I just say?" — will it say it heard nothing? And "I got the job," said happily and said flatly: will the two replies differ?
+**Demo 2, continued.** That was other people's models. Ours: five seconds of silence, then "What did I just say?" And "I got the job," said happily, then said dejectedly — will the two replies differ?
 :::
 
 ::: {.fragment fragment-index=1}
@@ -679,7 +797,7 @@ Demo 2 · probes are read, not scored · babble: built as in W10 Demo 2, from th
 :::
 
 ::: {.footer}
-the route: p6 · first half: p10–p46 · second half: p49–p83 · answered: p87
+the route: p6 · first half: p10–p47 · second half: p50–p86 · answered: p90
 :::
 
 # Speaking: how far ahead is the text? {.section-title}
@@ -693,7 +811,66 @@ The asymmetry is not laziness: **listening need not sample; speaking must.** Sid
 :::
 
 ::: {.footer}
-a majority, not a law: the exceptions are on p82
+a majority, not a law: the exceptions are on p85
+:::
+
+## Read it aloud, the moment it appears
+
+::: {.ask}
+You are on stage. The prompter is empty: somebody backstage is typing your lines **right now**. Read each character as soon as it is there.
+:::
+
+{{< include assets/w11/script-live.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=3}
+To read it right you need the **next** character. A short head start is enough.
+:::
+
+::: {.footer}
+“give me back the cheap instrument” · “count once more before morning assembly”
+:::
+
+## Count it: how long is the silence, and does the script run out?
+
+::: {.ask}
+He types **5** characters a second; you read **4**. The script has 40. When do you open your mouth if you wait for all of it? For three? For one?
+:::
+
+{{< include assets/w11/script-count.inline.qmd >}}
+
+::: {.ask .fragment fragment-index=2}
+Now he is tired and types **3** a second. You still read 4. How many characters should you wait for?
+:::
+
+::: {.claim .fragment fragment-index=3}
+**No number is safe.** 40 characters need a head start of 11; 400 need 101. **Who is faster** decides whether you run dry.
+:::
+
+::: {.footer}
+numbers invented
+:::
+
+## Swap the words: the stage becomes a model
+
+::: {.ask}
+A model has to **write its answer and speak it**. What would each of these be?
+:::
+
+| on stage | a model that writes and speaks | its name today |
+|:---------------------------------|:-----------------------------------|:---------------------------------|
+| the characters he types | [the words of the reply]{.fragment fragment-index=1} | [**text tokens**, $\ell^{\text{sys}}$]{.fragment fragment-index=2} |
+| your voice | [the sound of the reply]{.fragment fragment-index=1} | [**speech tokens**, $\mathbf{k}^{\text{sys}}$]{.fragment fragment-index=2} |
+| how many characters you wait for | [text written before the first sound]{.fragment fragment-index=1} | [**the text's lead**, $U_{\text{lead}}$ (p54)]{.fragment fragment-index=2} |
+| the seconds before you start | [the silence the user hears]{.fragment fragment-index=1} | [$U_{\text{lead}} \times D_{\text{token}}$ (p80)]{.fragment fragment-index=2} |
+| he types faster than you read | [text is written faster than it is said]{.fragment fragment-index=1} | [**condition (i)** (p58)]{.fragment fragment-index=2} |
+| reading 便 before you see 宜 | [a sound made before its text is settled]{.fragment fragment-index=1} | [what it says $\neq$ what it wrote (p70)]{.fragment fragment-index=2} |
+
+::: {.claim .fragment fragment-index=3}
+Two differences. A model has **one pair of hands**: every word it writes delays the sound (p58). And it writes its **own** lines, so it half knows the next word (p61).
+:::
+
+::: {.footer}
+$D_{\text{token}}$: the time one token takes · with no script at all: station 2
 :::
 
 ## Four ways for speech to follow text
@@ -710,8 +887,8 @@ violet: text tokens · blue: speech tokens · red line: the first speech token
 |:-----|:--------|:-----------|:-----------|
 | **chain of modality** | $U$: the whole answer | text–speech pairs; nothing aligned in time | the same picture |
 | **interleaving** | $n_{\text{txt}}$: one span | pairs cut at a fixed ratio — can be synthesised from text corpora | at use, the text is the model's own |
-| **frame-aligned streams** | $\approx 0$ | **word-level timestamps**, from a recogniser | alignment given in training, self-made in use (p58) |
-| **Thinker–Talker** | the Thinker's first tokens | two models; a Talker trained to read a Thinker | reference text in training, sampled text in use (p61) |
+| **frame-aligned streams** | $\approx 0$ | **word-level timestamps**: where each word falls in time | alignment given in training, self-made in use (p63) |
+| **Thinker–Talker** | the Thinker's first tokens | two models; a Talker trained to read a Thinker | reference text in training, sampled text in use (p66) |
 
 ::: {.claim .fragment}
 Lead more: the first sound waits. Lead less: the speech runs out of text to stand on. **Every move toward one model swaps an interface for an alignment that training has to solve.**
@@ -776,16 +953,16 @@ Whatever (ii) leaves over — the time between generating a chunk and finishing 
 derived in this course, not taken from a paper · rates: W6 Demo 2
 :::
 
-## At a glance: Inner Monologue
+## At a glance: write a word, then say it (Inner Monologue)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Inner Monologue**: the text stream of **Moshi** — Défossez et al. (Kyutai), *Moshi: A Speech-Text Foundation Model for Real-Time Dialogue*, 2024. A technical report, not a peer-reviewed paper. |
-| **The question** | A model that generates speech tokens directly is fluent and fast, but weak on meaning (station 2). Can it borrow the text model's linguistic quality **without waiting for the text**? |
-| **The idea** | Give the model a text stream **aligned to the audio frames**. In every frame it predicts a text token first, then that frame's speech tokens — the text is a prefix of the speech, frame by frame. |
-| **What it added** | Streaming and text at once; and the cleanest ablation of the week — the same model with and without the text stream (p57). |
-| **What it leaves open** | The alignment needs **word-level timestamps** in training (p58) · most of the stream is padding (p56) · the whole architecture, and both speakers at once, are W13. |
+| **The question** | A model that produces only speech tokens is fluent and fast, but weak on meaning (station 2). Can it borrow a text model's command of language **without waiting for the text**? |
+| **The idea** | Give the model a line of text that moves **with the sound**, one step per audio frame. In every frame it predicts a text token first, then that frame's speech tokens. |
+| **What it added** | Text and sound at once, with almost no head start; and the cleanest experiment of the week — the same model with and without the line of text (p61). |
+| **What it leaves open** | In most frames there is no word to write (p60) · somebody has to say where each word falls in time (p63) · the whole architecture, and both speakers at once, are W13. |
+| **Its name** | **Inner Monologue**: the text stream of **Moshi** — Défossez et al. (Kyutai), *Moshi: A Speech-Text Foundation Model for Real-Time Dialogue*, 2024. A technical report, not a peer-reviewed paper. |
 :::
 
 ::: {.footer}
@@ -819,12 +996,38 @@ Each frame costs 17 tokens instead of 16 — and accuracy is "almost tripling". 
 :::
 
 ::: {.small}
-Row 2 over row 1: $2.9\times$, $3.0\times$, $3.1\times$ · 16 = Moshi's own eight levels plus the user's eight (W13) · row 4 minus row 2: 5.7, 12.7, 33.6 points — p36's $a - c$.
+Row 2 over row 1: $2.9\times$, $3.0\times$, $3.1\times$ · 16 = Moshi's own eight levels plus the user's eight (W13) · row 4 minus row 2: 5.7, 12.7, 33.6 points — p38's $a - c$.
 :::
 ::::
 
 ::: {.footer}
-Défossez et al. 2024, Table 8; questions read by a TTS engine · row 3: p39 · row 4: p36
+Défossez et al. 2024, Table 8; questions read by a TTS engine · row 3: p41 · row 4: p38
+:::
+
+## Vote: “so recognisers and TTS engines can retire”
+
+::: {.ask}
+One model now hears, writes and speaks. W7 was the recogniser; W8 and W9 were the synthesiser.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** They changed jobs. They used to answer the user; now they **teach the model** that does.
+:::
+
+:::: {.fragment}
+| what Moshi needed before it could be trained | who did it |
+|:-----------------------------------------------|:-------------------|
+| 7 million hours of audio written down, with the time of each word | a recogniser |
+| more than 20,000 hours of made-up conversation, spoken aloud | a synthesiser |
+
+::: {.small}
+And some never left: the Talker of p64 is a streaming synthesiser, and W10's front end still sits behind the microphone.
+:::
+::::
+
+::: {.footer}
+Moshi §3.4.4, §4.2, §4.3 · where a model's ability first came from: p88 · W8 p90: the first packet
 :::
 
 ## Inner Monologue, interleaving: training and use
@@ -832,23 +1035,23 @@ Défossez et al. 2024, Table 8; questions read by a TTS engine · row 3: p39 · 
 {{< include assets/w11/im-train-vs-use.inline.qmd >}}
 
 ::: {.claim .fragment fragment-index=2}
-The alignment comes from **another model**; the user's voice in training is mostly **synthetic**. The modules of earlier weeks have not gone away — they moved into the training pipeline.
+In training, **another model** says where each word falls, and a synthetic voice plays the user. In use both are gone: it lines up its own words, and the user is **real**.
 :::
 
 ::: {.footer}
 Moshi: Whisper timestamps · Zeng et al. 2025: synthetic data
 :::
 
-## At a glance: Thinker–Talker
+## At a glance: one thinks, one speaks (Thinker–Talker)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Thinker–Talker**: the architecture of Qwen2.5-Omni (Xu et al., 2025) and its successors. Technical reports, not peer-reviewed papers. |
-| **The question** | One set of weights must both reason in text and render sound, and the two objectives pull against each other (p25). What if they are **two models**? |
-| **The idea** | A **Thinker** — a multimodal LLM — hears, and writes the reply as text. A **Talker** — a second autoregressive model — reads what the Thinker produces and emits speech tokens, starting before the Thinker has finished. |
-| **What it added** | The Thinker stays close to a text LLM; speech streams out behind it. By 2026 it is the shape of most "omni" models. |
-| **What it leaves open** | **What exactly the Talker reads** changed between generations (p60) · the Talker's output never returns to the Thinker (p61). |
+| **The question** | One set of weights has to find the right words **and** produce the sound, and the two jobs pull against each other (p28). What if they are **two models**? |
+| **The idea** | One model hears, and writes the reply as text. A second one reads what the first is producing and turns it into speech tokens — starting before the first has finished. |
+| **What it added** | The first model can stay close to a text LLM, and the sound streams out behind it. By 2026 this is the shape of most “omni” models. |
+| **What it leaves open** | **What exactly the second one reads** changed between generations (p65) · what it says out loud never gets back to the first (p66). |
+| **Its name** | **Thinker–Talker**: the architecture of Qwen2.5-Omni (Xu et al., 2025) and its successors. Technical reports, not peer-reviewed papers. |
 :::
 
 ::: {.footer}
@@ -872,11 +1075,11 @@ Qwen2.5-Omni report · Qwen3-Omni report §2.1; its Figure 2 caption still shows
 {{< include assets/w11/tt-train-vs-use.inline.qmd >}}
 
 ::: {.claim .fragment fragment-index=2}
-The mouth cannot tell the brain it misspoke — and once the text can be edited in between, what is spoken and what was thought are **two different documents**.
+The speaker cannot tell the writer that it misspoke — and once the text can be edited in between, what is spoken and what was thought are **two different documents**.
 :::
 
 ::: {.footer}
-p50's picture, script and mouth, fails a second time here
+on stage you hear your own slip and correct it (p51); here nobody tells the writer
 :::
 
 ## $N_q$ tokens in every frame: three answers, and a fourth
@@ -889,7 +1092,7 @@ p50's picture, script and mouth, fails a second time here
 | **do not ask the LM** | the LM emits one semantic level; a flow-matching detokeniser adds the detail | $f_r$ | the first packet waits for a chunk (W8) |
 
 ::: {.claim}
-More levels: better sound, worse language (p25). Today only the bill: $N_{\text{step}} = N_q$ when flattened, $1$ otherwise — for Mimi, 100 steps a second against 12.5.
+More levels: better sound, worse language (p28). Today only the bill: $N_{\text{step}} = N_q$ when flattened, $1$ otherwise — for Mimi, 100 steps a second against 12.5.
 :::
 
 ::: {.footer}
@@ -901,7 +1104,7 @@ W6 p54 · Moshi: a full delay pattern at 12.5 Hz, 8 levels, is 640 ms · archite
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | The lead of the text over the speech has been a symbol all afternoon — $U_{\text{lead}}$. It is also something a stopwatch can see. And the interleaving ratio is a knob: turn it, and both conditions of p54 should show. |
+| **Why** | The lead of the text over the speech has been a symbol all afternoon — $U_{\text{lead}}$. It is also something a stopwatch can see. And the interleaving ratio is a knob: turn it, and both conditions of p58 should show. |
 | **What runs** | One model that writes text and speech tokens into a single output. Every token is printed as it is generated, coloured by kind and stamped with its time (next slide). In English — the reason is on the next slide. |
 | **Watch for** | Give the model **less** text per round: it should start speaking **sooner**. **Does what it says still match what it wrote?** |
 :::
@@ -939,38 +1142,6 @@ Demo 3 · demos/w11_d3_text_lead · the endpoint cell is not measured: the quest
 Demo 3 · measured 2026-11-27 → w11-metrics.json · only $6 : 12$ was seen in training
 :::
 
-## MC 10 — "end-to-end means there is no text"
-
-::: {.claim .warn}
-In almost every usable system the text is still there — in **three** places. The one line of work with truly no text is textless research (station 2).
-:::
-
-| where the text is | in an "end-to-end" speech-to-speech model |
-|:-----------|:-----------------|
-| in the **weights** | the Transformer started as a text LLM (p15) |
-| in the **output** | text tokens come before the speech tokens they govern (p50) |
-| in the **training data** | word alignments from a recogniser; dialogues written as text, then synthesised (p58) |
-
-::: {.footer}
-p14: the difference between systems is which condition is deleted — not whether there is text
-:::
-
-## MC 11 — "end-to-end needs no ASR and no TTS"
-
-::: {.claim .warn}
-They did not disappear. They **moved into the training pipeline** — and one of them is still on the inference path under another name.
-:::
-
-| the module | where it is now |
-|:-----------|:-----------------|
-| the recogniser (W7) | gives the word timestamps that align text to frames; supervises some tokenisers; scores "does the speech match the text" (Demo 3) |
-| the synthesiser (W8–W9) | reads out the training dialogues; **the Talker is a streaming TTS** conditioned on a Thinker |
-| the front end (W10) | still in front: a half-duplex model hears noise and bystanders, and does not hear itself |
-
-::: {.footer}
-ability from other models: p85 · W8 p90: the first packet · W10 p40
-:::
-
 # Thinking: text that is never spoken {.section-title}
 
 ## Think, then speak: what the silence costs
@@ -984,7 +1155,7 @@ $$\text{silence before the first sound} \;=\; U_{\text{th}} \, D_{\text{token}} 
 | $D_{\text{token}}$ | the time one token takes on this machine (measured in Demo 3) |
 
 ::: {.small}
-Ten seconds of silence is 200 tokens of reasoning at 50 ms a token (p54's ceiling) — or about 1,650 at this laptop's 6 ms (Demo 3, p65).
+Ten seconds of silence is 200 tokens of reasoning at 50 ms a token (p58's ceiling) — or about 1,650 at this laptop's 6 ms (Demo 3, p70).
 :::
 
 ::: {.ask}
@@ -992,7 +1163,7 @@ The reasoning will take ten seconds. What should the system do for those ten sec
 :::
 
 ::: {.footer}
-place 4 on p14 · a chat window can show a spinner; a voice cannot
+place 4 on p16 · a chat window can show a spinner; a voice cannot
 :::
 
 ## Three places to move the thinking — and a fourth that hides it
@@ -1013,15 +1184,15 @@ speaking: STITCH, Mini-Omni-Reasoner · listening: SHANKS, chronological thinkin
 | **into latent states** | none | no tokens, no context used — and nothing to read |
 
 ::: {.small}
-Row 2 with $13 : 26$: at $D_{\text{token}} = 53$ ms (p54's ceiling), $39 - 39 = 0$ tokens to think with; at an assumed 20 ms, $104 - 39 = 65$. Row 3: a 2 s chunk at 20 ms buys 100.
+Row 2 with $13 : 26$: at $D_{\text{token}} = 53$ ms (p58's ceiling), $39 - 39 = 0$ tokens to think with; at an assumed 20 ms, $104 - 39 = 65$. Row 3: a 2 s chunk at 20 ms buys 100.
 :::
 
 ::: {.claim .fragment}
-"Thinking improves quality" and "thinking slows the reply" are **each half true**: report quality and latency together — and say **where in time** the thinking was put.
+Moving the thinking does not make it free: it swaps the silence for another limit. Of any “thinking” voice model, ask first **where in time** the thinking was put.
 :::
 
 ::: {.footer}
-row 2 is the slack of p54 · bounds derived in this course
+row 2 is the slack of p58 · bounds derived in this course
 :::
 
 ## The data format is the latency
@@ -1031,7 +1202,7 @@ On paper. One training example has three kinds of token: the reasoning $\ell^{\t
 :::
 
 ::: {.fragment}
-| an order someone might write | where the first sound falls | which row of p71 |
+| an order someone might write | where the first sound falls | which row of p74 |
 |:-----------|:-----------|:------|
 | user · $\ell^{\text{th}}$ · $\ell^{\text{sys}}$ · $\mathbf{k}^{\text{sys}}$ | after all the reasoning and all the text | before the answer; chain of modality |
 | user · $\ell^{\text{th}}$ · ($\ell^{\text{sys}}$ · $\mathbf{k}^{\text{sys}}$) repeated | after all the reasoning and one span of text | before the answer; interleaved |
@@ -1045,6 +1216,33 @@ Nothing in the model's architecture distinguishes these four. **The order in the
 
 ::: {.footer}
 next-token prediction throughout: only the sequence changes
+:::
+
+## Vote: “with time to think, it answers better”
+
+::: {.ask}
+The same model, the same recording, the same questions — once answering straight away, once after reasoning in text.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on the question — and not the way you would guess.** One kind got better; two got worse.
+:::
+
+:::: {.fragment}
+| one 2025 model, thinking off → on | answered right |
+|:----------------------------|:----------------------------|
+| questions about details in the speech | 46.9% → **51.7%** |
+| questions that take reasoning about the speech | **77.0%** → 74.8% |
+| questions about sounds and music | worse, by the authors' own account |
+
+::: {.small}
+On row 3 they blame things the model makes up while it thinks. The longer it writes, the further it is from the sound (p46).
+:::
+::::
+
+::: {.footer}
+MiMo-Audio technical report, 2025: Table 8 (MMSU) and its Limitations · next: ours, Demo 3
 :::
 
 ## Demo 3 — second half: the silence before the first sound
@@ -1064,22 +1262,34 @@ next-token prediction throughout: only the sequence changes
 Demo 3 · measured 2026-11-27 → w11-metrics.json · the second row is two passes of one model, not a thinking mode
 :::
 
-## MC 12 — "thinking always helps" · "thinking always slows it"
+# The bill, and the boundary {.section-title}
 
-::: {.claim .warn}
-Each is half true. Reasoning placed before the answer costs silence, **token for token** — and it does not always help. Moved elsewhere in time, it costs no delay — and something else.
+## Vote: “the new model is six times faster”
+
+::: {.ask}
+A 2025 report prints a response latency of **234 ms**. The cascade on this laptop took **1,388 ms** in W1.\
+**1** true · **2** false · **3** it depends
 :::
 
-| | when it is true | when it is not |
-|:---|:-----------|:-----------------|
-| "it improves the answer" | where the bottleneck was reasoning | where the bottleneck was **hearing**: one report found gains on speech understanding and losses on sound and music — hallucinations introduced while thinking |
-| "it slows the reply" | reasoning before the answer: $U_{\text{th}}\,D_{\text{token}}$ | reasoning moved into speaking, listening or latent states (p71) |
+::: {.claim .fragment}
+**It depends on what was counted.** Compare the parts both of them measured, and they come out about even.
+:::
+
+:::: {.fragment}
+| what the user waits for | the report | our cascade |
+|:-----------------------------------------------|---:|---:|
+| being sure the user has finished | not in it | 1,000 ms |
+| hearing, thinking, the first sound | **234 ms** | **288 ms** |
+| the playback buffer | not in it | 100 ms |
+
+::: {.small}
+Even that row is not one quantity: 234 is calculated, with an empty history and one user on the server. In the same table, six users at once make it 1,172.
+:::
+::::
 
 ::: {.footer}
-MiMo-Audio report (2025), limitations · Demo 3 (p73) · W7 p34: prior and weak evidence
+Qwen3-Omni report, Table 2 · W1 Demo 2 (p14) · four questions for every paper: W1 p65
 :::
-
-# The bill, and the boundary {.section-title}
 
 ## One expression for the first sound
 
@@ -1089,8 +1299,8 @@ $$D_{\text{resp}} \;=\; D_{\text{ep}} \;+\; D_{\text{prefill}}(J) \;+\; \big(U_{
 |:---|:-----------|:-----------------|
 | $D_{\text{ep}}$ | waiting to be sure the user has finished | **nobody inside the model** |
 | $D_{\text{prefill}}(J)$ | reading $J$ speech embeddings of the user's turn | the encoder's frame rate; streaming or not |
-| $U_{\text{lead}}$ | text tokens before the first speech token | which of the four ways (p51) — plus $U_{\text{th}}$ if it thinks first |
-| $n_{\text{first}} N_{\text{step}}$ | speech frames needed before any sound can be decoded, times passes per frame | the codec and its decoder; flattening or not (p62) |
+| $U_{\text{lead}}$ | text tokens before the first speech token | which of the four ways (p55) — plus $U_{\text{th}}$ if it thinks first |
+| $n_{\text{first}} N_{\text{step}}$ | speech frames needed before any sound can be decoded, times passes per frame | the codec and its decoder; flattening or not (p67) |
 | $D_{\text{voc}}$, $D_{\text{buf}}$ | decoding that first chunk; the playout buffer | W8 |
 
 ::: {.small}
@@ -1109,57 +1319,59 @@ GLM-4-Voice itemises the same sum: prefill, $13 + 10$ tokens, decode 10
 W1 p38 · W7 p89 and W8 p96 predicted two of these changes · W10 p96: the endpoint's floor
 :::
 
-## MC 13 — "latency figures compare across papers"
+## Vote: “the reported latency goes down”
 
-::: {.claim .warn}
-Four sources, four ways of counting. Ask of each number: theoretical or measured — cold start or mid-dialogue — first token or first audible sound — **and is $D_{\text{ep}}$ in it?**
+::: {.ask}
+We teach the model to open every reply with “Well, …”. Nothing else changes.\
+**1** true · **2** false · **3** it depends
 :::
 
-| the figure | what it is | where it comes from |
-|:-----------|:-----------------|:------|
-| Moshi: 160 ms | a **theoretical** value — one frame plus one frame of acoustic delay; 200 ms in practice. Full duplex: there is no $D_{\text{ep}}$ | a technical report |
-| Qwen3-Omni: 234 ms | **cold start**, theoretical, end-to-end first packet | a technical report |
-| GPT-4o: 232 ms / 320 ms | the **shortest** and the **average** response to audio | a company blog; no protocol |
-| LLaMA-Omni: 226 ms or 236 ms | the same paper, two versions of its abstract | an ICLR paper |
-
-::: {.footer}
-W1 p65: four questions for every paper · same family as MOS, SIM, DER, WER
+::: {.claim .ok .fragment}
+**True.** The clock stops at the first sound. Nobody heard the answer any sooner.
 :::
 
-## MC 14 — "it speaks sooner, so its latency is lower"
-
-::: {.claim .warn}
-The first sound can be a filler. And the less the text leads, the sooner the model speaks — and the more easily what it says and what it wrote come apart.
-:::
-
-| what makes the first sound early | what it costs |
-|:-----------|:-----------------|
-| start with "well, …" or "let me think" | nothing was answered sooner; the content arrives when it arrives |
-| shrink $U_{\text{lead}}$ (Demo 3's sweep) | the speech outruns its text |
-| ignore the largest cell | $D_{\text{ep}}$ is outside the model: W1 Demo 2 measured it at about 70% of the total |
+:::: {.fragment}
+| a way to get the first sound out early | what the user really gets |
+|:------------------------------------|:------------------------------|
+| start with “Well, …” or “Let me see” | the answer, at the same moment as before |
+| let the text lead by less (p70) | speech that stops matching what was written |
+| leave the endpoint out of the figure (p79) | the same wait: 1,000 ms of it |
 
 ::: {.small}
-And lower is not always better: the target is the distribution of human turn-transition times — answering too early is as damaging as answering late (W1 p32; W12).
+And lower is not always better. An answer that comes too early feels as wrong as one that comes too late (W1 p32; W12).
 :::
+::::
 
 ::: {.footer}
-Demo 3 (p65) · p77 · W1 p32: is a reply after 60 ms good?
+on stage, with an empty prompter: “ladies and gentlemen, good evening …” (p51)
 :::
 
-## MC 15 — "synthetic users are enough"
+## Vote: “the scores will go down”
 
-::: {.claim .warn}
-A real voice — its accent, age, noise and disfluencies — is **out of distribution** for a model whose "users" were a TTS engine.
+::: {.ask}
+A benchmark's questions were read out by a TTS engine. Now use recordings of people asking the same questions, made on their own devices.\
+**1** true · **2** false · **3** it depends
 :::
 
-| where synthetic speech stands in for the user | what a real user adds |
-|:-----------|:-----------------|
-| the training dialogues (p58) | hesitations, restarts, a child's voice, a regional accent |
-| the benchmark questions (p57: read out by a TTS engine) | a room, a microphone, someone else talking |
-| our own Demo 2, rows c and d | row c′: nine questions in my own voice — and a second TTS voice alone cost six (p35) |
+::: {.claim .ok .fragment}
+**True.** All six systems lost points: some almost none, one a third.
+:::
+
+:::: {.fragment}
+| the same 200 questions, answers scored 1–5 | a TTS engine | people |
+|:-----------------------------------------------|---:|---:|
+| Whisper + Llama 3.1 8B | 4.22 | 4.04 |
+| the same two, joined (LLaMA-Omni) | 3.67 | 3.46 |
+| Qwen2-Audio | 3.46 | 3.43 |
+| VITA | 3.21 | **2.15** |
+
+::: {.small}
+Our own Demo 2: **another TTS voice** alone cost six of 39 Mandarin questions; in English, none of 40.
+:::
+::::
 
 ::: {.footer}
-VoiceBench (Chen et al. 2024): real recordings · W5: domain shift · W10 p48: synthetic pairs
+VoiceBench (TACL 2026), Table 6 · ours: p37 · W5: domain shift · W10 p48: synthetic pairs
 :::
 
 ## Thirty minutes of conversation: what the context holds
@@ -1176,7 +1388,7 @@ VoiceBench (Chen et al. 2024): real recordings · W5: domain shift · W10 p48: s
 | a sliding window | forget the oldest turns |
 | summarise old turns back into **text** | the text returns once more — as memory |
 | make the context larger | a selling point of recent reports (their authors' claim) |
-| a sequence model with a **constant-size state** | SpeechSSM: many minutes in one pass (p27) |
+| a sequence model with a **constant-size state** | SpeechSSM: many minutes in one pass (p31) |
 :::
 
 ::: {.footer}
@@ -1206,8 +1418,8 @@ Six orderings, **none without text**. Continuous in, discrete out is common, not
 
 | the limit | why it is structural | who takes it up |
 |:-----------|:-----------------|:---|
-| It waits for an **external** decision that the user has finished | the largest cell of the budget is not in the model (p77) | W12 |
-| It **does not listen while it speaks** | backchannels and barge-in can only be handled by a VAD that cuts playback (MC 1); W10's echo problem is avoided, not solved | W12–W13 |
+| It waits for an **external** decision that the user has finished | the largest cell of the budget is not in the model (p81) | W12 |
+| It **does not listen while it speaks** | backchannels and barge-in can only be handled by a VAD that cuts playback (p19); W10's echo problem is avoided, not solved | W12–W13 |
 | Turns are **written into the data format** | "user segment, model segment": the template has no place for overlap | W13 |
 
 ::: {.claim}
@@ -1215,7 +1427,7 @@ The modules are joined. What is left is **time**: when to speak — and how to l
 :::
 
 ::: {.footer}
-p16: the definition of half duplex
+p18: the definition of half duplex
 :::
 
 # Back to the three axes {.section-title}
@@ -1224,9 +1436,9 @@ p16: the definition of half duplex
 
 | axis | where this week sits |
 |:----|:-----------------|
-| **representation** | input and output use **different** representations for the first time: most systems listen in continuous vectors and speak in discrete tokens (p49). Both sides have settled near 12.5 Hz — for one reason: the LLM's sequence length. |
-| **latency** | W1's budget refilled (p77): the ASR tail goes, two cells merge, prefill grows — and **the endpoint cell does not move**. |
-| **supervision** | for the first time, ability comes from **other models**: meaning from a text LLM, dialogues from a synthesiser, alignment from a recogniser (p58). |
+| **representation** | input and output use **different** representations for the first time: most systems listen in continuous vectors and speak in discrete tokens (p50). Both sides have settled near 12.5 Hz — for one reason: the LLM's sequence length. |
+| **latency** | W1's budget refilled (p81): the ASR tail goes, two cells merge, prefill grows — and **the endpoint cell does not move**. |
+| **supervision** | for the first time, ability comes from **other models**: meaning from a text LLM, dialogues from a synthesiser, alignment from a recogniser (p63). |
 
 ::: {.claim}
 The week in one sentence: **the text retreats, it does not leave** — and every step toward one model swaps an interface for an alignment that training has to solve.
@@ -1241,7 +1453,7 @@ W10 p97 · W9 p98 · W8 p99 · Part III begins here
 ::: {.wrap1}
 | | the claim | how strong |
 |:-----|:------------------------|:--------|
-| **Which text?** | For Taiwanese Hokkien the question becomes "**which** text". The best-known textless work, English–Hokkien speech translation, borrowed **Mandarin** text as supervision. | the paper's own abstract (Chen et al. 2023) |
+| **Which text?** | For Taiwanese Hokkien the question becomes "**which** text". The best-known textless work, English–Hokkien speech translation, borrowed **Mandarin** text as supervision. | the paper's own numbers (Chen et al. 2023; p32) |
 | **Coverage is inherited** | from the text LLM and the synthesiser. Taiwanese Mandarin: one first attempt, which had to fine-tune a TTS first. Hokkien, Hakka: **no end-to-end dialogue model that we could find** — so today, a cascade. | a technical report; a search that found nothing |
 | **Does tone survive the output tokens?** | W9's three pieces of evidence concern Mandarin. For Hokkien — citation tones plus tone sandhi — there is none. | a **prediction** |
 :::
@@ -1261,14 +1473,14 @@ p5: join them into one model — where does the text go; what is lost by removin
 |:------|:-----------------|
 | **1 · The only interface** | Tone and timing are lost at two substitutions; the LLM's whole ability and a readable trace are kept. |
 | **2 · No text** | Everything in the voice is kept; meaning is learned along a slope a thousand times shallower. |
-| **3 · Text back: listening** | Papers: worse than it reads — forgetting plus misalignment, not mis-hearing. Ours did not. |
+| **3 · Text back: listening** | Papers: worse than it reads — forgetting plus misalignment, not just mis-hearing. Ours did not. |
 | **4 · Speaking** | Four orders; the less the text leads, the sooner the sound, the harder the alignment. |
 | **5 · Thinking** | Unspoken text is silence, token for token — unless it is moved into speaking or listening time. |
 | **6 · The bill** | The seams between three models are saved; the largest cell, the endpoint, is untouched. |
 :::
 
 ::: {.footer}
-1: p11, p12 · 2: p23, p26 · 3: p36, p37 · 4: p51 · 5: p71 · 6: p77
+1: p11, p13 · 2: p25, p30 · 3: p38, p39 · 4: p55 · 5: p74 · 6: p81
 :::
 
 ## Reading, and next week
@@ -1277,7 +1489,7 @@ p5: join them into one model — where does the text go; what is lost by removin
 
 - Défossez et al., *Moshi: A Speech-Text Foundation Model for Real-Time Dialogue*, 2024 (a technical report) — §3.4.4, the Inner Monologue, and Table 8 with the paragraph around it; the week's "if you read one"
 - Arora et al., *On The Landscape of Spoken Language Models: A Comprehensive Survey*, TMLR 2025 — organised by where the text is: speech-only, speech-plus-text, speech-aware text LMs
-- Zeng et al., *GLM-4-Voice*, 2024 (a preprint) — the section on streaming thoughts, and "Overall Latency": the sum on p76 in its original form
+- Zeng et al., *GLM-4-Voice*, 2024 (a preprint) — the section on streaming thoughts, and "Overall Latency": the sum on p80 in its original form
 
 **If one thing today was new to you, make it this one**
 
@@ -1292,9 +1504,10 @@ The largest cell of the budget is still outside the model. Next: stop **waiting*
 | | |
 |:----|:----------------|
 | ASR, TTS | automatic speech recognition; text-to-speech (W1) |
+| BLEU | bilingual evaluation understudy: how far a translation overlaps a reference; ASR-BLEU recognises the speech first (p32) |
 | CTC | connectionist temporal classification (W3) |
-| EPAD, PAD | end-of-padding and padding: the two special tokens of Moshi's text stream (p56) |
-| GSLM | Generative Spoken Language Modeling (p19) |
+| EPAD, PAD | end-of-padding and padding: the two special tokens of Moshi's text stream (p60) |
+| GSLM | Generative Spoken Language Modeling (p21) |
 | KL | Kullback–Leibler divergence (W9) |
 | KV | key–value, as in the KV cache of a Transformer (W4) |
 | LLM, LM | large language model (W1); language model (W3) |
@@ -1303,12 +1516,11 @@ The largest cell of the budget is still outside the model. Next: stop **waiting*
 
 | | |
 |:----|:----------------|
-| MC | misconception (p17) |
-| RAG | retrieval-augmented generation: fetching documents for the LLM to read (p60) |
+| RAG | retrieval-augmented generation: fetching documents for the LLM to read (p65) |
 | RL | reinforcement learning (W9) |
 | RVQ | residual vector quantisation (W6) |
 | SIM | speaker similarity: the cosine between two speaker embeddings (W9) |
 | SSL | self-supervised learning (W5) |
-| SSM | state-space model: a sequence model with a constant-size state (p27) |
+| SSM | state-space model: a sequence model with a constant-size state (p31) |
 | VAD | voice activity detection (W10) |
 | WER | word error rate (W7) |

@@ -20,7 +20,7 @@
 # 環境：../.venv-sts（這個 demo 的 ./setup.sh 建的：新版 mlx-audio 與 mlx-lm）；
 #       Kokoro 與 Whisper 沿用共用的 ../.venv，demo.py 用子程序叫它（aux_worker.py）。
 # replay／fake／selftest／export 不需要模型，沒有 ../.venv-sts 時退到 ../.venv。
-# 課堂上的講法與按鍵順序寫在投影片 p35、p46 講稿的【操作】。
+# 課堂上的講法與按鍵順序寫在投影片 p37、p47 講稿的【操作】。
 set -euo pipefail
 cd "$(dirname "$0")"
 export HF_HUB_OFFLINE=1

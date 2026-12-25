@@ -17,7 +17,7 @@
 #   ./present.sh export        只重寫 w11-metrics.json → demo3
 #
 # 環境：共用的 ../.venv（mlx-audio 0.5.4 已經有 LFM2.5-Audio 的模組；torch、transformers、mlx-lm、pywhispercpp 也在裡面）。
-# 這個 demo 不裝新套件、沒有 setup.sh。課堂上的講法與按鍵順序寫在投影片 p65、p73 講稿的【操作】。
+# 這個 demo 不裝新套件、沒有 setup.sh。課堂上的講法與按鍵順序寫在投影片 p70、p77 講稿的【操作】。
 set -euo pipefail
 cd "$(dirname "$0")"
 export HF_HUB_OFFLINE=1
