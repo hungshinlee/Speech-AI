@@ -1,0 +1,163 @@
+{
+  "note": "invented for the slides: three bus lines, ten buses each; minutes early (-) or late (+), null = never came",
+  "lines": {
+    "A": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "B": [
+      -5,
+      -5,
+      -5,
+      -5,
+      -5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "C": [
+      0,
+      0,
+      0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "weather": {
+    "A": [
+      "sun",
+      "sun",
+      "sun",
+      "sun",
+      "sun",
+      "rain",
+      "rain",
+      "rain",
+      "rain",
+      "rain"
+    ],
+    "B": [
+      "sun",
+      "sun",
+      "sun",
+      "sun",
+      "sun",
+      "rain",
+      "rain",
+      "rain",
+      "rain",
+      "rain"
+    ],
+    "C": [
+      "sun",
+      "sun",
+      "sun",
+      "sun",
+      "sun",
+      "rain",
+      "rain",
+      "rain",
+      "rain",
+      "rain"
+    ]
+  },
+  "facts": {
+    "A": {
+      "buses": 10,
+      "came": 10,
+      "mean_of_those_that_came": 0.0,
+      "exactly_on_time": 10,
+      "left_before_you": 0,
+      "you_wait": 0,
+      "never_came": 0
+    },
+    "B": {
+      "buses": 10,
+      "came": 10,
+      "mean_of_those_that_came": 0.0,
+      "exactly_on_time": 0,
+      "left_before_you": 5,
+      "you_wait": 5,
+      "never_came": 0
+    },
+    "C": {
+      "buses": 10,
+      "came": 3,
+      "mean_of_those_that_came": 0.0,
+      "exactly_on_time": 3,
+      "left_before_you": 0,
+      "you_wait": 0,
+      "never_came": 7
+    }
+  },
+  "guide": {
+    "answered": {
+      "source": "Jiang et al. 2026 (TurnBench, arXiv:2608.25218v2), Table IV, EOT overall",
+      "rows": [
+        [
+          "Moshi",
+          23.3,
+          0.702
+        ],
+        [
+          "Kyutai semantic VAD",
+          77.3,
+          1.007
+        ]
+      ]
+    },
+    "partner": {
+      "source": "Kim et al. 2026 (DyaFDB, arXiv:2610.08125), Figure 2: MiniCPM-o 4.5",
+      "partners": [
+        "PersonaPlex",
+        "MiniCPM-o",
+        "Raon"
+      ],
+      "takes_over_in_pauses": [
+        3,
+        1,
+        5
+      ],
+      "takes_the_turn_at_the_end": [
+        43,
+        70,
+        27
+      ]
+    },
+    "waited": {
+      "source": "Moran et al. 2026 (arXiv:2611.19118), Table 6 and Table 8 (GPT-Live's own timestamps)",
+      "rows": [
+        [
+          "Pipecat",
+          2.371,
+          2.616
+        ],
+        [
+          "LiveKit",
+          2.4173,
+          3.09
+        ],
+        [
+          "GPT-Live",
+          0.8,
+          2.4448
+        ]
+      ]
+    }
+  }
+}

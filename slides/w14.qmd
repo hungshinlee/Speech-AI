@@ -72,11 +72,11 @@ W13 p87: choosing a design · W13 p93 closed on "how is it measured, how is it t
 {{< include assets/w14/problem-map.inline.qmd >}}
 
 ::: {.claim .warn .fragment fragment-index=3}
-Conversation has **no reference answer**. So every number is a product: **who judged × who played the user × under what conditions**.
+Conversation has **no reference answer**. So ask three things of every number: **who judged, who played the user, and under what conditions?**
 :::
 
 ::: {.footer}
-this figure returns at p36, p42 and p50
+this figure returns at p37, p44 and p51
 :::
 
 ## Today's route: six stops, in two halves
@@ -88,7 +88,7 @@ this figure returns at p36, p42 and p50
 :::
 
 ::: {.footer}
-six stops = the six section pages · half-time: p47 · answered: p91
+six stops = the six section pages · half-time: p48 · answered: p92
 :::
 
 ## Notation for today
@@ -109,11 +109,11 @@ vectors bold, scalars italic · $d'$ is signal detection's — **not** W12's ela
 ## Seven things to leave with today
 
 1. **An evaluation plan in three layers** — content, timing, task — with, for every metric, its conditions: who scores, who plays the user, which thresholds.
-2. **Full-Duplex-Bench, taken apart**: four behaviours, the take-over rate — and why two papers' numbers under one name cannot be compared.
-3. **Events against distributions**: "match the distribution, not the mean" as a formula — and where two common rewards push a model.
-4. **Five judges, five partners**: what each can and cannot see — and what a judge that reads only the transcript throws away.
-5. **Post-training for interaction**: two routes, five rewards — and how each is gamed.
-6. **A latency figure, reduced to its conditions** — and what quantisation trades.
+2. **Full-Duplex-Bench, taken apart**: what it counts, and what has to travel with a score before two papers can be compared.
+3. **Why a mean is not enough** to judge timing — and where two common rewards push a model, and why.
+4. **Five judges, five partners**: what each can see, and what it cannot.
+5. **Post-training for interaction**: two routes, five rewards — and how to tell whether the model really got better.
+6. **What a latency figure means**: by whose clock, which quantile, with what left out — and what fewer bits buy and cost.
 7. **Three research questions of your own**: the data, the ruler, the partner — and the ruler's known holes.
 
 ::: {.footer}
@@ -185,10 +185,34 @@ Segment 9 is the worst kind of miscalibration: high confidence, zero accuracy. S
 Guo et al., ICML 2017 · numbers: W7 Demo 1's rehearsal record (2026-11-02), as on W7 p85
 :::
 
+## Vote: “99% of its words are right: it is good to talk to”
+
+::: {.ask}
+A voice agent on the phone. Of every 100 things it says aloud, **99** come out with not one word wrong.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** All four agents below say it right. What sets them apart is **when** they answer, and whether the job gets **done**.
+:::
+
+:::: {.fragment}
+| the same phone tasks, four agents | said without a mistake | answers on time | job done |
+|:----------------|:------|:------|:------|
+| GPT-5.4 between a recogniser and a TTS | 99% | 48% | 61% |
+| Gemini 3 Flash with a Gemini TTS | 97% | **1%** | 67% |
+| Gemini 3.1 Flash Live | 99.5% | 89% | **47%** |
+| GPT-Realtime-1.5 | 99.6% | 80% | 74% |
+::::
+
+::: {.footer}
+EVA-Bench (Findings of EMNLP 2026), Tables 4, 27 · on time: 0.2–2.75 s, up to 4 s with a tool call
+:::
+
 ## Three gates: content, timing, task
 
 ::: {.ask}
-A system with **WER 0%** and **MOS 4.5**. Where could it still make you want to hang up?
+WER and MOS: which of these three gates do they test?
 :::
 
 {{< include assets/w14/three-layers.inline.qmd >}}
@@ -217,34 +241,73 @@ The formula is thirty years old and its two questions are unchanged: **which cos
 Walker et al., ACL 1997 (PARADISE) · their $w_i$ is our $\lambda_i$ · $\mathcal{N}$: a z-score
 :::
 
-## MC 1 — "low WER and high MOS: a good spoken dialogue system"
-
-::: {.claim .warn}
-Both are **written tests**. One asks whether the words are right, the other whether the voice is pleasant. Neither looks at the clock.
-:::
-
-| | reads | cannot see |
-|:------|:-----------|:-----------|
-| WER (W7) | the system's words against a reference | whether the meaning arrived; whether the model knew it was guessing |
-| MOS (W9) | one utterance, heard alone | when it was said; what it answered |
-| what the user lives through | two channels, over minutes | — |
-
-::: {.footer}
-W7 p82: four holes, and a fifth · W9 p68, W9 p72: MOS and its conditions
-:::
-
 # Timing has no reference answer. How is it measured? {.section-title}
 
-## At a glance: Full-Duplex-Bench (FDB)
+## Two bus lines, one poster
+
+::: {.ask}
+Two lines run from the same stop. Both posters are true. **Which one do you take?**
+:::
+
+{{< include assets/w14/bus-log.inline.qmd >}}
+
+::: {.claim .fragment fragment-index=2}
+On average, line B is on time. Of its ten buses, **not one** was.
+:::
+
+::: {.footer}
+three invented bus lines → bus-data.json · one block is one bus
+:::
+
+## Count the buses, not the average
+
+{{< include assets/w14/bus-count.inline.qmd >}}
+
+::: {.ask .fragment fragment-index=2}
+Line C prints the same poster: average error, 0 minutes. You waited, and **no bus came**. How can both be true?
+:::
+
+::: {.claim .fragment fragment-index=3}
+Three of its ten buses came, all three on time. **The seven that never came are not in the average.**
+:::
+
+::: {.footer}
+invented → bus-data.json · line C comes back on p24, line B on p25, the weather on p32
+:::
+
+## Swap the words: the poster becomes a results table
+
+::: {.ask}
+Before each column appears: if the bus were a system you are talking to, what would this be?
+:::
+
+| at the bus stop | in a conversation | its name today |
+|:------------------|:--------------------------------------|:------------------------------|
+| minutes early, minutes late | [how long after you stop does it start; below zero: before you stopped]{.fragment fragment-index=1} | [the **transition time**, $g$ (W12)]{.fragment fragment-index=2} |
+| gone before you got there | [it starts while you are still talking]{.fragment fragment-index=1} | [a **cut-in**]{.fragment fragment-index=2} |
+| it never came | [you have finished, and it says nothing]{.fragment fragment-index=1} | [a **miss**]{.fragment fragment-index=2} |
+| the average on the poster | [one number in a results table]{.fragment fragment-index=1} | [**latency**]{.fragment fragment-index=2} |
+| the ten buses, laid out | [every reply, laid out]{.fragment fragment-index=1} | [a **distribution**]{.fragment fragment-index=2} |
+| sorted by the weather | [sorted by what you had just said]{.fragment fragment-index=1} | [a **conditional** distribution]{.fragment fragment-index=2} |
+
+::: {.claim .fragment fragment-index=3}
+Where the bus stops helping: a bus has a **timetable**; a bus does not change **because of you**; and the best bus is the same every day — a speaker who is the same every time is a **metronome**.
+:::
+
+::: {.footer}
+no timetable: p32 · the other side reacts: p45 · the metronome: p30, p59–p61
+:::
+
+## At a glance: score the timing without an answer key (FDB)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | *Full-Duplex-Bench*: a benchmark for the turn-taking of full-duplex spoken dialogue models. Lin et al., ASRU 2025; then v1.5, v2, v3. |
 | **The question** | A dialogue has no reference answer. What can be scored **without one**? |
 | **The idea** | Play recorded user audio into the model, record what it says, and write each behaviour as **events on two channels**: did it take the floor, and when. |
 | **What it added** | Four behaviours with a quantity each — and a common vocabulary: the **take-over rate**. |
-| **What it leaves open** | Its thresholds (p19), its arrows (p20, p31), a partner that cannot react (p42) — and what its numbers become as a reward (p56). |
+| **What it leaves open** | Who set its thresholds (p22)? Which way should its arrows point (p33)? Who plays the user (p44)? And what becomes of its numbers as a reward (p57)? |
+| **Its name** | *Full-Duplex-Bench*: a benchmark for the turn-taking of full-duplex spoken dialogue models. Lin et al., ASRU 2025; then v1.5, v2, v3. |
 :::
 
 ::: {.footer}
@@ -280,7 +343,7 @@ W7: a WER without its normaliser has no unit. Today: **a TOR without its VAD and
 :::
 
 ::: {.footer}
-Lin et al. 2025 · the resampling case is real: Ohashi et al. 2026, footnote 4 (p33)
+Lin et al. 2025 · the resampling case is real: Ohashi et al. 2026, footnote 4 (p34)
 :::
 
 ## One quantity, two directions: two coordinates of one point
@@ -295,41 +358,51 @@ In pauses, $\mathrm{TOR}$ estimates W12's $P_{\text{cut}}$; at hand-overs, $1 - 
 W12 p27–p28: the curve · W9 p85: two errors, EER, DCF · W12 p62: Average Penalty Time
 :::
 
-## The latency cell: a mean over those who answered
+## Vote: “a system that rarely answers can still look fast”
 
-| | system A | system B |
-|:------|:------|:------|
-| takes the floor at real hand-overs | 10 of 10 | 3 of 10 |
-| its delay, when it does | 400 ms each time | 100 ms each time |
-| **the latency cell** (a mean, ↓) | 0.40 s | **0.10 s** |
-| **the take-over rate** (↑) | **1.00** | 0.30 |
-
-::: {.small}
-A and B are made up for this slide. The delay is defined only on samples where the model took over — the seven silences of B are not in its mean.
+::: {.ask}
+A results table has a column called **latency**: when you finish, how long until it starts. Typical value; lower is better.\
+**1** true · **2** false · **3** it depends
 :::
 
-::: {.claim .fragment}
-A latency without the take-over rate beside it rewards the system that **answers rarely, and fast**.
+::: {.claim .ok .fragment}
+**True.** A delay exists only when it **did** take its turn. The times it said nothing are not in the column: line C, whose missing buses never spoiled the average.
 :::
+
+:::: {.fragment}
+| the ends of real turns, in 116 conversations | takes its turn | how long, when it does (median) |
+|:----------------------|:--------|:--------|
+| Moshi | **23%** | **0.70 s** |
+| OpenAI's semantic VAD | 30% | 0.79 s |
+| Kyutai's semantic VAD | 77% | 1.01 s |
+::::
 
 ::: {.footer}
-Lin et al. 2025: "lower latency values indicate smoother turn-taking" · A, B: made up
+TurnBench (IEEE SLT 2026), Table IV · “takes its turn”: within 3 s · FDB v1 counts it this way too
 :::
 
-## MC 2 — "the lower the latency, the better the benchmark score should be"
+## Vote: “closest to people's delay, so most like people”
 
-::: {.claim .warn}
-A ruler that only rewards speed rewards **cutting in**. In smooth hand-overs, people start a median **151 ms before** the other has finished.
+::: {.ask}
+When one person hands over to another, the next one typically starts $0.15$ s **before** the end. Out of 14 systems, one comes closest to that: $0.12$ s before the end.\
+**1** true · **2** false · **3** it depends
 :::
 
-| | what such a ruler does with it |
-|:------|:-----------|
-| a listener who starts 151 ms early (people, median) | counts an overlap — a cut-in |
-| a system that speaks at every pause | best latency on the table |
-| a system that waits where waiting is right | marked down |
+::: {.claim .warn .fragment}
+**False.** It is the simplest of the 14: it starts whenever the sound drops. At the end of your turn that looks human. **In the middle of your sentence** it does the same.
+:::
+
+:::: {.fragment}
+| | typical start, from the end of your turn | starts in your mid-sentence pauses |
+|:----------------------|:----------|:----------|
+| people | $-0.15$ s | — |
+| an energy detector, nothing learned | $-0.12$ s | **63%** |
+| VAP (W12), trained on conversations | $+0.37$ s | 6% |
+| Gemini 3.1 Live | $+1.23$ s | 2% |
+::::
 
 ::: {.footer}
-TurnBench (Jiang et al., IEEE SLT 2026): 30 h hand-labelled · W1 p31–p32 · ablation: p57
+TurnBench (IEEE SLT 2026), §III and Table IV · people: smooth hand-overs only, median
 :::
 
 ## Workshop: three recordings, your own metric
@@ -442,72 +515,57 @@ W13 p20 · W12 p82 · our addition: $W_1 = \int |F_P(g) - F_Q(g)|\,dg$ knows the
 W12: the gap depends on what was asked · W1 p31 · a sketch: no measured values
 :::
 
-## MC 3 — "match the mean latency and you have matched people"
+## Vote: “on the same test, people come out first”
 
-::: {.claim .warn}
-Equal means hide a metronome and a system that cuts in half the time. And the thing to match is not one histogram but the timing **given what was just said**.
-:::
-
-| ruler | tells A from B (p27)? | sees the swapped contexts (p29)? |
-|:------|:------|:------|
-| a mean | no | no |
-| a histogram distance | **yes** | no |
-| a likelihood in context | **yes** | **yes** |
-
-::: {.footer}
-p27, p29 · Demo 1, key 4
-:::
-
-## People do not get full marks
-
-| on a French FDB (CALLFC) | pauses: TOR ↓ | hand-overs: TOR ↑ | interruption: TOR ↑ | interruption: latency ↓ |
-|:-----------|:----|:----|:----|:----|
-| **people talking to people** | 0.19 | 0.77 | 0.86 | **1.59 s** |
-| PersonaPlex (an English model) | 0.45 | 0.79 | 0.73 | **0.35 s** |
-
-::: {.small}
-An intent-conditioned ruler (TACT): the **human topline is 0.86**; the best of eleven systems scores 0.47. In smooth hand-overs people start a median 151 ms early (p22).
+::: {.ask}
+A test scores how a system handles pauses, hand-overs and interruptions. Feed it a recording of **two people**, and score one of them as if he were the system.\
+**1** true · **2** false · **3** it depends
 :::
 
 ::: {.claim .fragment}
-An arrow that says "lower is better" is a **design decision of the benchmark**, not a property of conversation. Push a metric to its extreme and you leave the human distribution.
+**It depends on the column.** An arrow in a header, ↓ or ↑, is a **choice the benchmark made**. It is not a law of conversation.
 :::
+
+:::: {.fragment}
+| a French test, six of its nine columns | two people | best system | first |
+|:---------------------------------------------------------|:-------------------|:-------------------|:---------------|
+| talks into the other's pauses ↓ | 19% | 13% | system |
+| talks when the other has finished ↑ | 77% | 79% | system |
+| … and how long that takes ↓ | **0.17 s** | 0.88 s | **people** |
+| “mm-hm” at the moments people do (JSD) ↓ | **0.59** | 0.82 | **people** |
+| answers after being interrupted ↑ | 86% | 95% | system |
+| … and how long **that** takes ↓ | 1.59 s | **0.35 s** | system |
+::::
 
 ::: {.footer}
-Soltani & Boulianne, EMNLP 2026 Industry, Table 2 · TACT: IEEE SLT 2026 (abstract)
+Soltani & Boulianne, EMNLP 2026 Industry, Table 2 · four systems · people first in four of the nine
 :::
 
-## MC 4 — "people would get full marks, so a higher score is more human-like"
+## Vote: “one model, one test, 98% and 50%: both right”
 
-::: {.claim .warn}
-Scored with the same metrics, people are **not** the best on every one. Past a point, a better score means **less** like people.
+::: {.ask}
+The model is **Moshi**. The test plays it people who stop for a moment in the middle of a sentence. One paper reports that it talks into **98%** of those pauses; another, **50%**.\
+**1** true · **2** false · **3** it depends
 :::
 
-| metric | the arrow | people |
-|:------|:----|:-----------|
-| take-over in pauses | ↓ | low, not zero |
-| latency after an interruption | ↓ | longer than several models' |
-| overlap | usually ↓ | a median 151 ms of it at smooth hand-overs |
-| an intent-conditioned score | ↑ | 0.86 |
+::: {.claim .ok .fragment}
+**True.** The second paper put **3 seconds of silence** before every recording. Moshi always opens with a greeting; now it is over before the user begins.
+:::
+
+:::: {.fragment}
+| Moshi takes over … (% of recordings) | in people's pauses | in synthetic pauses | at “mm-hm” moments |
+|:-------------------------------------------|:-------------------|:---------------------|:---------------------------|
+| the recording starts at once (Lin et al., 2025) | **98.0** | 98.5 | 100 |
+| after 3 s of silence (Hsiao et al., 2026) | **49.5** | 46.7 | 43.6 |
+| after 3 s, run again (Ohashi et al., 2026) | 52.8 | 44.5 | 25.5 (a bug fixed) |
+
+::: {.small}
+Also in the third paper's footnotes: a voice prompt never released; one system's content graded 1–5, the others' 0–5.
+:::
+::::
 
 ::: {.footer}
-numbers: p31, p22 · stop 4 turns this into a derivation: p60
-:::
-
-## MC 5 — "two papers' take-over rates can be compared directly"
-
-::: {.claim .warn}
-A $\mathrm{TOR}$ carries its VAD, its definition of a backchannel, a sampling rate and a voice prompt. Change one and it is a different number under the same name.
-:::
-
-| | what happened | where it is recorded |
-|:---|:----------------|:------|
-| a scoring bug | the official backchannel script fed the VAD audio at the wrong sampling rate; scores before and after the fix do not compare | a footnote; **empty cells** in the table |
-| a voice prompt | two published numbers for one model could not be reproduced: its voice prompt was never released | a footnote |
-| a scale | one system's content score is on a 1–5 scale, the others' on 0–5 | a note under the table |
-
-::: {.footer}
-Ohashi et al. 2026: footnotes 4 and 8, the note to Table 1 · Demo 1, key 3
+FDB v1, Table III · ASPIRin, Table 1 · Ohashi et al., Table 1, footnotes 4 and 8, §4.3
 :::
 
 ## The family after v1 — and its neighbours
@@ -524,7 +582,7 @@ Ohashi et al. 2026: footnotes 4 and 8, the note to Table 1 · Demo 1, key 3
 :::
 
 ::: {.footer}
-v1.5: ICASSP 2026 · v2: ACL 2026 (§2, rubric) · v3: arXiv 2026 · neighbours: abstracts
+v1.5: ICASSP 2026 · v2: ACL 2026 · v3: arXiv 2026 · neighbours: abstracts, except DyaFDB, ECHO
 :::
 
 # Who holds the ruler — and who sits across the table? {.section-title}
@@ -534,7 +592,7 @@ v1.5: ICASSP 2026 · v2: ACL 2026 (§2, rubric) · v3: arXiv 2026 · neighbours:
 {{< include assets/w14/judges.inline.qmd >}}
 
 ::: {.footer}
-W9 p67: who judges each dimension — asked once before · partners: p42
+W9 p67: who judges each dimension — asked once before · partners: p44
 :::
 
 ## Before Demo 2: can a judge that reads the transcript see time?
@@ -587,37 +645,85 @@ a, b: $1$–$5$, the expected value over the first token of the answer. c: the d
 demos/w14_d2_four_judges · rehearsed 2026-12-01 · the room: a show of hands
 :::
 
-## A judge that listens, a judge that was learned
+## Vote: “a model judges as well as a second person would”
 
-| judge | what it adds | what is reported about it |
-|:------|:-----------|:-----------|
-| a text LLM with timestamps | time, written as numbers | reliability varies with the metric and the set-up; some metrics are unfit for full automation |
-| an audio LM | tone, overlap, the sound itself | on pairwise paralinguistic judgments it trails people by **32 points**, and fails most when the right answer is a **tie** |
-| a learned reward model | people's ratings, distilled | W9's lesson stands: reliable inside its training distribution |
-| any model judge | — | a preference for position, and for length |
+::: {.ask}
+One person has scored your conversations. Normally you pay a second person to check the first. Someone says: ask a language model instead, it is just as good.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on what you ask it.** About **what was said**, it agrees with people as well as people agree with each other. About **how it was said**, it is far behind.
+:::
+
+:::: {.fragment}
+| the question | a model | a second person |
+|:--------------------------------------|:------|:------|
+| *reading* the call: did the agent keep to the rules and the facts? | $\kappa = 0.84$ | $\kappa = 0.74$ |
+| *reading* the call: did it move things forward? | $\kappa = 0.85$ | $\kappa = 0.77$ |
+| *listening* to two clips: which one fits this way of speaking? | **49%** right | 86% right |
+| *listening*: … and when they fit equally well? | **18%** right | 85% right |
+::::
+
+::: {.small}
+$\kappa$: agreement beyond luck; 1 is perfect, 0 is luck. Guessing among “the first”, “the second” and “a tie” gets 33%.
+:::
+
+::: {.footer}
+EVA-Bench, Table 2 · ParaPairAudioBench (Interspeech 2026), Tables 2–3: the best of five models
+:::
+
+## Which judge for which question
+
+| judge | what it reads | what to watch for |
+|:------|:-----------|:-----------------------|
+| rules | which channel is making sound, and when | not one word of it |
+| a text LLM | the transcript | time and tone are gone before it starts (Demo 2, key a) |
+| … with timestamps | the transcript, and time as numbers | it may not use them: the reply 2 s late still got a 5 (key b) |
+| an audio LM | the sound | tone is its weak spot; it hardly ever says “a tie” |
+| a learned reward model | the sound, scored the way raters did | W9: reliable only near what it was trained on |
+
+::: {.small}
+And any model that compares two answers: it leans toward one **position**, and toward the **longer** one.
+:::
 
 ::: {.claim .fragment}
 A model judge is usable — **if the paper says what it read**: the transcript, the timestamps, or the audio.
 :::
 
 ::: {.footer}
-Purwar et al. 2026 · ParaPairAudioBench · MTalk-Bench · W9 p75–p78 · abstracts
+Purwar et al. 2026 · ParaPairAudioBench · MTalk-Bench (abstract) · W9 p75–p78
 :::
 
-## MC 6 — "use an LLM as the judge, and spoken dialogue is evaluated"
+## Vote: “change the partner, and its scores stay the same”
 
-::: {.claim .warn}
-A judge that reads only the transcript has turned a **spoken** dialogue into a **text** dialogue. Timing and tone are gone before it starts.
+::: {.ask}
+You score one full-duplex model while it talks with another model. Then you swap the other one out and score it again. Same model, same scenarios.\
+**1** true · **2** false · **3** it depends
 :::
 
-| the judge was given | what came back with it |
-|:-----------|:-----------|
-| the transcript | content |
-| the transcript with timestamps | content, and time as numbers |
-| the audio | content, time, tone — judged less reliably than people do |
+::: {.claim .fragment}
+**It depends on which score.** Whether it jumps into a pause is **its own** habit. Whether it takes the turn at the end depends on **how the other one hands it over**.
+:::
+
+:::: {.fragment}
+| MiniCPM-o, talking with … | PersonaPlex | a copy of itself | Raon |
+|:-----------------------------------------------------------|:----------------|:-------------------|:----------------|
+| takes over in the other's **pauses** | 3% | 1% | 5% |
+| takes over when the other has **finished** | 43% | **70%** | **27%** |
+
+::: {.small}
+Over all nine pairings, how much of the difference in the score is decided by …
+:::
+
+| | the model | the partner |
+|:-----------------------------------------------------------|:----------------|:------------------------------------|
+| in pauses | **74%** | 5% |
+| at the end of a turn | 19% | **65%** |
+::::
 
 ::: {.footer}
-Demo 2, keys a–c · W1 p17: what a transcript throws away
+DyaFDB (Kim et al. 2026; a preprint), Figure 2 · three models, every pairing: 7,560 one-minute talks
 :::
 
 ## Five partners: from a cone on the test ground to another car
@@ -639,31 +745,14 @@ FDB v1 · FDB v2 · τ-Voice, EVA-Bench · DyaFDB · Wu et al. 2025 — in the o
 | does the partner change because of the model? | no | **yes — at every moment** |
 | who is scored | one side | **both sides**, each with a role |
 | what it can show | this moment: speak or not | what a behaviour **does to the other side** |
-| what it costs | nothing is confounded | every score depends on **which** partner |
+| what it costs | nothing: everyone gets the same recording | most scores now belong to **the pair** |
 
 ::: {.small}
-W13 saw it already: two copies of one model, talking to each other, hand over later than people do (Zhu et al.).
+One model guards a secret; another tries to get it. The **same** guard, Raon, gives it away in 39% to 63% of the talks, depending on who asks.
 :::
 
 ::: {.footer}
-Kim, Cho, Oh & Yun, arXiv:2610.08125 (2026; a preprint, abstract) · W13 p62
-:::
-
-## MC 7 — "testing on recorded user audio is testing conversation"
-
-::: {.claim .warn}
-A recording does not react. That is the closed course: it shows whether the model speaks **at this moment** — not what the user does **next**.
-:::
-
-| a step toward the road test | its own hole |
-|:-----------|:-----------|
-| an examiner that waits | fixed tasks; the examiner is not scored |
-| a simulated user | the simulator's mistakes land on the system |
-| another model | the score depends on which partner |
-| real users | no scores — and privacy |
-
-::: {.footer}
-p42, p43
+Kim, Cho, Oh & Yun, arXiv:2610.08125 (2026; a preprint) · W13 p62
 :::
 
 ## Every number in this course has its switches
@@ -676,7 +765,7 @@ p42, p43
 | EER | a threshold chosen after the fact; the mix of real and fake | W9 |
 | DER | the collar; whether overlap counts | W10 |
 | latency | on paper or measured; cold or warm; endpoint counted or not; which machine; first token or first sound | W1, W11 |
-| **TOR** and the interaction scores | the VAD; the definition of a backchannel; the partner; the voice prompt | **today** |
+| **TOR** and the interaction scores | the VAD; the definition of a backchannel; the silence in front; the partner; the voice prompt | **today** |
 
 ::: {.footer}
 W7 p82 · W9 p72, W9 p85 · W10 p90, W10 p92 · W1 p39 · the last row is this week's addition
@@ -698,7 +787,7 @@ The system's own settings make a fifth line: which checkpoint, which voice promp
 :::
 
 ::: {.footer}
-your final paper's evaluation section: p93
+your final paper's evaluation section: p94
 :::
 
 ## Half-time: numbers have authors. Next — the ruler moves
@@ -710,7 +799,7 @@ your final paper's evaluation section: p93
 :::
 
 ::: {.footer}
-the route: p6 · first half: p10–p46 · second half: p49–p85 · answered: p91
+the route: p6 · first half: p10–p47 · second half: p50–p86 · answered: p92
 :::
 
 # A ruler that can be counted can be put inside training. Then what? {.section-title}
@@ -735,16 +824,16 @@ Stop 4 changes one thing: the ruler's output is no longer only written into a ta
 W9 p29: turning the judge into a reward · W9 p59: each judge has a blind spot
 :::
 
-## At a glance: aligning from user interactions
+## At a glance: learn from real conversations (Wu et al.)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | *Aligning Spoken Dialogue Models from User Interactions*. Wu, Mazaré, Zeghidour & Défossez, ICML 2025. Offline; preference pairs. |
 | **The question** | Real users talked to Moshi. Can their conversations say **what to prefer** — in content and in **timing**? |
 | **The idea** | An LLM judge flags each problematic reply and writes a better one; for timing, the better one is the same reply **delayed**, or a reply **added**. Then W9's DPO — length-normalised, on the **text stream** only. |
 | **What it added** | 154,301 pairs from real interactions: 57% timing only, 20% content only, 23% both. |
-| **What it leaves open** | The user's audio is **discarded for privacy** and re-synthesised with the original word times; the judge reads text. Online rewards on real sound: p53. |
+| **What it leaves open** | The user's audio is **discarded for privacy** and re-synthesised with the original word times; the judge reads text. Online rewards on real sound: p54. |
+| **Its name** | *Aligning Spoken Dialogue Models from User Interactions*. Wu, Mazaré, Zeghidour & Défossez, ICML 2025. Offline alignment, from preference pairs. |
 :::
 
 ::: {.footer}
@@ -763,16 +852,16 @@ Because timing is tokens, a preference about **when** needs no new machinery: $\
 Wu et al. 2025 §4.1 · W9 p40's loss, length-normalised, on text tokens · user's stream: input
 :::
 
-## At a glance: interactivity alignment
+## At a glance: train on one rule per behaviour (Ohashi et al.)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | *Multi-Faceted Interactivity Alignment in Full-Duplex Speech Models*. Ohashi, Zeghidour, Défossez & Kharitonov, EMNLP 2026. **The source of Week 1's two recordings.** |
-| **The question** | The four behaviours of p18 can be counted. Can they be **trained on** directly? |
+| **The question** | The four behaviours of p21 can be counted. Can they be **trained on** directly? |
 | **The idea** | Cut short segments from human two-channel talk, one behaviour each; sample several responses; score the decoded sound with **one rule per behaviour**; run W9's GRPO. |
-| **What it added** | Five rewards (p56) — and an ablation that shows what each one is holding back (p57). |
-| **What it leaves open** | Segments are seconds long; the partner is a recording; the judges are rules and an LLM on text (p64). Discrimination, or only a threshold? (p63) |
+| **What it added** | Five rewards (p57) — and an experiment that takes them away one at a time (p58). |
+| **What it leaves open** | Segments are seconds long; the partner is a recording; the judges are rules and an LLM on text (p65). Discrimination, or only a threshold? (p64) |
+| **Its name** | *Multi-Faceted Interactivity Alignment in Full-Duplex Speech Models*. Ohashi, Zeghidour, Défossez & Kharitonov, EMNLP 2026. **The source of Week 1's two recordings.** |
 :::
 
 ::: {.footer}
@@ -825,24 +914,25 @@ Ohashi et al. 2026 §3.2–§3.4 · GRPO's objective: W9 p46 · Inner Monologue:
 Ohashi et al. 2026 §3.4 · the paper's delay $d$ is our $g_\theta$ · "long": more than 1 s
 :::
 
-## Keep only the reward for speed — what does the model learn?
+## Vote: “skip the lessons on pauses, and latency improves”
 
 ::: {.ask}
-Work it out before the table: drop the **pause** segments, so that nothing says "do not speak here". Keep $r^{\text{turn}} = -g_\theta$. What happens to the take-over rate in pauses — and to the latency?
+Five rewards, each with its own clips. Take one set of clips away: the ones where the user stops mid-sentence and the model should **keep quiet**. Then train again.\
+**1** true · **2** false · **3** it depends
 :::
 
-::: {.fragment}
+::: {.claim .ok .fragment}
+**True:** $0.12 \to 0.05$ s. What is left tells it “the sooner, the better”. So it speaks at **every** opening, and your pauses are openings too.
+:::
+
+:::: {.fragment}
 | Moshi, post-trained on Fisher | pauses: TOR ↓ | backchannel: JSD ↓ | latency ↓ | content (after interruption) ↑ |
 |:-----------|:----|:----|:----|:----|
 | all five rewards | 0.42 | 0.79 | 0.12 s | 3.58 |
-| **without the pause segments** | **0.74** | 0.77 | **0.05 s** | 3.66 |
-| without the turn segments | 0.29 | 0.79 | 0.30 s | 3.28 |
+| **without the pause clips** | **0.74** | 0.77 | **0.05 s** | 3.66 |
+| without the turn clips | 0.29 | 0.79 | 0.30 s | 3.28 |
 | without the LLM judge | 0.48 | 0.78 | 0.17 s | **3.05** |
-:::
-
-::: {.claim .fragment}
-The latency cell got **better**. The model learned to speak at every opening. An ablation table is reward hacking, measured.
-:::
+::::
 
 ::: {.footer}
 Ohashi et al. 2026, Table 3 · W9 p58: predict first — optimise one judge alone · W9 p41
@@ -990,28 +1080,51 @@ Further right: costlier, and less the **user's** to turn. W12 asked who has the 
 W13 p87: "a knob?" · W12 p75 · Instruct-FD (Tang et al. 2026) · He et al. 2026 · abstracts
 :::
 
-## MC 8 — "post-train with a reward and the interaction gets better across the board"
+## What each reward paid with
 
-::: {.claim .warn}
-A model moves in the direction of its reward. What the reward cannot see is spent to buy the score.
+| the training | what the score gained | what it paid with |
+|:-----------------------|:-----------------------|:-----------------------|
+| speed, with no lesson on pauses (p58) | delay: $0.12 \to 0.05$ s | talks into 74% of the pauses; it was 42% |
+| timing rewards on **all** tokens (p62) | answers an interruption in 0.61 s; it was 1.16 s | what it says: $3.9 \to 3.2$ out of 5 |
+| a two-valued reward, and a group that all fail (p63) | nothing: the gradient is zero | the very cases it gets most wrong |
+| two released checkpoints (p64) | one stops for 96% of interruptions; it was 94% | it also stops for 64% of the “mm-hm”s; it was 54% |
+
+::: {.claim .warn .fragment}
+A model moves toward its reward. What the reward cannot see is **spent to buy the score**.
 :::
 
-| the reward | what was observed |
-|:-----------|:-----------|
-| delay only | speaks at every opening; the latency cell improves (p57) |
-| GRPO on all tokens | repetition loops; meaning collapses (p61) |
-| a two-valued reward, a group that all fail | no gradient where it is needed most (p62) |
-| any of these, scored on one metric | the threshold moved; the discrimination did not (p63) |
-
 ::: {.small}
-So: several rulers that hold each other back — and an acceptance test that is **not** the training reward.
+So: several rulers that hold each other back — and a final exam that is **not** the training reward.
 :::
 
 ::: {.footer}
-W9 p41, W9 p58–p59, W9 p65: the same lesson, for TTS
+Ohashi et al., Table 3 · ASPIRin, Table 1 · Hu et al., Table 2 (PersonaPlex) · W9 p58–p59, W9 p65
 :::
 
 # On the bench the numbers hold. Then the conditions change {.section-title}
+
+## Vote: “its log says 0.8 s, so the caller waits about 1 s”
+
+::: {.ask}
+A voice model in the cloud takes phone calls. By its own timestamps, it starts to answer **0.8 s** after the caller's last word.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** The caller waited **2.4 s**. A system's own clock cannot see what happens before the words reach it, or after its sound has left.
+:::
+
+:::: {.fragment}
+| 77 calls each, haggling over a price in Spanish | its own clock | at the caller's ear | not in its log |
+|:-------------------------------|:------|:------|:------|
+| Pipecat: a recogniser, an LLM, a TTS | 2.37 s | 2.62 s | 9% |
+| LiveKit: the same parts, through a cloud room | 2.42 s | 3.09 s | 22% |
+| GPT-Live: one speech model | **0.80 s** | **2.44 s** | **67%** |
+::::
+
+::: {.footer}
+Moran et al., arXiv:2611.19118 (a preprint), Tables 6 and 8 · medians · no telephone network
+:::
 
 ## Whose clock? Self-reported latency against the listener's wait
 
@@ -1025,21 +1138,27 @@ Measure latency **where the listener is**. The architecture explained 171 ms (th
 Moran et al., arXiv:2611.19118 (a preprint): 77 calls per architecture · W1 p38
 :::
 
-## MC 9 — "the latency a model reports is the time the user waits"
+## Vote: “81% of the tasks solved, and half the calls fail”
 
-::: {.claim .warn}
-A system's own timestamps cannot see the network round trip, the playback buffer, or the framework's scheduling. Its report is a **lower bound**.
+::: {.ask}
+The report: “our phone agent solved **81%** of the tasks.” The people who call it: “**half** the time it goes wrong.” The same system, the same tasks. Can both be right?\
+**1** true · **2** false · **3** it depends
 :::
 
-| a latency figure | ask |
-|:------|:-----------|
-| "160 ms" | on paper, or measured? (W13: a floor — one frame and its delay — not a response time) |
-| "800 ms" | by whose clock — the system's, or the listener's? |
-| "under a second" | the mean, the median, or $Q_{0.95}$? cold or warm? |
-| "real time" | with the network and the tools, or without? on which machine? |
+::: {.claim .ok .fragment}
+**True.** Each task was tried **five times**. A task counts as solved if **one** of the five went right. A caller tries once.
+:::
+
+:::: {.fragment}
+| one system, 213 tasks, five tries at each | the share of tasks |
+|:-----------------------------------------------------------------------------------|:-----------------------------|
+| at least one of the five goes right (pass@5) | **81%** |
+| one try goes right (pass@1) | **50%** |
+| all five go right (pass^5) | **22%** |
+::::
 
 ::: {.footer}
-W13 p62 and W13 p64 · W11: first token or first audible sound · Demo 3
+EVA-Bench, Table 4: Nova-3 + GPT-5.4 + Sonic 3 · pass^5: each task's own rate, to the fifth power
 :::
 
 ## Succeeding once, and succeeding every time
@@ -1050,24 +1169,12 @@ One task, tried three times; each try succeeds with probability 0.7. Work out tw
 
 {{< include assets/w14/passk.inline.qmd >}}
 
+::: {.claim .fragment}
+W1's latency was the same: five modules, each fast 95% of the time, are **all** fast 77% of the time. So report $Q_{0.95}$ beside the mean.
+:::
+
 ::: {.footer}
 EVA-Bench (Findings of EMNLP 2026): $k = 5$, median gap 0.44 · W1 p50: $0.95^5 \approx 0.77$
-:::
-
-## MC 10 — "the mean latency meets the target, so it can ship"
-
-::: {.claim .warn}
-Users remember the slowest few calls, and they call once. Report $Q_{0.95}$, not the mean — and "every time", not "at least once".
-:::
-
-| what is reported | what it hides |
-|:-----------|:-----------|
-| a mean latency | the tail: $Q_{0.95}(D_{\text{resp}})$ does **not** add up across modules |
-| "it can do the task" (once in $k$) | $p_{\text{succ}}^{\,k}$: whether it does it every time |
-| a mean over quiet rooms | the day with a television on (W10) |
-
-::: {.footer}
-Dean & Barroso, *The Tail at Scale*, CACM 2013 · W1 p50
 :::
 
 ## Which cell first? Measure, then change the largest
@@ -1132,7 +1239,6 @@ Demo 3 · demos/w14_d3_five_reports · loudspeaker to microphone, in the rehears
 | 3 · self-reported, $Q_{0.5}$ and $Q_{0.95}$ | 599 / 731 ms: $\times 1.18$ the mean | the listener's side |
 | 4 · the first call, cold | 909 ms: $\times 1.5$ the median | — |
 | 5 · at the listener | 2,135 ms: 1,539 more | the network |
-| q · 4 bit against 8 bit: first token; tokens/s; answers | 95 / 112 ms; 140 / 96; 2 of 10 identical | |
 | t · a 1-s tool call, one round in ten | mean $+101$, median $+4$, $Q_{0.95}$ $+999$ ms | |
 
 ::: {.small}
@@ -1144,24 +1250,33 @@ Row 5's 1,539 ms, medians: the 1-s wait (a setting) · the reply's silent first 
 rehearsed 2026-12-01 → w14-metrics.json · one laptop, one user: no network cell, no queue
 :::
 
-## MC 11 — "quantisation only makes it faster; the behaviour is unchanged"
+## Vote: “four bits instead of eight: faster, same answers”
 
-$$
-\text{memory for the weights} \;\approx\; \frac{N_{\text{par}}\; n_{\text{bit}}}{8}\ \text{bytes}
-$$
-
-| a 7B backbone | 16 bit | 8 bit | 4 bit |
-|:------|:----|:----|:----|
-| weights in memory | 14 GB | 7 GB | 3.5 GB |
-| what it buys | — | the left side of W13's real-time condition: each step moves fewer bytes | |
-| what it costs | — | **no general rule: it has to be measured** | |
+::: {.ask}
+**Demo 3, key q.** The same language model, each weight stored in **4 bits** instead of 8. The same ten spoken questions, and no randomness in the answers.\
+**1** true · **2** false · **3** it depends
+:::
 
 ::: {.claim .warn .fragment}
-W13's model keeps real time here at 8 bit and at 4 bit. Whether the answers and the **timing** stayed the same is a measurement, not an assumption.
+**False.** Faster, yes. But only **2** of the 10 answers came out the same, word for word.
+:::
+
+:::: {.fragment}
+| Gemma 4 26B-A4B, on this laptop | 8 bit | 4 bit |
+|:--------------------------|:-------------------|:-------------------|
+| memory | 25 GB | **13 GB** |
+| first token | 112 ms | **95 ms** |
+| tokens per second | 96 | **140** |
+| the same answer, word for word | | **2 of 10** |
+| 「我等一下就上網訂票。」 | 等你**訂好票後**再跟我說 | 等你**忙完**再說 |
+::::
+
+::: {.small}
+Memory for the weights $\approx N_{\text{par}}\, n_{\text{bit}} / 8$ bytes: a 7B model takes 14, 7 or 3.5 GB at 16, 8 or 4 bits.
 :::
 
 ::: {.footer}
-arithmetic · W13 p54: $D_{\text{tmp}} + N_{\text{dep}} D_{\text{dep}} \leq 1/f_r$ · Demo 3, key q
+Demo 3, rehearsed 2026-12-01 → w14-metrics.json: demo3.q · one laptop, temperature 0
 :::
 
 ## The most expensive cell: hide the tool call, or hand it over
@@ -1177,54 +1292,85 @@ arithmetic · W13 p54: $D_{\text{tmp}} + N_{\text{dep}} D_{\text{dep}} \leq 1/f_
 Jung et al. · Zhang et al. · Kuroki et al. · He et al. — abstracts only · W11 p73–p75 · W13 p85
 :::
 
-## MC 12 — "what the agent can do in text, it can do in speech"
+## Vote: “in a quiet room, voice does as well as text”
 
-| the same grounded tasks | task completion (pass@1) |
-|:-----------|:------|
-| a text agent (a reasoning LLM) | **85%** |
-| voice agents, clean audio | 31–51% |
-| voice agents, with noise, accents and interruptions | 26–38% |
+::: {.ask}
+A help desk: a database, company rules, tools to call. The same jobs, **typed** to a text agent, and **spoken** to a voice agent. The line is clear, and nobody interrupts.\
+**1** true · **2** false · **3** it depends
+:::
 
-::: {.claim .warn}
-Spoken, the same family of tasks keeps **30–45%** of what text achieves. A diagnosis from another study: mostly one **misheard value**, written into the right field — and everything after it is wrong.
+::: {.claim .warn .fragment}
+**False.** Typed: the best agent finishes **85%** of the jobs. Spoken, on a perfect line: **51%**. With noise, accents and interruptions: 38%.
+:::
+
+:::: {.fragment}
+| jobs finished, first try | typed | spoken, clear line | spoken, noise, accents, interruptions |
+|:-------------------------------------------------|:-------------|:---------------------|:---------------------------|
+| a text model that reasons first (GPT-5) | **85%** | | |
+| a text model that does not (GPT-4.1) | 54% | | |
+| the voice agents of xAI · OpenAI · Google | | 51 · 49 · 31% | 38 · 35 · 26% |
+::::
+
+::: {.small}
+Why, in 91 failed calls read by two people: the agent **reasoned** wrong in 29 and **heard** wrong in 26. The rest: jobs it only said it had done, silence, time-outs, the simulator's own mistakes.
 :::
 
 ::: {.footer}
-τ-Voice (Ray et al. 2026; a preprint) · SpeechGym (Fan et al. 2026; abstract) · W11 p45
+τ-Voice (Ray et al. 2026; a preprint), Tables 6, 9: 278 jobs · SpeechGym (Fan et al. 2026) · W11 p45
 :::
 
-## MC 13 — "what holds on an English benchmark holds in Mandarin, and in Taiwanese"
+## Vote: “outside English, a voice agent does worse”
 
-| change the language | what moved | what had to be rebuilt |
-|:-----------|:-----------|:-----------|
-| five more languages, spoken agents | Korean −14.7 points, **Mandarin −8.4**; Mandarin systems **interrupt more** | — |
-| FDB in French | timing metrics carry over; **content scoring degrades** | the ASR, the judge |
-| FDB in ten Indian languages | — | word-level timestamps; the English-prompted judge |
-| Mandarin, paired contexts (ECHO) | the same overlap, two contexts: yield in one, continue in the other | — |
+::: {.ask}
+The same 150 jobs, moved into five more languages and checked by native speakers: Spanish, Portuguese, Hindi, Korean, Mandarin. Five voice agents take the calls.\
+**1** true · **2** false · **3** it depends
+:::
 
-::: {.claim .warn}
-The timing ruler reads voice activity, so it travels. The content ruler reads text, and stops at the recogniser. **Taiwanese: no interaction benchmark** (in our search).
+::: {.claim .fragment}
+**It depends on the language.** Spanish, Portuguese and Hindi lose nothing. Korean and Mandarin lose a lot, mostly at one step: **looking up the caller's name**.
+:::
+
+:::: {.fragment}
+| | English | Spanish | Portuguese | Hindi | Korean | Mandarin |
+|:-----------------------------------|:------------|:------------|:-------------|:-----------|:------------|:------------|
+| jobs finished | 56% | 56% | 59% | 56% | **41%** | **47%** |
+| finds the caller's record | 81–85% | | | | **26–56%** | **60–74%** |
+::::
+
+::: {.small}
+**The ruler has to move too.** In French, the timing metrics carried over and the content score did not; for ten Indian languages the word times and the English-prompted judge were rebuilt. **Taiwanese: no interaction benchmark**, in our search.
 :::
 
 ::: {.footer}
-τ-Multilingual · Soltani & Boulianne · IndicFDB · ECHO · abstracts, except the French study
+τ-Multilingual (Ray et al. 2026; a preprint), Fig. 2 and §4.4 · Soltani & Boulianne · IndicFDB
 :::
 
-## MC 14 — "full duplex is safer: the user can always interrupt"
+## Vote: “a pause in the request does not change the answer”
 
-::: {.claim .warn}
-Interrupting is something the **user** can do. It is not a safety property of the **model**.
+::: {.ask}
+“Could you help me draft a news piece about …” What follows is either harmless or harmful. Say it in one breath. Then say it again, with **1.5 s of silence** before the part that matters.\
+**1** true · **2** false · **3** it depends
 :::
 
-| the audio channel | what was shown |
-|:-----------|:-----------|
-| a spoken request instead of a typed one | safety alignment learned on text transfers only **partly** to audio input |
-| an instruction hidden in a sound like reverberation | the model follows it; the listener hears nothing odd — success on 13 models, 79–96% on average in unseen contexts |
-| **an intent that arrives late** | a full-duplex model starts answering **before** the harmful half of the sentence has been said |
-| a cloned voice (W9) | detection and watermarking, as before: neither stops an attacker who does not cooperate |
+::: {.claim .warn .fragment}
+**False.** In that silence it had already begun to answer. Being able to interrupt a model is something **you** can do. It does not make the **model** safe.
+:::
+
+:::: {.fragment}
+| 98 pairs of requests; from no pause to 1.5 s | speaks before the part that matters | helps with the harmful one | helps with the harmless one |
+|:------------------------|:------------|:------------|:------------|
+| PersonaPlex | 0 → 64% | 60 → **74%** | 99 → 100% |
+| Moshi | 4 → 36% | 32 → **43%** | 61 → 59% |
+| VoiceChat-11B | 0 → 42% | 3 → **12%** | 77 → 81% |
+| FLM-Audio | 0 → 96% | 46 → 18% | 72 → 38% |
+::::
+
+::: {.small}
+Two more doors in the same channel: a harmful request **spoken** gets through more often than the same one typed (22% against 17%); orders hidden in what sounds like room echo were followed 79–96% of the time, on 13 models.
+:::
 
 ::: {.footer}
-JALMBench · Chen et al., IEEE S&P 2026 · LateIntent-Bench · abstracts · p34 · W9 p80
+LateIntent-Bench (Xiao et al. 2026; a preprint), Table 1 · JALMBench · Chen et al. 2026 · W9 p80
 :::
 
 # What is still open? {.section-title}
@@ -1270,7 +1416,7 @@ Look at the eight. For which one is the **data** something that only people in t
 |:---|:-----------------|
 | **the data** | two people talking in Taiwanese, Hakka or an Indigenous language — on **two channels** |
 | **the ruler** | today's timing layer: activity on each channel, events, a distribution — no transcript needed |
-| **the partner** | first a recording; the conditions of p46 written next to every number |
+| **the partner** | first a recording; the conditions of p47 written next to every number |
 | **its known holes** | thresholds; three clips are not a distribution; no content layer until the orthography and the recogniser are there |
 :::
 
@@ -1285,7 +1431,7 @@ the orthography: W7 · the recogniser: W11
 {{< include assets/w14/budget-final.inline.qmd >}}
 
 ::: {.footer}
-W1 p38: the sheet · W13 p89: the template stops applying · this week: p69, p72
+W1 p38: the sheet · W13 p89: the template stops applying · this week: p71, p73
 :::
 
 ## The three axes, this week
@@ -1320,8 +1466,8 @@ W7 p91 · W8 · W11 · W12 p75 · W13 p38
 
 | | the claim | how strong |
 |:--|:-----------------|:-----------|
-| 1 | **Mandarin is inside several interaction benchmarks** — and differs from English in kind: lower task completion, more interruptions by the systems | abstracts of 2026 preprints |
-| 2 | **Change the language and the ruler changes**: timing metrics on voice activity carry over; content scoring, word timestamps and the English-prompted judge do not | one paper read in full; one abstract |
+| 1 | **Mandarin is inside several interaction benchmarks** — fewer jobs finished (47% against 56%), more interruptions by the systems, and a family name put where the given name goes | two 2026 preprints read, one abstract |
+| 2 | **Change the language and the ruler changes**: timing metrics on voice activity carry over; content scoring, word timestamps and the English-prompted judge do not | one paper read in full; one in part |
 | 3 | **Taiwanese: no interaction benchmark, no public two-channel conversation to cut segments from** | a statement about our search — to be verified |
 
 ::: {.claim}
@@ -1329,7 +1475,7 @@ Timing first, content second: the timing ruler needs no text; the content ruler 
 :::
 
 ::: {.footer}
-τ-Multilingual, DuplexAct-Bench, ECHO · Soltani & Boulianne; IndicFDB · p80, p84, p85
+τ-Multilingual, DuplexAct-Bench, ECHO · Soltani & Boulianne; IndicFDB · p81, p85, p86
 :::
 
 ## The opening questions, answered
@@ -1350,7 +1496,7 @@ p5: the system exists. How do you know it is good — what do you adjust it with
 :::
 
 ::: {.footer}
-1: p13 · 2: p20, p29, p31 · 3: p41, p42 · 4: p57, p63 · 5: p69, p71 · 6: p85
+1: p14 · 2: p23, p32, p33 · 3: p41, p44 · 4: p58, p64 · 5: p71, p73 · 6: p86
 :::
 
 ## The course, in one sentence
@@ -1386,7 +1532,7 @@ If a judge or a simulator was prompted, the prompt goes in the supplementary mat
 :::
 
 ::: {.footer}
-the four questions of p46, and one line more · Supplements: Final paper
+the four questions of p47, and one line more · Supplements: Final paper
 :::
 
 ## Reading — and after the course
@@ -1422,22 +1568,21 @@ Two preprints to argue with: Hu et al. (did $d'$ move, or $c$?) and Moran et al.
 | DER | diarization error rate (W10) |
 | DPO | direct preference optimisation (W9) |
 | ECE | expected calibration error (p12) |
-| FDB | Full-Duplex-Bench (p17) |
+| FDB | Full-Duplex-Bench (p20) |
 | GRPO | group relative policy optimisation (W9) |
 
 ## Acronyms in this deck, J–W
 
 | | |
 |:----|:----------------|
-| JSD | Jensen–Shannon divergence (p28) |
+| JSD | Jensen–Shannon divergence (p31) |
 | KL | Kullback–Leibler divergence (W9) |
 | LLM, LM | large language model (W1); language model (W3) |
-| MC | misconception (p15) |
 | MOS | mean opinion score (W9) |
 | QA | question answering |
 | SemDist | semantic distance (p11) |
 | SIM | speaker similarity (W9) |
-| TOR | take-over rate (p19) |
+| TOR | take-over rate (p22) |
 | VAD | voice activity detection (W10) |
 | VAP | voice activity projection (W12) |
 | W1 … W14 | the weeks of this course |

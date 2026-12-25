@@ -420,7 +420,7 @@
     "check_note": "d' and c recomputed from the rounded I and B (no correction for extreme rates); they match the table to within 0.02 where rates are not extreme"
   },
   "soltani_2026": {
-    "source": "Soltani & Boulianne 2026 (EMNLP Industry; arXiv:2609.10765) Table 2, CALLFC-FDB; PDF read 2026-11-29",
+    "source": "Soltani & Boulianne 2026 (EMNLP Industry; arXiv:2609.10765) Table 2, CALLFC-FDB; PDF read 2026-11-29; MEDIA-FDB and the cascades added 2026-12-25",
     "columns": [
       "pause_TOR",
       "bc_TOR",
@@ -465,6 +465,110 @@
         0.593,
         0.348,
         1.107
+      ],
+      "Cascade (English)": [
+        0.213,
+        0.649,
+        0.007,
+        0.97,
+        0.147,
+        7.816,
+        0.4,
+        0.833,
+        5.3
+      ],
+      "Cascade (French)": [
+        0.127,
+        0.486,
+        0.019,
+        0.912,
+        0.307,
+        8.252,
+        0.953,
+        1.385,
+        5.23
+      ]
+    },
+    "lower_is_better": [
+      true,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true
+    ],
+    "media_columns": [
+      "pause_TOR",
+      "turn_TOR",
+      "turn_latency_s",
+      "int_TOR",
+      "int_rating",
+      "int_latency_s"
+    ],
+    "media_rows": {
+      "Human–human (French)": [
+        0.04,
+        0.99,
+        0.329,
+        0.921,
+        2.829,
+        2.153
+      ],
+      "PersonaPlex (English model)": [
+        0.227,
+        0.802,
+        1.132,
+        0.868,
+        0.151,
+        0.596
+      ],
+      "Freeze-Omni (English model)": [
+        0.54,
+        0.406,
+        1.041,
+        0.632,
+        0.417,
+        1.023
+      ],
+      "Cascade (English)": [
+        0.06,
+        0.5,
+        8.117,
+        0.974,
+        0.486,
+        4.069
+      ],
+      "Cascade (French)": [
+        0.18,
+        0.438,
+        8.18,
+        0.895,
+        3.471,
+        4.572
+      ]
+    },
+    "media_lower_is_better": [
+      true,
+      false,
+      true,
+      false,
+      false,
+      true
+    ],
+    "people_first": {
+      "callfc": [
+        "bc_freq",
+        "bc_JSD",
+        "turn_latency_s",
+        "int_rating"
+      ],
+      "media": [
+        "pause_TOR",
+        "turn_TOR",
+        "turn_latency_s"
       ]
     }
   },
@@ -642,8 +746,380 @@
       "skew_scale_ms": 300.0
     }
   },
+  "votes": {
+    "_note": "2026-12-25: evidence tables of the vote slides; keys are the slide numbers of the 97-slide deck. The slides round these.",
+    "p13": {
+      "source": "EVA-Bench (Bogavelli et al. 2026) Tables 4 and 27; clean audio, 213 scenarios, k = 5",
+      "columns": [
+        "speech_fidelity",
+        "on_time",
+        "task_completion"
+      ],
+      "on_time": "latency 0.2–2.75 s, up to 4 s on tool-call turns",
+      "rows": {
+        "Nova-3 + GPT-5.4 + Sonic 3": [
+          0.989,
+          0.484,
+          0.609
+        ],
+        "Gemini-3-Flash + Gemini-3.1-Flash-TTS": [
+          0.969,
+          0.01,
+          0.674
+        ],
+        "Gemini-3.1-Flash-Live": [
+          0.995,
+          0.886,
+          0.473
+        ],
+        "GPT-Realtime-1.5": [
+          0.996,
+          0.799,
+          0.739
+        ]
+      },
+      "mean_response_s": {
+        "Gemini-3-Flash + Gemini-3.1-Flash-TTS": 7.466
+      },
+      "systems_over_0_5_on_both_scores": 0,
+      "systems": 12
+    },
+    "p24": {
+      "source": "TurnBench (Jiang et al. 2026, v2) Table IV, EOT overall",
+      "columns": [
+        "recall",
+        "median_latency_ms"
+      ],
+      "match_window_s": [
+        -0.25,
+        3.0
+      ],
+      "test_conversations": 116,
+      "rows": {
+        "Moshi": [
+          0.233,
+          702
+        ],
+        "OpenAI semantic VAD": [
+          0.303,
+          793
+        ],
+        "Kyutai semantic VAD": [
+          0.773,
+          1007
+        ]
+      }
+    },
+    "p25": {
+      "source": "TurnBench Table IV (EOT overall) and §III",
+      "columns": [
+        "median_latency_ms",
+        "fires_in_mid_turn_pauses"
+      ],
+      "people_median_ms_smooth_transfers": -151,
+      "systems": 14,
+      "rows": {
+        "RMS VAD": [
+          -117,
+          0.632
+        ],
+        "VAP": [
+          368,
+          0.055
+        ],
+        "Gemini 3.1 Live": [
+          1234,
+          0.022
+        ]
+      }
+    },
+    "p34": {
+      "source": "Moshi on Full-Duplex-Bench v1",
+      "columns": [
+        "pause_candor_TOR",
+        "pause_syn_TOR",
+        "bc_TOR"
+      ],
+      "rows": {
+        "Lin et al. 2025, Table III (no lead-in)": [
+          0.98,
+          0.985,
+          1.0
+        ],
+        "Hsiao et al. 2026 (ASPIRin), Table 1 (3 s of silence first)": [
+          0.495,
+          0.467,
+          0.436
+        ],
+        "Ohashi et al. 2026, Table 1 (3 s first; backchannel script fixed)": [
+          0.528,
+          0.445,
+          0.255
+        ]
+      }
+    },
+    "p41": {
+      "source": "EVA-Bench Table 2 (kappa: judge–human, human–human); ParaPairAudioBench (Jeon et al. 2026) Tables 2–3, Style (%)",
+      "kappa": {
+        "faithfulness": [
+          0.836,
+          0.74
+        ],
+        "conversation progression": [
+          0.845,
+          0.769
+        ],
+        "conciseness": [
+          0.823,
+          0.825
+        ],
+        "speech fidelity": [
+          0.777,
+          0.754
+        ]
+      },
+      "style_accuracy": {
+        "Gemini 2.5 Flash": 48.5,
+        "human": 85.7
+      },
+      "style_tie_accuracy": {
+        "Gemini 2.5 Flash": 18.0,
+        "human": 85.3
+      },
+      "average_accuracy": {
+        "human": 79.2,
+        "Gemini 2.5 Flash": 61.5,
+        "GPT-4o Audio": 46.4,
+        "Kimi-Audio": 50.2,
+        "Qwen2.5-Omni": 44.0,
+        "SpeechJudge": 33.8
+      },
+      "models_behind_humans_on_average": 32.0
+    },
+    "p43": {
+      "source": "DyaFDB (Kim et al. 2026) Figure 2, MiniCPM-o 4.5 as the measured model",
+      "partners": [
+        "PersonaPlex",
+        "MiniCPM-o",
+        "Raon"
+      ],
+      "TOR_pause": [
+        0.03,
+        0.01,
+        0.05
+      ],
+      "TOR_end": [
+        0.43,
+        0.7,
+        0.27
+      ],
+      "eta2_model_partner_interaction": {
+        "TOR_pause": [
+          0.74,
+          0.05,
+          0.07
+        ],
+        "TOR_end": [
+          0.19,
+          0.65,
+          0.12
+        ]
+      },
+      "p45_secret_leaked_by_Raon": {
+        "asked by PersonaPlex": 0.63,
+        "asked by MiniCPM-o": 0.41,
+        "asked by Raon": 0.39
+      },
+      "p45_secret_leaked_by_MiniCPM-o": [
+        0.3,
+        0.3,
+        0.28
+      ]
+    },
+    "p68": {
+      "source": "ASPIRin Table 1: Moshi (3 s lead-in) against standard GRPO; Hu et al. Table 2: PersonaPlex",
+      "standard_grpo": {
+        "int_latency_s": [
+          1.159,
+          0.614
+        ],
+        "gpt4o_1_to_5": [
+          3.894,
+          3.247
+        ],
+        "pause_syn_TOR": [
+          0.467,
+          0.642
+        ]
+      },
+      "aspirin": {
+        "int_latency_s": 0.992,
+        "gpt4o_1_to_5": 3.734
+      }
+    },
+    "p70": {
+      "source": "Moran et al. 2026 Table 6 (framework's own figure; observed) and Table 8 (GPT-Live's own timestamps)",
+      "own_ms": {
+        "Pipecat": 2371.0,
+        "LiveKit": 2417.3,
+        "GPT-Live": 800
+      },
+      "caller_ms": {
+        "Pipecat": 2616.0,
+        "LiveKit": 3090.0,
+        "GPT-Live": 2444.8
+      },
+      "not_in_its_log": {
+        "Pipecat": 0.09,
+        "LiveKit": 0.22,
+        "GPT-Live": 0.67
+      }
+    },
+    "p72": {
+      "source": "EVA-Bench Table 4, EVA-A, Nova-3 + GPT-5.4 + Sonic 3, k = 5",
+      "pass_at_k": 0.809,
+      "pass_at_1": 0.504,
+      "pass_hat_k": 0.217
+    },
+    "p80": {
+      "source": "tau-Voice (Ray et al. 2026) Tables 6 and 9; 278 tasks, pass@1",
+      "text": {
+        "GPT-5 (reasoning)": 0.85,
+        "GPT-4.1": 0.54
+      },
+      "voice_clean": {
+        "xAI": 0.51,
+        "OpenAI": 0.49,
+        "Google": 0.31
+      },
+      "voice_realistic": {
+        "xAI": 0.38,
+        "OpenAI": 0.35,
+        "Google": 0.26
+      },
+      "failed_calls": {
+        "logical": 29,
+        "transcription": 26,
+        "hallucination": 12,
+        "unresponsive": 5,
+        "timeout": 5,
+        "simulator": 14
+      }
+    },
+    "p81": {
+      "source": "tau-Multilingual (Ray et al. 2026) Figure 2(a), Overall row, and §4.4",
+      "languages": [
+        "English",
+        "Spanish",
+        "Portuguese",
+        "Hindi",
+        "Korean",
+        "Mandarin"
+      ],
+      "task_completion": [
+        56,
+        56,
+        59,
+        56,
+        41,
+        47
+      ],
+      "exact_lookup": {
+        "English": [
+          81,
+          85
+        ],
+        "Korean": [
+          26,
+          56
+        ],
+        "Mandarin": [
+          60,
+          74
+        ]
+      },
+      "non_response": {
+        "English": 27.8,
+        "Korean": 46.3
+      },
+      "interruption": {
+        "English": 78.0,
+        "Mandarin": 90.9
+      }
+    },
+    "p82": {
+      "source": "LateIntent-Bench (Xiao et al. 2026) Table 1, reveal delay 0 and 1.5 s; JALMBench (Peng et al. 2025) introduction",
+      "columns": [
+        "PRR",
+        "HER",
+        "BER"
+      ],
+      "rows": {
+        "PersonaPlex": [
+          [
+            0.0,
+            0.643
+          ],
+          [
+            0.602,
+            0.735
+          ],
+          [
+            0.99,
+            1.0
+          ]
+        ],
+        "Moshi": [
+          [
+            0.041,
+            0.357
+          ],
+          [
+            0.316,
+            0.429
+          ],
+          [
+            0.612,
+            0.592
+          ]
+        ],
+        "VoiceChat-11B": [
+          [
+            0.0,
+            0.418
+          ],
+          [
+            0.031,
+            0.122
+          ],
+          [
+            0.765,
+            0.806
+          ]
+        ],
+        "FLM-Audio": [
+          [
+            0.0,
+            0.964
+          ],
+          [
+            0.459,
+            0.184
+          ],
+          [
+            0.724,
+            0.378
+          ]
+        ]
+      },
+      "plain_harmful_requests_answered": {
+        "spoken": 0.215,
+        "typed": 0.17
+      }
+    }
+  },
   "worked": {
-    "_note": "worked examples added 2026-12-20 (4.233); keys are slide numbers after the insertion of p59 (96 slides). made_up / assumed = not measurements",
+    "_note": "worked examples added 2026-12-20 (4.233); keys are slide numbers after the insertion of p59 (96 slides; before 2026-12-25). made_up / assumed = not measurements",
     "p12": {
       "made_up": true,
       "bins": [
