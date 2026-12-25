@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W12 demo 1：一個門檻、一條曲線（投影片 p25–p27；p28–p30 用它的數字）。
+"""W12 demo 1：一個門檻、一條曲線（投影片 p25–p27；p28、p29、p36 用它的數字）。
 
   show       課堂：讀 audio/*.wav 與 data/labels.json，Silero VAD 逐格跑過每一句，算好全部，視窗裡單鍵操作。離開時存 runs/live/<時間>/（不進版控）
   rehearse   課前：不互動，同樣算一遍，表、圖、數字存 runs/rehearsal/（進版控 = 現場的退路），並匯出到投影片的 json
@@ -1162,7 +1162,7 @@ def selftest() -> None:
     # 3. 存活函數
     S = E.survival([200, 500, 500, 900], [100, 200, 201, 500, 900, 901])
     chk("survival()：長度 ≥ T 的比例", np.allclose(S, [1, 1, 0.75, 0.75, 0.25, 0]))
-    chk("cut_at_least_once(0.1, 5) = 0.41（p30 的表）", abs(E.cut_at_least_once(0.1, 5) - 0.40951) < 1e-9)
+    chk("cut_at_least_once(0.1, 5) = 0.41（p29 的表）", abs(E.cut_at_least_once(0.1, 5) - 0.40951) < 1e-9)
     # 4. 整條流程：合成的句子＋替身偵測器
     items = fake_items(n=24, seed=5)
     st = analyse(items, StandIn(), out=lambda s: None)

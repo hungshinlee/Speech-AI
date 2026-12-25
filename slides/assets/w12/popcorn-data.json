@@ -1,4 +1,31 @@
 {
+  "still_quiet": [
+    {
+      "after_s": 0.0,
+      "one_more_pop": 10,
+      "finished": 10,
+      "sure": 0.5
+    },
+    {
+      "after_s": 1.0,
+      "one_more_pop": 5,
+      "finished": 10,
+      "sure": 0.67
+    },
+    {
+      "after_s": 2.0,
+      "one_more_pop": 2,
+      "finished": 10,
+      "sure": 0.83
+    },
+    {
+      "after_s": 3.0,
+      "one_more_pop": 0,
+      "finished": 10,
+      "sure": 1.0
+    }
+  ],
+  "still_quiet_note": "twenty bags that have just gone quiet, ten finished and ten with one more pop (after these gaps): ten and ten is invented",
   "note": "invented for the slides: the last eleven pops of a bag of microwave popcorn; the audio is synthetic",
   "gaps_s": [
     0.5,
@@ -70,5 +97,72 @@
       "read": "2026-12-24",
       "kind": "maker's page, not a paper"
     }
-  ]
+  ],
+  "guide": {
+    "who_speaks": {
+      "source": "Inoue et al. 2024 (arXiv:2403.06487), Table 2: shift, hold",
+      "English": [
+        1253,
+        11432
+      ],
+      "Mandarin": [
+        718,
+        1807
+      ],
+      "Japanese": [
+        1029,
+        1371
+      ]
+    },
+    "labels": {
+      "source": "Shannon et al. 2017, Table 1",
+      "speech": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "not_yet": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "exams": {
+      "source": "FastTurn (arXiv:2604.01897), Table 3: accuracy (%), Mandarin",
+      "tests": [
+        "Smart Turn",
+        "Easy Turn",
+        "FastTurn"
+      ],
+      "Smart Turn": [
+        90.53,
+        76.86,
+        49.21
+      ],
+      "Easy Turn": [
+        57.16,
+        96.38,
+        78.05
+      ],
+      "FastTurn": [
+        76.58,
+        94.5,
+        79.62
+      ]
+    }
+  }
 }

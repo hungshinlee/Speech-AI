@@ -19,7 +19,7 @@
 # 環境：demo.py 用共用的 ../.venv（Silero VAD、文字 LLM、Whisper、畫圖）；只聽聲音的兩個讀者與壓平音高住在 ../.venv-turn
 #       （./setup.sh 建），demo.py 用子程序叫它（turn_worker.py）。replay／fake／selftest／export 不需要 ../.venv-turn。
 # 錄音與手標是 Demo 1 的：先在 ../w12_d1_threshold_curve 做完 record 與 label。
-# 課堂上的講法與按鍵順序寫在投影片 p50 講稿的【操作】。
+# 課堂上的講法與按鍵順序寫在投影片 p51 講稿的【操作】。
 set -euo pipefail
 cd "$(dirname "$0")"
 export HF_HUB_OFFLINE=1

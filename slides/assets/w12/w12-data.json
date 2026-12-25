@@ -51,6 +51,48 @@
       "endpoint_share": 0.72
     }
   },
+  "sid_bench_en": {
+    "source": "SID-Bench, English part: Xia et al. 2026 (ICME; arXiv:2603.24144), Table II; read 2026-12-25",
+    "defined": "irl_s: from the word where the interruption becomes clear to the moment the system stops (only the ones handled correctly); fir: false stops / all test cases; apt_s: average penalty time",
+    "guide_line": "drawn by eye: 0.906 exp(-t / 0.47)",
+    "systems": [
+      {
+        "key": "vad",
+        "name": "FSMN-VAD",
+        "irl_s": 0.0,
+        "fir": 0.906,
+        "apt_s": 3.328
+      },
+      {
+        "key": "freeze",
+        "name": "Freeze-Omni (Silero VAD)",
+        "irl_s": 0.141,
+        "fir": 0.669,
+        "apt_s": 2.429
+      },
+      {
+        "key": "firered",
+        "name": "FireRedChat (pVAD)",
+        "irl_s": 0.474,
+        "fir": 0.734,
+        "apt_s": 2.997
+      },
+      {
+        "key": "moshi",
+        "name": "Moshi",
+        "irl_s": 2.517,
+        "fir": 0.01,
+        "apt_s": 1.749
+      },
+      {
+        "key": "sid",
+        "name": "SID-model (the authors' own)",
+        "irl_s": 0.444,
+        "fir": 0.14,
+        "apt_s": 0.921
+      }
+    ]
+  },
   "cut_at_least_once": {
     "assumption": "pauses within a turn are independent (an assumption)",
     "rows": [

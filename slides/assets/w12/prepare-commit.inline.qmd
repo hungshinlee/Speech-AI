@@ -1,6 +1,6 @@
 <!-- 由 scripts/make_figs_w12.py 產生，勿手改；投影片用 {{< include assets/w12/prepare-commit.inline.qmd >}} 貼入 -->
 ```{=html}
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 350" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 378" width="100%" style="display:block;height:auto" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
 <g class="fragment" data-fragment-index="0">
 <rect x="150.0" y="40.0" width="810.0" height="34.0" rx="3" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.0"/>
 <rect x="150.0" y="40.0" width="438.8" height="34.0" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
@@ -568,14 +568,16 @@ z
 <text x="404.8" y="214.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto" textLength="372.4" lengthAdjust="spacing">— negative: before the user has finished</text>
 </g>
 <g class="fragment" data-fragment-index="2">
-<rect x="150.0" y="240.0" width="396.0" height="96.0" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.4"/>
-<rect x="564.0" y="240.0" width="396.0" height="96.0" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<rect x="150.0" y="240.0" width="396.0" height="126.0" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.4"/>
+<rect x="564.0" y="240.0" width="396.0" height="126.0" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
 <text x="166.0" y="268.0" font-size="19" font-weight="700" fill="#0b5cad" text-anchor="start" dominant-baseline="auto">prepare: start computing</text>
 <text x="166.0" y="296.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">wrong? throw it away —</text>
 <text x="166.0" y="322.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">the user never hears it</text>
 <text x="580.0" y="268.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="start" dominant-baseline="auto">commit: send the sound out</text>
 <text x="580.0" y="296.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">wrong? that is a cut-in —</text>
 <text x="580.0" y="322.0" font-size="19" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="auto">it cannot be taken back</text>
+<text x="166.0" y="350.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">popcorn: get the bowl out</text>
+<text x="580.0" y="350.0" font-size="19" font-weight="400" fill="#6b7280" text-anchor="start" dominant-baseline="auto">popcorn: open the door</text>
 </g>
 </svg>
 ```

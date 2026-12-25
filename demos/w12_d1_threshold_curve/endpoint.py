@@ -2,7 +2,7 @@
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
 """W12 demo 1 的算術：靜音門檻式的 endpointing，只用 numpy。
 
-記號照投影片（p23、p28、p30）：
+記號照投影片（p23、p28、p29）：
   a_t          一格一個 0／1：這一格有沒有語音（frame t 涵蓋 [tΔ, (t+1)Δ)，判斷在 (t+1)Δ 才有）
   Δ            frame shift = hop ÷ fs 秒
   T_sil        門檻，以格數計；時間是 T_sil·Δ
@@ -100,5 +100,5 @@ def survival(durations_ms, T_ms) -> np.ndarray:
 
 
 def cut_at_least_once(S: float, n_pause: int) -> float:
-    """p30：一輪有 n_pause 次停頓、各次獨立時，至少被開口一次的機率。"""
+    """p29：一輪有 n_pause 次停頓、各次獨立時，至少被開口一次的機率。"""
     return 1.0 - (1.0 - S) ** n_pause

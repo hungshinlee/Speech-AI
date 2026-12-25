@@ -64,7 +64,7 @@ Last week the decision moved **inward**, level by level. At L2 nothing is left o
 :::
 
 ::: {.footer}
-W12 p74: four levels · W12 p77: the decision moved into the data
+W12 p75: four levels · W12 p78: the decision moved into the data
 :::
 
 ## The problem this week handles, in one picture
@@ -186,7 +186,7 @@ Replace the VAD with a network and you have W12's turn detector — **still half
 | "should it speak?" | a threshold | $P(\mathbf{k}^{\text{sys}}_t \neq \text{silence} \mid \mathbf{k}_{<t})$, then a sample |
 
 ::: {.footer}
-W12 p16: turn-taking is not a downstream use of VAD · W12 p74: L0 against L2
+W12 p30: the same network, asked a new question · W12 p75: L0 against L2
 :::
 
 ## MC 2 — "it interrupts and can be interrupted, so it is full duplex"
@@ -202,7 +202,7 @@ Interruption is a **behaviour**. Full duplex is a property of the **computation*
 | a frame-by-frame model | $\mathbf{k}^{\text{usr}}_{<t}$, at every frame | yes |
 
 ::: {.footer}
-W1 p25 · W11 p19 · W12 p70 — the same misconception, now read off an equation
+W1 p25 · W11 p19 · W12 p67 — the same misconception, now read off an equation
 :::
 
 ## At a glance: dGSLM — Generative Spoken Dialogue Language Modeling
@@ -537,7 +537,7 @@ A slower clock leaves more time to compute each tick — a larger model, more te
 :::
 
 ::: {.footer}
-W12 p67: the stop budget · W8 p91: every chunk must finish in time
+W12 p68: the stop budget · W8 p91: every chunk must finish in time
 :::
 
 ## One sequence, four more ways
@@ -552,7 +552,7 @@ W12 p67: the stop budget · W8 p91: every chunk must finish in time
 :::
 
 ::: {.footer}
-all four: as described in the papers' abstracts · control tokens: W12 p76
+all four: as described in the papers' abstracts · control tokens: W12 p77
 :::
 
 ## Where the user's stream enters: three wirings, side by side
@@ -613,7 +613,7 @@ The main model stays **half duplex** — often frozen. Only "when" is trained. A
 :::
 
 ::: {.footer}
-FlexDuo: Liao et al. 2025 (a preprint) · Freeze-Omni: Wang et al., ICML 2025 · W12 p75
+FlexDuo: Liao et al. 2025 (a preprint) · Freeze-Omni: Wang et al., ICML 2025 · W12 p76
 :::
 
 ## MC 6 — "a full-duplex model is as capable as the LLM behind it"
@@ -862,7 +862,7 @@ $$
 :::
 
 ::: {.footer}
-W12 p84, W12 p67: the two budgets · W10 p96 · comparing $g_\theta$ with $g$: W14
+W12 p84, W12 p68: the two budgets · W10 p96 · comparing $g_\theta$ with $g$: W14
 :::
 
 ## MC 10 — "160 ms of latency, so it answers faster than people"
@@ -875,7 +875,7 @@ W12 p84, W12 p67: the two budgets · W10 p96 · comparing $g_\theta$ with $g$: W
 |:-----------|:------|:-----------|
 | two full-duplex models talking to each other: median floor transfer | 400–560 ms | 137 ms between people, same rule (Zhu et al. 2026) |
 | transfers that begin within the partner's last 120 ms | 1% | 10% between people |
-| and the opposite failure | cutting in too eagerly | W12 p77 |
+| and the opposite failure | cutting in too eagerly | W12 p78 |
 
 ::: {.footer}
 Zhu et al. 2026: two PersonaPlex-7B instances; Switchboard as reference · a preprint, under review
@@ -937,7 +937,7 @@ Two synthetic voices read a written dialogue, taking turns. **Draw the distribut
 {{< include assets/w13/script-g.inline.qmd >}}
 
 ::: {.footer}
-W12 p13: people's transition times (a sketch) · the scripted shapes: Demo 3
+W12 p14: people's transition times (a sketch) · the scripted shapes: Demo 3
 :::
 
 ## Before Demo 3: three kinds of timing, one ruler
@@ -1011,7 +1011,7 @@ W12's third picture belongs here. Control tokens written on a timeline by an **L
 :::
 
 ::: {.footer}
-Moshi §4.2–4.3 · W12 p76: control tokens · W12 p77
+Moshi §4.2–4.3 · W12 p77: control tokens · W12 p78
 :::
 
 ## Recovering two tracks from one
@@ -1074,7 +1074,7 @@ In the training recording both people speak for one second. For those frames, wh
 | **no loss on those frames** | nothing about overlap | behaviour there is left to chance |
 
 ::: {.footer}
-a design question with no standard answer · W12 p68: the second curve
+a design question with no standard answer · W12 p70: the second curve
 :::
 
 ## Moshi's four stages, read again
@@ -1182,8 +1182,8 @@ all three: preprints, 2026, from their abstracts · W7 p60: contextual biasing
 
 | observed | who |
 |:-----------------|:-----------|
-| takes the turn too eagerly; interrupted, mostly keeps talking | Moshi, a user study (W12 p77) |
-| treats almost every silence as a hand-over | dGSLM (W12 p77) |
+| takes the turn too eagerly; interrupted, mostly keeps talking | Moshi, a user study (W12 p67) |
+| treats almost every silence as a hand-over | dGSLM (W12 p78) |
 | floor transfers later than people's, and almost never **before** the partner has ended | two full-duplex models in conversation (p61) |
 
 ::: {.claim .warn .fragment}
@@ -1227,7 +1227,7 @@ W1 promised to refill the budget every week. This week's entry is that the **tem
 :::
 
 ::: {.footer}
-W1 p38, W1 p60 · W12 p84, W12 p67 · p59, p60
+W1 p38, W1 p60 · W12 p84, W12 p68 · p59, p60
 :::
 
 ## The three axes this week
