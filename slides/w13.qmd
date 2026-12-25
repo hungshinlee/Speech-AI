@@ -88,7 +88,7 @@ W1 p24: silence is a token · W11: half duplex
 :::
 
 ::: {.footer}
-six stops = the six section pages · half-time: p50 · answered: p89
+six stops = the six section pages · half-time: p52 · answered: p92
 :::
 
 ## Notation for today
@@ -108,21 +108,80 @@ vectors bold, scalars italic · in the Moshi paper: $N_{\text{str}}$ is $K$, $\m
 
 ## Seven things to leave with today
 
-1. **Full duplex as one joint model over frames** — why "silence is a token" turns "when to speak" into next-token prediction, and its three costs.
-2. **Moshi, taken apart**: $2N_q + 1$ streams, two Transformers, the acoustic delay, the text stream, four training stages — and how use differs from training.
-3. **Three design questions** that locate any system: the clock; where the user's stream enters; what is emitted when not speaking.
-4. **An external state machine as an HMM**: self-transitions, mean stay, a minimum duration — and what the controller cannot know.
-5. **The bill**: steps per second, the real-time condition, how long the context lasts — and why W1's budget cannot be filled in.
-6. **Three problems of the training data**, four ways to build it, and what each can and cannot teach.
-7. **Choosing a design** under constraints — and the gap between clean two-track data and a real device.
+1. **Something in every frame** — what that one rule does to the question “when should it start to speak?”
+2. **Moshi, taken apart**: what sits in one frame, why two models share the work, and how use differs from training.
+3. **Three questions to ask of any such system** — how often it wakes, where your voice goes in, what it puts down when it is quiet.
+4. **A controller beside the model** — why it can be read as something from W3, and what it can never know.
+5. **The bill**: computing, memory and waiting — and why W1's budget has no place for it.
+6. **Where the timing comes from** — what each kind of recording can teach, and what it cannot.
+7. **Choosing a design** for a product — and what changes once there is a real loudspeaker in the room.
 
 ::: {.footer}
-no new loss this week: arrangements, and bills
+two kinds of mathematics today: arrangements, and bills
 :::
 
 # If every frame must be filled — with what? {.section-title}
 
-## Half duplex: "when to start" is not in the equation
+## First, clap this
+
+::: {.ask}
+**Left half of the room: the top row. Right half: the bottom row.** One cell is one beat. Four beats to get ready, then clap the coloured cells.
+:::
+
+{{< include assets/w13/clap-score.inline.qmd >}}
+
+<audio controls preload="auto">
+  <source src="assets/w13/clap-score.m4a" type="audio/mp4">
+  <source src="assets/w13/clap-score.opus" type="audio/ogg; codecs=opus">
+</audio>
+
+::: {.claim .fragment}
+In cell 3 nobody claps, and **nobody stops counting**. If you only wait for the other half to go quiet, you come in too early.
+:::
+
+::: {.footer}
+on your own: one hand for each row · the recording: four ticks, then the sheet once
+:::
+
+## How much of this sheet is clapping?
+
+{{< include assets/w13/clap-count.inline.qmd >}}
+
+::: {.ask .fragment fragment-index=2}
+Paper is expensive. Erase the 11 rests, and keep all five claps. **What is lost?**
+:::
+
+::: {.claim .fragment fragment-index=3}
+**When.** Not one clap is missing, and nobody can play it. The rests were holding the time.
+:::
+
+::: {.footer}
+an invented sheet → clap-data.json · the same question comes back on p60
+:::
+
+## Swap the words: the sheet becomes a conversation
+
+::: {.ask}
+Before each column appears: if the two rows were two people talking, what would this be?
+:::
+
+| on the sheet | in a conversation | its name today |
+|:---------------------|:--------------------------------------|:------------------------------|
+| one cell | [a small slice of time: 80 ms, in today's main example]{.fragment fragment-index=1} | [a **frame**]{.fragment fragment-index=2} |
+| one row | [what one person does, slice after slice, to the very end]{.fragment fragment-index=1} | [a **stream**]{.fragment fragment-index=2} |
+| a rest | [“I am not speaking now”, put down like everything else]{.fragment fragment-index=1} | [a **silence token**]{.fragment fragment-index=2} |
+| the beat: two cells a second | [how often it must decide: a sound, or no sound]{.fragment fragment-index=1} | [the **frame rate**, $f_r$ (W6): the clock]{.fragment fragment-index=2} |
+| the sheet of paper is full | [it can look no further back]{.fragment fragment-index=1} | [the **context** is full (W11)]{.fragment fragment-index=2} |
+
+::: {.claim .fragment fragment-index=3}
+Three things the sheet does not tell you: **who decides** which cells get a sound, whether all rests are **the same**, and whether a rest is **free**.
+:::
+
+::: {.footer}
+who decides: p64, and all of stop 5 · the same: p36 · free: p35
+:::
+
+## Half duplex: “when to start” is not in the equation
 
 $$
 P\big(\ell^{\text{sys}},\ \mathbf{k}^{\text{sys}} \,\big|\, \mathbf{X}^{\text{usr}}\big)
@@ -130,15 +189,38 @@ $$
 
 | in the equation | not in the equation |
 |:-----------|:-----------|
-| the user's utterance $\mathbf{X}^{\text{usr}}$: **given, and complete** | **when** the model starts computing — that is $D_{\text{ep}}$, a module outside (W12) |
+| the user's utterance $\mathbf{X}^{\text{usr}}$: **given, and complete** | **when** the model starts computing: that is $D_{\text{ep}}$, a module outside (W12) |
 | what the system says, and how it sounds | what the system does **while the user is speaking**: nothing |
 
 ::: {.ask .fragment}
-Suppose a rule: the model **must** emit something every 80 ms. While the user is speaking — what should it emit?
+Now give it the rule of the clapping sheet: something in **every** cell, every 80 ms. While the user is speaking, what does it put there?
 :::
 
 ::: {.footer}
 W11 p16: five places for the text, one equation · W12 p84: the first cell
+:::
+
+## Vote: “first, someone has to mark when it should speak”
+
+::: {.ask}
+A sound or a rest, in every cell. Now teach it **when** to stop resting. W12's detector learned from recordings in which someone had marked “finished” and “not yet”.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** With one track per person, the answer is on the tape already: the cell where the second row stops resting is where somebody began to speak.
+:::
+
+:::: {.fragment}
+| | a turn detector (W12) | a model that fills every frame |
+|:------------------|:-----------------------------|:---------------------------------|
+| what it puts out | “finished”, or “not yet” | this frame's token |
+| what starts the reply | a rule that reads that answer | nothing: the first token that is not silence **is** the reply |
+| what it learns from | recordings with marks on them | two tracks, and one task: guess the next frame |
+::::
+
+::: {.footer}
+W12 p30: new labels, same network · W12 p74: a microwave with no dial · the proof: p17
 :::
 
 ## Every frame emits: one joint distribution
@@ -162,59 +244,27 @@ the main picture of the first half · the same next-token loss as W4, W6, W11
 | read off the equation | what it means |
 |:-----------|:------------------|
 | **(a)** there is no $D_{\text{ep}}$ anywhere | no module outside decides that the user has finished |
-| **(b)** the condition holds $\mathbf{k}^{\text{usr}}_{<t}$ — up to the **last frame** | while it speaks, the model conditions on the user's newest input: **W1's definition** of full duplex |
-| **(c)** $T$ is the length of the **conversation**, not of the speech | silent frames are in the product: they are computed, and they take up room |
+| **(b)** the condition holds **both** rows, up to the **last frame** | while it speaks, your newest words count: **W1's definition** of full duplex. And its own row is there too — cut in, and it knows where it stopped |
+| **(c)** $T$ is the length of the **conversation**, not of the speech | the quiet frames are in the product as well |
 
 ::: {.claim .fragment}
-Three costs follow: **every frame is computed** · **silence fills the context** · and the timing is whatever the **training data** made it.
+Two things it does **not** say: what a frame costs, and who taught the model when to speak. Those are stops 4 and 5.
 :::
 
 ::: {.footer}
-W1 p24 · (a): p59 · (c): p52, p56 · the data: p65
+(b): W1 p24, W11 p19 · (a): p63 · (c): p54, p58 · the data: p68
 :::
 
-## MC 1 — "a full-duplex model is a VAD replaced by a neural network"
-
-::: {.claim .warn}
-Replace the VAD with a network and you have W12's turn detector — **still half duplex**. In a frame-by-frame model there is no box called VAD, and no endpoint cell.
-:::
-
-| | a neural turn detector (W12) | a frame-by-frame model |
-|:------|:-----------|:-----------|
-| what it outputs | "finished" or "not yet", on an event | this frame's tokens, every frame |
-| who starts the reply | a rule on that output | nobody: a non-silent token **is** the reply |
-| "should it speak?" | a threshold | $P(\mathbf{k}^{\text{sys}}_t \neq \text{silence} \mid \mathbf{k}_{<t})$, then a sample |
-
-::: {.footer}
-W12 p30: the same network, asked a new question · W12 p75: L0 against L2
-:::
-
-## MC 2 — "it interrupts and can be interrupted, so it is full duplex"
-
-::: {.claim .warn}
-Interruption is a **behaviour**. Full duplex is a property of the **computation**: in the frame where the model speaks, is the user's input up to the last frame in the condition?
-:::
-
-| system | when it is speaking, its output depends on | full duplex? |
-|:-----------|:-----------|:------|
-| a VAD that cuts the TTS | nothing the user does — until a switch is thrown | no |
-| W11's models with a stop rule | the same | no |
-| a frame-by-frame model | $\mathbf{k}^{\text{usr}}_{<t}$, at every frame | yes |
-
-::: {.footer}
-W1 p25 · W11 p19 · W12 p67 — the same misconception, now read off an equation
-:::
-
-## At a glance: dGSLM — Generative Spoken Dialogue Language Modeling
+## At a glance: learn the timing of talk from two tracks (dGSLM)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **dGSLM**, the dialogue version of GSLM (W11): Nguyen et al., *TACL* 2023. |
-| **The question** | Can a model learn the **timing** of conversation — turns, overlaps, "mm-hm" — from raw two-channel audio, **with no text and no labels**? |
-| **The idea** | Each channel becomes a string of discrete units; two towers with shared weights each continue their own channel, and read the other by cross-attention. |
-| **What it added** | The proof of principle for today: generated dialogues whose turn-taking statistics are close to human ones. |
-| **What it leaves open** | The towers (p16) · what the result says about meaning (p18) · where meaning must come from (stop 2). |
+| **The question** | Can a model learn **when** people speak — turns, overlaps, “mm-hm” — from two-track recordings alone, with no text and nothing marked? |
+| **The idea** | Turn each track into a row of discrete units. Two identical towers each continue their own row, and look across at the other one. |
+| **What it added** | The proof that no marks are needed (p14): in the dialogues it makes up, the floor changes hands about as often as between people. |
+| **What it leaves open** | What the towers look like (p18) · what its sentences are worth (p20) · where the meaning has to come from (stop 2). |
+| **Its name** | **Generative Spoken Dialogue Language Modeling**, the dialogue version of GSLM (W11): Nguyen et al., *TACL* 2023. |
 :::
 
 ::: {.footer}
@@ -265,16 +315,16 @@ Nguyen et al. 2023, Tables 2 and 5 · ratings: 95% intervals of ±0.3 to ±0.6
 
 # A text LLM, a codec, two channels: what goes into one frame? {.section-title}
 
-## At a glance: Moshi's multi-stream model (the RQ-Transformer)
+## At a glance: listen, think and speak in one model (Moshi)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Moshi**: Défossez et al. 2024 (a technical report). Its sequence model is an **RQ-Transformer** — a Transformer over residual-quantized tokens (Lee et al., CVPR 2022). |
-| **The question** | dGSLM had timing without meaning. How do a text LLM's knowledge, a codec's tokens and **both** speakers fit into one causal model that runs in real time? |
-| **The idea** | Every 80 ms frame holds 17 tokens. A large Transformer takes **one step per frame**; a small one writes the frame's tokens one by one. |
-| **What it added** | The first real-time full-duplex spoken LLM: no turn boundary anywhere, a text stream inside (W11), 160 ms of theoretical latency. |
-| **What it leaves open** | The 17 streams (p22) · the two Transformers (p24) · the delay (p25) · training against use (p27) · four stages (p28). |
+| **The question** | The last model knew **when** to speak, and had little to say. How do a text LLM's knowledge, a codec and **two** speakers fit into one model that keeps up with real time? |
+| **The idea** | Everything that belongs to one 80 ms frame is handled together. A large Transformer takes **one step per frame**; a small one fills in what is inside the frame. |
+| **What it added** | The first full-duplex spoken LLM that runs in real time. Nothing in it says whose turn it is, and it writes its own words down as text while it talks (W11). |
+| **What it leaves open** | What is in a frame (p24) · how two models share it (p26) · why part of it comes late (p27) · what changes in use (p29) · what it was taught, and in which order (p31). |
+| **Its name** | **Moshi**: Défossez et al. 2024, a technical report. Its sequence model is an **RQ-Transformer**, a Transformer over residual-quantized tokens (Lee et al., CVPR 2022). |
 :::
 
 ::: {.footer}
@@ -355,7 +405,7 @@ Moshi §3.4.2, Table 1: $n_{\text{dly}} = 2$ in pre-training, 1 afterwards · W1
 | the text stream $\tilde{\ell}_t$ (W11) | |
 |:-----------|:------------------|
 | a word's tokens | placed in the frame where the word **starts** |
-| `PAD` | every other frame — about **65%** of frames in English conversation |
+| `PAD` | all the frames in between — about **65%** of frames in English conversation |
 | `EPAD` | the frame just before the next word |
 | forcing `EPAD` | the model starts speaking at once: the text stream is also a **handle** |
 
@@ -364,13 +414,13 @@ Moshi §3.4.2, Table 1: $n_{\text{dly}} = 2$ in pre-training, 1 afterwards · W1
 ::: {.fragment}
 | loss weight | value | why |
 |:------|:---|:-----------|
-| $\lambda_{\text{sem}}$ : $\lambda_{\text{ac}}$ | 100 : 1 | the semantic level carries the content |
+| $\lambda_{\text{sem}}$ : $\lambda_{\text{ac}}$ | 100 : 1 | the levels compete, and the first matters most for being understood |
 | text : all audio together | 1 : 1 | the text must not drown under 8 audio levels |
 | $\lambda_{\text{pad}}$ | 0.5 | most text frames are padding: do not let "nothing" dominate |
 :::
 
 ::: {.footer}
-Moshi §3.4.4, Eq. 7 · W11 p60: mostly padding · the imbalance returns on p74
+Moshi §3.4.4, Eq. 7 · W11 p60: mostly padding · the imbalance returns on p77
 :::
 
 ## Moshi: training and use are two different pictures
@@ -378,11 +428,38 @@ Moshi §3.4.4, Eq. 7 · W11 p60: mostly padding · the imbalance returns on p74
 {{< include assets/w13/moshi-train-vs-use.inline.qmd >}}
 
 ::: {.claim .fragment fragment-index=2}
-In training the user's eight streams are **predicted**; in use the prediction is thrown away and the **microphone's tokens** take its place. Let it keep its own guess instead, and it writes both sides: a simulated dialogue.
+In training the user's eight streams are **predicted**; in use the prediction is thrown away and the **microphone's tokens** take its place.
 :::
 
 ::: {.footer}
-Moshi, "Inference of Moshi" · simulated dialogues: used for offline evaluation (§5.6)
+Moshi, "Inference of Moshi" · the other three pictures of training and use: p41, p48, p82
+:::
+
+## Vote: “unplug your microphone, and it can play you, too”
+
+::: {.ask}
+Moshi is guessing your next frame all the time; normally that guess is thrown away. Now take the microphone out, and let it keep its own guess for **your** row.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** One model, two people — and the rhythm comes out close to ours.
+:::
+
+:::: {.fragment}
+| seconds in one minute of dialogue | Moshi playing both | two people |
+|:----------------------------------------|:------:|:------:|
+| silence inside one person's turn | 7.0 | 6.4 |
+| silence when the floor changes hands | 4.5 | 4.2 |
+| both speaking at once | 4.1 | 3.3 |
+
+::: {.small}
+It works because your row is made of the same tokens as its own. Systems that listen through **continuous** features (SALM-Duplex, SALMONN-omni, MiniCPM-o 4.5) cannot play you. They can still answer you: listening needs no sampling (W11).
+:::
+::::
+
+::: {.footer}
+Défossez et al. 2024, §5.6, Table 9: 1,000 dialogues continued from 10 s of telephone speech
 :::
 
 ## Four training stages, four kinds of data
@@ -433,7 +510,7 @@ Demo 1 · Mimi: W6 p39 · word times: W7's recogniser · what is shown is a reco
 :::
 
 ::: {.fragment fragment-index=1}
-| | what we observed: the recording from p17 |
+| | what we observed: the recording from p19 |
 |:-----------|:-----------|
 | frames in which the system is silent, $p_{\text{sil}}$ | 72 of 135 = **53.3%** |
 | padding in the text stream | **85.9%** of all frames · 69.8% of those in which it speaks |
@@ -445,39 +522,60 @@ Demo 1 · Mimi: W6 p39 · word times: W7's recogniser · what is shown is a reco
 Audio: Ohashi et al., EMNLP 2026 · CC BY-NC 4.0 · rehearsed 2026-12-01 → w13-metrics.json
 :::
 
-## MC 3 — "while it listens, it computes nothing"
+## Vote: “listening costs Moshi as much as speaking”
 
-::: {.claim .warn}
-Silence is an **output**, not the absence of one. In every frame the large model takes a step and the frame takes a position — whoever is speaking.
+::: {.ask}
+You talk for ten seconds, and Moshi does not say a word. In the clapping class, hands that do not clap are resting.\
+**1** true · **2** false · **3** it depends
 :::
 
-| while the user speaks for 10 s | half duplex (W11) | frame by frame |
-|:-----------|:-----------|:-----------|
-| steps of the large model | 0 (it may encode the input) | 125 |
-| tokens the system emits | 0 | 125 frames of silent tokens and padding |
-| positions used in its context | the input's, once | 125 — and 125 more for the next 10 s |
-
-::: {.footer}
-$10 \times 12.5 = 125$ · Demo 1: the share of silent frames · the bill: p52, p56
+::: {.claim .ok .fragment}
+**True, step for step.** Silence is written down by the same machinery as a word.
 :::
 
-## MC 4 — "silence is one fixed token"
-
-::: {.claim .warn}
-Only the text stream's `PAD` is a fixed symbol. When Moshi is not speaking, its audio streams decode to a **near-silent waveform** — "natural silence", which is not one value.
-:::
-
-| stream | when the system is not speaking | fixed? |
-|:------|:-----------|:------|
-| text | `PAD` | yes |
-| semantic, acoustic | whatever tokens decode to near-silence | no — a handful, in runs (Demo 1) |
+:::: {.fragment}
+| in every 80 ms frame | while **you** talk | while **it** talks |
+|:----------------------------------|:------:|:------:|
+| steps of the large model | 1 | 1 |
+| steps of the small model | 8 | 8 |
+| tokens written | 9 | 9 |
+| places used up in its memory | 1 | 1 |
 
 ::: {.small}
-Consequence: you cannot find "not speaking" by looking for one token id — and stage 2's **pure** silence (p28) is not what a real idle channel sounds like.
+Your ten seconds: 125 large steps and 1,000 small ones. A half-duplex model (W11) takes none; at most it encodes what you say.
 :::
+::::
 
 ::: {.footer}
-Moshi, "Inference of Moshi": natural silence · W6 p39: Mimi
+p26: who does what in a frame · chunk by chunk, listening **is** cheaper: p61 · the bill: stop 4
+:::
+
+## Vote: “two perfect silences get the same token”
+
+::: {.ask}
+Demo 1's quiet frames held 14 different tokens. Blame the room noise, then, and take **digital** silence: every sample exactly zero.\
+**1** true · **2** false · **3** it depends
+:::
+
+{{< include assets/w13/two-silences.inline.qmd >}}
+
+::: {.claim .warn .fragment}
+**False.** The same zeros, another place on the tape, another token.
+:::
+
+:::: {.fragment}
+| the same zeros | the token Mimi writes for them |
+|:--------------------------------|:-----------------------------------------------|
+| **A**, nothing else on the tape | 1316, in every frame after the first second |
+| **B**, after a voice (62 frames) | 948 in 38 of them, 752 in 11, 1926 in 11 — and 1316 in **none** |
+
+::: {.small}
+So do not look for **the** silence token. Look at the text stream, whose `PAD` never changes, or play the sound.
+:::
+::::
+
+::: {.footer}
+measured: Demo 1, key `z`, 2026-12-01 · Moshi's paper calls its own quiet frames “natural silence”
 :::
 
 # Must it be wired that way — and wake that often? {.section-title}
@@ -500,16 +598,16 @@ The "routes" in the literature are common **combinations** of these answers. W7:
 W6 p55: the frame rate is the granularity of reaction
 :::
 
-## At a glance: SyncLLM — a synchronous LLM
+## At a glance: keep a text LLM in step with the clock (SyncLLM)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **SyncLLM** ("Synchronous LLMs as full-duplex dialogue agents"): Veluri et al., EMNLP 2024. Built on Llama3-8b. |
-| **The question** | A text LLM has no clock. How can it be made to run **in step with real time**, on both sides of a conversation? |
-| **The idea** | Cut time into chunks; put the system's chunk and the user's chunk on **one sequence**, alternating. Ordinary next-token prediction. |
-| **What it added** | The clearest statement of the **clock** — and of a problem interleaving creates: the user's current chunk is not there yet. |
-| **What it leaves open** | The sequence and the guess (p37) · training against use (p38) · its cousins (p39). |
+| **The question** | A text LLM writes token after token and never knows what time it is. How can it keep up with two people talking? |
+| **The idea** | Cut time into chunks. Put the system's chunk and the user's chunk on **one row**, in turn. After that it is ordinary next-token prediction. |
+| **What it added** | The clearest account of the **clock** — and of a problem that comes with taking turns on one row: the user's current chunk has not arrived yet. |
+| **What it leaves open** | What to do about the missing chunk (p40) · what that means in use (p41) · its relatives (p42). |
+| **Its name** | **SyncLLM**, from “Synchronous LLMs”: Veluri et al., EMNLP 2024. Built on Llama3-8b. |
 :::
 
 ::: {.footer}
@@ -552,7 +650,7 @@ W12 p68: the stop budget · W8 p91: every chunk must finish in time
 :::
 
 ::: {.footer}
-all four: as described in the papers' abstracts · control tokens: W12 p77
+described as in the papers' abstracts · control tokens: W12 p77
 :::
 
 ## Where the user's stream enters: three wirings, side by side
@@ -560,40 +658,25 @@ all four: as described in the papers' abstracts · control tokens: W12 p77
 {{< include assets/w13/wiring.inline.qmd >}}
 
 ::: {.small .fragment fragment-index=3}
-Summed: the backbone's input at step $t$ is $\sum_j \mathrm{Emb}_j(k_{t-1,j})$ — the user's tokens and the system's in **one vector**. The fourth answer keeps the user's stream out of the main model altogether (p43).
+Summed: the backbone's input at step $t$ is $\sum_j \mathrm{Emb}_j(k_{t-1,j})$ — the user's tokens and the system's in **one vector**. The fourth answer keeps the user's stream out of the main model altogether (p46).
 :::
 
 ::: {.footer}
 W10 p72: the permutation problem returns — which track is "self"? (NTPP, ICML 2025)
 :::
 
-## MC 5 — "the same codec on both sides, or it is not really end-to-end"
-
-::: {.claim .warn}
-Listening does not need sampling; speaking does (W11). Continuous features for the user and discrete tokens for the system is a common, legitimate design.
-:::
-
-| the two sides | example | what the choice buys |
-|:-----------|:-----------|:-----------------|
-| the same codec tokens | Moshi | the user's side can be **generated** too: offline simulated dialogues |
-| continuous to listen, discrete to speak | SALM-Duplex, SALMONN-omni, MiniCPM-o 4.5 | no quantization loss on the input; SALM-Duplex reports needing no speech pre-training stage |
-| continuous latents on both | Haru-4B (a model card, not a paper) | — |
-
-::: {.footer}
-W11: listening need not sample · "reports": the authors' own claim, from the abstract
-:::
-
-## Summing against cross-attention: a trade-off, measured
+## Summed, or looked up? Half of the trade-off is counted
 
 ::: {.ask}
-The user interrupts; the model does **not** stop in time. Two seconds of both voices are now in the history. With summed streams — what happens to what it says next?
+The user interrupts; the model does **not** stop in time. Two seconds of both voices are now in the history. With summed streams, what happens to what it says next?
 :::
 
 ::: {.fragment}
-| | summed into the input | read by cross-attention |
-|:------|:-----------|:-----------|
-| what the user said reaches the reply | directly: better grounding, better question answering | less tightly: answers are worse |
-| an overlap the model failed to yield to | **disturbs** the context it is generating from | the generation context stays cleaner |
+| the same text LLM, trained the same way | summed into the input | looked up by cross-attention |
+|:-------------------------------------|:------------------:|:------------------:|
+| answers a spoken question correctly | **51%** | 38% |
+| you interrupt: it answers what you just said | **72%** | 32% |
+| it missed the interruption: what it goes on to say | often mixes your words into its own | usually finishes its own sentence |
 :::
 
 ::: {.claim .fragment}
@@ -601,7 +684,35 @@ Whatever lets the user's words **in** also lets the user's overlap in. The two w
 :::
 
 ::: {.footer}
-Lu et al. 2026 (a preprint): one training pipeline, two wirings · as stated in the abstract
+Lu et al. 2026 (a preprint), Tables 1 and 3 · last row: the authors reading examples, not a count
+:::
+
+## Vote: “taught to listen while it speaks, it answers worse”
+
+::: {.ask}
+Take a speech model that waits for its turn and answers well. Train it on, until it can listen while it speaks. Give it the same test before and after.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on how it was taught.** One lost 17 points in 100. Another lost 1.
+:::
+
+:::: {.fragment}
+| the same model, before and after | before | after |
+|:-------------------------------------------------------------|----:|----:|
+| Qwen3-Omni, turned into **D2** | 87 | **70** |
+| LLaMA-Omni 2, turned into **D2** | 49 | **35** |
+| a recogniser and Qwen2-7B, turned into **DuplexCascade** | 70 | 65 |
+| GLM-4-Voice, trained on the same data, turned into **BayLing-Duplex** | 45 | 44 |
+
+::: {.small}
+Rows 1–3: VoiceBench, 0–100. Row 4: Llama Questions, % right. Read **across**; the rows are different tests by different people.
+:::
+::::
+
+::: {.footer}
+Chang et al. (D2), Yang et al., Fang et al.: 2026 preprints, each testing its own model
 :::
 
 ## The fourth answer: a state predictor outside the model
@@ -614,23 +725,6 @@ The main model stays **half duplex** — often frozen. Only "when" is trained. A
 
 ::: {.footer}
 FlexDuo: Liao et al. 2025 (a preprint) · Freeze-Omni: Wang et al., ICML 2025 · W12 p76
-:::
-
-## MC 6 — "a full-duplex model is as capable as the LLM behind it"
-
-::: {.claim .warn}
-Put speech tokens into an LLM's vocabulary and fine-tune it, and its text ability drops (W11). That drop is the reason frozen-LLM systems exist.
-:::
-
-| evidence | what it says | strength |
-|:-----------|:-----------------|:------|
-| W11's ablations | speech tokens in the vocabulary cost text ability | measured, earlier weeks |
-| D2 (2026) | full-duplex models often trail half-duplex ones in general capability | the authors' framing, an abstract |
-| Freeze-Omni | fine-tuning forgets; spoken QA data never reach the scale of text | the authors' stated reason |
-| BayLing-Duplex, SALMONN-omni | report no loss, or a small one | self-reported, each on its own tests |
-
-::: {.footer}
-all 2025–2026; D2, BayLing-Duplex, SALMONN-omni are preprints
 :::
 
 ## The state machine, written as an HMM
@@ -653,38 +747,61 @@ W3 p21: the HMM · W3 p70: a topology · this formulation is the course's, not t
 W10 p14: the hangover · the predictor's error becomes the main model's input, and back
 :::
 
-## MC 7 — "full duplex must be end-to-end; a cascade cannot do it"
+## Vote: “a recogniser, an LLM and a TTS can be full duplex”
 
-::: {.claim .warn}
-The definition is about **information flow** — while speaking, does it listen and act on it? — not about the number of modules.
+::: {.ask}
+Three separate models in a row, the old way: one hears, one thinks, one speaks. Nothing end to end.\
+**1** true · **2** false · **3** it depends
 :::
 
-| | modules | full duplex? | why |
-|:------|:------|:---|:-----------|
-| **DuplexCascade** (2026, preprint) | ASR, LLM, TTS — and **no VAD** | yes | turns are cut into **micro-turns**; the LLM emits control tokens deciding, chunk by chunk, whether to speak |
-| every model of W11 | one | **no** | end-to-end, and it still waits for a complete utterance |
-
-::: {.footer}
-Yang, Fujita & Sudo 2026 (a preprint; from the abstract) · W11: end-to-end is not full duplex
+::: {.claim .ok .fragment}
+**True.** Full duplex is about where your words go while it is talking. It is not about how many boxes there are.
 :::
 
-## MC 8 — "multi-stream is the advanced route; the state machine is a stopgap"
-
-::: {.claim .warn}
-They answer **different constraints**. Both kept producing new systems through 2026. A trade-off, not two generations.
-:::
-
-| you need | so you choose | 2026 examples |
-|:-----------|:-----------|:-----------------|
-| to swap the LLM · a knob to tune · little timing data | a frozen LLM and a state machine | SoulX-Duplug · DuplexCascade · a frozen LLM emitting one word per 80 ms (Chen et al.) |
-| the finest reaction · natural overlap and backchannels | frame by frame | PersonaPlex · MultiTalk |
+:::: {.fragment}
+| the same benchmark | DuplexCascade: three boxes | Moshi: one model |
+|:------------------------------------|:----------------------:|:----------------:|
+| you pause to think: it talks into the pause | **6%** | 45–98% |
+| you interrupt: it lets you in | 96% | **100%** |
+| you have finished: it answers after | 1.7 s | **0.3 s** |
+| general questions, 0–100 | **65** | 30 |
 
 ::: {.small}
-Chen et al. (Nov 2026, a preprint): only adapters and a few token embeddings are trained; pauses and yielding the floor are tokens; a finite-state machine keeps them legal. About 30 GPU-hours — **self-reported**, not reproduced.
+Moshi: 98% as the benchmark was published; 45% when it may first finish its own greeting.\
+The cascade has no VAD. Every 0.6 s, also while it is talking, the LLM is handed whatever you have said since, and first writes a control token: *still speaking*, *finished*, *interrupting*, *only an “mm-hm”*.
 :::
+::::
 
 ::: {.footer}
-SoulX-Duplug, PersonaPlex, Chen et al.: preprints · MultiTalk: NeurIPS 2026
+Yang, Fujita & Sudo 2026 (a preprint), Tables 1–2 · W11's models: one box, and half duplex
+:::
+
+## Vote: “the controller outside was a stopgap, until Moshi”
+
+::: {.ask}
+In autumn 2024, Moshi put everything inside one model. Leaving the LLM alone, with something **outside** to decide when, is how it was done before that.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** They kept coming, for two years so far. The two designs answer different needs.
+:::
+
+:::: {.fragment}
+| came after Moshi | what is kept outside the LLM | why they wanted it |
+|:------------------------------|:--------------------------------------|:-------------------------------|
+| Freeze-Omni, Nov 2024 | a small classifier: keep listening, or not | fine-tuning makes an LLM forget |
+| FlexDuo, Feb 2025 | a controller with seven moves (p46) | it fits onto any half-duplex system |
+| SoulX-Duplug, Mar 2026 | a recogniser that also tracks the state | two-track recordings are scarce |
+| Chen et al., Nov 2026 | a state machine: which tokens are legal now | about 30 GPU-hours of training |
+
+::: {.small}
+Talking into your pauses: Moshi 45–98% (p49), Chen et al. **17%**. Meanwhile frame-by-frame models kept coming too: PersonaPlex and MultiTalk, both 2026.
+:::
+::::
+
+::: {.footer}
+dates: arXiv · Freeze-Omni: ICML 2025; the others: preprints · GPU-hours: the authors' figure
 :::
 
 ## The same architecture, another task: simultaneous interpretation
@@ -713,7 +830,7 @@ Labiausse et al., ICML 2025 (arXiv:2502.03382; "Hibiki" is not in the title)
 :::
 
 ::: {.footer}
-the route: p6 · first half: p10–p49 · second half: p52–p84 · answered: p89
+the route: p6 · first half: p10–p51 · second half: p54–p87 · answered: p92
 :::
 
 # Awake at every frame: what does it cost? {.section-title}
@@ -735,7 +852,7 @@ The sketch as numbers (made up; measured: Demo 2): $30 + 8 \times 4 = 62$ ms fit
 :::
 
 ::: {.footer}
-p24: the two Transformers ($N_{\text{dep}} = 8$) · W8 p91: the same constraint, per chunk
+p26: the two Transformers ($N_{\text{dep}} = 8$) · W8 p91: the same constraint, per chunk
 :::
 
 ## Before Demo 2: how long does one frame take on this laptop?
@@ -795,20 +912,56 @@ $$
 Moshi Table 1: context 3000 steps · W11 p84: thirty minutes of conversation
 :::
 
-## MC 9 — "it listens and speaks at once, so it can talk for as long as you like"
+## Vote: “an hour of talk, and Moshi ends up babbling”
 
-::: {.claim .warn}
-Context is spent at $f_r N_{\text{pos}}$ positions a second whether or not anyone speaks. Two reports from autumn 2026 reach the same conclusion: every model tested ends up degraded, or out of context.
+::: {.ask}
+On other programs than Demo 2's, Moshi can run on. It looks back four minutes; anything older is thrown away. Play it one side of a real conversation, for an hour. Forty times.\
+**1** true · **2** false · **3** it depends
 :::
 
-| | what was observed in long sessions |
-|:-----------|:------------------|
-| Kim, Godiva, Park & Ro 2026 — five full-duplex models | those keeping **all** history often degrade before the context is full; those with a **sliding window** fall into repetition, silence or babble |
-| Kim et al. 2026 (another group of authors) | slower reactions, worse content, an inconsistent voice |
-| Demo 2 — `moshi-mlx` 0.3.0 on this laptop | it **stops** at 5 min 27.7 s: the codec's position table runs out, on the frame where the attention buffer fills |
+::: {.claim .ok .fragment}
+**True, forty times out of forty.** Around minute 9 it falls silent. From minute 13, what it says makes no sense.
+:::
+
+:::: {.fragment}
+| 40 conversations, up to an hour each | Moshi | the same model, its **first frame** never thrown away |
+|:--------------------------|:-------:|:--------------------------:|
+| goes silent for two minutes | 40 | 13 |
+| talks nonsense | 40 | **0** |
+
+::: {.small}
+Nothing was retrained. The authors' explanation: in training its memory always began with a first frame. After four minutes of use that frame is gone, and the model is somewhere it has never been.
+:::
+::::
 
 ::: {.footer}
-Kim et al.: preprints, October 2026; as stated in the abstracts · Demo 2: p55
+Kim, Godiva, Park & Ro 2026 (a preprint), Tables 10 and 12 · PersonaPlex: nonsense in 40 of 40, too
+:::
+
+## Vote: “nobody is talking: those frames can be skipped”
+
+::: {.ask}
+In Demo 1, more than half of Moshi's frames were silent. So save them. While nobody speaks, do not run the model; when a VAD hears someone, switch it back on.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** Skip them, and what it says **afterwards** is different. The silence was part of what it was going on from.
+:::
+
+:::: {.fragment}
+| while nobody is talking | computing saved | what it says later |
+|:----------------------------------------------|:------:|:----------------------:|
+| skip three frames out of four | 24% | **15%** of the text changes |
+| write several silent frames at once, then check them | 18% | 2% changes |
+
+::: {.small}
+The eleven rests again (p11). Erase them, and *when* is gone. Write “rest for four” instead, and it is still on the paper.
+:::
+::::
+
+::: {.footer}
+ReFrame: Zhou et al. 2026 (a preprint), Table 3 · Moshi, 1,225 recordings, against every frame run
 :::
 
 ## Reclaiming silent frames: four ideas from autumn 2026
@@ -816,18 +969,45 @@ Kim et al.: preprints, October 2026; as stated in the abstracts · Demo 2: p55
 ::: {.wrap1}
 | the idea | how | who |
 |:-----------|:-----------------|:-----------|
-| **compute uneventful frames ahead**, verify when the audio arrives | the next chunk of audio rarely changes the output | ReFrame · Speculative Listening |
-| **predict several frames at once**, keep the confident prefix | rolling masked diffusion | DiffuPlex (Kim) |
-| **replace old acoustic memory with a transcript** | compress the KV cache into text | Lee et al. |
-| **split "when" from "what"** | a small model for timing; parallel generation for content | Diffuplex (Chen et al.) |
+| **work ahead**, and check when the audio arrives | assume the next chunk will be silent: 95% of the time the output is exactly the same | ReFrame · Speculative Listening |
+| **predict several frames at once**, keep the ones it is sure of | rolling masked diffusion | DiffuPlex (Kim) |
+| **replace old sound with a transcript** | squeeze the memory into text | Lee et al. |
+| **split “when” from “what”** | a small model for timing; the content is generated in parallel | Diffuplex (Chen et al.) |
 :::
 
 ::: {.small}
-All five are preprints, September–November 2026, read at the level of their abstracts. Two different works are called DiffuPlex / Diffuplex.
+All five are preprints, September–November 2026. The first row was read in full, the others only in the abstract. DiffuPlex and Diffuplex are two different works.
 :::
 
 ::: {.footer}
 arXiv:2611.01835 · 2611.06982 · 2610.12214 · 2609.31224 · 2610.17780
+:::
+
+## Vote: “160 ms of latency: it answers faster than people”
+
+::: {.ask}
+Moshi's paper gives a theoretical latency of 160 ms, and sets it beside the average in human conversation, 230 ms.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** 160 ms is how fast it **could** be. Measured, a model of this kind takes three to four times as long as people do.
+:::
+
+:::: {.fragment}
+| two of them in conversation | two people | two models |
+|:---------------------------------|:---------:|:------------:|
+| time until the other one takes over (median) | 137 ms | **400–560 ms** |
+| … with every delay in the line taken off | | 240 ms |
+| takes over in the other's last 120 ms | 10% | **1%** |
+
+::: {.small}
+The extra time is not computing. The models wait until they have **heard** the other one stop.
+:::
+::::
+
+::: {.footer}
+Zhu et al. 2026 (a preprint): two PersonaPlexes, Moshi's architecture · people: Switchboard
 :::
 
 ## W1's budget, cell by cell: where is this cell?
@@ -852,51 +1032,45 @@ $$
 
 | | what it is | who sets it |
 |:------|:-----------|:-----------|
-| $D_{\text{floor}}$ | hard: a codec frame plus the acoustic delay, $(1 + n_{\text{dly}})/f_r$; one more chunk if interleaved | the architecture — if the machine keeps up (p52) |
+| $D_{\text{floor}}$ | hard: a codec frame plus the acoustic delay, $(1 + n_{\text{dly}})/f_r$; one more chunk if interleaved | the architecture — if the machine keeps up (p54) |
 | $g_\theta$ | soft: a learned **distribution** — to be compared with people's $g$ | the training data |
 | stopping: $D_{\text{det}} + D_{\text{dec}}$ | merged into one or a few frames of the model; $D_{\text{buf}}$ stays | the data again: there is no knob |
 | the front end, $D_{\text{alg}}^{\text{fe}}$ | still added first, whatever follows (W10) | the front end |
 
 ::: {.small}
-**With numbers.** Half duplex, W1's cascade as measured: $1000 + 388 = 1388$ ms. Full duplex: to answer after people's usual 200 ms, $g_\theta = 200 - 160 = 40$ ms — half a frame. And "a distribution", as a toy: a 0.2 chance in each frame of the first non-silent token gives a geometric wait, $1/0.2 = 5$ frames $= 400$ ms on average (p45's formula).
+**With numbers.** Half duplex, W1's cascade as measured: $1000 + 388 = 1388$ ms. Full duplex: to answer after people's usual 200 ms, $g_\theta = 200 - 160 = 40$ ms — half a frame. And “a distribution”, as a toy: a 0.2 chance in each frame of the first non-silent token gives a geometric wait, $1/0.2 = 5$ frames $= 400$ ms on average (p47's formula).
 :::
 
 ::: {.footer}
 W12 p84, W12 p68: the two budgets · W10 p96 · comparing $g_\theta$ with $g$: W14
 :::
 
-## MC 10 — "160 ms of latency, so it answers faster than people"
+## Vote: “the more often it wakes, the better”
 
-::: {.claim .warn}
-160 ms is a **floor**: one frame and its delay. The response time is $g_\theta$ plus that floor — and $g_\theta$ is whatever the data taught. Low latency means it **can** be fast; not that it is fast **at the right moment**.
+::: {.ask}
+One model, trained five times with five clocks. The fastest wakes every 80 ms, the slowest about once a second.\
+**1** true · **2** false · **3** it depends
 :::
 
-| measured | the number | against |
-|:-----------|:------|:-----------|
-| two full-duplex models talking to each other: median floor transfer | 400–560 ms | 137 ms between people, same rule (Zhu et al. 2026) |
-| transfers that begin within the partner's last 120 ms | 1% | 10% between people |
-| and the opposite failure | cutting in too eagerly | W12 p78 |
+::: {.claim .fragment}
+**It depends on what you count.** The fast one answers sooner. It also talks into your pauses twice as often.
+:::
+
+:::: {.fragment}
+| it wakes every … | 80 ms | 320 ms | 1040 ms |
+|:--------------------------------------------|:------:|:------:|:------:|
+| you have finished: it answers after | **0.5 s** | 0.7 s | 1.4 s |
+| you interrupt: it stops after | **0.4 s** | 0.6 s | 1.3 s |
+| you pause to think: it talks into the pause | 79% | 75% | **38%** |
+| computing for one second of talk | 0.71 s | 0.68 s | 0.66 s |
+
+::: {.small}
+Slower is hardly cheaper **here**: each wake-up has more to write. For Moshi, half the frames would mean half the steps, eight minutes of memory instead of four — and a floor of 320 ms instead of 160.
+:::
+::::
 
 ::: {.footer}
-Zhu et al. 2026: two PersonaPlex-7B instances; Switchboard as reference · a preprint, under review
-:::
-
-## MC 11 — "a lower frame rate is cheaper, so lower is better"
-
-::: {.claim .warn}
-A lower frame rate saves steps and context. It **costs** reaction granularity — and each frame must carry more.
-:::
-
-| halve $f_r$: 12.5 → 6.25 Hz | effect |
-|:-----------|:-----------------|
-| large-model steps per second: $f_r$ | halved, 12.5 → 6.25 — cheaper |
-| $T_{\text{fill}} = L_{\text{ctx}} / (f_r N_{\text{pos}})$ | doubled, 240 → 480 s — a longer memory |
-| the reaction granularity, $1/f_r$ | **doubled, 80 → 160 ms** — every decision, an interruption included, waits longer |
-| the latency floor, $(1 + n_{\text{dly}})/f_r$ | **doubled, 160 → 320 ms** — past people's usual 200 ms before the model has chosen anything |
-| information per frame | doubled — a harder job for each token (W6) |
-
-::: {.footer}
-W6 p55: one frame is a wait · W6 p56: fewer tokens a second, better for whom?
+Chang et al. 2026 (D2, a preprint), Tables 1 and 3, on one server GPU · W6 p56
 :::
 
 # "When to speak" is learned from data. Whose data? {.section-title}
@@ -983,35 +1157,78 @@ Demo 3 · synthesiser: W8 · samples: Ohashi et al. 2026, CC BY-NC 4.0 · energy
 Model audio: Ohashi et al. 2026, CC BY-NC 4.0 · people: Heldner & Edlund 2010; dGSLM Table 2
 :::
 
-## MC 12 — "synthetic data is enough"
+## Vote: “with the extra synthetic hours, its timing improves”
 
-::: {.claim .warn}
-Enough to teach **meaning**. For **timing**, the question to ask of any synthetic set is: whose timing is in it?
+::: {.ask}
+A Japanese Moshi had 344 hours of people on two tracks. A synthesiser learned from those same hours, then made 602 hours of new dialogue. Train on both.\
+**1** true · **2** false · **3** it depends
 :::
 
-| "synthetic" | whose timing | what is missing |
-|:-----------|:-----------|:-----------------|
-| two voices taking turns, pauses from a script | the script's | everything left of zero; mid-sentence "mm-hm" |
-| a multi-stream synthesiser that **learned** timing from real two-channel speech | people's — as far as its training data reach | whatever those hours did not contain |
+::: {.claim .warn .fragment}
+**False.** It makes more sense. Its timing moved a little away from people's.
+:::
+
+:::: {.fragment}
+| seconds in one minute of dialogue | 344 h of people | + 602 h synthetic | people |
+|:-------------------------------|:-------------:|:--------------:|:------:|
+| silence inside one person's turn | 6.3 | 7.0 | 3.5 |
+| silence when the floor changes hands | 4.5 | 4.6 | 4.0 |
+| both speaking at once | 5.0 | **4.2** | 8.1 |
+| does what it says make sense? (rated 1–5) | 2.19 | **2.30** | 4.45 |
+
+::: {.small}
+A synthesiser can only pass on the timing it has heard: the same 344 hours. When an LLM writes the timing instead, it is worse. Taught that way, a model scores 0.34; taught by people's calls, 0.61 (W12 p78).
+:::
+::::
 
 ::: {.footer}
-"synthetic" is not one thing · Demo 3 built only the first row, on purpose
+Ohashi et al., Interspeech 2025 (J-Moshi), Tables 2–3 · Li & Chu, EMNLP 2026, Table 3
 :::
 
-## Two responses: let the synthesiser learn timing — or teach the two apart
+## Two responses: teach the synthesiser, or split the lessons
 
 | | Moshi | Li & Chu (EMNLP 2026) |
 |:------|:-----------|:-----------|
-| **the move** | train a **multi-stream TTS** on 170 h of real two-channel speech; synthesise 20,000+ h with it | take timing **only** from real two-channel speech; take meaning from text dialogues |
-| **timing comes from** | learned — from 170 hours | real conversation, turned into a tape of state tokens **by rule**, not by an LLM |
-| **the limit** | 170 hours is all the timing there is | each source supervises only what it can teach — so the loss must know the source |
+| **the move** | train a **multi-stream TTS** on 170 h of real two-channel speech; synthesise 20,000+ h with it | take timing **only** from people's phone calls; take meaning from text dialogues |
+| **timing comes from** | learned — from 170 hours | people's recordings, turned into a tape of state tokens **by rule**, not by an LLM |
 
-::: {.claim .fragment}
-W12's third picture belongs here. Control tokens written on a timeline by an **LLM** are a script too; the same tokens derived from **people's** recordings are not.
-:::
+:::: {.fragment}
+| Li & Chu: one model, three sets of lessons | timing (F1) | answering (0–100) |
+|:----------------------------------------------|:------:|:------:|
+| people's phone calls only | 0.62 | **18** |
+| text dialogues only | **0.42** | 63 |
+| both, each teaching only what it can | 0.65 | 62 |
+::::
 
 ::: {.footer}
-Moshi §4.2–4.3 · W12 p77: control tokens · W12 p78
+Moshi §4.2–4.3 · Li & Chu, Table 3 · W12 p77: control tokens, the picture left for today
+:::
+
+## Vote: “two clean tracks, one voice each: ready to train on”
+
+::: {.ask}
+A 25-minute talk, two people on one channel. W10's separation pulls them apart. Open the two files anywhere: one clear voice in each.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** Every piece can be fine while the two people keep changing places.
+:::
+
+:::: {.fragment}
+| 64 long remote conversations | separated piece by piece | the same, holding a sample of each voice |
+|:-----------------------------------------------|:-----------:|:-----------:|
+| each piece: does the voice sound right? (0–1) | 0.435 | 0.438 |
+| each piece: who is talking when? (F1) | 0.849 | 0.851 |
+| the whole talk: time on the **wrong track** | **44%** | 4% |
+
+::: {.small}
+The first two rows say the two sets are equally good. A model that learns *when* from the left one learns it from the wrong person nearly half of the time.
+:::
+::::
+
+::: {.footer}
+Chen et al. 2026 (“Beyond Two Tracks”, a preprint), Table 1: CANDOR, pieces of 30 s · W10 p74
 :::
 
 ## Recovering two tracks from one
@@ -1019,27 +1236,11 @@ Moshi §4.2–4.3 · W12 p77: control tokens · W12 p78
 {{< include assets/w13/recover.inline.qmd >}}
 
 ::: {.claim .fragment fragment-index=2}
-W10's separation and its **permutation problem** return — as the quality of training data. On long recordings, one report found the tracks wrong for over four-tenths of the time before a fix.
+The first failure costs the most. A short reply **louder** than the other voice survives 97% of the time; one more than 10 dB below it, **17%**. An “mm-hm” is usually below.
 :::
 
 ::: {.footer}
-DuplexChat · DialogueSidon (SIGDIAL 2026) · Kezek · Chen et al. 2026 — W10 p72–p75
-:::
-
-## MC 13 — "a high separation score means the tracks are usable as data"
-
-::: {.claim .warn}
-A separation score averages over the signal. Dialogue data live or die by **events**: a short reply kept, a voice on the right track, at the right time.
-:::
-
-| what the score rewards | what timing data need |
-|:-----------|:-----------------|
-| the energy of each voice, mostly recovered | every "mm-hm" present — though it is a tiny share of the energy |
-| low distortion on average | **no** leakage that reads as the other person speaking |
-| each segment separated well | the **same** speaker on the same track for the whole recording |
-
-::: {.footer}
-W10 p54: SNR up, WER not — the same gap between a signal score and a downstream use
+DuplexChat · DialogueSidon (SIGDIAL 2026) · Kezek (a preprint, 2026), Table 9 · W10 p72–p75
 :::
 
 ## Almost every frame is "nothing": the imbalance, in the loss
@@ -1052,13 +1253,13 @@ W10 p54: SNR up, WER not — the same gap between a signal score and a downstrea
 ::: {.fragment}
 | the treatment | example |
 |:-----------|:-----------------|
-| **reweight** | Moshi: $\lambda_{\text{pad}} = 0.5$, $\lambda_{\text{sem}} = 100$ |
+| **reweight** | Moshi: $\lambda_{\text{pad}} = 0.5$, $\lambda_{\text{sem}} = 100$ · D2: it takes its turn 62% of the time without weights, **100%** with them |
 | **a calibrated loss** | Li & Chu: correct the long tail, and let each data source supervise only what it can teach |
 | **optimise the events directly**, afterwards | reinforcement learning on behaviour (W14) |
 :::
 
 ::: {.footer}
-W12 p72: almost every frame is "nothing happens" · W3: the blank · W9: the base rate
+W12 p72: almost every frame is "nothing happens" · D2: Chang et al. 2026 (a preprint), Table 5
 :::
 
 ## Discussion: what is the target while both are speaking?
@@ -1080,7 +1281,7 @@ a design question with no standard answer · W12 p70: the second curve
 ## Moshi's four stages, read again
 
 ::: {.wrap1}
-| stage | source (p65) | whose timing | overlap in the target |
+| stage | source (p68) | whose timing | overlap in the target |
 |:-----------|:-----------|:-----------|:-----------|
 | 1 · pre-training | one channel, 7M h | — one stream only | — |
 | 2 · post-training | one channel, masked by diarization | who, in order | **none**; idle track is pure silence |
@@ -1093,7 +1294,7 @@ Each stage teaches what its data **can** teach — and stage 3, the only one wit
 :::
 
 ::: {.footer}
-p28 · Moshi §4 · the last stage also adds noise and a synthetic echo: p80
+p31 · Moshi §4 · the last stage also adds noise and a synthetic echo: p84
 :::
 
 ## Changing the language: J-Moshi's recipe — and the Taiwanese column
@@ -1124,10 +1325,37 @@ The picture **every** design shares. Its last line has a name — **exposure bia
 :::
 
 ::: {.footer}
-W10 p40: the full-duplex model's side · the other three pictures: p27, p38, p46
+W10 p40: the full-duplex model's side · the other three pictures: p29, p41, p48
 :::
 
-## Echo: three responses — and no number from a real loudspeaker
+## Vote: “take off the headphones, and it interrupts itself”
+
+::: {.ask}
+I wore headphones for Demo 2. Without them, its voice leaves the loudspeaker, enters the microphone, and lands on **your** row.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on what hears it first.** A VAD standing in front: yes, again and again. A model that listens for itself: far less.
+:::
+
+:::: {.fragment}
+| how loud its own voice comes back | not at all | a tenth | full |
+|:------------------------------------------|:------:|:------:|:------:|
+| Freeze-Omni: a VAD in front of the model | 64% | 19% | **10%** |
+| Moshi: no VAD | | | **84%** |
+| SALMONN-omni: no VAD | | | **84%** |
+
+::: {.small}
+Of the times it gave way, how often had somebody really cut in? · Its voice was mixed in by a program. It never went through a room.
+:::
+::::
+
+::: {.footer}
+Yu et al. 2025 (a preprint), Table 5: precision, on cut-ins mixed with “mm-hm”s · W10 p39
+:::
+
+## Echo: three responses, no number from a real loudspeaker
 
 ::: {.wrap1}
 | response | who | what it is | evidence |
@@ -1143,21 +1371,6 @@ We found **no** report of a full-duplex model measured through a real loudspeake
 
 ::: {.footer}
 Moshi §4 (last stage) · SALMONN-omni: an "echo factor" in its tests · W10 p40, W10 p39
-:::
-
-## MC 14 — "an end-to-end full-duplex model needs no echo cancellation"
-
-::: {.claim .warn}
-The model never heard its own echo in training — only two clean tracks, or a scaled, delayed copy. And its **own voice coming back** is exactly what looks like the user starting to speak.
-:::
-
-| the echo arrives on | so the model may |
-|:-----------|:-----------------|
-| the user's stream, a moment after the system speaks | read it as the user talking — and stop, or answer itself |
-| every frame in which the system speaks | do this continuously, not once |
-
-::: {.footer}
-W10 p39: "an end-to-end model has no echo problem" · W10 p31, W10 p32: double-talk
 :::
 
 ## Knowledge outside the model: names, tools, fresh facts
@@ -1180,18 +1393,18 @@ all three: preprints, 2026, from their abstracts · W7 p60: contextual biasing
 
 ## The ability is there. The timing is not — yet
 
-| observed | who |
-|:-----------------|:-----------|
-| takes the turn too eagerly; interrupted, mostly keeps talking | Moshi, a user study (W12 p67) |
-| treats almost every silence as a hand-over | dGSLM (W12 p78) |
-| floor transfers later than people's, and almost never **before** the partner has ended | two full-duplex models in conversation (p61) |
+| the situation | what a full-duplex model does | who |
+|:---------------|:------------------------------------------------|:------------------|
+| you cut in | lets you in **17%** of the time (people let each other in: 64%) | Moshi (W12 p67) |
+| you pause to think | takes your turn **94%** of the time (after a real ending: 98%) | dGSLM (W12 p78) |
+| you have finished | takes over after **400–560 ms** (people: 137 ms) | PersonaPlex, twice (p62) |
 
 ::: {.claim .warn .fragment}
 The survey's name for it: a **realization gap**. Many architectures can, in principle, operate in a full-duplex state; what they are observed to do is bounded by the interaction patterns in their data. **Architecture gives "can". Data give "does".**
 :::
 
 ::: {.footer}
-Lu et al. 2026 (a survey; a preprint) · post-training on behaviour: W14
+Lu et al. 2026 (a survey; a preprint) · three models, three tests: do not compare the rows · W14
 :::
 
 ## Choosing a design: fill in reasons, not scores
@@ -1208,7 +1421,7 @@ Four products: a **car assistant** · a **phone agent for a clinic** · a **comp
 :::
 
 ::: {.footer}
-filled columns follow from p52, p38, p45 · empty cells: yours, in class
+filled columns follow from p54, p41, p47 · empty cells: yours, in class
 :::
 
 # Back to the three axes {.section-title}
@@ -1227,7 +1440,7 @@ W1 promised to refill the budget every week. This week's entry is that the **tem
 :::
 
 ::: {.footer}
-W1 p38, W1 p60 · W12 p84, W12 p68 · p59, p60
+W1 p38, W1 p60 · W12 p84, W12 p68 · p63, p64
 :::
 
 ## The three axes this week
@@ -1252,7 +1465,7 @@ W12 p85: last week's table · the same knob, a fifth time
 | | what is known | strength |
 |:-----------|:-----------------|:------|
 | **Mandarin full-duplex systems exist in public** | a full-duplex mode in an open omni-modal model; pluggable controllers evaluated in Chinese and English; a bilingual, multi-party extension of the Moshi approach | **stated by the systems' own reports**; the Mandarin timing comes almost entirely from **synthetic** data |
-| **Moving to a new language has a recipe** | J-Moshi: tens of thousands of hours on one channel, hundreds on two (p77) | **direct**, one language, one team |
+| **Moving to a new language has a recipe** | J-Moshi: tens of thousands of hours on one channel, hundreds on two (p80) | **direct**, one language, one team |
 | **Taiwanese Hokkien** | neither kind of resource found; a frame-aligned text stream needs word timestamps, and there is no single orthography | **none found** — and the last point is a prediction |
 :::
 
@@ -1269,8 +1482,8 @@ p5: a model that fills every frame of its own row. What must it look like — wh
 ::: {.prose}
 | | |
 |:------|:-----------------|
-| **1 · Silence is a token** | Require an output at every frame and "when to speak" becomes next-token prediction. |
-| **2 · Moshi** | Seventeen streams a frame: one large step across time, eight small ones inside it. |
+| **1 · Every frame, filled** | Put a rest where there is no speech, and “when to speak” becomes next-token prediction. |
+| **2 · Moshi, taken apart** | Seventeen streams a frame: one large step across time, eight small ones inside it. |
 | **3 · Other wirings** | Sum, interleave, cross-attend, or keep a state machine outside: trade-offs, not generations. |
 | **4 · The bill** | Every frame has a deadline; silence fills the context; latency is a learned wait plus a hard floor. |
 | **5 · Who teaches timing** | Real two-channel talk — two thousand hours of it. Every constructed source trades timing for quantity. |
@@ -1278,7 +1491,7 @@ p5: a model that fills every frame of its own row. What must it look like — wh
 :::
 
 ::: {.footer}
-1: p11 · 2: p24 · 3: p48 · 4: p52, p60 · 5: p65 · 6: p80, p83
+1: p14, p15 · 2: p26 · 3: p50 · 4: p54, p64 · 5: p68 · 6: p84, p86
 :::
 
 ## Reading, and next week
@@ -1290,7 +1503,7 @@ p5: a model that fills every frame of its own row. What must it look like — wh
 
 **If you read one short paper**
 
-- Nguyen et al., *Generative Spoken Dialogue Language Modeling*, TACL 11, 2023 — timing is learned, meaning is not
+- Nguyen et al., *Generative Spoken Dialogue Language Modeling*, TACL 2023 — timing, not meaning
 
 **If one thing today was new to you, make it this one**
 
@@ -1306,9 +1519,9 @@ Architecture, bill and data are in place, and the behaviour is still not right. 
 |:----|:----------------|
 | AEC | acoustic echo cancellation (W10) |
 | ASR, TTS | automatic speech recognition; text-to-speech (W1) |
-| dGSLM | Generative Spoken Dialogue Language Modeling — the dialogue version of GSLM (p15) |
+| dGSLM | Generative Spoken Dialogue Language Modeling — the dialogue version of GSLM (p17) |
 | DPO | direct preference optimisation (W9) |
-| EPAD, PAD | end-of-padding and padding symbols of the text stream (p26) |
+| EPAD, PAD | end-of-padding and padding symbols of the text stream (p28) |
 | FSM | finite-state machine (W12) |
 | GPU | graphics processing unit |
 | GSLM | Generative Spoken Language Modeling (W11) |
@@ -1320,14 +1533,13 @@ Architecture, bill and data are in place, and the behaviour is still not right. 
 
 | | |
 |:----|:----------------|
-| MC | misconception (p13) |
 | QA | question answering |
-| RQ | residual quantization; an RQ-Transformer models residual-quantized tokens (p20; W6) |
+| RQ | residual quantization; an RQ-Transformer models residual-quantized tokens (p22; W6) |
 | SNR, WER | signal-to-noise ratio; word error rate (W10, W7) |
-| SyncLLM | "Synchronous LLM": a system name (p36) |
+| SyncLLM | "Synchronous LLM": a system name (p39) |
 | VAD | voice activity detection (W10) |
 | W1 … W14 | the weeks of this course |
 
 ::: {.small}
-System, model and corpus names — Moshi, Mimi, Hibiki, J-Moshi, SALMONN-omni, BayLing-Duplex, FlexDuo, Freeze-Omni, DuplexCascade, Fisher, CANDOR — are names, not acronyms.
+System, model and corpus names — Moshi, Mimi, Hibiki, J-Moshi, PersonaPlex, SALMONN-omni, BayLing-Duplex, D2, FlexDuo, Freeze-Omni, SoulX-Duplug, DuplexCascade, ReFrame, Kezek, Fisher, CANDOR — are names, not acronyms.
 :::

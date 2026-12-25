@@ -16,7 +16,7 @@
 #   ./present.sh export        只重寫 w13-metrics.json → demo1
 #
 # 環境：共用的 ../.venv（torch、transformers、sentencepiece 都在裡面）。這個 demo 不裝新套件、沒有 setup.sh。
-# 課堂上的講法與按鍵順序寫在投影片 p31 講稿的【操作】。
+# 課堂上的講法與按鍵順序寫在投影片 p34 講稿的【操作】。
 set -euo pipefail
 cd "$(dirname "$0")"
 export HF_HUB_OFFLINE=1

@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W13 · Demo 2 — How long does one frame take? (slides p53–p55)
+# W13 · Demo 2 — How long does one frame take? (slides p55–p57)
 
 The slides state a condition: Moshi produces one frame every 80 ms, so everything it does for a frame — one step of the large Temporal Transformer, the steps of the small Depth Transformer, and the codec on both sides — has to fit inside 80 ms. That is a claim about a machine. This demo runs Moshi on the lecturer's laptop (Apple silicon, through `moshi-mlx`) with a stopwatch around every frame.
 
@@ -54,7 +54,7 @@ Two limits on what this shows:
 | `3` | the rehearsed run, until it stops: time per frame, how far behind, memory |
 | `4` | past four minutes: which part of the past the model can look back at, up to where the program stops, and what it did in each stretch |
 | `a` `b` `c` | 20 seconds of the rehearsal from 0:50, from 3:50, and the last 20 seconds before it stops (left: the audio fed in; right: Moshi). These recordings stay on the lecture laptop |
-| `t` | the table on slide p55 |
+| `t` | the table on slide p57 |
 | `h` · `q` | menu · quit |
 
 **Run it** (Apple silicon only: `moshi-mlx` needs MLX on a Mac)
@@ -84,7 +84,7 @@ On the lecture laptop (MacBook Pro, M5 Max; `moshi-mlx` 0.3.0, `mlx` 0.26.5, `ru
 
 Both keep up. The codec takes longer than the language model: in this version Mimi runs on the CPU, the 7B model on the GPU.
 
-The rehearsal stopped at frame 4,096 (5 min 27.7 s) with both weights, for the reason above. Over those five minutes the delay did not grow, and memory grew in a straight line, about 0.37 GB a minute — the attention cache. The frame-by-frame record of that first run was not kept; the table on slide p55 will be filled in from the next one.
+The rehearsal stopped at frame 4,096 (5 min 27.7 s) with both weights, for the reason above. Over those five minutes the delay did not grow, and memory grew in a straight line, about 0.37 GB a minute — the attention cache. The frame-by-frame record of that first run was not kept; the table on slide p57 will be filled in from the next one.
 
 **Sources**
 

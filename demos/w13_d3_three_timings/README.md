@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W13 · Demo 3 — Three kinds of timing, one ruler (slides p67–p69)
+# W13 · Demo 3 — Three kinds of timing, one ruler (slides p70–p72)
 
 Where does a full-duplex model learn *when* to speak? From the timing in its training data. This demo puts three kinds of timing on one number line: a dialogue assembled from a script, recordings of a full-duplex model, and published figures for people. **No model runs during the demo**; it lays audio files out, finds where each channel has speech, and does arithmetic on the two lists of segments.
 
@@ -34,7 +34,7 @@ Where does a full-duplex model learn *when* to speak? From the timing in its tra
 | `n` | events per minute and seconds per minute, laid out like the dGSLM paper's Table 2, with that table's two rows underneath |
 | `k` | the model's numbers split by the three sets of recordings |
 | `b` · `f` | base ↔ post-trained model · the other model family (both stay switched until pressed again; `2`, `k` and `t` follow them) |
-| `t` | the table on slide p69 |
+| `t` | the table on slide p72 |
 | `g` | measures the scripted file again on the spot and prints thresholds and segments |
 | `p` · `h` · `q` | play again · menu · quit |
 

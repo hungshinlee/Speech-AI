@@ -1,0 +1,69 @@
+{
+  "note": "invented for the slides: a clapping score for two halves of a room; the audio is synthetic",
+  "score": [
+    "XX-X----",
+    "-----XX-"
+  ],
+  "cells_per_second": 2.0,
+  "cells": 16,
+  "claps": [
+    3,
+    2
+  ],
+  "claps_total": 5,
+  "rests_total": 11,
+  "seconds": 4.0,
+  "bottom_row_first_clap": 6,
+  "wait_until_quiet": {
+    "k_1": 4,
+    "k_2": 7,
+    "k_3": 8
+  },
+  "two_silences": {
+    "source": "Demo 1, key z (runs/rehearsal/rehearsal.txt, 2026-12-01); semantic token of Mimi",
+    "alone": {
+      "frames": 63,
+      "after_first": 12,
+      "token": 1316,
+      "frames_with_it": 51
+    },
+    "after_a_voice": {
+      "recording": "candor_2, the user's channel",
+      "frames": 62,
+      "948": 38,
+      "752": 11,
+      "1926": 11,
+      "1316": 0
+    }
+  },
+  "guide": {
+    "frame": {
+      "source": "Moshi §3.4.3, Eq. 6",
+      "text": 1,
+      "system": 8,
+      "user": 8,
+      "frame_ms": 80
+    },
+    "hour": {
+      "source": "Kim, Godiva, Park & Ro 2026 (arXiv:2610.32349), Table 12: Moshi, 40 CANDOR replays",
+      "runs": 40,
+      "gibberish": 40,
+      "gibberish_first_entry_kept": 0
+    },
+    "clock": {
+      "source": "Chang et al. 2026 (D2, arXiv:2610.17124), Table 1: Qwen3-Omni-D2",
+      "ms": [
+        80,
+        1040
+      ],
+      "answers_after_s": [
+        0.521,
+        1.38
+      ],
+      "keeps_quiet_in_pauses": [
+        21.3,
+        61.6
+      ]
+    }
+  }
+}

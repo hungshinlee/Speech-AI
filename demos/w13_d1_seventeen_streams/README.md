@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W13 · Demo 1 — A conversation laid out in seventeen streams (slides p29–p31)
+# W13 · Demo 1 — A conversation laid out in seventeen streams (slides p32–p34)
 
 The slides draw Moshi's frames as tidy boxes. This demo takes a real two-channel recording and lays it out the way Moshi's **training target** is laid out: seventeen parallel streams, one column every 80 ms. **Moshi itself does not run** — nothing is generated. The demo follows the rules in the Moshi paper (Défossez et al., 2024, arXiv:2410.00037, §3.4.3–3.4.4) to rebuild what the model would have been asked to predict for this recording.
 
@@ -45,7 +45,7 @@ The result is a grid of 17 × T cells: text · system semantic · system acousti
 | `d` | acoustic delay 0 ↔ 1 frame |
 | `z` | five seconds of digital zeros through the same encoder, next to the user's channel, which is also digital zero once the user stops (printed in the terminal) |
 | `c` | next recording |
-| `t` | the table on slide p31 |
+| `t` | the table on slide p34 |
 | `h` · `q` | menu · quit |
 
 **What the rehearsal gave** (M5 Max, 1 December 2026; every number is the same as in an earlier run on a Linux CPU, and Mimi gives the same tokens on the CPU and on `mps`; the full log is `runs/rehearsal/rehearsal.txt`)

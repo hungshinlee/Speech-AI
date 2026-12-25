@@ -64,7 +64,7 @@ Last week we chose designs by **reasons**. Not one cell held a number — becaus
 :::
 
 ::: {.footer}
-W13 p84: choosing a design · W13 p90 closed on "how is it measured, how is it tuned?"
+W13 p87: choosing a design · W13 p93 closed on "how is it measured, how is it tuned?"
 :::
 
 ## The problem this week handles, in one picture
@@ -406,7 +406,7 @@ A mean cannot tell A from B — and neither looks like people. What must be comp
 :::
 
 ::: {.footer}
-W1 p31 · W13 p60: $g_\theta$ · A and B: made up; the human curve: a sketch
+W1 p31 · W13 p64: $g_\theta$ · A and B: made up; the human curve: a sketch
 :::
 
 ## Four ways to compare with people, coarse to fine
@@ -427,7 +427,7 @@ A toy: all of $P$ at 300 ms. All of $Q$ at 400 ms: $\mathrm{JSD} = \ln 2 \approx
 :::
 
 ::: {.footer}
-W13 p18 · W12 p82 · our addition: $W_1 = \int |F_P(g) - F_Q(g)|\,dg$ knows the axis
+W13 p20 · W12 p82 · our addition: $W_1 = \int |F_P(g) - F_Q(g)|\,dg$ knows the axis
 :::
 
 ## The missing word: *conditional*
@@ -646,7 +646,7 @@ W13 saw it already: two copies of one model, talking to each other, hand over la
 :::
 
 ::: {.footer}
-Kim, Cho, Oh & Yun, arXiv:2610.08125 (2026; a preprint, abstract) · W13 p61
+Kim, Cho, Oh & Yun, arXiv:2610.08125 (2026; a preprint, abstract) · W13 p62
 :::
 
 ## MC 7 — "testing on recorded user audio is testing conversation"
@@ -720,7 +720,7 @@ the route: p6 · first half: p10–p46 · second half: p49–p85 · answered: p9
 {{< include assets/w14/events-vs-frames.inline.qmd >}}
 
 ::: {.footer}
-W3: the blank · W9 p86: the base rate · W13 p74: the padding · W9 p44: the log-derivative trick
+W3: the blank · W9 p86: the base rate · W13 p77: the padding · W9 p44: the log-derivative trick
 :::
 
 ## The same picture, one arrow back
@@ -814,7 +814,7 @@ Audio: Ohashi et al., EMNLP 2026 · kyutai samples · CC BY-NC 4.0 · left: user
 {{< include assets/w14/pipeline.inline.qmd >}}
 
 ::: {.footer}
-Ohashi et al. 2026 §3.2–§3.4 · GRPO's objective: W9 p46 · Inner Monologue: W13 p26
+Ohashi et al. 2026 §3.2–§3.4 · GRPO's objective: W9 p46 · Inner Monologue: W13 p28
 :::
 
 ## Five rewards, one by one
@@ -950,7 +950,7 @@ A driving school that drills only the test items. Whether the behaviour is still
 :::
 
 ::: {.footer}
-Ohashi et al. 2026: segments of 3–5 s at least; validated on FDB v2 and by raters · W13 p79
+Ohashi et al. 2026: segments of 3–5 s at least; validated on FDB v2 and by raters · W13 p82
 :::
 
 ## Demo 1's rulers, on before and after
@@ -987,7 +987,7 @@ Further right: costlier, and less the **user's** to turn. W12 asked who has the 
 :::
 
 ::: {.footer}
-W13 p84: "a knob?" · W12 p75 · Instruct-FD (Tang et al. 2026) · He et al. 2026 · abstracts
+W13 p87: "a knob?" · W12 p75 · Instruct-FD (Tang et al. 2026) · He et al. 2026 · abstracts
 :::
 
 ## MC 8 — "post-train with a reward and the interaction gets better across the board"
@@ -1039,7 +1039,7 @@ A system's own timestamps cannot see the network round trip, the playback buffer
 | "real time" | with the network and the tools, or without? on which machine? |
 
 ::: {.footer}
-W13 p60 and its MC 10 · W11: first token or first audible sound · Demo 3
+W13 p62 and W13 p64 · W11: first token or first audible sound · Demo 3
 :::
 
 ## Succeeding once, and succeeding every time
@@ -1089,7 +1089,7 @@ Speeding up cell $i$ by a factor $\gamma_i$ can never save more than $D_i$. So t
 :::
 
 ::: {.footer}
-Amdahl's shape · Moran et al. 2026 · W1 p38, W1 p47 · W13 p59
+Amdahl's shape · Moran et al. 2026 · W1 p38, W1 p47 · W13 p63
 :::
 
 ## Before Demo 3: one system, five ways to report its latency
@@ -1161,7 +1161,7 @@ W13's model keeps real time here at 8 bit and at 4 bit. Whether the answers and 
 :::
 
 ::: {.footer}
-arithmetic · W13 p52: $D_{\text{tmp}} + N_{\text{dep}} D_{\text{dep}} \leq 1/f_r$ · Demo 3, key q
+arithmetic · W13 p54: $D_{\text{tmp}} + N_{\text{dep}} D_{\text{dep}} \leq 1/f_r$ · Demo 3, key q
 :::
 
 ## The most expensive cell: hide the tool call, or hand it over
@@ -1174,7 +1174,7 @@ arithmetic · W13 p52: $D_{\text{tmp}} + N_{\text{dep}} D_{\text{dep}} \leq 1/f_
 | **decide whether to hand over** | a retunable gate on a frozen full-duplex model: answer now, or wait for the back end | Local or Escalate |
 
 ::: {.footer}
-Jung et al. · Zhang et al. · Kuroki et al. · He et al. — abstracts only · W11 p73–p75 · W13 p82
+Jung et al. · Zhang et al. · Kuroki et al. · He et al. — abstracts only · W11 p73–p75 · W13 p85
 :::
 
 ## MC 12 — "what the agent can do in text, it can do in speech"
@@ -1256,7 +1256,7 @@ The timing layer of the ruler needs **no text**. For a language without a settle
 :::
 
 ::: {.footer}
-Wu et al. · Moran et al. · IndicFDB · Human-1 · W13 p77 · rows 5–6 "missing": in our search
+Wu et al. · Moran et al. · IndicFDB · Human-1 · W13 p80 · rows 5–6 "missing": in our search
 :::
 
 ## Which of these could only you do?
@@ -1285,7 +1285,7 @@ the orthography: W7 · the recogniser: W11
 {{< include assets/w14/budget-final.inline.qmd >}}
 
 ::: {.footer}
-W1 p38: the sheet · W13 p86: the template stops applying · this week: p69, p72
+W1 p38: the sheet · W13 p89: the template stops applying · this week: p69, p72
 :::
 
 ## The three axes, this week
@@ -1313,7 +1313,7 @@ One ruler can sit in all three places. Once it sits **inside training**, it is n
 :::
 
 ::: {.footer}
-W7 p91 · W8 · W11 · W12 p75 · W13 p35
+W7 p91 · W8 · W11 · W12 p75 · W13 p38
 :::
 
 ## Local languages: three things, three strengths of evidence

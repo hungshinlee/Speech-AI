@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W13 demo 3：三種時序，一把尺（投影片 p67–p69；p66 的預測、p70 的誤解用它的數字）。
+"""W13 demo 3：三種時序，一把尺（投影片 p70–p72；p69 是它要驗證的預測，p73 的投票接著它問）。
 
 同一把尺——W12 demo 3 的偵測器，加上 timing.py 的定義——量三樣東西：
 
@@ -21,13 +21,13 @@
   selftest   不需要聲音：尺的定義、拼接、文獻的數字、fake 整條流程；有彩排紀錄時對 w13-metrics.json
   export     runs/rehearsal/rehearsal.json 的摘要 → slides/assets/w13/w13-metrics.json（鍵 demo3）
 
-視窗裡的鍵（順序照投影片 p69 講稿的【操作】）：
+視窗裡的鍵（順序照投影片 p72 講稿的【操作】）：
   1  腳本的（固定 200 ms）：播，畫兩條聲道誰在出聲，每一次換人標上 g
   2  三個分布畫在同一條 g 的數線上：腳本的兩版、模型的、文獻裡人的
   3  短回應每分鐘幾次、兩個人同時出聲佔多少時間、g 小於零的佔幾成
   r  腳本的（隨機抽的那一版）     m  模型的一筆錄音     n  每分鐘幾次、幾秒（對 dGSLM 的表 2）
   k  模型的數字依錄音的類別分開   b  base ↔ 後訓練     f  換模型家族
-  t  表（p69 的四列）   g  現場重量腳本的那一段   p  再播   h  選單   q  離開
+  t  表（p72 的四列）   g  現場重量腳本的那一段   p  再播   h  選單   q  離開
   播放不擋鍵盤：開始播之後按任何一個鍵就停。
 
 數字的定義（timing.py）：
@@ -425,7 +425,7 @@ class Demo:
         o = self.out
         t = slide_table(self.store, self.fam, self.role)
         pc = t["people"]
-        o.banner(f"t　p69 的表（模型＝{self.mlabel()}）")
+        o.banner(f"t　p72 的表（模型＝{self.mlabel()}）")
         cell_g = lambda c: f"{ms(c['median'])} ms · sd {f(None if c['sd'] is None else 1000 * c['sd'], 0)} · {pct(c['below_zero'])} < 0"
         o(f"  {'':<26}{'腳本，固定':<30}{'腳本，隨機抽':<30}{'模型的':<30}人的（文獻）")
         o(f"  {'g：中位數 · 散布':<26}{cell_g(t['fixed']):<30}{cell_g(t['drawn']):<30}{cell_g(t['model']):<30}"
@@ -948,7 +948,7 @@ def main() -> None:
             print(f"\n--preview：寫在 {folder}/，沒有匯出。")
             return
         export()
-        print("\n下一步：./present.sh 自己按一遍 1 2 3 r m n k b 2 t；runs/rehearsal/*.png 看過；數字對 p69 的表。")
+        print("\n下一步：./present.sh 自己按一遍 1 2 3 r m n k b 2 t；runs/rehearsal/*.png 看過；數字對 p72 的表。")
         return
     d.menu()
     if args.no_plot:

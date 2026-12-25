@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W13 demo 1：一段雙軌對話攤成十七條（投影片 p29–p31；p32、p33 用它的數字）。
+"""W13 demo 1：一段雙軌對話攤成十七條（投影片 p32–p34；p35、p36 用它的數字）。
 
 不跑 Moshi。拿一段雙軌錄音（channel 0 = 使用者、channel 1 = 模型），照 Moshi 論文的規則重建它的訓練目標：
 兩條聲道各過 Mimi 的 encoder（8 層、12.5 Hz）→ 系統那一條用 Whisper 拿每個詞的開始時間、用 Moshi 的文字 tokenizer
@@ -16,13 +16,13 @@
   selftest   不需要模型：式 5 的排法、delay、活動偵測、帳的算術、fake 整條流程；有彩排紀錄時對 w13-metrics.json
   export     runs/rehearsal/rehearsal.json 的摘要 → slides/assets/w13/w13-metrics.json（鍵 demo1）
 
-視窗裡的鍵（順序照投影片 p31 講稿的【操作】）：
+視窗裡的鍵（順序照投影片 p34 講稿的【操作】）：
   1  十七條一組一組上色：文字 → 系統 semantic → 系統 acoustic → 使用者 semantic → 使用者 acoustic；最上面兩條是誰在出聲
   2  三個數：系統不出聲的格佔幾成、文字串流的 padding 佔幾成、系統不出聲的那些格裡 semantic token 有幾種
   3  系統不出聲的那些格放大：每一格的 semantic token 編號
   4  這一段錄音的帳：攤平對加起來
   p  播這一段（立體聲：左使用者、右模型）     w  詞、時間與 token     d  acoustic delay：0 ↔ 1 格
-  z  全零的訊號過同一個 Mimi                   c  換一段錄音          t  表（p31 的四列）
+  z  全零的訊號過同一個 Mimi                   c  換一段錄音          t  表（p34 的四列）
   h  選單     q  離開
 
 數字的定義：
@@ -522,7 +522,7 @@ class Demo:
 
     def table(self) -> None:
         o = self.out
-        o.banner("t  表（p31）")
+        o.banner("t  表（p34）")
         o(f"  {'':<52s}" + "".join(f"{cid:>14s}" for cid in self.order))
         rows = [("frames in which the system is silent, p_sil", lambda e: pct(e["counts"]["p_sil"])),
                 ("padding in the text stream", lambda e: pct(e["counts"]["text_all"]["padding_share"])),
@@ -1047,7 +1047,7 @@ def main() -> None:
             print(f"\n--preview：寫在 {folder}/，沒有匯出。")
             return
         export()
-        print("\n下一步：./present.sh 自己按一遍 1 2 3 4 p w d d z c t；runs/rehearsal/*.png 看過；數字回填 p31 的表。")
+        print("\n下一步：./present.sh 自己按一遍 1 2 3 4 p w d d z c t；runs/rehearsal/*.png 看過；數字回填 p34 的表。")
         return
     d.menu()
     if args.no_plot:

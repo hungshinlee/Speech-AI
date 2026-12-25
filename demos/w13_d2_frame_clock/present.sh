@@ -18,7 +18,7 @@
 #
 # 環境：畫面與統計用共用的 ../.venv；Moshi 跑在 moshi-mlx 自己的環境（uv tool 的獨立環境，W1 Demo 2 的 setup.sh 裝的；
 # 它釘 mlx<0.27，與共用環境的 mlx 不相容），由 moshi_worker.py 當子程序。這個 demo 不裝新套件、沒有 setup.sh。
-# 課堂上的講法與按鍵順序寫在投影片 p55 講稿的【操作】。
+# 課堂上的講法與按鍵順序寫在投影片 p57 講稿的【操作】。
 set -euo pipefail
 cd "$(dirname "$0")"
 export HF_HUB_OFFLINE=1

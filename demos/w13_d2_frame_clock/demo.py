@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W13 demo 2：一格要多久（投影片 p53–p55；p56、p57 用它的結果）。
+"""W13 demo 2：一格要多久（投影片 p55–p57；p58、p59 用它的結果）。
 
 Moshi（moshi-mlx）在這台機器上一格一格跑，每一格前後各按一次碼錶：Mimi 編碼、大模型（Temporal Transformer）一步、
 小模型（Depth Transformer）的幾步、Mimi 解碼。一格是 80 ms；四樣加起來超過 80 ms，聲音就斷。
@@ -19,7 +19,7 @@ Moshi 跑在 moshi-mlx 自己的環境（它釘的 mlx 與共用 .venv 的不相
   selftest   不需要權重：frame_clock.py 的算術、紀錄的讀寫、fake 整條流程；找得到 moshi-mlx 的環境時多跑一次小尺寸實測
   export     runs/rehearsal/rehearsal.json 的摘要 → slides/assets/w13/w13-metrics.json（鍵 demo2）
 
-視窗裡的鍵（順序照投影片 p55 講稿的【操作】）：
+視窗裡的鍵（順序照投影片 p57 講稿的【操作】）：
   1  開始對話（4 bit；戴耳機）。畫面：每一格花的時間與 80 ms 的紅線。再按一次停
   2  同上，8 bit
   s  一格裡面：大模型一步對小模型的幾步（剛才那一段；沒有就用彩排的）
@@ -27,7 +27,7 @@ Moshi 跑在 moshi-mlx 自己的環境（它釘的 mlx 與共用 .venv 的不相
   3  整段彩排的曲線（跑到它停）：一格的時間、落後多少、記憶體，與停在哪一格
   4  過了四分鐘：程式讓模型看得到哪一段過去（讀原始碼＋小尺寸實測），一直到它停的那一格；與彩排裡每一段的行為
   a b c  播彩排的三小段：第一分鐘裡、跨過 4:00、停下來之前的最後 20 秒（左：餵進去的聲音；右：Moshi）
-  t  表（p55 的五列）     h  選單     q  離開
+  t  表（p57 的五列）     h  選單     q  離開
 
 數字的定義：
   一格的時間      Mimi 編碼 + 語言模型（大模型 + 小模型 + 記帳）+ Mimi 解碼；不含音訊裝置的緩衝
@@ -905,7 +905,7 @@ class Demo:
 
     def panel_table(self) -> None:
         o = self.out
-        o.banner("t  表（p55）")
+        o.banner("t  表（p57）")
         if not self.vs():
             o("  還沒有彩排的紀錄")
             return

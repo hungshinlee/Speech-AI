@@ -2,7 +2,7 @@
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
 """W13 demo 2 的算術。只用 numpy；不載任何模型。demo.py 與 moshi_worker.py 都 import 這一份。
 
-  budget()          一格的期限與每秒幾步（投影片 p52 的式子）
+  budget()          一格的期限與每秒幾步（投影片 p54 的式子）
   codec_stop()      Mimi（rustymimi）的位置表走完的那一格：程式在這一格停（2026-12-01 彩排撞到的；見下）
   attended()        第 s 步的注意力看得到哪幾步（照 moshi-mlx 0.3.0 的兩段程式推出來的；見下）
   window_summary()  上面那件事逐步的摘要：看得到幾步、最新的一步離現在幾格
