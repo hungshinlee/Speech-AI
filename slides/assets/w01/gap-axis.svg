@@ -1,28 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 190" width="100%" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
-<rect x="60.0" y="16.0" width="330.0" height="30.0" rx="3" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.4"/>
-<text x="225.0" y="32.0" font-size="19" font-weight="400" fill="#0b5cad" text-anchor="middle" dominant-baseline="middle">the previous speaker</text>
-<rect x="500.0" y="16.0" width="440.0" height="30.0" rx="3" fill="#fff7ed" stroke="#b45309" stroke-width="1.4"/>
-<text x="720.0" y="32.0" font-size="19" font-weight="400" fill="#b45309" text-anchor="middle" dominant-baseline="middle">the next speaker</text>
-<line x1="390.0" y1="8.0" x2="390.0" y2="122.0" stroke="#1f2328" stroke-width="1.6" stroke-dasharray="5 4"/>
-<line x1="393.0" y1="62.0" x2="490.0" y2="62.0" stroke="#1f2328" stroke-width="1.6"/>
-<polygon points="498.0,62.0 490.0,67.0 490.0,57.0" fill="#1f2328"/>
-<line x1="497.0" y1="62.0" x2="400.0" y2="62.0" stroke="#1f2328" stroke-width="1.6"/>
-<polygon points="392.0,62.0 400.0,57.0 400.0,67.0" fill="#1f2328"/>
-<text x="512.0" y="68.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">the transition time</text>
-<line x1="60.0" y1="122.0" x2="946.0" y2="122.0" stroke="#6b7280" stroke-width="1.4"/>
-<polygon points="956.0,122.0 946.0,127.0 946.0,117.0" fill="#6b7280"/>
-<line x1="206.7" y1="117.0" x2="206.7" y2="127.0" stroke="#6b7280" stroke-width="1.4"/>
-<text x="206.7" y="145.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">-500 ms</text>
-<line x1="390.0" y1="117.0" x2="390.0" y2="127.0" stroke="#6b7280" stroke-width="1.4"/>
-<text x="390.0" y="145.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">0</text>
-<line x1="573.3" y1="117.0" x2="573.3" y2="127.0" stroke="#6b7280" stroke-width="1.4"/>
-<text x="573.3" y="145.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">+500 ms</text>
-<line x1="756.7" y1="117.0" x2="756.7" y2="127.0" stroke="#6b7280" stroke-width="1.4"/>
-<text x="756.7" y="145.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">+1000 ms</text>
-<text x="376.0" y="108.0" font-size="19" font-weight="600" fill="#dc2626" text-anchor="end" dominant-baseline="auto">starts early: overlap (negative)</text>
-<text x="940.0" y="108.0" font-size="19" font-weight="600" fill="#6b7280" text-anchor="end" dominant-baseline="auto">gap (positive)</text>
-<circle cx="412.0" cy="122.0" r="6.0" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
-<text x="376.0" y="176.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="end" dominant-baseline="auto">most human transitions: near 0</text>
-<text x="398.0" y="176.0" font-size="19" font-weight="600" fill="#15803d" text-anchor="start" dominant-baseline="auto">Recording 2: +60 ms</text>
-<text x="956.0" y="176.0" font-size="19" font-weight="600" fill="#dc2626" text-anchor="end" dominant-baseline="auto">Recording 1: ≈ +10 s →</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 262" width="100%" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<rect x="60.0" y="14.0" width="312.9" height="30.0" rx="3" fill="#dbeafe" stroke="#0b5cad" stroke-width="1.4"/>
+<text x="216.4" y="30.0" font-size="19" font-weight="400" fill="#0b5cad" text-anchor="middle" dominant-baseline="middle">the previous speaker</text>
+<rect x="534.2" y="14.0" width="405.8" height="30.0" rx="3" fill="#fff7ed" stroke="#b45309" stroke-width="1.4"/>
+<text x="737.1" y="30.0" font-size="19" font-weight="400" fill="#b45309" text-anchor="middle" dominant-baseline="middle">the next speaker</text>
+<line x1="372.9" y1="6.0" x2="372.9" y2="236.0" stroke="#1f2328" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="375.9" y1="60.0" x2="524.2" y2="60.0" stroke="#1f2328" stroke-width="1.6"/>
+<polygon points="532.2,60.0 524.2,65.0 524.2,55.0" fill="#1f2328"/>
+<line x1="531.2" y1="60.0" x2="382.9" y2="60.0" stroke="#1f2328" stroke-width="1.6"/>
+<polygon points="374.9,60.0 382.9,55.0 382.9,65.0" fill="#1f2328"/>
+<text x="546.2" y="66.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" dominant-baseline="auto">the transition time</text>
+<line x1="60.0" y1="116.0" x2="946.0" y2="116.0" stroke="#6b7280" stroke-width="1.4"/>
+<polygon points="956.0,116.0 946.0,121.0 946.0,111.0" fill="#6b7280"/>
+<line x1="128.4" y1="111.0" x2="128.4" y2="121.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="128.4" y="139.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">-500 ms</text>
+<line x1="372.9" y1="111.0" x2="372.9" y2="121.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="388.9" y="139.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">0</text>
+<line x1="617.3" y1="111.0" x2="617.3" y2="121.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="617.3" y="139.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">+500 ms</text>
+<line x1="861.8" y1="111.0" x2="861.8" y2="121.0" stroke="#6b7280" stroke-width="1.4"/>
+<text x="861.8" y="139.0" font-size="16" font-weight="400" fill="#6b7280" text-anchor="middle" dominant-baseline="auto">+1000 ms</text>
+<text x="358.9" y="102.0" font-size="19" font-weight="600" fill="#dc2626" text-anchor="end" dominant-baseline="auto">starts early: overlap (negative)</text>
+<text x="940.0" y="102.0" font-size="19" font-weight="600" fill="#6b7280" text-anchor="end" dominant-baseline="auto">gap (positive)</text>
+<text x="358.9" y="177.0" font-size="19" font-weight="700" fill="#1f2328" text-anchor="end" dominant-baseline="auto">ten languages, on average</text>
+<circle cx="376.3" cy="170.0" r="6.0" fill="#fff7ed" stroke="#b45309" stroke-width="1.8"/>
+<circle cx="405.6" cy="170.0" r="6.0" fill="#fff7ed" stroke="#b45309" stroke-width="1.8"/>
+<circle cx="407.6" cy="170.0" r="6.0" fill="#fff7ed" stroke="#b45309" stroke-width="1.8"/>
+<circle cx="425.7" cy="170.0" r="6.0" fill="#fff7ed" stroke="#b45309" stroke-width="1.8"/>
+<circle cx="461.9" cy="170.0" r="6.0" fill="#fff7ed" stroke="#b45309" stroke-width="1.8"/>
+<circle cx="488.3" cy="170.0" r="6.0" fill="#fff7ed" stroke="#b45309" stroke-width="1.8"/>
+<circle cx="524.0" cy="170.0" r="6.0" fill="#fff7ed" stroke="#b45309" stroke-width="1.8"/>
+<circle cx="577.7" cy="170.0" r="6.0" fill="#fff7ed" stroke="#b45309" stroke-width="1.8"/>
+<circle cx="579.7" cy="170.0" r="6.0" fill="#fff7ed" stroke="#b45309" stroke-width="1.8"/>
+<circle cx="601.7" cy="170.0" r="6.0" fill="#fff7ed" stroke="#b45309" stroke-width="1.8"/>
+<text x="366.3" y="201.0" font-size="19" font-weight="600" fill="#b45309" text-anchor="end" dominant-baseline="auto">Japanese</text>
+<text x="488.3" y="201.0" font-size="19" font-weight="600" fill="#b45309" text-anchor="middle" dominant-baseline="auto">English</text>
+<text x="605.7" y="201.0" font-size="19" font-weight="600" fill="#b45309" text-anchor="middle" dominant-baseline="auto">Danish</text>
+<circle cx="402.2" cy="236.0" r="7.0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="418.2" y="243.0" font-size="19" font-weight="700" fill="#15803d" text-anchor="start" dominant-baseline="auto">Recording 2: +60 ms</text>
+<text x="956.0" y="243.0" font-size="19" font-weight="700" fill="#dc2626" text-anchor="end" dominant-baseline="auto">Recording 1: ≈ +10 s →</text>
 </svg>

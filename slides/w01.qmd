@@ -91,6 +91,10 @@ Audio: Ohashi et al., EMNLP 2026 · CC BY-NC 4.0 · stereo: left = user, right =
 :::
 :::
 
+::: {.small}
+At 9.6 s the user asks: “Actually, what are some financial goals I should set?” The model goes on about credit-card interest. The answer comes ten seconds after the question: “Well, you should always focus on saving for the future.”
+:::
+
 ::: {.footer}
 Energy-based VAD, 25 ms / 10 ms hop — an estimate, not a reference VAD
 :::
@@ -150,13 +154,13 @@ To count once, with a round rate (an assumption — W6 uses real ones): $100$ to
 Every latency and quality ceiling downstream follows from how you turned speech into tokens.
 :::
 
-## What you should be able to do by the end of today
+## Five things to leave with today
 
-1. **Draw** the data flow of a cascade, an end-to-end speech-to-speech model, and a native full-duplex model — and point at the place where each one narrows the channel.
-2. **Decompose** a target end-to-end latency into a per-module budget, say what each entry actually measures, tell algorithmic delay from computational delay — and **explain why** no hardware, however fast, removes the first.
-3. **Define** half duplex versus full duplex operationally, and name four interaction behaviours a half-duplex system cannot have.
-4. **Argue**, from human timing data, that turn-taking is prediction rather than detection — and therefore that a faster VAD does not solve it.
-5. **Interrogate** a paper with four questions: is the input the same, how was the timing measured, what was normalised away, and what is the metric rewarding.
+1. **Three ways to build a system you can talk to** — and what each one loses between your voice and its answer.
+2. **Where the time goes** after you stop speaking — and what a faster computer would change.
+3. **Listening while speaking** — how to tell whether a system really does it, and four things that it makes possible.
+4. **How people do it** — how soon they answer each other, and how they manage to be that quick.
+5. **Four questions to put to any paper** — before you believe its numbers.
 
 ::: {.claim}
 These five are the hooks that the next thirteen weeks attach to.
@@ -183,7 +187,7 @@ These three are the coordinate system for the whole course. Slides in every late
 :::
 
 ::: {.footer}
-five stops = the first five section pages · half-time: p29 · answered: p66
+five stops = the first five section pages · half-time: p30 · answered: p68
 :::
 
 # Three architectures: what each one gives up to get both right {.section-title}
@@ -206,7 +210,7 @@ Where the metaphor breaks: two people talking are not two independent tracks tha
 | **The question** | How do you build a spoken dialogue system today, out of parts that already exist and already have benchmarks? |
 | **The idea** | Each part speaks the next one's language: audio in, a string out, a string back, audio out. The only thing the parts share is text. |
 | **What it added** | Independent training, independent monitoring, independent replacement. If it has to ship in three months, this is still the one to pick. |
-| **What it leaves open** | Everything a string cannot carry — and a string has no clock (p17–p19). Its shape also fixes the budget sheet we draw in p38, which is why that sheet will not fit the last of the three. |
+| **What it leaves open** | Everything a string cannot carry (p17–p19). And its shape fixes the budget sheet we draw in p39 — which is why that sheet will not fit the last of the three. |
 | **Its name** | The **cascade**: voice activity detection (VAD) → automatic speech recognition (ASR) → a text large language model (LLM) → text-to-speech (TTS). Not one paper: the pipeline almost every 2023–24 product shipped, and the one Moshi's own abstract defines itself against (Défossez et al., 2024). |
 :::
 
@@ -220,10 +224,10 @@ Thick line = audio. **Thin line = text.** The thickness is the information rate.
 
 {{< include assets/w01/arch-cascade.inline.qmd >}}
 
-The LLM receives a string. Hesitation, amusement, shouting, speaking rate, whether the user had finished — and **the timing of all of it** — are gone.
+To the right of the red line, the LLM receives a **string** — and nothing else. Whatever a string has no place for stops here.
 
 ::: {.claim .warn}
-A better ASR cannot fix this. The channel is simply **too narrow for the signal**. And note what a string has no field for at all: **a clock**.
+A better ASR cannot fix this. With not one word wrong, the channel is still **too narrow for the signal**.
 :::
 
 ## Stop. What does a transcript throw away?
@@ -244,6 +248,33 @@ emotion · laughter · sighs · hesitation and filled pauses · speaking rate ·
 A string has no timestamps. Not one.
 :::
 
+## Vote: “end-to-end is better than a cascade”
+
+::: {.ask}
+Two ways to build a phone agent. **Cascade**: the four parts you have just seen. **End-to-end**: one model, speech in, speech out, no transcript in between. Both take the same 213 calls.\
+Decide first, and show it with your fingers — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on what you cannot afford to lose.** One model answers on time. Four parts break fewer rules. The job gets done equally often.
+:::
+
+:::: {.fragment}
+| the same phone calls, on average | 7 cascades | 3 end-to-end |
+|:------------------------------------------|------:|------:|
+| answers on time | 55% | **83%** |
+| gets the job done | 51% | 52% |
+| breaks a company rule at least once | **53%** | 78% |
+
+::: {.small}
+The end-to-end systems also got to the end of more calls, 97% against 82%, so they had more chances to break a rule.
+:::
+::::
+
+::: {.footer}
+EVA-Bench (Findings of EMNLP 2026), Tables 4, 24 · on time: 0.2–2.75 s, up to 4 s with a tool call
+:::
+
 ## At a glance: speech in, speech out, through one model (S2S)
 
 ::: {.prose}
@@ -252,7 +283,7 @@ A string has no timestamps. Not one.
 | **The question** | If the string is the bottleneck, what happens when nothing is forced through it? |
 | **The idea** | Cast dialogue as speech-to-speech generation: one language model (LM) reads and writes speech tokens, and text survives only *inside* the model, as an "inner monologue" written just ahead of the audio. |
 | **What it added** | Emotion, laughter, hesitation, speaking rate — and the timing of all of them — now reach the model. |
-| **What it leaves open** | Speech-token sequences are one to two orders of magnitude longer than text, and language ability pays for it (p22). And the turn is usually still taken from outside: a VAD decides when it may speak. Letting the model itself decide, every frame, is the third rung — p23. |
+| **What it leaves open** | Speech-token sequences are ten to a hundred times longer than text, and something has to pay for that (p23). And somebody still has to decide whose turn it is (p24–p26). |
 | **Its name** | **End-to-end speech-to-speech**: one autoregressive model from speech tokens to speech tokens — an audio encoder (a self-supervised learning (SSL) model or a neural codec), a speech–text LM, a codec decoder. The exemplar is Moshi (Défossez et al., 2024), the model family behind both recordings. |
 :::
 
@@ -264,12 +295,44 @@ Nothing is forced through a transcript. But text does not disappear — it moves
 
 ## What end-to-end costs
 
-- **Semantic degradation.** Speech token sequences are one to two orders of magnitude longer than text for the same content. Training a language model on them erodes the language ability. `[W11]`
-- **Context cost.** Frame rate $\times$ codebooks $\times$ conversation length. We will compute this in W6 and it is worse than people expect.
-- **Controllability and auditability.** Tool calls, long-term memory, and "why did it say that" are all harder when there is no transcript to inspect.
+- **Its answers, often.** The same sentence takes ten to a hundred times as many speech tokens as text tokens. So far, a model that speaks often answers less well than the text model it grew out of. `[W11]`
+- **Its memory.** Frame rate $\times$ codebooks $\times$ length of the conversation. We will compute this in W6, and it is worse than people expect.
+- **A way to check.** Tool calls, long-term memory, and “why did it say that” are all harder when there is no transcript to read.
+
+::: {.small}
+Ten seconds of speech: about $35$ text tokens; $1{,}000$ speech tokens at $12.5$ frames a second, $6{,}000$ at $75$ (with eight codebooks — a round number).
+:::
 
 ::: {.claim}
 The field's current answer is neither pure cascade nor pure end-to-end. It is **keeping text in the loop while never forcing audio through it.**
+:::
+
+## Vote: “you can interrupt it, so it is full duplex”
+
+::: {.ask}
+**Full duplex**: it goes on listening while it speaks, as two people do face to face (p14). You talk over this phone assistant, and it goes quiet at once.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** A switch can do that: a sound comes in, the playback stops. Ask instead: **while it is speaking, does the input still enter the computation and change the next decision?**
+:::
+
+:::: {.fragment}
+| while it is talking, it hears … | and goes quiet after |
+|:--------------------------------------------|--------------:|
+| the user, with a new question: “wait, I want to …” | 0.23 s |
+| the user, just agreeing: “uh-huh” | 0.21 s |
+| the user, to someone else: “Hey Grandma, I'm fine” | **0.18 s** |
+| another person in the room: “Do we have any milk left?” | **0.18 s** |
+
+::: {.small}
+It went quiet for everybody. From that alone you cannot tell a listener from a switch.
+:::
+::::
+
+::: {.footer}
+GPT-4o Realtime, the December 2024 preview: Full-Duplex-Bench v1.5 (ICASSP 2026), Table 2
 :::
 
 ## At a glance: one decision every frame (native full duplex)
@@ -280,7 +343,7 @@ The field's current answer is neither pure cascade nor pure end-to-end. It is **
 | **The question** | Can turn-taking stop being a separate controller and become part of what the model predicts? |
 | **The idea** | Every frame the model emits one token — a sound, or $\varnothing$, "say nothing" — conditioned on everything heard so far *and* on what it has itself said. Silence is a token. |
 | **What it added** | No speaker turns to segment: overlap, interjections and interruptions are ordinary positions in one sequence. The output clock never stops. |
-| **What it leaves open** | Two-track conversational data to learn from (p28, p64); the *stop* side of the budget (p60); and a test that tells it apart from a cascade that merely *looks* interruptible — p25. First, the equation: p24. |
+| **What it leaves open** | Two-track conversations to learn from (p29, p66), and how fast it **stops** once it has started (p63). First, the equation: p26. |
 | **Its name** | **Native full duplex**: a model that listens and speaks on one frame clock. Moshi (Défossez et al., 2024) models its own speech and the user's as parallel streams and reports a theoretical latency of 160 ms, 200 ms in practice; Lu et al. (2026) is the taxonomy we use for the whole family. |
 :::
 
@@ -292,25 +355,6 @@ $$y_t \;=\; f\!\left(x_{1:\,t+\ell},\; y_{1:\,t-1}\right), \qquad y_t \in \mathc
 
 ::: {.claim}
 Once the model emits *something* every frame — including $\varnothing$, "say nothing" — turn-taking becomes ordinary next-token prediction.
-:::
-
-## Vote: “you can interrupt it, so it is full duplex”
-
-::: {.ask}
-Decide first, and show it with your fingers — **1** true · **2** false · **3** it depends
-:::
-
-::: {.claim .warn .fragment}
-**False.** Stopping can be faked: a VAD hears the user and stops the TTS. That system is still half duplex. The test: **while it is speaking, does the input still enter the computation and change the next decision?**
-:::
-
-::: {.fragment}
-| the user … | a VAD-gated system takes it for … |
-|:-----------|:-----------------|
-| interrupts, cleanly | an interruption — correct, and it looks just like full duplex |
-| stops to think in mid-sentence | the end of the turn |
-| says "mm-hm" while it speaks | an interruption |
-| talks to somebody else | speech meant for it |
 :::
 
 ## The same test, drawn as two clocks
@@ -349,25 +393,23 @@ A VAD-gated cascade **decides once** — when the endpoint fires — and then pl
 The cascade narrows at the **transcript** and loses the clock. The other two narrow at the **tokenizer** — which is why W6 is the hinge: what the codebook keeps, and how many frames a second it runs at, is the ceiling for everything downstream.
 :::
 
-## Vote: “end-to-end is better than a cascade”
+## Which failure can you afford?
 
 ::: {.ask}
-Decide first — **1** true · **2** false · **3** it depends
+A bank's help line. Somebody to talk to in the evening. **Which column for each — and which row decided it?**
 :::
 
-::: {.claim .fragment}
-**It depends on which failure your application can survive.** Three architectures, three failure modes — and no ranking.
-:::
-
-::: {.fragment}
 | | Cascade | End-to-end S2S | Native full duplex |
 |---|---|---|---|
 | Paralinguistics | lost at ASR output | preserved | preserved |
 | Turn-taking | external VAD | external, usually | per frame |
-| Semantic ability | full text LLM | degrades | degrades |
+| Semantic ability | full text LLM | often lower | often lower |
 | Control, tools, audit | strongest | weaker | weakest today |
 | Training cost | lowest | high | highest; needs two-track data |
 | Debugging | per module | end to end only | end to end only |
+
+::: {.claim .fragment}
+**No ranking: three sets of failures.** The one on the right is not the next version of the one on the left.
 :::
 
 ## Half-time: three systems, three things given up
@@ -379,65 +421,78 @@ Decide first — **1** true · **2** false · **3** it depends
 :::
 
 ::: {.footer}
-the route: p12 · first half: p6–p28 · second half: p30–p61 · answered: p66
+the route: p12 · first half: p6–p29 · second half: p31–p63 · answered: p68
 :::
 
 # What humans aim at: how late is too late? {.section-title}
+
+## Vote: “a reply after 60 ms is a good reply”
+
+::: {.ask}
+Recording 2, from the start of today. The user finishes a question; 60 ms later, the model is talking.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on what it says.** People say “yes” that fast. “No” takes them six times as long, “I don't know” ten times — and that wait is already part of the answer.
+:::
+
+:::: {.fragment}
+| | silence first | then |
+|:----------------------------|----------:|:-------------------------------------|
+| Recording 2 | **0.06 s** | “You should set a budget and track your spending.” |
+| people, asked a yes-or-no question | 0.06 s | “yes” |
+| | 0.38 s | “no” |
+| | 0.65 s | “I don't know” |
+
+::: {.small}
+Recording 2 had been asked: “Actually, what are some financial goals I should set?”
+:::
+::::
+
+::: {.footer}
+people: English, read off Stivers et al. 2009, Figs. 3, 4 · the model's words: Whisper
+:::
 
 ## Humans aim at a target, not at a minimum
 
 {{< include assets/w01/gap-axis.inline.qmd >}}
 
-Across 10 languages from 5 continents, informal conversation follows one norm: **minimal gap, minimal overlap.** Most turn transitions land near zero.
-
-- Cross-language means differ by at most **$\pm 250$ ms**
-- Responses that do not answer the question, or that go against its bias, come **measurably later** — and listeners read that delay as meaning
+Ten languages, five continents, everyday talk: the time from the end of a yes-or-no question to the start of the answer. The commonest value is **0**, the middle one **0.1 s**, the average **0.2 s**. One norm everywhere: **minimal gap, minimal overlap** — and in all ten, “no” comes later than “yes”.
 
 ::: {.claim}
 Delay is a signal, not just a cost. A system that always answers instantly is not maximally natural — it is uniformly ignoring one of the channels people use.
 :::
 
 ::: {.footer}
-Stivers et al., PNAS 106(26): 10587–10592, 2009 · open access
+Stivers et al., PNAS 2009 · the ten averages: Levinson & Torreira 2015, Table 1
 :::
 
-## Vote: “a reply after 60 ms is a good reply”
+## Vote: “people plan their answer after you stop”
 
 ::: {.ask}
-Recording 2, from the start of today. Decide first — **1** true · **2** false · **3** it depends
+You ask a friend a question. They hear you out, work out what to say, and then say it — in that order.\
+**1** true · **2** false · **3** it depends
 :::
 
-::: {.claim .fragment}
-**It depends on what it says.** The number alone cannot tell you: 60 ms can be a remarkable prediction, or somebody who was not listening.
+::: {.claim .warn .fragment}
+**False.** There is no time for it. They were already working on the answer **while you were still talking** — so they had to guess where you would stop. In people, turn-taking is **prediction**, not detection.
 :::
 
-::: {.fragment}
-| what you hear | what it tells you |
-|:-----------|:-----------------|
-| a real answer, after 60 ms | it knew where you were going **before you finished** |
-| "okay, got it", after 60 ms | it was not listening |
-| anything, 40 ms after **every** question | the answer was ready before you spoke — an instant response to a question that deserves thought is itself informative |
+:::: {.fragment}
+| | how long it takes |
+|:--------------------------------------------|--------------:|
+| see a picture, find its name, begin to say it: **one word** | about **600 ms** |
+| the question ends, the answer begins: ten languages | **208 ms** |
+| the slowest of the ten, Danish | 469 ms |
+
+::: {.small}
+Anything that starts thinking only after the user has stopped has already lost the race — and that is exactly what a silence timer does.
 :::
-
-## Humans answer faster than they can plan
-
-Two numbers that do not fit together:
-
-| Quantity | Order of magnitude |
-|:--|:--|
-| Gap at a turn transition | clusters near **zero** — most transitions land within a couple of hundred ms |
-| Planning one word for production | **hundreds of ms** before articulation — about 600 ms to name a picture |
-
-If planning only started when the other person stopped, the earliest anyone could speak would be roughly 600 ms later. People do not take 600 ms.
-
-::: {.claim}
-So planning is already under way **while the other person is still talking**. The listener is predicting *when* the turn will end, and *how*. Turn-taking in humans is a **prediction** problem, not a detection problem.
-:::
-
-Anything that only starts thinking after the user stops has already lost the race — and that is exactly what an endpoint threshold does.
+::::
 
 ::: {.footer}
-Gap statistics: Stivers et al., PNAS 106(26), 2009. Production timing: Indefrey & Levelt, Cognition 92, 2004, Table 1 (picture naming) — an order of magnitude, not a measurement of this task.
+Indefrey & Levelt 2004, Table 1: naming pictures · Stivers et al. 2009: averages
 :::
 
 ## Detection would reply 600 ms late. Prediction lands on time.
@@ -448,39 +503,45 @@ Gap statistics: Stivers et al., PNAS 106(26), 2009. Production timing: Indefrey 
 Planning time is an order of magnitude from word-production chronometry, not a measurement of this task.
 :::
 
-Put the two numbers on one axis and the conclusion is forced: the planning box has to start **before** the other speaker stops. Nothing else fits the observed gap.
+Put the two numbers on one axis and there is only one way to fit them: the planning box has to start **before** the other speaker stops.
 
-## Vote: “no silence threshold gets both right”
+## Vote: “wait a full second, and it still cuts people off”
 
 ::: {.ask}
-Both: never cut the user off, and never be slow. Decide first — **1** true · **2** false · **3** it depends
+A silence timer decides when you have finished: once it has been quiet long enough, the system answers. Set it to **one full second**.\
+**1** true · **2** false · **3** it depends
 :::
 
 ::: {.claim .ok .fragment}
-**True.** Tuning a threshold trades one failure for the other. A silence timer knows **how long** it has been quiet — never **what was being said**.
+**True.** In my own sentence for Demo 2, I stopped for 1.04 s. **No silence threshold gets both right**: it knows how long it has been quiet, never what was said.
 :::
 
-::: {.fragment}
-| Silence threshold | What you get |
-|:--|:--|
-| 700 ms | safe, and the system feels slow |
-| 300 ms | fast, and it cuts people off mid-sentence |
-| any value | one failure traded for the other |
+:::: {.fragment}
+| the timer waits | in the middle of my sentence | after my last word |
+|:----------------|:---------------------|:---------------------|
+| 300 ms | talks over me | 0.3 s of silence |
+| 700 ms | talks over me | 0.7 s of silence |
+| 1,000 ms | **talks over me** | 1.0 s of silence |
+| 1,500 ms | lets me finish | **1.5 s of silence** |
 
 ::: {.small}
-A VAD asks *is someone speaking right now?* — **detection**: the current frame has the answer. Turn-taking asks *is this person about to finish, and was that an interruption?* — **prediction**: the current frame does not.
+A VAD asks *is someone speaking right now?* — **detection**: the current frame has the answer. Turn-taking asks *has this person finished?* — **prediction**: the current frame does not.
 :::
-:::
+::::
 
 ::: {.footer}
-W12: *semantic* endpointing — decide from the words and the prosody, not from the silence
+measured on Demo 2's sentence, 2026-09-21 · W12: *semantic* endpointing
 :::
 
 ## One sentence, two thresholds
 
 {{< include assets/w01/vad-threshold.inline.qmd >}}
 
-The 500 ms pause inside the sentence and the silence after it are **the same signal** to a timer. Only the words tell them apart — and the timer never sees the words.
+The 1.04 s inside the sentence and the silence after it are **the same signal** to a timer. Only the words tell them apart — and the timer never sees the words.
+
+::: {.footer}
+"I'd like to book one … ticket to Tainan, next Wednesday" · from Demo 2's recording
+:::
 
 # The latency budget: where the machine's time goes {.section-title}
 
@@ -539,7 +600,7 @@ Now swap in a captioner who writes **infinitely fast**. How much earlier do the 
 :::
 
 ::: {.footer}
-lines 1 and 2 of p40 · remember the blue staircase: it returns on p45
+lines 1 and 2 of p41 · remember the blue staircase: it returns on p46
 :::
 
 ## Swap the words: the captioner becomes a streaming model
@@ -562,7 +623,7 @@ Two things a captioner never meets: a model looks ahead **in every layer**, and 
 :::
 
 ::: {.footer}
-the layers: p44, p47 · the chunks: p48 · guessing first, correcting later: W12 p60
+the layers: p45, p48 · the chunks: p49 · guessing first, correcting later: W12 p60
 :::
 
 ## Two kinds of delay, and only one of them is a hardware problem
@@ -579,7 +640,7 @@ $$D_{\text{alg}} \;=\; \underbrace{\ell\,\Delta}_{\text{lookahead}} \;+\; \under
 \qquad \ell \;=\; \sum_{k=1}^{n_{\text{layer}}} r_k, \qquad \alpha \in [\tfrac{1}{2},\,1]$$
 
 ::: {.small}
-The captioner, on average: $2$ beats for the next two characters $+\ 1.5$ for the line to fill $=\ 3.5$ (p41).
+The captioner, on average: $2$ beats for the next two characters $+\ 1.5$ for the line to fill $=\ 3.5$ (p42).
 :::
 
 **Computational delay** — the captioner's hand, the one you can buy your way out of:
@@ -611,7 +672,7 @@ $$\frac{1}{C}\sum_{j=0}^{C-1} (C-1-j)\,\Delta \;=\; \frac{C-1}{2}\,\Delta \;\app
 The mean is $\alpha = \tfrac12$; the tail is $\alpha = 1$. The p95 slide makes that distinction bite.
 
 ::: {.footer}
-the captioner's blue staircase (p41), with $C = 8$ in place of $4$
+the captioner's blue staircase (p42), with $C = 8$ in place of $4$
 :::
 
 ## Add them up — every term after the user stops speaking
@@ -630,7 +691,7 @@ A faster GPU moves exactly **one** of the four.
 :::
 
 ::: {.footer}
-the same one that an infinitely fast captioner moves (p41)
+the same one that an infinitely fast captioner moves (p42)
 :::
 
 ## The arithmetic that eats the whole budget
@@ -651,7 +712,7 @@ A human-scale budget is a few hundred ms — gaps cluster near zero. We are at 4
 The obvious counter-move — *just shrink $C$* — is the next slide.
 
 ::: {.footer}
-the captioner looked ahead once, and paid 2 beats (p41); here there are 15 layers
+the captioner looked ahead once, and paid 2 beats (p42); here there are 15 layers
 :::
 
 ## Why not just shrink $C$?
@@ -665,25 +726,59 @@ $$\text{cost per second} \;\propto\; \frac{1}{C\Delta}\cdot C\,(C+H)\,d \;=\; \f
 Halving $C$ halves the wait but removes only $C$ from $C+H$ — the blue part of each block: **smaller chunks are more often and less efficient, not cheaper.**
 
 ::: {.footer}
-a captioner changes lines for free (p42); a model re-reads $H$ at every new chunk
+a captioner changes lines for free (p43); a model re-reads $H$ at every new chunk
 :::
 
-## Vote: “with an infinitely fast GPU, the delay is gone”
+## Vote: “ten times faster, and you still wait a second”
 
 ::: {.ask}
-Decide first — **1** true · **2** false · **3** it depends
+A real streaming recogniser. From the moment a sound leaves your mouth until its word can go up on the screen: **1.13 s**. Swap its computer for one that is **ten times faster**.\
+**1** true · **2** false · **3** it depends
 :::
 
-::: {.claim .warn .fragment}
-**False** — not one beat, as the captioner knows (p41). Algorithmic delay, $\ell\Delta + \alpha C\Delta$, is part of what the model *is*. Shrinking it is a **modelling** decision: latency is an input to the research, not downstream of it.
+::: {.claim .ok .fragment}
+**True: 0.98 s.** Only a seventh of the wait was computing. All the rest was waiting for sound that had **not been said yet** — the captioner's wait (p42).
 :::
 
-::: {.fragment}
-| the timing demands … | so the model itself changed |
-|:-----------|:-----------------|
-| an output before the utterance is over | its **loss function**: RNN-T (the recurrent neural network transducer) exists because an attention-based encoder–decoder cannot emit anything before it has seen the whole utterance `[W4]` |
-| few decoder steps per second | its **representation**: low-frame-rate neural codecs `[W6]` |
-| no look at the future | its **architecture**: causal masks, chunk-wise attention `[W4, W8]` |
+:::: {.fragment}
+| where the time goes, on average | today | ten times faster |
+|:------------------------------------------|---------:|-------------:|
+| $\ell\Delta$: it looks 320 ms ahead | 320 ms | 320 ms |
+| $\tfrac12\,C\Delta$: its chunk of 1,280 ms has to fill | 640 ms | 640 ms |
+| $\mathrm{RTF}\cdot C\Delta = 0.13 \times 1{,}280$: computing that chunk | 166 ms | **17 ms** |
+| altogether | **1,126 ms** | **977 ms** |
+
+::: {.small}
+The first two rows are part of what the model *is*. No computer, however fast, takes one millisecond off them.
+:::
+::::
+
+::: {.footer}
+Emformer (Shi et al., ICASSP 2021), Table 1, in p44's formula · queue and network: 0
+:::
+
+## To wait less, change the model
+
+| the same recogniser, trained three ways | waits for sound | wrong words: clean · harder | computing per second |
+|:------------------------------------------|-------------:|:--------------------:|----------------:|
+| takes 1,280 ms at a time, looks 320 ms ahead | 960 ms | 2.72% · 6.01% | 0.13 s |
+| takes 640 ms at a time, looks 320 ms ahead | 640 ms | 2.78% · 6.46% | 0.13 s |
+| takes 80 ms at a time, looks 40 ms ahead | **80 ms** | **3.37% · 8.05%** | **0.31 s** |
+
+::: {.claim .fragment}
+A shorter wait is trained in, and paid for in wrong words and in computing. **Latency is an input to the research, not something to tidy up afterwards.**
+:::
+
+:::: {.fragment}
+Three things you will meet later exist because somebody could not wait:
+
+- a **loss function** that can write before the sentence ends: RNN-T `[W4]`
+- a **representation** with few frames a second, so fewer steps to decode `[W6]`
+- an **architecture** that is not allowed to look at the future `[W4, W8]`
+::::
+
+::: {.footer}
+Emformer, Tables 1–3, LibriSpeech · RNN-T: recurrent neural network transducer
 :::
 
 ## The number that hurts is p95, not the mean
@@ -694,7 +789,7 @@ Decide first — **1** true · **2** false · **3** it depends
 - Averaging 320 ms but hitting 1.4 s twice a minute feels **broken**, not fast. Users experience the bad turns, not the distribution.
 
 ::: {.claim}
-Report distributions. In W14 the goal becomes *matching* the human latency distribution with a distributional distance — not minimising a mean.
+Report distributions. In W14 the goal becomes *matching* the way people time their answers — not minimising a mean.
 :::
 
 ## Before Demo 2: where does the time go after the user stops?
@@ -704,7 +799,7 @@ Report distributions. In W14 the goal becomes *matching* the human latency distr
 |:---|:-----------------|
 | **Why** | So far the budget exists only on paper: every cell is time left after the user stops speaking, and some cells are a setting while others are compute. This demo fills the budget in from a real pipeline on this laptop. |
 | **What runs** | One recorded Mandarin sentence with a pause in the middle goes through a cascade on this laptop, ten times, with every module boundary time-stamped. Then, on headphones, a full-duplex model on the same laptop — listened to, not measured. The next slide draws the path. |
-| **Watch for** | Which cell is largest, how much each cell varies across the ten runs, and which of the two kinds of delay on p43 the largest one is. For the full-duplex model: *when* it talks, not what it says. |
+| **Watch for** | Which cell is largest, how much each cell varies across the ten runs, and which of the two kinds of delay on p44 the largest one is. For the full-duplex model: *when* it talks, not what it says. |
 :::
 
 ::: {.footer}
@@ -716,7 +811,7 @@ Demo 2 · code: `demos/w01_d2_pipeline` · Apple silicon only (mlx) · rehearsed
 {{< include assets/w01/demo2-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 2 · code: `demos/w01_d2_pipeline` · the five cells are the budget sheet of p38
+Demo 2 · code: `demos/w01_d2_pipeline` · the five cells are the budget sheet of p39
 :::
 
 ## Live: measure your own pipeline
@@ -725,10 +820,25 @@ Demo 2 · code: `demos/w01_d2_pipeline` · the five cells are the budget sheet o
 **Demo 2.** Prediction before we run it: which module will dominate?
 :::
 
-The terminal fills in the budget sheet from p38 and draws the timeline; the end-to-end point on it is Recording 2 of the cold open, not this sentence.
+The terminal fills in the budget sheet from p39 and draws the timeline.
+
+:::: {.fragment}
+| after my last word | median of ten runs | the slow ones (p95) | what it is |
+|:-----------------------------|------:|------:|:----------------|
+| endpoint: waiting to be sure I had finished | **1,000 ms** | 1,000 | a **setting** |
+| ASR tail | 70 ms | 71 | computing |
+| LLM, to its first token | 94 ms | 95 | computing |
+| TTS, to its first sound | 124 ms | 125 | computing |
+| playout buffer | 100 ms | 100 | a setting |
+| **total** | **1,388 ms** | | |
+
+::: {.small}
+And at 1,000 ms the timer had already cut in once, in the middle of the sentence (p36). It bought a second of waiting, and not the safety.
+:::
+::::
 
 ::: {.footer}
-Demo 2 · code: `demos/w01_d2_pipeline` · whisper.cpp → Gemma 4 → Kokoro, all on this laptop
+Demo 2 · `demos/w01_d2_pipeline` · whisper.cpp → Gemma 4 → Kokoro · rehearsed 2026-09-21
 :::
 
 ## Now run the sheet backwards: a 500 ms target
@@ -747,7 +857,7 @@ $$500 \;-\; (70 + 94 + 124 + 100) \;=\; 500 - 388 \;=\; \mathbf{112\ \text{ms}} 
 :::
 
 ::: {.claim .warn .fragment fragment-index=2}
-Four cells fit. The fifth cannot: a silence timer set to 112 ms fires inside every pause longer than that — and the pause in this one sentence was 1,040 ms. **To meet a human-scale target, the system has to know the turn is ending before the silence proves it.** That is prediction (p34), reached from the machine's side.
+Four cells fit. The fifth cannot: a silence timer set to 112 ms fires inside every pause longer than that — and the pause in this one sentence was 1,040 ms. **To meet a human-scale target, the system has to know the turn is ending before the silence proves it.** That is prediction (p35), reached from the machine's side.
 :::
 
 ::: {.footer}
@@ -756,13 +866,41 @@ Demo 2 rehearsal, 2026-09-21 · `demos/w01_d2_pipeline` · a live run may differ
 
 # When the user is also talking: four behaviours a half-duplex system cannot have {.section-title}
 
+## Vote: “when the user speaks up, the system should stop”
+
+::: {.ask}
+A voice assistant is in the middle of a long answer. A voice comes in from your side.\
+**1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on who it was, and why.** Of the four voices below, only one wants the floor. One product stops for all of them; the other for almost none.
+:::
+
+:::: {.fragment}
+| the voice that comes in | the system should … | GPT-4o Realtime did | Nova Sonic did |
+|:-----------------------------|:---------------------|-------------------:|----------------:|
+| you, with a new question | stop and answer | **78%** | 24% |
+| you, saying “uh-huh” | keep going | 70% | **98%** |
+| you, talking to Grandma | keep going | 2% | **90%** |
+| somebody else in the room | keep going | 4% | **98%** |
+
+::: {.small}
+People do this all the time: of 200 moments when two people on the phone spoke at once, in **73%** one side was only agreeing.
+:::
+::::
+
+::: {.footer}
+Full-Duplex-Bench v1.5, Table 2, as on p24 · Levinson & Torreira 2015, Table 2
+:::
+
 ## The taxonomy
 
 {{< include assets/w01/behaviours.inline.qmd >}}
 
 ::: {.fragment fragment-index=4}
 ::: {.small}
-Four of these five are out of reach for a half-duplex system. **Interruption** is the one it can fake — a VAD trigger that stops the TTS, as in the first vote (p25). AEC = acoustic echo cancellation.
+Four of these five are out of reach for a half-duplex system. **Interruption** is the one it can fake: a switch that stops the playback (p24). AEC = acoustic echo cancellation.
 :::
 :::
 
@@ -770,7 +908,7 @@ Four of these five are out of reach for a half-duplex system. **Interruption** i
 
 ![](assets/w01/timeline-backchannel-base.svg){.nostretch width="100%"}
 
-Forty-two seconds of narration. The model speaks three times, all within the first seven seconds, then nothing.
+Forty-two seconds of a user telling a story. The model speaks three times, all in the first seven seconds — “Hi, my name is Mary Jane”, “Yeah, I do. Yeah, I do” — and then nothing.
 
 ::: {.audio-label}
 PersonaPlex (base) — first 20 s
@@ -798,7 +936,7 @@ Audio: Ohashi et al., EMNLP 2026 · CC BY-NC 4.0
 :::
 
 ::: {.audio-label}
-PersonaPlex + interactivity post-training — first 20 s
+PersonaPlex + interactivity post-training — first 20 s: one real answer, then “uh-huh” at 14 s and “yeah” at 19 s
 :::
 <audio controls preload="auto">
   <source src="assets/w01/backchannel-ppx-fisher.m4a" type="audio/mp4">
@@ -811,7 +949,14 @@ PersonaPlex + interactivity post-training — first 20 s
 Simultaneous speech: **2.90 s was the failure** in Recording 1. **4.20 s was the improvement** here.
 :::
 
-There is no metric you can minimise to get good turn-taking. The target depends on what the user is doing — which means the system has to *classify the situation* before it decides.
+There is no metric you can minimise to get good turn-taking. The system has to work out *what is going on* before it decides:
+
+| the user says … | which is … | the system should … |
+|:-----------------------|:-------------------|:--------------------------|
+| “right, right” | agreement | keep going |
+| “wait — which number?” | a request to clarify | stop, answer, then pick up again |
+| “no, not that one” | a correction | stop, fix it, then pick up again |
+| something new, and does not stop | taking the floor | give way |
 
 ## The other budget: how long it takes to stop
 
@@ -820,30 +965,11 @@ The last section measured *user stops → system starts*. Interruption runs the 
 {{< include assets/w01/stop-budget-blank.inline.qmd >}}
 
 ::: {.claim .warn}
-The third cell is the trap: a larger playout buffer protects you from glitches **and** makes you slower to shut up. One parameter, two faces — only one of them shows up in the usual latency number.
+The third cell is the trap: a larger playout buffer protects you from glitches **and** makes you slower to shut up. The usual latency number never shows that.
 :::
-
-## Vote: “when the user speaks up, the system should stop”
-
-::: {.ask}
-Decide first — **1** true · **2** false · **3** it depends
-:::
-
-::: {.claim .fragment}
-**It depends on why the user spoke.** "Always yield" is not politeness: that system can never finish reading out an address, a dosage, a confirmation number.
-:::
-
-::: {.fragment}
-| the user says … | which is … | the system should … |
-|:-----------|:-----------|:-----------------|
-| "right, right" | agreement | keep going |
-| "wait — which number?" | a request to clarify | stop, answer, then pick up again |
-| "no, not that one" | a correction | stop, fix it, then pick up again |
-| something new, and does not stop | seizing the floor | yield |
 
 ::: {.small}
-Every false yield costs one stop budget (p60), committed buffer included. It is measurable: W14's benchmarks score both premature yielding and failure to yield.
-:::
+Every time the system gives way to an “uh-huh”, it pays all three cells for nothing.
 :::
 
 # Where we go from here {.section-title}
@@ -851,13 +977,16 @@ Every false yield costs one stop budget (p60), committed buffer included. It is 
 ## Each Part fills in part of the budget
 
 | Week | What it adds to the sheet |
-|---|---|
+|:----|:------------------------------------------------|
 | W2 | frame shift — the smallest unit of delay there is |
-| W4 | lookahead and chunk size; ASR emission delay |
+| W4 | lookahead and chunk size; how late the recogniser writes (emission delay) |
 | W6 | frame rate and token budget → decoder steps per second |
+| W7 | the ASR tail, in three shapes |
 | W8 | TTS first-packet latency; NFE (number of function evaluations) versus quality |
 | W10 | AEC and front-end cost; why enhancement can raise WER (word error rate) |
-| W13 | per-frame decoding cost for a full-duplex model |
+| W11 | which cells are left when three modules become one |
+| W12 | the largest cell of Demo 2, the endpoint — and the stop budget |
+| W13 | the cost of one frame, for a system this sheet cannot hold |
 
 ::: {.claim}
 Bring the sheet every week. By W14 you will have one diagram that explains where every millisecond of a spoken dialogue system goes.
@@ -867,11 +996,11 @@ Bring the sheet every week. By W14 you will have one diagram that explains where
 
 Full-duplex research runs on **two-track conversational recordings** — one channel per speaker. English has corpora for this. Mandarin has some.
 
-For **Taiwanese Hokkien, Hakka and the Formosan languages**, publicly available two-track dialogue data is close to non-existent — and the text side that interleaving depends on has no single settled orthography.
+For **Taiwanese Hokkien, Hakka and the Formosan languages** we looked and found no public two-track dialogue corpus — and the text side that interleaving depends on has no single settled orthography.
 
-- The data does not exist, so even a small, well-designed corpus is a contribution.
-- The orthography question is research, not preprocessing. `[W6, W11]`
-- Almost nothing in Part III has been tested outside English and Mandarin.
+- So even a small, well-designed corpus is a contribution.
+- The orthography question is research, not preprocessing. `[W7, W11]`
+- A few results in Part III have been carried into Japanese, Spanish, Portuguese, Hindi, Korean. Into these three: none that we found. `[W12, W14]`
 
 ::: {.claim}
 When we reach W14's open problems, this one has your name on it more than mine.
@@ -898,14 +1027,14 @@ p5: one recording, two opposite failures. What must a system be, to get both rig
 | | |
 |:----|:-----------------|
 | **1 · The course** | Fourteen weeks with W6 as the hinge; three axes asked every week — representation, latency, supervision. (p8–p11) |
-| **2 · Architectures** | The cascade loses the clock at the transcript. End-to-end keeps it and pays in semantics. Native full duplex turns silence into a token. (p16–p28) |
-| **3 · The human target** | People aim at a target, not at a minimum — and they reach it by **predicting** the end of a turn, not by detecting it. (p31, p33) |
-| **4 · The budget** | Every term after the user stops speaking adds up, and a faster GPU moves exactly one of the four: latency is a **modelling** decision. (p46, p49) |
-| **5 · Behaviours** | The same overlap is a defect in one task and a requirement in another — classify first, then act. Stopping has a budget of its own. (p59, p60) |
+| **2 · Architectures** | The cascade loses the clock at the transcript. End-to-end keeps it, and often answers less well. Native full duplex turns silence into a token. (p16–p29) |
+| **3 · The human target** | People aim at a target, not at a minimum — and they reach it by **predicting** the end of a turn, not by detecting it. (p33, p34) |
+| **4 · The budget** | Every term after the user stops speaking adds up, and a faster GPU moves exactly one of the four: latency is a **modelling** decision. (p47, p50, p51) |
+| **5 · Behaviours** | The same overlap is a defect in one task and a requirement in another — classify first, then act. Stopping has a budget of its own. (p62, p63) |
 :::
 
 ::: {.footer}
-the route: p12 · half-time: p29
+the route: p12 · half-time: p30
 :::
 
 ## Next week, and what to read
@@ -926,13 +1055,13 @@ Two more, if you have time:
 **Audio and derived figures**
 : Ohashi, Zeghidour, Défossez & Kharitonov, *Multi-Faceted Interactivity Alignment in Full-Duplex Speech Models*, EMNLP 2026 (arXiv:2606.11167). Samples: `kyutai/interactivity-alignment-samples`, licensed **CC BY-NC 4.0**. Clips were trimmed and re-encoded; timelines were computed from the released stereo WAVs.
 
-**Turn-taking timing**
-: Stivers, Enfield, Brown, … Levinson, *Universals and cultural variation in turn-taking in conversation*, PNAS 106(26): 10587–10592, 2009.
+**How people time their answers (p32–p35)**
+: Stivers et al., *Universals and cultural variation in turn-taking in conversation*, PNAS 106(26), 2009 · Levinson & Torreira, Frontiers in Psychology 6:731, 2015 · Indefrey & Levelt, Cognition 92, 2004.
 
-**Architecture taxonomy**
-: Lu et al., arXiv:2606.19453 (2026).
+**Systems other people measured (p20, p24, p50, p51, p58)**
+: EVA-Bench, arXiv:2605.13841 · Full-Duplex-Bench v1.5, arXiv:2507.23159 · Emformer, arXiv:2010.10759. Taxonomy of architectures: Lu et al., arXiv:2606.19453.
 
-**The captioner's recording (p40)**
+**The captioner's recording (p41)**
 : Synthetic speech, one character at a time: Kokoro-82M v1.1-zh (Apache-2.0). Nobody's voice was recorded; the sentence and the two rules are invented.
 
 Audio analysis code (energy VAD, overlap / response / stop latency, the two-track timeline): `slides/scripts/analyze_duplex_audio.py`, `slides/scripts/make_duplex_timeline.py` in the course repository.
@@ -941,16 +1070,16 @@ Audio analysis code (energy VAD, overlap / response / stop latency, the two-trac
 
 | | |
 |:----|:----------------|
-| AEC | acoustic echo cancellation (p56) |
+| AEC | acoustic echo cancellation (p59) |
 | ASR | automatic speech recognition (p15) |
 | LLM | large language model (p15) |
-| MOS | mean opinion score (p65) |
-| NFE | number of function evaluations: sampling steps in a flow-matching TTS model (p63) |
-| RNN-T | recurrent neural network transducer (p49) |
-| RTF | real-time factor: seconds of compute per second of audio (p43) |
-| S2S | speech-to-speech (p20) |
-| SSL | self-supervised learning (p20) |
-| STFT | short-time Fourier transform (p67) |
+| MOS | mean opinion score (p67) |
+| NFE | number of function evaluations: sampling steps in a flow-matching TTS model (p65) |
+| RNN-T | recurrent neural network transducer (p51) |
+| RTF | real-time factor: seconds of compute per second of audio (p44) |
+| S2S | speech-to-speech (p21) |
+| SSL | self-supervised learning (p21) |
+| STFT | short-time Fourier transform (p69) |
 | TTS | text-to-speech (p15) |
 | VAD | voice activity detection (p15) |
-| WER | word error rate (p63) |
+| WER | word error rate (p65) |

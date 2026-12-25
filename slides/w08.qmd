@@ -1488,7 +1488,7 @@ Measured on this laptop so far: Kokoro 124 ms p50 (W1 Demo 2) — the top shape 
 :::
 
 ::: {.footer}
-factor 2 = CFG; Kokoro: one pass · CosyVoice 2 Eq. 11 is the second line with $M = C$ · W1 p38
+factor 2 = CFG; Kokoro: one pass · CosyVoice 2 Eq. 11 is the second line with $M = C$ · W1 p39
 :::
 
 ## Every chunk must finish in $C / f_r$: the RTF constraint
@@ -1509,7 +1509,7 @@ W6 p54: a codec LM must run $f_r$ steps per second of output — this is that bi
 :::
 
 ::: {.footer}
-W6 p54 (steps per second) · W6 p62 (the floor $1/f_r$) · W1 p46 (the buffer)
+W6 p54 (steps per second) · W6 p62 (the floor $1/f_r$) · W1 p47 (the buffer)
 :::
 
 ## Chunk-aware flow matching: the mask is seen in training
@@ -1600,7 +1600,7 @@ W6 put the floor $1 / f_r$ in this cell. W11 merges it with "first token": an au
 :::
 
 ::: {.footer}
-W1 p38 · W1 p51–p53 (Kokoro 124 ms) · W6 p62 (the floor) · W7 p89 (the ASR-tail cell) · W11
+W1 p39 · W1 p53–p55 (Kokoro 124 ms) · W6 p62 (the floor) · W7 p89 (the ASR-tail cell) · W11
 :::
 
 # Back to the three axes {.section-title}

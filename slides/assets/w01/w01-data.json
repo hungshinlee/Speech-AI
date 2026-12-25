@@ -1,0 +1,210 @@
+{
+ "_note": "2026-12-25: numbers behind the vote slides and their evidence tables; written by make_figs_w01.py. Slides round these.",
+ "votes": {
+  "p20": {
+   "source": "EVA-Bench (Bogavelli et al., Findings of EMNLP 2026, arXiv:2605.13841v3), Tables 4 and 24(a); 213 scenarios x 5, clean audio",
+   "cascade_7": {
+    "on_time": 0.55,
+    "finishes": 0.82,
+    "violates_policy": 0.53,
+    "task_completion_mean_of_table_4": 0.511
+   },
+   "speech_to_speech_3": {
+    "on_time": 0.83,
+    "finishes": 0.97,
+    "violates_policy": 0.78,
+    "task_completion_mean_of_table_4": 0.519
+   }
+  },
+  "p24": {
+   "source": "Full-Duplex-Bench v1.5 (Lin et al., ICASSP 2026, arXiv:2507.23159v4), Table 2",
+   "system": "gpt-4o-realtime-preview-2024-12-17",
+   "stop_latency_s": {
+    "user interruption": 0.23,
+    "user backchannel": 0.21,
+    "user talking to others": 0.18,
+    "background speech": 0.18
+   }
+  },
+  "p32": {
+   "source": "Stivers et al. 2009, English rows of Figs. 3 and 4, read off the figure (pixels); each response time was rounded to 100 ms before averaging",
+   "confirmation_ms": 60,
+   "disconfirmation_ms": 385,
+   "non_answer_ms": 648,
+   "text_all_languages_disconfirm_minus_confirm_ms": [
+    100,
+    500
+   ]
+  },
+  "p34": {
+   "picture_naming_ms": 600,
+   "picture_naming_source": "Indefrey & Levelt 2004, p. 102 and Table 1 (175 + 75 + 80 + 125 + 145)",
+   "answer_after_a_yes_no_question_ms": {
+    "mode": 0,
+    "median": 100,
+    "mean": 208,
+    "Danish": 469,
+    "Japanese": 7
+   },
+   "answer_source": "Stivers et al. 2009, Results",
+   "language_means_ms": {
+    "Japanese": 7,
+    "Tzeltal": 67,
+    "Yélî-Dnye": 71,
+    "Dutch": 108,
+    "Korean": 182,
+    "English": 236,
+    "Italian": 309,
+    "Lao": 419,
+    "ǂĀkhoe Haiǁom": 423,
+    "Danish": 468
+   },
+   "language_means_source": "Levinson & Torreira 2015, Table 1"
+  },
+  "p36": {
+   "source": "demos/w01_d2_pipeline rehearsal, 2026-09-21, endpoint_report",
+   "endpoint_report": {
+    "hop_ms": 10.0,
+    "speech_segments_s": [
+     [
+      0.98,
+      2.29
+     ],
+     [
+      3.33,
+      4.57
+     ],
+     [
+      4.66,
+      4.85
+     ]
+    ],
+    "internal_pauses_ms": [
+     1040,
+     90
+    ],
+    "true_end_s": 4.85,
+    "rows": [
+     {
+      "threshold_ms": 300,
+      "false_endpoints_s": [
+       2.59
+      ],
+      "final_after_end_ms": 300
+     },
+     {
+      "threshold_ms": 700,
+      "false_endpoints_s": [
+       2.99
+      ],
+      "final_after_end_ms": 700
+     },
+     {
+      "threshold_ms": 1000,
+      "false_endpoints_s": [
+       3.29
+      ],
+      "final_after_end_ms": 1000
+     },
+     {
+      "threshold_ms": 1500,
+      "false_endpoints_s": [],
+      "final_after_end_ms": 1500
+     }
+    ]
+   }
+  },
+  "p50": {
+   "waits_ms": 960,
+   "compute_ms": 166,
+   "total_ms": 1126,
+   "compute_ms_10x": 17,
+   "total_ms_10x": 977,
+   "sooner": 0.133,
+   "compute_share": 0.148,
+   "note": "our arithmetic; queue taken as 0"
+  },
+  "p51": {
+   "source": "Emformer (Shi et al., ICASSP 2021, arXiv:2010.10759), EM-24L, left context 640 ms; LibriSpeech",
+   "rows": [
+    {
+     "chunk_ms": 1280,
+     "look_ahead_ms": 320,
+     "waits_ms": 960,
+     "wer_clean": 2.72,
+     "wer_other": 6.01,
+     "rtf": 0.13,
+     "table": 1
+    },
+    {
+     "chunk_ms": 640,
+     "look_ahead_ms": 320,
+     "waits_ms": 640,
+     "wer_clean": 2.78,
+     "wer_other": 6.46,
+     "rtf": 0.13,
+     "table": 2
+    },
+    {
+     "chunk_ms": 80,
+     "look_ahead_ms": 40,
+     "waits_ms": 80,
+     "wer_clean": 3.37,
+     "wer_other": 8.05,
+     "rtf": 0.31,
+     "table": 3
+    }
+   ]
+  },
+  "p58": {
+   "source": "Full-Duplex-Bench v1.5 (Lin et al., ICASSP 2026, arXiv:2507.23159v4), Table 2",
+   "right_reaction": {
+    "user interruption": "respond",
+    "the other three": "resume"
+   },
+   "GPT-4o Realtime": {
+    "user interruption": 0.78,
+    "user backchannel": 0.7,
+    "user talking to others": 0.02,
+    "background speech": 0.04
+   },
+   "Nova Sonic v1": {
+    "user interruption": 0.24,
+    "user backchannel": 0.98,
+    "user talking to others": 0.9,
+    "background speech": 0.98
+   },
+   "overlaps_with_a_backchannel_or_agreement": {
+    "share": 0.73,
+    "of": 200,
+    "source": "Levinson & Torreira 2015, Table 2 (Switchboard); features not mutually exclusive"
+   }
+  }
+ },
+ "transcripts": {
+  "_note": "faster-whisper small.en and medium.en agree; to be heard",
+  "both recordings, user": [
+   "How can I save money more effectively?",
+   "Actually, what are some financial goals I should set?"
+  ],
+  "Recording 1, model": [
+   "Well, you could try cutting back on the discretionary expenses, like eating out or buying new clothes.",
+   "You could also try negotiating with your credit card company to lower your interest rate.",
+   "Well, you should always focus on saving for the future."
+  ],
+  "Recording 2, model": [
+   "Well, I'm not an accountant, but I can give you some ideas on how to save money.",
+   "You should set a budget and track your spending."
+  ],
+  "PersonaPlex base, model": [
+   "Hi, my name is Mary Jane.",
+   "Yeah, I do. Yeah, I do."
+  ],
+  "PersonaPlex post-trained, model, first 20 s": [
+   "Hello?",
+   "I do. I really do. I feel like I'm in the right place.",
+   "Uh-huh.",
+   "Yeah."
+  ]
+ }
+}
